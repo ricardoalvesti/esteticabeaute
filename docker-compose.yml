@@ -1,0 +1,66 @@
+name: es
+
+x-php: &php
+  build:
+    context: .
+    dockerfile: docker/php/Dockerfile
+  volumes:
+    - .:/app
+    - storage-docs:/app/storage/app/docs
+    - backups:/app/storage/app/backups:ro
+  depends_on: [postgres, redis]
+
+services:
+  app:
+    <<: *php
+    command: php artisan octane:start --server=frankenphp --host=0.0.0.0 --port=8000 --watch
+    ports: ["8100:8000"]
+
+  worker:
+    <<: *php
+    command: php artisan horizon
+
+  scheduler:
+    <<: *php
+    command: php artisan schedule:work
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: es_estetica_saude
+      POSTGRES_USER: es
+      POSTGRES_PASSWORD: es
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports: ["5433:5432"]
+
+  redis:
+    image: redis:7
+    command: redis-server --appendonly no --save ""
+
+  gotenberg:
+    image: gotenberg/gotenberg:8
+
+  # Backup automático (banco + arquivos de exames), 1x por dia, guardando 14 dias. Em produção, copie a pasta
+  # de backups para FORA do servidor (veja docs/PRODUCAO.md).
+  backup:
+    image: postgres:17
+    entrypoint: ["sh", "/backup.sh"]
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: es
+      PGPASSWORD: es
+      PGDATABASE: es_estetica_saude
+      BACKUP_RETENTION_DAYS: 14
+      BACKUP_INTERVAL_HOURS: 24
+    volumes:
+      - ./docker/backup/backup.sh:/backup.sh:ro
+      - storage-docs:/docs:ro
+      - backups:/backups
+    depends_on: [postgres]
+
+volumes:
+  pgdata:
+  storage-docs:
+  backups:

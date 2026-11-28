@@ -1,0 +1,208 @@
+# Roteiro de deploy — servidor HGTech
+
+Endereço de produção: **https://esteticabeaute.duckdns.org** (uso exclusivo do servidor da HGTech).
+
+> **Conferir o domínio:** você escreveu `esteticabeaute.duckdns.ord`. O DuckDNS termina em **`.org`**; este roteiro usa `.org`. Se o seu subdomínio for outro, troque em todos os lugares (`DOMINIO` e `APP_URL` do `.env`).
+
+Complementa o [PRODUCAO.md](PRODUCAO.md) (explica o porquê de cada item). Aqui está só o passo a passo, na ordem.
+
+---
+
+## 0. Antes de começar (5 minutos de conferência)
+
+No servidor, veja **quem usa as portas 80, 443 e 8100**. O AcertFácil também roda aí e o `docker-compose.prod.yml` dele publica o app em `127.0.0.1:8000`, o que indica que **já existe um proxy** (Nginx, Caddy ou outro) cuidando do HTTPS:
+
+```bash
+sudo ss -ltnp | grep -E ':(80|443|8100)\b' || echo "portas livres"
+```
+
+| Resultado | Caminho |
+|---|---|
+| Nada em 80/443 (livres) | **Caminho A:** o E&S sobe o próprio Caddy, que emite o certificado sozinho. |
+| Já tem proxy em 80/443 | **Caminho B:** o proxy existente passa a atender também o domínio do E&S, apontando para `127.0.0.1:8100`. **Não suba o Caddy do E&S** (as portas colidiriam e o AcertFácil cairia). |
+
+Anote qual caminho vale. Os passos 4 e 6 mudam conforme ele.
+
+Também confira: Docker com Compose 2.24 ou mais novo (`docker compose version`), 4 GB de RAM livres e espaço em disco (o backup guarda 14 dias).
+
+---
+
+## 1. DuckDNS
+
+1. Em <https://www.duckdns.org>, crie ou abra o subdomínio **esteticabeaute**.
+2. Aponte para o **IP público** do servidor da HGTech (campo *current ip*).
+3. Confirme de qualquer máquina:
+   ```bash
+   nslookup esteticabeaute.duckdns.org
+   ```
+   O IP devolvido precisa ser o do servidor. Sem isso o certificado HTTPS não é emitido.
+4. Se o IP público do servidor mudar (IP dinâmico), o DuckDNS precisa ser atualizado. Use o script de atualização do próprio DuckDNS, no cron do servidor.
+
+## 2. Firewall e rede
+
+- Caminho A: libere **80** e **443** para a internet (a 80 é necessária para o certificado). Se há firewall do provedor ou roteador, faça o redirecionamento das duas portas para o servidor.
+- Caminho B: nada novo, o proxy atual já tem 80/443.
+- **Não** exponha 5432 (PostgreSQL), 6379 (Redis) nem 8100. O compose de produção já não publica banco e Redis, e a 8100 escuta só em `127.0.0.1`.
+
+## 3. Levar o código para o servidor
+
+Escolha uma opção. A pasta fica, por exemplo, em `/opt/es-estetica-saude`.
+
+**Opção 1 — Git (recomendada, o `deploy.sh` faz o `git pull` sozinho).** Hoje a pasta do projeto não é um repositório. Na sua máquina:
+```powershell
+git init
+git add .
+git commit -m "E&S - versão 0.9.0"
+git remote add origin <URL do repositório privado>
+git push -u origin main
+```
+No servidor: `git clone <URL> /opt/es-estetica-saude`. O `.gitignore` já deixa de fora `.env`, `vendor`, `node_modules` e `public/build`.
+
+**Opção 2 — Copiar a pasta (sem Git).** Na sua máquina, sem `vendor`, `node_modules`, `.env` e `storage/logs`:
+```powershell
+tar --exclude=vendor --exclude=node_modules --exclude=.env --exclude=public/build --exclude=storage/logs -czf es.tgz -C D:\PS_RICARDO\Pessoal\SSEstetica&Saude es-estetica-saude
+scp es.tgz usuario@IP_DO_SERVIDOR:/opt/
+```
+No servidor: `cd /opt && tar xzf es.tgz`. A cada atualização repita e rode `./deploy.sh --sem-pull`.
+
+Depois, no servidor:
+```bash
+cd /opt/es-estetica-saude
+chmod +x deploy.sh
+```
+
+## 4. Configurar o `.env` (só no servidor)
+
+```bash
+cp .env.production.example .env
+nano .env
+```
+
+Preencha:
+
+| Chave | Valor |
+|---|---|
+| `DOMINIO` | `esteticabeaute.duckdns.org` |
+| `APP_URL` | `https://esteticabeaute.duckdns.org` |
+| `COMPOSE_PROFILES` | `caddy` no **Caminho A**; **vazio** no **Caminho B** |
+| `APP_PORT` | `8100` (mude se estiver ocupada) |
+| `DB_PASSWORD`, `DB_ADMIN_PASSWORD`, `REDIS_PASSWORD` | três senhas **diferentes**, geradas com `openssl rand -base64 32` (evite `#` e aspas) |
+| `APP_KEY` | gere no passo abaixo |
+| `MAIL_*` | dados do SMTP real (sem isso os lembretes por e-mail não saem) |
+| `MAIL_FROM_ADDRESS` | e-mail real do remetente |
+| `PLATAFORMA_EMAIL` e `PLATAFORMA_SENHA_INICIAL` | administrador do backoffice (a senha é trocada no primeiro acesso) |
+
+Gerar a `APP_KEY` (o `deploy.sh` ainda não pode rodar, falta o `vendor`; por isso o comando abaixo instala as dependências primeiro):
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env build
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env run --rm --no-deps app composer install --no-dev --optimize-autoloader
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env run --rm --no-deps app php artisan key:generate --show
+```
+Cole o resultado (`base64:...`) em `APP_KEY=`. **Guarde essa chave num cofre**: sem ela, sessões e dados criptografados ficam ilegíveis.
+
+```bash
+chmod 600 .env
+```
+
+## 5. Primeiro deploy
+
+```bash
+./deploy.sh --primeira-vez
+```
+
+O script confere o `.env`, atualiza as imagens, instala o PHP, gera o front, sobe os serviços, migra o banco (como dono), cria o papel `es_app`, roda o seed, refaz os caches, espera o `/up` responder e termina com a conferência de produção.
+
+Duração típica na primeira vez: 5 a 10 minutos (download das imagens e do Node).
+
+## 6. HTTPS
+
+**Caminho A (Caddy do E&S).** Já está ligado (`COMPOSE_PROFILES=caddy`). Acompanhe a emissão do certificado:
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env logs -f caddy
+```
+Procure `certificate obtained successfully`. Falhas comuns: DNS ainda apontando para outro IP, porta 80 bloqueada ou ocupada.
+
+**Caminho B (proxy já existente).** Acrescente um site para o domínio, apontando para `127.0.0.1:8100`.
+
+- Se o proxy for **Caddy**, no Caddyfile dele:
+  ```
+  esteticabeaute.duckdns.org {
+      encode zstd gzip
+      request_body {
+          max_size 25MB
+      }
+      reverse_proxy 127.0.0.1:8100
+  }
+  ```
+- Se for **Nginx** (certificado com `certbot --nginx -d esteticabeaute.duckdns.org`):
+  ```nginx
+  server {
+      server_name esteticabeaute.duckdns.org;
+      client_max_body_size 25m;
+      location / {
+          proxy_pass http://127.0.0.1:8100;
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $remote_addr;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-Proto $scheme;
+      }
+      # listen 443 ssl e os certificados são adicionados pelo certbot
+  }
+  ```
+  Recarregue com `sudo nginx -t && sudo systemctl reload nginx`. Mexa **só** no site novo; o do AcertFácil não pode mudar.
+
+## 7. Conferir que subiu
+
+```bash
+curl -I https://esteticabeaute.duckdns.org/up        # esperado: HTTP 200
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env ps
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env exec app php artisan es:producao:verificar
+```
+
+A conferência precisa terminar **sem críticos**. Os avisos aceitáveis no início são o do remetente de e-mail (se ainda for de teste).
+
+No navegador:
+1. `https://esteticabeaute.duckdns.org/plataforma` → entre com `PLATAFORMA_EMAIL` e a senha inicial. **Troque a senha agora** (menu do usuário → Perfil).
+2. Em *Comercial → Planos*, confira os planos. Em *Clientes → Clínicas*, crie a primeira clínica com o administrador dela e **atribua um plano** (sem plano não há limite).
+3. Saia e entre em `https://esteticabeaute.duckdns.org/` com o administrador da clínica. Cadastre um paciente de teste e gere um PDF.
+4. Teste o e-mail:
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env exec app php artisan es:email:testar seu@email.com
+   ```
+   Confira a caixa de entrada e o spam.
+
+## 8. Depois do deploy (obrigatório antes de usar com clientes)
+
+- [ ] Backup fora do servidor: o serviço grava só no volume local. Agende a cópia da pasta de backups para outro lugar (exemplo no [PRODUCAO.md](PRODUCAO.md), seção 5) e **teste uma restauração**.
+- [ ] `.env` e `APP_KEY` guardados num cofre.
+- [ ] Monitoramento apontando para `https://esteticabeaute.duckdns.org/up`.
+- [ ] Revisão jurídica dos textos de LGPD e contrato de operador de dados com cada clínica.
+- [ ] Teste real em celular: cadastro, agenda, exame, portal do paciente.
+
+## 9. Atualizar no futuro
+
+```bash
+cd /opt/es-estetica-saude
+./deploy.sh              # Git: puxa o código; sem Git: copie o novo antes e use --sem-pull
+```
+
+Uma vez por mês, e a cada deploy, o próprio script já atualiza as imagens (`build --pull`) e a conferência final faz a auditoria de CVE do PHP. No front, `npm audit` na sua máquina de desenvolvimento.
+
+## 10. Se algo der errado
+
+| Sintoma | O que ver |
+|---|---|
+| `deploy.sh` para em "X está vazio no .env" | Preencha a chave citada. |
+| `/up` não responde | `docker compose ... logs --tail 80 app`. Quase sempre é `.env` incompleto ou senha do banco diferente da usada na criação do volume. |
+| `password authentication failed` | O banco guarda a senha da **primeira** criação. Troque com `ALTER ROLE es PASSWORD '...'` (dono) e rode `es:banco:preparar` (papel `es_app`). |
+| Certificado não emitido (Caminho A) | DNS errado, 80 bloqueada, ou outro processo nas portas 80/443 (volte ao passo 0). |
+| Página sem estilo | O build do front falhou: rode `./deploy.sh --sem-pull` e leia o trecho do Vite. |
+| Lembretes por e-mail não saem | `MAIL_MAILER` ainda `log`, ou SMTP errado: use `es:email:testar` e a ação "Tentar de novo" na fila de lembretes. |
+| Precisa voltar uma versão | Restaure o código anterior (Git: `git checkout <versão>`) e rode `./deploy.sh --sem-pull`. Migrações não são desfeitas sozinhas: para voltar dados, use o backup (PRODUCAO.md, seção 5). |
+
+Comandos úteis (substitua `DC` pelo prefixo `docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env`):
+```bash
+DC logs -f app worker       # logs
+DC restart app worker scheduler
+DC exec app php artisan horizon:status
+```

@@ -1,0 +1,142 @@
+<?php
+
+namespace App\Filament\Clinica\Resources\Aplicacao;
+
+use App\Domain\Aplicacao\Models\MapaAplicacao;
+use App\Domain\Pacientes\Models\Paciente;
+use App\Filament\Clinica\Resources\Aplicacao\Pages\CreateMapaAplicacao;
+use App\Filament\Clinica\Resources\Aplicacao\Pages\EditMapaAplicacao;
+use App\Filament\Clinica\Resources\Aplicacao\Pages\ListMapasAplicacao;
+use App\Models\User;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\ViewField;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use UnitEnum;
+
+/** Mapa de aplicação: onde e quantas unidades foram aplicadas, com produto, lote e diluição. */
+class MapaAplicacaoResource extends Resource
+{
+    protected static ?string $model = MapaAplicacao::class;
+
+    protected static ?string $slug = 'mapas-de-aplicacao';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Atendimento';
+
+    protected static ?int $navigationSort = 5;
+
+    protected static ?string $modelLabel = 'mapa de aplicação';
+
+    protected static ?string $pluralModelLabel = 'mapas de aplicação';
+
+    protected static ?string $navigationLabel = 'Mapa de aplicação';
+
+    /** Último mapa do paciente, base para "repetir". */
+    public static function ultimoDoPaciente(?int $pacienteId): ?MapaAplicacao
+    {
+        return $pacienteId ? MapaAplicacao::where('paciente_id', $pacienteId)->latest('aplicada_em')->latest('id')->first() : null;
+    }
+
+    private static function repetir(): ?MapaAplicacao
+    {
+        return request()->boolean('repetir') ? static::ultimoDoPaciente((int) request()->query('paciente')) : null;
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            Section::make('Paciente e aplicação')
+                ->icon(Heroicon::OutlinedUser)->columnSpanFull()
+                ->columns(['default' => 1, 'md' => 3])
+                ->schema([
+                    Select::make('paciente_id')
+                        ->label('Paciente')
+                        ->options(fn () => Paciente::query()->orderBy('nome')->pluck('nome', 'id'))
+                        ->searchable()->required()
+                        ->default(fn () => request()->query('paciente')),
+                    DatePicker::make('aplicada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(now())->required(),
+                    Select::make('profissional_id')
+                        ->label('Profissional')
+                        ->options(fn () => User::query()->where('conta_id', auth()->user()->conta_id)->where('ativo', true)->orderBy('name')->pluck('name', 'id'))
+                        ->default(fn () => auth()->id())
+                        ->searchable(),
+                ]),
+            Section::make('Produto e diluição')
+                ->icon(Heroicon::OutlinedBeaker)->columnSpanFull()
+                ->description('Informe como o frasco foi preparado. O sistema calcula a concentração e o volume.')
+                ->columns(['default' => 2, 'md' => 5])
+                ->schema([
+                    TextInput::make('produto')->label('Produto')->maxLength(120)->columnSpan(['default' => 2, 'md' => 2])
+                        ->default(fn () => static::repetir()?->produto),
+                    TextInput::make('lote')->label('Lote')->maxLength(60)->columnSpan(['default' => 1, 'md' => 1]),
+                    DatePicker::make('validade')->label('Validade')->native(false)->displayFormat('d/m/Y')->columnSpan(['default' => 1, 'md' => 1]),
+                    TextInput::make('frasco_unidades')->label('Unidades no frasco')->numeric()->minValue(1)->maxValue(10000)
+                        ->live(onBlur: true)->columnSpan(['default' => 1, 'md' => 2])
+                        ->default(fn () => static::repetir()?->frasco_unidades),
+                    TextInput::make('diluente_ml')->label('Diluente (mL)')->numeric()->minValue(0.1)->maxValue(100)
+                        ->live(onBlur: true)->columnSpan(['default' => 1, 'md' => 2])
+                        ->default(fn () => static::repetir()?->diluente_ml),
+                ]),
+            Section::make('Mapa')
+                ->icon(Heroicon::OutlinedMapPin)->columnSpanFull()
+                ->schema([
+                    ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
+                        ->default(fn () => static::repetir()?->pontos ?? []),
+                    Textarea::make('observacoes')->label('Observações')->rows(2),
+                ]),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('aplicada_em')->label('Data')->date('d/m/Y')->sortable(),
+                TextColumn::make('paciente.nome')->label('Paciente')->searchable()->sortable()->weight('semibold'),
+                TextColumn::make('produto')->label('Produto')->placeholder('—')->toggleable(),
+                TextColumn::make('total_unidades')->label('Total')->badge()->color('primary')
+                    ->formatStateUsing(fn ($state) => rtrim(rtrim(number_format((float) $state, 2, ',', '.'), '0'), ',').' U'),
+                TextColumn::make('lote')->label('Lote')->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->defaultSort('aplicada_em', 'desc')
+            ->recordUrl(null)
+            ->emptyStateHeading('Nenhum mapa ainda')
+            ->emptyStateDescription('Escolha o paciente e toque no rosto para marcar os pontos.')
+            ->recordActions([
+                Action::make('pdf')
+                    ->label('PDF')
+                    ->icon(Heroicon::OutlinedPrinter)
+                    ->color('primary')
+                    ->url(fn (MapaAplicacao $r) => route('mapas-aplicacao.pdf', $r), shouldOpenInNewTab: true),
+                ActionGroup::make([
+                    Action::make('repetir')
+                        ->label('Repetir este mapa')
+                        ->icon(Heroicon::OutlinedDocumentDuplicate)
+                        ->url(fn (MapaAplicacao $r) => static::getUrl('create', ['paciente' => $r->paciente_id, 'repetir' => 1])),
+                    EditAction::make()->label('Editar'),
+                ]),
+            ]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListMapasAplicacao::route('/'),
+            'create' => CreateMapaAplicacao::route('/novo'),
+            'edit' => EditMapaAplicacao::route('/{record}/editar'),
+        ];
+    }
+}

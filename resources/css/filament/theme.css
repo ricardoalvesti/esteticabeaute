@@ -1,0 +1,384 @@
+@import '../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../app/Filament/**/*';
+@source '../../views/**/*';
+
+/*
+ * E&S - Estética e Saúde · tokens de design
+ * Sálvia (primary): saúde, calma e confiança.  Rosé (accent): estética, cuidado e acolhimento.
+ * Areia (gray): neutros quentes, sem o frio do cinza puro.  Serve a equipe e o paciente com a mesma linguagem.
+ */
+:root {
+    --es-radius: 1rem;
+    --es-radius-lg: 1.4rem;
+    --es-bg: #f5f8f5;
+    --es-bg-2: #eef4f1;
+    --es-card: #ffffff;
+    --es-ink: #1d2623;
+    --es-sage: #2a7c71;
+    --es-rose: #c13d5c;
+    --es-rose-soft: #fbe7ea;
+    --es-sage-soft: #e3f3ef;
+    --es-shadow: 0 1px 2px rgb(20 40 35 / 6%), 0 8px 24px -12px rgb(20 40 35 / 14%);
+}
+
+.dark {
+    --es-bg: #0f1614;
+    --es-bg-2: #131c19;
+    --es-card: #17211e;
+    --es-ink: #e8efec;
+    --es-sage-soft: #1b2e29;
+    --es-rose-soft: #3a1f27;
+    --es-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px -12px rgb(0 0 0 / 50%);
+}
+
+/* ---------- Estrutura ---------- */
+.fi-body {
+    background: linear-gradient(180deg, var(--es-bg) 0%, var(--es-bg-2) 100%);
+    background-attachment: fixed;
+}
+
+.fi-sidebar,
+.fi-topbar > nav {
+    background: color-mix(in srgb, var(--es-card) 92%, transparent);
+    backdrop-filter: blur(10px);
+}
+
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    border-radius: var(--es-radius-lg);
+    box-shadow: var(--es-shadow);
+}
+
+.fi-btn {
+    border-radius: .85rem;
+    font-weight: 600;
+}
+
+.fi-input-wrp {
+    border-radius: .85rem;
+}
+
+/* Alvos de toque maiores em celular e tablet */
+@media (pointer: coarse) {
+    .fi-btn,
+    .fi-input-wrp input,
+    .fi-select-input,
+    .fi-sidebar-item-btn {
+        min-height: 2.9rem;
+    }
+    .fi-ta-actions .fi-btn,
+    .fi-icon-btn {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }
+}
+
+/* ---------- Login ---------- */
+.fi-simple-layout {
+    background:
+        radial-gradient(60rem 30rem at 10% -10%, rgb(42 124 113 / 22%), transparent 60%),
+        radial-gradient(50rem 28rem at 100% 110%, rgb(193 61 92 / 16%), transparent 60%),
+        var(--es-bg);
+}
+
+.fi-simple-main {
+    border-radius: 1.6rem;
+    box-shadow: 0 20px 60px -24px rgb(20 40 35 / 35%);
+}
+
+/* ---------- Atalhos rápidos (Início) ---------- */
+.es-atalhos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: .9rem;
+}
+
+.es-atalho {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    padding: 1.1rem 1.1rem 1rem;
+    border-radius: var(--es-radius-lg);
+    background: var(--es-card);
+    box-shadow: var(--es-shadow);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+    transition: transform .12s ease, border-color .12s ease;
+}
+
+.es-atalho:hover,
+.es-atalho:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--es-sage);
+    outline: none;
+}
+
+.es-atalho .es-atalho-icone {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: .9rem;
+    display: grid;
+    place-items: center;
+    background: var(--es-sage-soft);
+    color: var(--es-sage);
+}
+
+.es-atalho.es-atalho-rose .es-atalho-icone {
+    background: var(--es-rose-soft);
+    color: var(--es-rose);
+}
+
+.es-atalho strong {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.es-atalho span.es-atalho-desc {
+    font-size: .8rem;
+    opacity: .7;
+    line-height: 1.3;
+}
+
+/* ---------- Navegação móvel (barra inferior) ---------- */
+.es-navmovel {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .es-navmovel {
+        display: flex;
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 40;
+        justify-content: space-around;
+        align-items: stretch;
+        padding: .35rem .5rem calc(.35rem + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--es-card) 94%, transparent);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgb(128 128 128 / 22%);
+    }
+    .es-navmovel a {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .15rem;
+        padding: .4rem .25rem;
+        font-size: .68rem;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--es-ink);
+        opacity: .75;
+        border-radius: .9rem;
+    }
+    .es-navmovel a.ativo {
+        color: var(--es-sage);
+        opacity: 1;
+        background: var(--es-sage-soft);
+    }
+    .es-navmovel a.mais {
+        flex: 0 0 auto;
+        min-width: 3.4rem;
+        color: #fff;
+        background: var(--es-rose);
+        opacity: 1;
+        border-radius: 1.1rem;
+        margin-top: -1.1rem;
+        padding: .75rem;
+        box-shadow: 0 8px 20px -6px rgb(193 61 92 / 55%);
+    }
+    .fi-main-ctn {
+        padding-bottom: 5rem;
+    }
+}
+
+/* ---------- Ajuda ---------- */
+.ajuda-grade {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+    .ajuda-grade {
+        grid-template-columns: 17rem 1fr;
+        align-items: start;
+    }
+}
+
+.ajuda-indice {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    margin-top: .75rem;
+}
+
+.ajuda-item {
+    text-align: left;
+    padding: .6rem .85rem;
+    border-radius: .8rem;
+    font-weight: 600;
+    font-size: .9rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ajuda-item:hover {
+    background: var(--es-sage-soft);
+}
+
+.ajuda-item-ativo {
+    background: var(--es-sage-soft);
+    color: var(--es-sage);
+}
+
+.ajuda-conteudo {
+    line-height: 1.7;
+    font-size: 1rem;
+    max-width: 52rem;
+}
+
+.ajuda-conteudo h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: .75rem;
+}
+
+.ajuda-conteudo h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 1.4rem 0 .4rem;
+}
+
+.ajuda-conteudo p,
+.ajuda-conteudo ul,
+.ajuda-conteudo ol {
+    margin: .55rem 0;
+}
+
+.ajuda-conteudo ul {
+    list-style: disc;
+    padding-left: 1.3rem;
+}
+
+.ajuda-conteudo ol {
+    list-style: decimal;
+    padding-left: 1.3rem;
+}
+
+.ajuda-conteudo table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: .8rem 0;
+    font-size: .92rem;
+}
+
+.ajuda-conteudo th,
+.ajuda-conteudo td {
+    border: 1px solid rgb(128 128 128 / 28%);
+    padding: .5rem .7rem;
+    text-align: left;
+}
+
+.ajuda-conteudo th {
+    background: var(--es-sage-soft);
+}
+
+.ajuda-conteudo code {
+    background: var(--es-sage-soft);
+    padding: .1rem .35rem;
+    border-radius: .4rem;
+    font-size: .9em;
+}
+
+.ajuda-caixa {
+    margin: 1rem 0;
+    padding: .85rem 1rem;
+    border-radius: 1rem;
+    border-left: 5px solid var(--es-sage);
+    background: var(--es-sage-soft);
+}
+
+.ajuda-caixa p {
+    margin: .2rem 0;
+}
+
+.ajuda-caixa-atencao {
+    border-left-color: #d99a1c;
+    background: rgb(217 154 28 / 12%);
+}
+
+.ajuda-caixa-importante {
+    border-left-color: var(--es-rose);
+    background: var(--es-rose-soft);
+}
+
+.ajuda-vazio {
+    opacity: .65;
+    font-size: .9rem;
+    padding: .5rem;
+}
+
+.ajuda-faq {
+    margin: .9rem 0;
+    padding: .9rem 1rem;
+    border-radius: 1rem;
+    background: var(--es-sage-soft);
+}
+
+.ajuda-faq-pergunta {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+}
+
+.ajuda-faq-icone {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: var(--es-sage);
+    color: #fff;
+    font-weight: 800;
+    font-size: .8rem;
+}
+
+.ajuda-faq-titulo {
+    font-weight: 700;
+    margin: 0;
+}
+
+.ajuda-faq-resposta {
+    margin-top: .4rem;
+}
+
+/* ---------- Notas da versão ---------- */
+.notas-versao {
+    margin-bottom: 1.2rem;
+}
+
+.notas-versao h3 {
+    font-weight: 700;
+    margin: 1rem 0 .3rem;
+}
+
+.notas-versao ul {
+    list-style: disc;
+    padding-left: 1.3rem;
+}
+
+.notas-selo {
+    display: inline-block;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: var(--es-rose-soft);
+    color: var(--es-rose);
+    font-size: .72rem;
+    font-weight: 700;
+    margin-left: .5rem;
+}

@@ -1,0 +1,175 @@
+<?php
+
+use App\Domain\Contas\ContaAtual;
+use App\Domain\Pacientes\Models\Paciente;
+use App\Domain\Portal\Models\PortalAcesso;
+use App\Domain\Suplementacao\Models\Sintoma;
+use App\Domain\Suplementacao\Models\Suplemento;
+use App\Support\Rls;
+use Illuminate\Support\Facades\DB;
+
+require_once __DIR__.'/../Support.php';
+
+/**
+ * Os testes rodam com o dono do banco (ignora o RLS). Aqui assumimos o papel da aplicação, `es_app`, que obedece.
+ */
+function comoPapelDaAplicacao(callable $fn): mixed
+{
+    DB::unprepared(<<<'SQL'
+        do $$ begin
+            if not exists (select 1 from pg_roles where rolname = 'es_app') then
+                create role es_app login nosuperuser nobypassrls password 'es_app';
+            end if;
+        end $$;
+        grant usage on schema public to es_app;
+        grant select, insert, update, delete on all tables in schema public to es_app;
+        grant usage, select on all sequences in schema public to es_app;
+    SQL);
+    DB::statement('set role es_app');
+    Rls::limpar();
+
+    try {
+        return $fn();
+    } finally {
+        DB::statement('reset role');
+        Rls::limpar();
+    }
+}
+
+beforeEach(function () {
+    $this->a = criarConta('Clínica A');
+    $this->b = criarConta('Clínica B');
+    $this->pa = comoConta($this->a, fn () => Paciente::create(['nome' => 'Paciente A']));
+    $this->pb = comoConta($this->b, fn () => Paciente::create(['nome' => 'Paciente B']));
+    app(ContaAtual::class)->limpar();
+});
+
+it('sem clínica definida o banco não devolve nada', function () {
+    $total = comoPapelDaAplicacao(fn () => DB::table('pacientes')->count());
+
+    expect($total)->toBe(0);
+});
+
+it('com a clínica A o banco só devolve linhas da A, mesmo sem o escopo da aplicação', function () {
+    $nomes = comoPapelDaAplicacao(function () {
+        app(ContaAtual::class)->definirId($this->a->id);
+
+        return [DB::table('pacientes')->pluck('nome')->all(), Paciente::withoutGlobalScopes()->pluck('nome')->all()];
+    });
+
+    expect($nomes[0])->toBe(['Paciente A'])->and($nomes[1])->toBe(['Paciente A']);
+});
+
+it('o banco recusa gravar linha de outra clínica', function () {
+    $erro = comoPapelDaAplicacao(function () {
+        app(ContaAtual::class)->definirId($this->a->id);
+
+        try {
+            // Savepoint: a transação do teste segue utilizável depois do erro.
+            DB::transaction(fn () => DB::table('pacientes')->insert(['conta_id' => $this->b->id, 'nome' => 'Intruso', 'created_at' => now(), 'updated_at' => now()]));
+        } catch (\Illuminate\Database\QueryException $e) {
+            return $e->getMessage();
+        }
+
+        return null;
+    });
+
+    expect($erro)->toContain('row-level security')
+        ->and(DB::table('pacientes')->where('nome', 'Intruso')->count())->toBe(0);
+});
+
+it('o banco ignora update e delete em linhas de outra clínica', function () {
+    [$atualizadas, $apagadas] = comoPapelDaAplicacao(function () {
+        app(ContaAtual::class)->definirId($this->a->id);
+
+        return [
+            DB::table('pacientes')->where('id', $this->pb->id)->update(['nome' => 'Hackeado']),
+            DB::table('pacientes')->where('id', $this->pb->id)->delete(),
+        ];
+    });
+
+    expect($atualizadas)->toBe(0)->and($apagadas)->toBe(0)
+        ->and(DB::table('pacientes')->where('id', $this->pb->id)->value('nome'))->toBe('Paciente B');
+});
+
+it('trocar de clínica troca o que o banco mostra e limpar volta a esconder tudo', function () {
+    $r = comoPapelDaAplicacao(function () {
+        $atual = app(ContaAtual::class);
+        $atual->definirId($this->a->id);
+        $viuA = DB::table('pacientes')->pluck('nome')->all();
+        $atual->definirId($this->b->id);
+        $viuB = DB::table('pacientes')->pluck('nome')->all();
+        $atual->limpar();
+
+        return [$viuA, $viuB, DB::table('pacientes')->count()];
+    });
+
+    expect($r)->toBe([['Paciente A'], ['Paciente B'], 0]);
+});
+
+it('o isolamento explícito enxerga todas as clínicas e depois volta ao normal', function () {
+    $r = comoPapelDaAplicacao(function () {
+        app(ContaAtual::class)->definirId($this->a->id);
+
+        return [Rls::semIsolamento(fn () => DB::table('pacientes')->count()), DB::table('pacientes')->count()];
+    });
+
+    expect($r)->toBe([2, 1]);
+});
+
+it('o isolamento explícito é desfeito mesmo se der erro', function () {
+    $depois = comoPapelDaAplicacao(function () {
+        app(ContaAtual::class)->definirId($this->a->id);
+
+        try {
+            Rls::semIsolamento(fn () => throw new RuntimeException('falhou'));
+        } catch (RuntimeException) {
+        }
+
+        return DB::table('pacientes')->count();
+    });
+
+    expect($depois)->toBe(1);
+});
+
+it('tabelas filhas só aparecem para a clínica dona do pai', function () {
+    comoConta($this->b, function () {
+        $s = Suplemento::create(['nome' => 'Vitamina B']);
+        $sint = Sintoma::create(['nome' => 'Sintoma B']);
+        DB::table('sintoma_suplemento')->insert(['sintoma_id' => $sint->id, 'suplemento_id' => $s->id]);
+    });
+    app(ContaAtual::class)->limpar();
+
+    [$naA, $naB] = comoPapelDaAplicacao(function () {
+        $atual = app(ContaAtual::class);
+        $atual->definirId($this->a->id);
+        $a = DB::table('sintoma_suplemento')->count();
+        $atual->definirId($this->b->id);
+
+        return [$a, DB::table('sintoma_suplemento')->count()];
+    });
+
+    expect($naA)->toBe(0)->and($naB)->toBe(1);
+});
+
+it('o link do portal é achado sem clínica definida, mas os dados do paciente continuam fechados', function () {
+    ['token' => $token] = comoConta($this->a, fn () => PortalAcesso::emitir($this->pa));
+    app(ContaAtual::class)->limpar();
+
+    [$acesso, $pacienteSemClinica, $valido] = comoPapelDaAplicacao(function () use ($token) {
+        $acesso = PortalAcesso::porToken($token);
+
+        return [$acesso?->conta_id, Paciente::find($this->pa->id), $acesso?->valido()];
+    });
+
+    expect($acesso)->toBe($this->a->id)->and($pacienteSemClinica)->toBeNull()->and($valido)->toBeFalse();
+});
+
+it('o papel da aplicação não ignora o RLS, e o dono sim', function () {
+    expect(Rls::conexaoIgnoraRls())->toBeTrue()
+        ->and(comoPapelDaAplicacao(fn () => Rls::conexaoIgnoraRls()))->toBeFalse();
+});
+
+it('toda tabela com conta_id (exceto users) tem RLS ligado', function () {
+    expect(Rls::tabelasDescobertas())->toBe([]);
+});

@@ -1,0 +1,31 @@
+<?php
+
+use App\Http\Controllers\ExamesController;
+use App\Http\Controllers\LembretesController;
+use App\Http\Controllers\MapasAplicacaoController;
+use App\Http\Controllers\PortalController;
+use App\Http\Middleware\DefinirContaAtual;
+use App\Http\Middleware\PortalAutenticado;
+use Illuminate\Support\Facades\Route;
+
+// As telas da equipe ficam a cargo dos painéis Filament (clínica em "/" e plataforma em "/plataforma").
+// Abaixo, só documentos (PDF e arquivos) da clínica, sempre com login e clínica ativa.
+Route::middleware(['auth:web', DefinirContaAtual::class])->group(function () {
+    Route::get('/solicitacoes-de-exames/{id}/pdf', [ExamesController::class, 'pdf'])->name('solicitacoes-exame.pdf');
+    Route::get('/lembretes/{id}/whatsapp', [LembretesController::class, 'whatsapp'])->name('lembretes.whatsapp');
+    Route::get('/suplementacao/{id}/pdf', [ExamesController::class, 'suplementacaoPdf'])->name('suplementacao.pdf');
+    Route::get('/mapas-de-aplicacao/{id}/pdf', [MapasAplicacaoController::class, 'pdf'])->name('mapas-aplicacao.pdf');
+    Route::get('/resultados-de-exames/{id}/arquivo', [ExamesController::class, 'arquivo'])->name('resultados-exame.arquivo');
+});
+
+// Portal do paciente: acesso por link seguro (sem senha). A entrada tem limite de tentativas.
+Route::get('/p/{token}', [PortalController::class, 'entrar'])->middleware('throttle:20,1')->name('portal.entrar');
+Route::get('/portal/link-indisponivel', [PortalController::class, 'invalido'])->name('portal.invalido');
+
+Route::middleware(PortalAutenticado::class)->prefix('portal')->group(function () {
+    Route::get('/', [PortalController::class, 'inicio'])->name('portal.inicio');
+    Route::post('/atendimentos/{id}/confirmar', [PortalController::class, 'confirmar'])->name('portal.confirmar');
+    Route::post('/atendimentos/{id}/remarcar', [PortalController::class, 'remarcar'])->name('portal.remarcar');
+    Route::post('/exames', [PortalController::class, 'enviarExame'])->middleware('throttle:10,60')->name('portal.exame');
+    Route::post('/sair', [PortalController::class, 'sair'])->name('portal.sair');
+});

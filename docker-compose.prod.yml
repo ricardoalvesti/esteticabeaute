@@ -1,0 +1,57 @@
+# Produção: use junto do compose base (o deploy.sh já faz isso).
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env up -d
+# Diferenças: HTTPS automático (Caddy) na frente, sem --watch, sem portas de banco abertas,
+# senhas vindas do ambiente (nada de es/es). Passo a passo em docs/PRODUCAO.md e docs/DEPLOY-HGTECH.md.
+#
+# Duas formas de expor o HTTPS (escolha no .env):
+#  - Caddy próprio (servidor com as portas 80/443 livres):  COMPOSE_PROFILES=caddy
+#  - Proxy que já existe no servidor (ex.: o do AcertFácil): deixe COMPOSE_PROFILES vazio e aponte o proxy para
+#    http://127.0.0.1:${APP_PORT} (a porta do app só escuta em 127.0.0.1).
+
+services:
+  app:
+    command: php artisan octane:start --server=frankenphp --host=0.0.0.0 --port=8000 --max-requests=500
+    ports: !override ["127.0.0.1:${APP_PORT:-8100}:8000"]
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      TRUSTED_PROXIES: "*"   # seguro aqui: a porta do app só é alcançável pelo proxy (Caddy na rede do Docker ou 127.0.0.1)
+
+  worker:
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+
+  scheduler:
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+
+  postgres:
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?defina DB_ADMIN_PASSWORD no .env}
+
+  redis:
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env}
+
+  backup:
+    environment:
+      PGPASSWORD: ${DB_ADMIN_PASSWORD}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    profiles: [caddy]
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
+    environment:
+      DOMINIO: ${DOMINIO:-localhost}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [app]
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Filament\Clinica\Resources\Procedimentos\Pages;
+
+use App\Filament\Clinica\Resources\Procedimentos\ProcedimentoResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditProcedimento extends EditRecord
+{
+    protected static string $resource = ProcedimentoResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [DeleteAction::make()->label('Excluir')];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return ProcedimentoResource::getUrl('index');
+    }
+}

@@ -1,0 +1,191 @@
+# Notas da versão
+
+## 0.9.0 — 28/11/2026
+
+Base de produção: mais segurança e operação confiável para abrir o sistema a clientes.
+
+### Novidades
+- **Limites do plano valem de verdade.** Usuários ativos e pacientes respeitam o plano contratado. *Pacientes* e *Equipe* mostram o uso (ex.: "Você usa 12 de 300 pacientes") e, ao chegar no limite, o sistema avisa com clareza e convida a falar com o suporte. Nada é apagado.
+- **Tentar de novo nos e-mails.** Lembretes por e-mail que falharam (por exemplo, servidor de e-mail fora do ar) ganham o botão *Tentar de novo* na fila.
+
+### Melhorias
+- **Isolamento reforçado entre clínicas.** Além da proteção do sistema, o próprio banco de dados passou a só entregar os dados da clínica ativa. É uma segunda barreira: mesmo diante de uma falha de programação, uma clínica não enxerga os dados de outra.
+- **Cabeçalhos de segurança** nas páginas e acesso às filas internas restrito à equipe da plataforma.
+- **Backup automático diário** do banco e dos arquivos de exames, com restauração testada.
+- **Guia de produção e conferência técnica** (HTTPS, e-mail, senhas) para a equipe que instala o sistema.
+
+### Lembretes importantes
+- Clínica **sem plano** definido não tem limite até o comercial atribuir um plano.
+- Quem já passou do novo limite continua com todos os dados; só não cadastra mais até liberar vagas.
+
+### Em breve
+- Envio automático pelo WhatsApp, com o link do portal nos lembretes.
+
+## 0.8.0 — 28/11/2026
+
+Mapa de aplicação e calculadora de diluição: registre os pontos tocando no rosto e deixe a conta com o sistema.
+
+### Novidades
+- **Mapa de aplicação.** Toque no rosto para marcar cada ponto, ajuste as unidades com − e +, nomeie a região, espelhe do outro lado e veja o total na hora. Guarda produto, lote e validade.
+- **Calculadora de diluição.** Informe unidades do frasco, diluente e dose: o sistema mostra a concentração, o volume a aspirar (mL e marcas da seringa de 100) e quantas doses o frasco rende.
+- **Volume do mapa.** Com a diluição informada no mapa, o total de unidades já vira volume e marcas na seringa.
+- **Repetir a aplicação anterior.** Em um toque, traz pontos, produto e diluição do último mapa. Lote e validade não são copiados.
+- **PDF do mapa** para imprimir, com o desenho do rosto, a tabela de pontos, o total e a diluição.
+- **Atalhos no paciente.** *Novo mapa de aplicação* e *Repetir último mapa* no menu ⋯.
+
+### Lembretes importantes
+- O E&S **não sugere doses, pontos nem diluições**: só registra e calcula o que o profissional informar. Confira sempre bula, diluente e seringa.
+- O desenho do rosto é esquemático e serve de guia visual; o lado **D** é o direito do paciente.
+- Os mapas ficam na ficha da clínica e podem ser excluídos e restaurados pela equipe técnica.
+
+### Em breve
+- Envio automático pelo WhatsApp, com o link do portal nos lembretes.
+
+## 0.7.0 — 28/11/2026
+
+Alerta de interações: ao indicar suplementos, o sistema avisa se algo na ficha de saúde do paciente merece atenção.
+
+### Novidades
+- **Palavras de atenção por suplemento.** Em *Suplementos e vitaminas*, a clínica cadastra os termos (ex.: um medicamento ou alergia) e um recado.
+- **Alerta na indicação.** Ao escolher o paciente e os suplementos, aparece na hora o quadro amarelo *Atenção: possível interação*, dizendo qual suplemento, se veio de **alergia** ou **medicamento em uso** e o recado da clínica. Ignora maiúsculas e acentos.
+
+### Lembretes importantes
+- O sistema **não traz lista pronta de interações**: quem define as palavras é a clínica, com o responsável técnico.
+- O alerta **só avisa**; não bloqueia a indicação nem calcula doses. Ausência de alerta não significa ausência de risco.
+- Depende de **alergias** e **medicamentos em uso** estarem preenchidos na ficha do paciente.
+
+### Em breve
+- Envio automático pelo WhatsApp, com o link do portal nos lembretes.
+- Mapa de aplicação e cálculo de diluição.
+
+## 0.6.0 — 28/11/2026
+
+Portal do paciente: o paciente confirma presença e envia os exames pelo celular, sem senha.
+
+### Novidades
+- **Link pessoal do paciente.** Em *Pacientes → ⋯ → Link do portal do paciente*, escolha a validade e envie pelo WhatsApp com um toque. Não precisa instalar nada nem criar senha.
+- **Confirmar presença.** O paciente toca em *Vou comparecer* ou *Preciso de outro horário* (com motivo). A *Agenda e atendimentos* ganhou a coluna **Paciente** com *Confirmou* / *Pediu outro horário*.
+- **Envio de exames pelo paciente.** Foto ou PDF (até 10 MB), ligado ao exame que a clínica pediu. Em *Resultados de exames* aparece o selo **Novo do paciente** e o menu mostra quantos faltam conferir.
+- **Revogar acesso.** *⋯ → Revogar acesso ao portal* corta o link na hora.
+
+### Segurança
+- O link tem validade, só o último gerado vale e o sistema guarda apenas uma versão cifrada dele.
+- Só gera link para paciente que autorizou o uso dos dados (LGPD).
+- O portal não mostra dados de saúde nem de outros pacientes; os arquivos ficam em área privada.
+
+### Lembretes importantes
+- O link aparece **uma única vez**; se perder, gere outro.
+- Pedir outro horário **não remarca sozinho**: a equipe combina com o paciente.
+
+### Em breve
+- Envio automático pelo WhatsApp, com o link do portal nos lembretes.
+- Alerta de interações entre suplementos e o cadastro de saúde do paciente.
+
+## 0.5.0 — 28/11/2026
+
+Lembretes automáticos: o paciente é avisado da sessão e do retorno sem você precisar lembrar.
+
+### Novidades
+- **Lembrete de sessão.** Aviso com dia e horário, com a antecedência que a clínica escolher (padrão: 24 horas).
+- **Lembrete de retorno.** Convite para agendar quando a data de retorno se aproxima (padrão: 15 dias antes). Quem já voltou ou já tem horário marcado não recebe.
+- **E-mail automático.** Sai sozinho, de hora em hora, para pacientes com e-mail cadastrado.
+- **WhatsApp com um toque.** A fila *Lembretes* mostra cada mensagem pronta: um toque abre a conversa e já tira da fila. O menu mostra quantos esperam.
+- **Configurar lembretes.** Em *Administração*, o administrador liga e ajusta antecedências e canais. Os lembretes vêm **desligados**.
+- **Respeito ao paciente.** Só recebe quem autorizou o uso dos dados (LGPD) e aceita lembretes; há a opção *Aceita receber lembretes* na ficha. As mensagens não levam dados de saúde.
+
+### Melhorias
+- Nenhum aviso é duplicado: cada atendimento gera um lembrete de cada tipo por canal.
+
+### Lembretes importantes
+- O envio **automático** pelo WhatsApp (sem o toque da equipe) ainda não existe: depende de um provedor oficial contratado.
+- O e-mail precisa de um servidor de envio configurado pela equipe técnica; sem isso, os envios aparecem como *Falhou*.
+
+### Em breve
+- Envio automático pelo WhatsApp.
+- Envio de exames pelo próprio paciente (portal do paciente).
+- Alerta de interações entre suplementos e o cadastro de saúde do paciente.
+
+## 0.4.0 — 28/11/2026
+
+Protocolos de atendimento: a série de sessões nasce pronta na agenda e o retorno é calculado no fim.
+
+### Novidades
+- **Montagem de protocolos.** Cadastre protocolos com etapas (nome, procedimento e dia a partir do início), veja a duração total e defina se o protocolo se repete a cada X meses.
+- **Iniciar para o paciente.** Em um toque (⋯ do paciente → *Iniciar protocolo*), todas as etapas viram atendimentos agendados nos dias certos.
+- **Acompanhamento de sessões.** Nova tela *Protocolos dos pacientes* com o progresso (ex.: 2 de 3), situação e as sessões, que se marcam como realizadas ou faltou em um toque. O protocolo conclui sozinho.
+- **Recorrência.** Ao realizar a última etapa, o sistema calcula quando o paciente deve recomeçar e o mostra em *Retornos para combinar*.
+- **Cancelar protocolo.** Cancela as sessões ainda agendadas e preserva o que já foi realizado.
+- **Agenda.** Atendimentos de protocolo mostram a etapa abaixo do procedimento.
+
+### Lembretes importantes
+- Ao remarcar uma sessão, as seguintes **não** mudam de data sozinhas.
+- O sistema mostra quem deve recomeçar, mas **ainda não envia lembretes** automáticos.
+
+### Em breve
+- Lembretes automáticos por WhatsApp e e-mail.
+- Envio de exames pelo próprio paciente (portal do paciente).
+- Alerta de interações entre suplementos e o cadastro de saúde do paciente.
+
+## 0.3.0 — 28/11/2026
+
+Sintomas e suplementação: da queixa do paciente à orientação impressa, em poucos toques.
+
+### Novidades
+- **Catálogo de sintomas.** Lista de queixas da clínica, cada uma ligada aos suplementos que costumam ser sugeridos. *Carregar sugestões* traz uma lista inicial para a clínica revisar.
+- **Suplementos e vitaminas.** Cadastro com apresentação e orientações gerais (ex.: tomar junto à refeição).
+- **Indicação de suplementação.** Ao marcar os sintomas do paciente, os suplementos associados entram sozinhos na lista; o profissional ajusta, preenche posologia e duração e salva.
+- **Orientação em PDF.** Documento para o paciente com sintomas considerados, suplementos, posologia, duração e assinatura.
+- **Atalhos.** No ⋯ do paciente: *Indicar suplementação*. Na indicação: *Solicitar exames* antes de começar.
+
+### Melhorias
+- O menu de Atendimento ganhou *Suplementação*; Cadastros ganhou *Sintomas* e *Suplementos e vitaminas*.
+
+### Lembretes importantes
+- O sistema **não calcula doses** nem verifica interações com medicamentos ou alergias: a decisão é do profissional.
+- As ligações sintoma–suplemento carregadas como sugestão devem ser revisadas pela clínica e pelo responsável técnico.
+
+### Em breve
+- Envio de exames pelo próprio paciente (portal do paciente).
+- Protocolos de atendimento com recorrência e lembretes automáticos.
+
+## 0.2.0 — 28/11/2026
+
+Exames entram no E&S: o que pedir, o pedido em PDF e o resultado guardado no cadastro.
+
+### Novidades
+- **Catálogo de exames.** Lista de exames da clínica, com categoria e preparo (ex.: jejum). Um toque em *Carregar exames sugeridos* já começa com uma lista pronta, que a clínica edita como quiser.
+- **Solicitação de exames em PDF.** Marque os exames do paciente e gere o documento pronto para imprimir ou enviar, com o preparo de cada exame e assinatura do profissional.
+- **Resultados de exames.** Anexe o PDF ou a foto do exame que o paciente já tem ou trouxe depois; informe a data da coleta. Arquivos ficam em área privada.
+- **Atalhos no paciente.** No ⋯ da linha: *Solicitar exames* e *Anexar resultado de exame*, com o paciente já escolhido.
+- **Situação do pedido.** Cada solicitação mostra *Aguardando* ou quantos resultados foram recebidos.
+
+### Melhorias
+- O menu de Atendimento ganhou *Solicitar exames* e *Resultados de exames*; Cadastros ganhou *Exames (catálogo)*.
+
+### Em breve
+- Envio de exames pelo próprio paciente (portal do paciente).
+- Sintomas e indicação de suplementação.
+- Protocolos de atendimento com recorrência e lembretes automáticos.
+
+## 0.1.0 — 28/11/2026
+
+Primeira versão do E&S: a base para organizar o atendimento da clínica.
+
+### Novidades
+- **Pacientes em poucos toques.** Cadastro com nome e WhatsApp, busca por nome, CPF ou telefone, e botão do WhatsApp na lista. CPF conferido automaticamente.
+- **Atender direto da lista.** O botão *Atender* agenda ou registra um atendimento sem abrir outra tela.
+- **Agenda por abas.** *Hoje*, *Próximos*, *Realizados* e *Todos*, com a situação (realizado, faltou, cancelado) mudando em um toque.
+- **Retorno de manutenção.** Procedimentos podem ter intervalo em meses; ao realizar o atendimento, o sistema calcula o retorno previsto e mostra quem precisa voltar.
+- **Tela Início com atalhos.** Cartões para as tarefas mais comuns, números do dia, próximos atendimentos e retornos para combinar.
+- **Celular e tablet em primeiro lugar.** Barra inferior com atalhos, botão **+** para novo atendimento e botões maiores em telas de toque. No computador, menu lateral e busca geral (Ctrl + K).
+- **Visual E&S.** Paleta sálvia e rosé, tema claro e escuro, pensados para serem agradáveis para a equipe e para o paciente.
+- **Equipe e funções.** Administrador, profissional e recepção, com acesso individual para cada pessoa.
+- **Cada clínica só vê os seus dados.** Separação total entre clínicas.
+- **Ajuda completa.** Manual passo a passo com busca, perguntas frequentes e estas notas da versão.
+- **Backoffice E&S (para a equipe do sistema).** Painel em `/plataforma` com cadastro de clínicas, planos, suspensão e reativação de acesso e painel de vendas.
+
+### Em breve
+- Exames: catálogo, envio de resultados pelo paciente e solicitação em PDF.
+- Sintomas e indicação de suplementação.
+- Protocolos de atendimento com recorrência.
+- Lembretes automáticos de retorno por WhatsApp e e-mail.

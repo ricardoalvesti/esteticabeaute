@@ -1,0 +1,396 @@
+# Manual do usuário — E&S Estética e Saúde
+
+Bem-vinda(o) ao **E&S**. Este manual mostra, passo a passo e sem termos técnicos, como usar o sistema no dia a dia da clínica. Use a busca ao lado para achar um assunto rápido.
+
+> **Dica:** o E&S foi feito para poucos toques. A maior parte das tarefas leva menos de 30 segundos.
+
+## Primeiros passos
+
+1. Abra o endereço do sistema no navegador do computador, tablet ou celular.
+2. Digite o **e-mail** e a **senha** que a clínica recebeu e toque em **Entrar**.
+3. Você chega na tela **Início**.
+
+O E&S funciona no navegador, sem instalar nada. No celular ou tablet, você pode **adicionar à tela inicial** (menu do navegador → "Adicionar à tela inicial") e abrir como se fosse um aplicativo.
+
+> **Importante:** cada pessoa deve ter o seu próprio acesso. Não compartilhe sua senha: o sistema registra quem fez cada atendimento.
+
+## A tela Início
+
+A tela Início responde três perguntas:
+
+- **O que eu faço agora?** Os cartões de atalho levam direto para *Novo atendimento*, *Novo paciente*, *Agenda de hoje*, *Buscar paciente* e *Ajuda*.
+- **Como está o dia?** Os números mostram quantos atendimentos estão agendados hoje, quantos pacientes ativos a clínica tem e quantos retornos vencem nos próximos 30 dias.
+- **Quem precisa de atenção?** As duas listas mostram os **próximos atendimentos** e os **retornos para combinar**. Em cada linha há um botão de ação rápida (marcar como realizado ou chamar no WhatsApp).
+
+## Cadastrar um paciente
+
+1. Em **Início**, toque em **Novo paciente** (ou em **Pacientes → Novo paciente**).
+2. Preencha só o **nome** e o **WhatsApp**. Isso já basta para salvar; o resto pode ser completado depois.
+3. Se quiser, informe data de nascimento, CPF e e-mail.
+4. Na seção **Saúde**, anote **alergias**, **medicamentos em uso** e observações importantes.
+5. Na seção **Privacidade**, marque que o paciente autorizou o uso dos dados (veja *Privacidade e LGPD*).
+6. Toque em **Criar**.
+
+> **Dica:** você também pode cadastrar um paciente novo sem sair da tela de atendimento: no campo *Paciente*, toque no **+** e preencha nome e WhatsApp.
+
+O CPF é conferido automaticamente. Se aparecer *"Esse CPF não parece correto"*, confira os números. Um mesmo CPF não pode ser cadastrado duas vezes na clínica.
+
+## Encontrar um paciente
+
+- Em **Pacientes**, digite no campo de busca: o sistema procura por **nome, CPF ou telefone**.
+- De qualquer tela, aperte **Ctrl + K** (no Mac, **⌘ + K**) para abrir a busca geral e ir direto ao paciente.
+- Toque no **ícone verde do WhatsApp** na linha do paciente para abrir a conversa.
+
+## Registrar ou agendar um atendimento
+
+**Pelo paciente (mais rápido):**
+
+1. Em **Pacientes**, toque em **Atender** na linha do paciente.
+2. Escolha o **procedimento** e confirme a **data e hora** (já vem com a próxima hora cheia).
+3. Toque em **Salvar atendimento**.
+
+**Pela agenda:**
+
+1. Toque em **Novo atendimento** (no Início, no menu ou no botão **+** rosa da barra inferior do celular).
+2. Escolha o paciente, o procedimento e a data e hora.
+3. Toque em **Criar**.
+
+### Marcar como realizado, faltou ou cancelado
+
+Na **Agenda e atendimentos**, cada linha agendada tem o botão verde **Realizado**: um toque e pronto. No menu **⋯** ao lado estão **Paciente faltou**, **Cancelar** e **Editar**.
+
+## Agenda e atendimentos
+
+A tela tem quatro abas:
+
+| Aba | O que mostra |
+|---|---|
+| **Hoje** | Todos os atendimentos do dia, em qualquer situação. Já abre nela. |
+| **Próximos** | O que está agendado daqui para frente. |
+| **Realizados** | Atendimentos já feitos. |
+| **Todos** | A lista completa. |
+
+Use os filtros para ver só uma **situação** ou um **profissional**.
+
+## Retorno e manutenção
+
+Alguns procedimentos pedem manutenção a cada certo número de meses. Quando o procedimento tem esse intervalo cadastrado, o E&S faz o cálculo sozinho:
+
+1. Ao marcar o atendimento como **Realizado**, o sistema soma o intervalo à data do atendimento.
+2. A data aparece na coluna **Retorno previsto** da agenda.
+3. Quando faltar 30 dias ou menos, o paciente aparece em **Retornos para combinar**, na tela Início, com o botão do **WhatsApp** para chamá-lo.
+
+> **Dica:** com os **lembretes automáticos** ligados, o paciente também recebe o convite para voltar. Veja *Lembretes automáticos*.
+
+## Procedimentos
+
+Em **Cadastros → Procedimentos** a clínica mantém a lista do que oferece.
+
+1. Toque em **Novo procedimento**.
+2. Informe o **nome** e a **duração** em minutos.
+3. Em **Manutenção a cada (meses)**, informe o intervalo, se houver. Por exemplo, *4* para um retorno a cada quatro meses. Deixe vazio se não há manutenção.
+4. Desmarque **Ativo** para tirar um procedimento da lista de escolha sem perder o histórico.
+
+> **Importante:** os intervalos são definidos pela clínica e pelo responsável técnico. O sistema só faz a conta.
+
+## Exames
+
+O E&S organiza os exames em três passos: **catálogo**, **solicitação** e **resultados**.
+
+### Catálogo de exames
+Em **Cadastros → Exames (catálogo)** fica a lista de exames que a clínica costuma pedir.
+
+1. Na primeira vez, toque em **Carregar exames sugeridos** para começar com uma lista pronta (hemograma, vitaminas, hormônios da tireoide e outros). Você pode editar, desativar ou apagar qualquer item.
+2. Para incluir outro, toque em **Novo exame**, informe o nome, a categoria e, se quiser, o **preparo** (ex.: "jejum de 8 horas"). O preparo aparece na solicitação impressa.
+
+> **Importante:** a lista sugerida é só um ponto de partida. Quais exames pedir em cada caso é decisão da clínica e do responsável técnico.
+
+### Solicitar exames ao paciente
+1. Em **Pacientes**, toque no **⋯** da linha e em **Solicitar exames** (o paciente já vem escolhido). Ou vá em **Atendimento → Solicitar exames → Nova solicitação**.
+2. Marque os exames. Use a busca para achar rápido.
+3. Se quiser, escreva a **indicação clínica** e observações, e toque em **Salvar solicitação**.
+4. Na lista, toque em **PDF**: o documento abre pronto para **imprimir ou enviar** ao paciente, com o preparo de cada exame e espaço para assinatura.
+
+### Receber o resultado
+Quando o paciente já tem os exames, ou depois que fez os pedidos:
+
+- **Pela solicitação:** na linha da solicitação, **⋯ → Anexar resultado**.
+- **Direto do paciente:** em **Pacientes → ⋯ → Anexar resultado de exame**, ou em **Atendimento → Resultados de exames → Anexar resultado**.
+
+Envie o arquivo em **PDF, JPG ou PNG** (até 20 MB), informe a data da coleta e salve. No celular dá para **tirar a foto do exame na hora**. Para ler, toque em **Abrir** na lista de resultados. Enquanto não houver arquivo, a solicitação aparece como **Aguardando**.
+
+> **Dica:** o próprio paciente também pode enviar o exame pelo celular, sem instalar nada. Veja **Portal do paciente**, logo abaixo.
+
+> **Segurança:** os arquivos ficam em área privada, só abrem para quem está logado na própria clínica e nunca por link público.
+
+## Sintomas e suplementação
+
+Antes de iniciar um tratamento, a clínica pode avaliar queixas do paciente e indicar vitaminas e suplementos. O E&S ajuda a fazer isso rápido, mas **quem decide é sempre o profissional**.
+
+### Deixe a lista pronta (uma vez)
+1. Em **Cadastros → Sintomas**, toque em **Carregar sugestões**. Entram sintomas comuns (cansaço, queda de cabelo, pele ressecada etc.), os suplementos e a ligação entre eles, **sem doses**.
+2. Revise: abra um sintoma e marque quais suplementos **costumam ser sugeridos** para ele. Desative ou apague o que a clínica não usa.
+3. Em **Cadastros → Suplementos e vitaminas**, ajuste nome, apresentação (cápsula, ampola…) e **orientações gerais** (ex.: tomar junto à refeição).
+
+> **Importante:** as ligações entre sintomas e suplementos carregadas pelo sistema são só um ponto de partida. A clínica e o responsável técnico devem revisá-las antes de usar com pacientes.
+
+### Fazer a indicação
+1. Em **Pacientes**, toque no **⋯** e em **Indicar suplementação** (o paciente já vem escolhido), ou vá em **Atendimento → Suplementação → Nova indicação**.
+2. Marque os **sintomas e queixas** do paciente. Os suplementos associados **entram sozinhos** na lista abaixo.
+3. Confira a lista: remova o que não serve, adicione outros e preencha a **posologia** e a **duração** de cada um.
+4. Toque em **Salvar indicação**.
+5. Na lista, toque em **PDF** para imprimir ou enviar a **orientação de suplementação** ao paciente.
+
+Quer pedir exames antes de indicar? Na linha da indicação, **⋯ → Solicitar exames**.
+
+### Alerta de interações
+Para o sistema avisar, a clínica diz **quais palavras merecem atenção** em cada suplemento (uma vez):
+
+1. Em **Cadastros → Suplementos e vitaminas**, abra o suplemento.
+2. Em **Palavras de atenção**, escreva os termos separados por vírgula (ex.: `varfarina, anticoagulante`). Em **Recado do alerta**, escreva o que a equipe deve fazer (ex.: *avaliar antes de indicar*).
+
+Ao indicar, se alguma dessas palavras aparecer em **Alergias** ou **Medicamentos em uso** do paciente, surge o quadro amarelo **Atenção: possível interação**, na hora, com o suplemento, o motivo e o recado. Maiúsculas e acentos não importam.
+
+> **Importante:** o sistema **não traz lista pronta de interações** (a clínica e o responsável técnico definem as palavras) e só **avisa**: não bloqueia nem calcula doses. O alerta depende de alergias e medicamentos estarem preenchidos na ficha do paciente. Sem alerta **não** significa sem risco: confira sempre o cadastro de saúde antes de indicar.
+
+## Protocolos e recorrência
+
+Um **protocolo** é um conjunto de etapas com datas combinadas, como uma série de sessões e uma revisão. O E&S monta a agenda inteira de uma vez e avisa quando o paciente deve recomeçar.
+
+### Montar o protocolo (uma vez)
+1. Em **Cadastros → Protocolos**, toque em **Novo protocolo**.
+2. Informe o **nome** e, se o protocolo se repete, **Repetir a cada (meses)**.
+3. Em **Etapas**, adicione cada uma: o **nome** (ex.: "Sessão 2"), o **procedimento** e o **dia**, contado a partir do início (0 = no dia do início, 7 = uma semana depois, 30 = um mês depois).
+4. Toque em **Criar**. A lista mostra a **duração** total, calculada pela última etapa.
+
+> **Dica:** um protocolo exige pelo menos uma etapa. Para não perder histórico, protocolo já usado não pode ser excluído: desmarque **Ativo**.
+
+### Iniciar para um paciente
+1. Em **Pacientes**, toque no **⋯** da linha e em **Iniciar protocolo**, ou vá em **Atendimento → Protocolos dos pacientes → Iniciar protocolo**.
+2. Escolha o protocolo e a **data e hora da primeira etapa**.
+3. Toque em **Iniciar e criar agenda**: cada etapa vira um **atendimento agendado** na Agenda, no dia certo.
+
+Para ajustar o horário de uma sessão, abra o atendimento na Agenda e edite a data e hora.
+
+### Acompanhar
+Em **Atendimento → Protocolos dos pacientes** você vê quem está em andamento e o progresso (ex.: **2 de 3** sessões). Toque em **Ver sessões** para marcar cada uma como **Realizada** ou **Faltou** com um toque. Quando não restar sessão agendada, o protocolo passa para **Concluído**.
+
+### Recorrência
+Se o protocolo tem **Repetir a cada (meses)**, ao realizar a **última etapa** o sistema calcula a data de recomeço e o paciente aparece em **Retornos para combinar**, no Início, com o botão do WhatsApp. As etapas do meio não geram retorno.
+
+### Cancelar
+No ícone vermelho de cancelar, o protocolo é encerrado e as sessões **ainda agendadas** são canceladas. O que já foi realizado continua no histórico.
+
+> **Atenção:** quem deve recomeçar aparece em **Retornos para combinar** e, com os lembretes ligados, também recebe o aviso (veja *Lembretes automáticos*). Se uma sessão for remarcada, as seguintes **não** mudam de data automaticamente: ajuste cada uma na Agenda.
+
+## Lembretes automáticos
+
+O E&S avisa o paciente antes do atendimento e quando chega a hora do retorno, sem você precisar lembrar.
+
+### Ligar (só o administrador)
+1. Vá em **Administração → Configurar lembretes**.
+2. Ligue **Ligar lembretes automáticos**.
+3. Escolha com quantas **horas** de antecedência avisar da sessão (padrão: 24) e quantos **dias** antes avisar do retorno (padrão: 15).
+4. Escolha os canais: **E-mail** (sai sozinho) e **WhatsApp** (fica na fila para você enviar com um toque).
+5. Toque em **Salvar configuração**.
+
+> **Importante:** os lembretes vêm **desligados**. A clínica decide quando começar.
+
+### Como funciona
+- De **hora em hora** o sistema olha a agenda e monta a fila em **Atendimento → Lembretes**.
+- **Sessão:** quem tem atendimento agendado dentro da janela escolhida recebe o aviso, com dia e horário.
+- **Retorno:** quem está perto da data de retorno recebe um convite para agendar. Quem já voltou, ou já tem horário marcado depois, **não** recebe.
+- Cada atendimento gera **um** aviso de cada tipo por canal: nada é enviado em duplicidade.
+
+### Enviar pelo WhatsApp (um toque)
+1. Abra **Atendimento → Lembretes**. O número no menu mostra quantos estão esperando.
+2. Toque em **Enviar no WhatsApp**: a conversa abre com a mensagem pronta e o lembrete já sai da fila.
+3. Se não quiser enviar um deles, toque em **Ignorar**.
+
+### Quem recebe
+Só recebem lembretes pacientes que:
+- **autorizaram o uso dos dados** (LGPD) no cadastro;
+- estão **ativos** e com a opção **Aceita receber lembretes** marcada. Se o paciente pedir para parar, desmarque essa opção na ficha dele;
+- têm **e-mail** (para o canal e-mail) ou **telefone** (para o WhatsApp).
+
+> **Atenção:** a mensagem leva só o nome, a clínica, o procedimento, o dia e o horário. Nunca inclui dados de saúde. O envio **automático** pelo WhatsApp (sem o seu toque) ainda não existe. E-mails que falharem aparecem como **Falhou** na fila: passe o mouse para ver o motivo e toque em **Tentar de novo** (por exemplo, depois que o servidor de e-mail voltar). Para ver os que falharam, use o filtro **Situação → Falharam**.
+
+## Mapa de aplicação e diluição
+
+Para registrar **onde** e **quantas unidades** foram aplicadas, e fazer a conta da diluição sem calculadora.
+
+### Calculadora de diluição
+Em **Atendimento → Calculadora de diluição**:
+
+1. Informe as **unidades do frasco** e o **diluente (mL)**. Há atalhos com valores comuns (50, 100, 200, 500 U; 1, 2, 2,5, 4 mL).
+2. O sistema mostra a **concentração** (U/mL e U em 0,1 mL).
+3. Informe a **dose desejada** e veja o **volume a aspirar**, em mL e em **marcas na seringa de 1 mL (100 marcas)**, e quantas doses o frasco rende.
+
+Nada é gravado: é só uma conta rápida.
+
+### Fazer o mapa de aplicação
+1. Em **Pacientes**, toque no **⋯** e em **Novo mapa de aplicação** (ou **Atendimento → Mapa de aplicação → Novo mapa**).
+2. Preencha **produto**, **lote**, **validade** e, se quiser, a diluição (**unidades no frasco** e **diluente**).
+3. **Toque no rosto** para marcar cada ponto. A quantidade padrão fica em **Unidades ao tocar**.
+4. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5), nome da região (opcional), **Espelhar do outro lado** ou **Remover**.
+5. O **total** aparece na hora. Com a diluição informada, mostra também o **volume total** e as marcas na seringa.
+6. Toque em **Salvar mapa**. Na lista, **PDF** abre o registro para imprimir.
+
+O lado **D** da figura é o lado **direito do paciente**.
+
+### Repetir a aplicação anterior
+Em **Pacientes → ⋯ → Repetir último mapa** (ou **⋯ → Repetir este mapa** na lista). Entram os pontos, o produto e a diluição do último mapa. **Lote e validade não são copiados**: informe os do frasco de hoje.
+
+> **Importante:** o E&S **não sugere doses, pontos nem diluições**. Ele só registra e calcula o que o profissional informar. Confira sempre a bula, o diluente e a seringa usados. O mapa é um registro de apoio e não substitui o prontuário da clínica.
+
+## Portal do paciente
+
+Uma página simples, no celular do paciente, **sem senha e sem instalar nada**. O acesso é por um **link pessoal**.
+
+### O que o paciente faz nele
+- Vê os **próximos atendimentos** e toca em **Vou comparecer** ou **Preciso de outro horário** (com um motivo curto, se quiser).
+- Vê os **exames que a clínica pediu** e envia a foto ou o PDF do resultado (PDF, JPG ou PNG, até 10 MB).
+- Vê os exames que já enviou.
+
+O portal **não mostra** dados de saúde (alergias, medicamentos, histórico) nem nada de outros pacientes.
+
+### Gerar o link (um toque)
+1. Em **Pacientes**, toque no **⋯** da linha e em **Link do portal do paciente**.
+2. Escolha a validade (7, 15, 30 ou 60 dias; padrão 30) e confirme.
+3. Toque em **Enviar no WhatsApp** (a mensagem já vai com o link) ou em **Abrir o link**.
+
+> **Atenção:** o link aparece **uma única vez**. Se perder, gere outro: o anterior deixa de funcionar. O paciente precisa ter **autorizado o uso dos dados (LGPD)**, senão o sistema não gera o link.
+
+### Cortar o acesso
+**⋯ → Revogar acesso ao portal** encerra o link na hora. Ele também vence sozinho na data escolhida, e deixa de valer se a clínica for suspensa ou o paciente for inativado ou excluído.
+
+### O que a equipe recebe
+- **Exames enviados:** em **Atendimento → Resultados de exames**, o menu mostra quantos estão **Novos do paciente**. Ao tocar em **Abrir**, o exame é marcado como conferido.
+- **Presença:** na **Agenda e atendimentos**, a coluna **Paciente** mostra **Confirmou** ou **Pediu outro horário** (passe o dedo/mouse para ver o motivo). O pedido de outro horário **não remarca sozinho**: a equipe combina com o paciente.
+
+> **Segurança:** quem tem o link entra no portal do paciente. Peça para não encaminhá-lo. O paciente pode tocar em **Sair** ao terminar.
+
+## Equipe e permissões
+
+Só o **administrador** vê o menu **Administração → Equipe**.
+
+1. Toque em **Novo usuário**.
+2. Informe nome, e-mail, a **função** e uma senha com pelo menos 8 caracteres.
+3. Toque em **Criar**.
+
+| Função | Para quem |
+|---|---|
+| **Administrador** | Gestão da clínica, inclusive a equipe. |
+| **Profissional** | Quem atende. Aparece como responsável nos atendimentos. |
+| **Recepção** | Agenda e cadastros. |
+
+Para impedir que alguém entre, edite o usuário e desmarque **Pode entrar no sistema**. Ninguém consegue excluir o próprio usuário.
+
+### Plano e limites
+O seu plano define quantos **usuários ativos** e quantos **pacientes** a clínica pode ter. Em **Equipe** e **Pacientes**, abaixo do título, aparece o uso (ex.: *Você usa 12 de 300 pacientes do plano Essencial*). Plano sem limite não mostra essa linha.
+
+- Ao chegar no limite, o sistema avisa e **não cadastra** mais. Nada é apagado: os dados existentes ficam como estão.
+- **Usuários:** desativar alguém libera uma vaga. **Pacientes:** excluir um cadastro libera uma vaga.
+- Para ampliar o plano, fale com o suporte E&S.
+
+## Usando no celular e no tablet
+
+O E&S foi pensado primeiro para telas de toque:
+
+- Na **barra inferior** do celular ficam *Início*, *Pacientes*, *Agenda* e *Ajuda*.
+- O botão rosa **+** no centro abre **Novo atendimento** de qualquer tela.
+- Botões e campos ficam maiores em telas de toque, para facilitar o uso com o dedo ou a caneta.
+- No computador, o **menu lateral** fica à esquerda e pode ser recolhido.
+
+## Minha conta
+
+Toque no seu nome, no canto superior, para abrir o menu da conta:
+
+- **Perfil:** altere nome, e-mail e senha.
+- **Tema:** escolha entre claro, escuro ou automático. O tema escuro descansa a vista em ambientes com pouca luz.
+- **Sair:** encerre a sessão, principalmente em computadores compartilhados.
+
+## Privacidade e LGPD
+
+Dados de saúde são **dados sensíveis** pela Lei Geral de Proteção de Dados (LGPD). Por isso:
+
+- Explique ao paciente **para que** os dados são usados e só então marque a autorização no cadastro.
+- Cada clínica enxerga **somente os seus** pacientes. Nenhuma outra clínica tem acesso.
+- Ao **excluir** um paciente, ele sai da lista, mas o histórico de atendimentos é preservado e pode ser **restaurado**.
+- Nunca envie dados de pacientes por aplicativos pessoais sem necessidade. Use o link do WhatsApp do próprio sistema apenas para contato.
+
+> **Segurança:** saia do sistema ao deixar um computador compartilhado e nunca divulgue sua senha.
+
+## O que vem a seguir
+
+O E&S cresce por etapas. Estão nos próximos passos, nesta ordem:
+
+1. **Envio automático pelo WhatsApp**, sem precisar do toque da equipe (e link do portal nos lembretes).
+2. Novidades pedidas pelas clínicas, sempre anunciadas nas Notas da versão.
+
+Cada novidade chega primeiro nas **Notas da versão** (link no rodapé do menu).
+
+## Perguntas frequentes
+
+**Esqueci minha senha. O que faço?**
+Peça ao administrador da clínica para definir uma nova senha em Administração → Equipe. Se for o administrador, fale com o suporte E&S.
+
+**Cadastrei um paciente duas vezes. Como corrigir?**
+Se o CPF foi informado, o sistema não deixa duplicar. Sem CPF, abra um dos cadastros, confira os atendimentos e exclua o repetido. Ele pode ser restaurado depois, se necessário.
+
+**O retorno previsto não apareceu. Por quê?**
+O retorno só é calculado quando o atendimento está **Realizado** e o procedimento tem o campo *Manutenção a cada (meses)* preenchido.
+
+**O sistema avisa o paciente sozinho?**
+Sim, se o administrador ligar os lembretes em Administração → Configurar lembretes. O e-mail sai sozinho; o WhatsApp fica na fila Lembretes para você enviar com um toque.
+
+**O lembrete não apareceu na fila.**
+Confira se os lembretes estão ligados, se o paciente autorizou os dados (LGPD), aceita lembretes e tem telefone ou e-mail, e se o atendimento está dentro da janela de antecedência. A fila é montada de hora em hora.
+
+**Apareceu "Limite do plano atingido". O que faço?**
+A clínica chegou ao número de pacientes ou de usuários ativos do plano. Libere uma vaga (exclua um cadastro que não usa mais ou desative um usuário) ou peça a ampliação do plano ao suporte E&S. Nada do que já existe é perdido.
+
+**O volume do mapa não aparece.**
+Preencha **Unidades no frasco** e **Diluente (mL)** na seção Produto e diluição e saia do campo (toque fora dele). O total de unidades aparece sempre; o volume só com a diluição informada.
+
+**Marquei um ponto sem querer.**
+Toque nele e em **Remover ponto**. **Limpar mapa** apaga todos.
+
+**O alerta de interação não apareceu.**
+Confira se o suplemento tem *Palavras de atenção* cadastradas e se a ficha do paciente tem alergias ou medicamentos preenchidos com essas palavras (ex.: o suplemento diz "varfarina" e a ficha diz "anticoagulante": ponha as duas palavras no suplemento).
+
+**O link do portal não funciona para o paciente.**
+Ele pode ter vencido, sido revogado ou substituído por um mais novo (só o último vale). Gere outro em Pacientes → ⋯ → Link do portal do paciente.
+
+**Não consigo gerar o link do portal.**
+O paciente precisa ter a autorização de uso dos dados (LGPD) marcada no cadastro.
+
+**O paciente pediu para parar de receber avisos.**
+Abra o cadastro dele e desmarque "Aceita receber lembretes".
+
+**O paciente já fez os exames. Como guardo o resultado?**
+Em Pacientes, toque no ⋯ da linha e em Anexar resultado de exame. Envie o PDF ou a foto e informe a data da coleta.
+
+**Remarquei uma sessão do protocolo. As outras mudam sozinhas?**
+Não. Ajuste a data de cada sessão seguinte na Agenda.
+
+**O protocolo terminou e o paciente não apareceu em Retornos.**
+Confira se o protocolo tem "Repetir a cada (meses)" preenchido e se a última etapa foi marcada como Realizada.
+
+**Os suplementos não apareceram ao marcar o sintoma.**
+Abra o sintoma em Cadastros → Sintomas e confira se há suplementos marcados nele, e se eles estão ativos. Você também pode adicionar suplementos à mão na própria indicação.
+
+**O sistema define a dose do suplemento?**
+Não. A posologia é sempre digitada pelo profissional.
+
+**O PDF da solicitação não abriu.**
+Tente de novo em alguns segundos. Se continuar, avise o suporte E&S: o serviço que gera o PDF pode estar fora do ar.
+
+**Posso usar no celular?**
+Sim. Abra o endereço no navegador e, se quiser, adicione à tela inicial.
+
+**Meu acesso foi bloqueado com a mensagem de clínica suspensa.**
+O acesso da clínica foi suspenso pela equipe E&S. Entre em contato com o suporte para regularizar. Nenhum dado é apagado.
+
+**Onde vejo o que mudou no sistema?**
+No rodapé do menu lateral, toque em **Versão** para abrir as Notas da versão.

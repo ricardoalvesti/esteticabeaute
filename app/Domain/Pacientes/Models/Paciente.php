@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Domain\Pacientes\Models;
+
+use App\Domain\Atendimentos\Models\Atendimento;
+use App\Domain\Contas\Concerns\PertenceAConta;
+use App\Domain\Contas\ContaAtual;
+use App\Domain\Contas\Models\Conta;
+use App\Domain\Planos\LimitesDoPlano;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Paciente extends Model
+{
+    use PertenceAConta, SoftDeletes;
+
+    protected $table = 'pacientes';
+
+    protected $guarded = ['id', 'conta_id'];
+
+    protected static function booted(): void
+    {
+        // Limite de pacientes do plano. Roda depois do trait, que já definiu conta_id.
+        static::creating(function (self $paciente) {
+            $conta = Conta::with('plano')->find($paciente->conta_id ?? app(ContaAtual::class)->id());
+
+            LimitesDoPlano::garantirPaciente($conta);
+        });
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'data_nascimento' => 'date',
+            'aceite_lgpd_em' => 'datetime',
+            'ativo' => 'boolean',
+        ];
+    }
+
+    public function atendimentos(): HasMany
+    {
+        return $this->hasMany(Atendimento::class);
+    }
+
+    public function idade(): ?int
+    {
+        return $this->data_nascimento?->age;
+    }
+
+    /** Número com DDI do Brasil, só dígitos, para o link do WhatsApp. */
+    public function telefoneWhatsapp(): ?string
+    {
+        $d = preg_replace('/\D/', '', (string) $this->telefone);
+
+        if ($d === '') {
+            return null;
+        }
+
+        return str_starts_with($d, '55') && strlen($d) > 11 ? $d : '55'.$d;
+    }
+
+    public function linkWhatsapp(): ?string
+    {
+        $n = $this->telefoneWhatsapp();
+
+        return $n ? "https://wa.me/{$n}" : null;
+    }
+}
