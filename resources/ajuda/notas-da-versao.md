@@ -13,6 +13,8 @@ Ficha do paciente com foto e abas, agenda em calendário e mapa de aplicação c
 - **Nova tela de entrada.** Página de login renovada, com as novidades da versão.
 
 ### Melhorias
+- **Rosto do mapa mais natural.** Proporções, olhos, nariz, lábios, orelhas, cabelo e pescoço redesenhados para parecer uma pessoa de verdade, no feminino e no masculino.
+- **Camada de músculos anatômica, aberta por padrão.** Frontal, orbiculares, zigomáticos, levantadores, masseter, bucinador, depressores, mentual, platisma e esternocleidomastoideo desenhados com as fibras, e a parótida no perfil, no estilo das fichas de plano de tratamento. O PDF sai com essa camada.
 - Mapas antigos continuam abrindo: os pontos passam para a vista de frente.
 - Nos celulares, o atalho *Agenda* abre o novo calendário.
 

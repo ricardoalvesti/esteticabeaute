@@ -63,7 +63,7 @@
 
 <div class="faces">
     @foreach(RostoAnatomico::VISTAS as $v => $rotulo)
-        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $mapa->sexo ?? 'f', false, $mapa->pontos) !!}<div class="face-rot">{{ $rotulo }}</div></div>
+        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $mapa->sexo ?? 'f', true, $mapa->pontos) !!}<div class="face-rot">{{ $rotulo }}</div></div>
     @endforeach
 </div>
 

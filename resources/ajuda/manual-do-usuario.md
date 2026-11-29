@@ -252,7 +252,7 @@ Nada é gravado: é só uma conta rápida.
 ### Fazer o mapa de aplicação
 1. Em **Pacientes**, toque no **⋯** e em **Novo mapa de aplicação** (ou **Atendimento → Mapa de aplicação → Novo mapa**).
 2. Preencha **produto**, **lote**, **validade** e, se quiser, a diluição (**unidades no frasco** e **diluente**).
-3. Escolha o **desenho** (**Feminino** ou **Masculino**) e a **camada** (**Pele** ou **Músculos**).
+3. Escolha o **desenho** (**Feminino** ou **Masculino**) e a **camada**: **Músculos** (já abre nela, mostrando os músculos da face e do pescoço) ou **Pele**. O PDF sai com a camada de músculos.
 4. **Toque no rosto** para marcar cada ponto, em qualquer das três vistas: **lado direito**, **frente** e **lado esquerdo**. A quantidade padrão fica em **Unidades ao tocar**. A **região** (os números do desenho) é escolhida sozinha.
 5. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5), trocar a **região**, **Espelhar do outro lado** ou **Remover**.
 6. A **tabela por região** soma as unidades da **direita (D)** e da **esquerda (E)**. Ao lado, marque **A** (agulha) ou **C** (cânula) em cada região.

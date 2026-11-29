@@ -175,7 +175,7 @@ class Agenda extends Page implements HasActions
                 Select::make('paciente_id')
                     ->label('Paciente')
                     ->options(fn () => Paciente::query()->where('ativo', true)->orderBy('nome')->limit(300)->pluck('nome', 'id'))
-                    ->getSearchResultsUsing(fn (string $busca) => Paciente::query()->where('ativo', true)->where('nome', 'ilike', "%{$busca}%")->orderBy('nome')->limit(50)->pluck('nome', 'id'))
+                    ->getSearchResultsUsing(fn (string $search) => Paciente::query()->where('ativo', true)->where('nome', 'ilike', "%{$search}%")->orderBy('nome')->limit(50)->pluck('nome', 'id'))
                     ->searchable()
                     ->required()
                     ->createOptionForm([

@@ -12,7 +12,7 @@
             pontos: $wire.$entangle('{{ $caminho }}'),
             sexo: $wire.$entangle('{{ $base }}sexo'),
             rastreio: $wire.$entangle('{{ $base }}rastreio'),
-            camada: 'pele',
+            camada: 'musculos',
             sel: null,
             padrao: 2,
             zonas: @js($zonas),
