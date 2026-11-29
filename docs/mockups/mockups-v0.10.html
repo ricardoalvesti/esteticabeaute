@@ -1,0 +1,477 @@
+<title>Mockups E&S</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Plano: página neutra (areia) para apresentar telas do produto; as telas usam a paleta real do E&S (sálvia #2a7c71, rosé #c13d5c, areia #6b7068).
+   Layout: abas por proposta, cada uma com a tela desenhada num quadro de navegador e notas de decisão ao lado. */
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --ink:#1d2a27; --muted:#5d6762; --line:#dde1db; --accent:#2a7c71; --accent-ink:#ffffff; --chip:#e8ece6;
+  /* tokens do produto (as telas ficam sempre claras, como no sistema em modo claro) */
+  --s:#2a7c71; --sd:#1f5f56; --sl:#e3f0ed; --r:#c13d5c; --rl:#fbe8ee; --a:#6b7068; --mpaper:#ffffff; --mcanvas:#f6f7f5; --mline:#e2e6e0; --mink:#1f2a28;
+  --ok:#1f8f5f; --okl:#dff3e9; --warn:#b7791f; --warnl:#fbf0d9; --off:#8a908b; --offl:#eceeea;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121917;--surface:#1b2421;--ink:#e8eeeb;--muted:#a1ada7;--line:#2e3a36;--accent:#5fb8aa;--accent-ink:#0f1a17;--chip:#25312d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121917;--surface:#1b2421;--ink:#e8eeeb;--muted:#a1ada7;--line:#2e3a36;--accent:#5fb8aa;--accent-ink:#0f1a17;--chip:#25312d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs button:focus-visible,.m button:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.painel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media (max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}}
+.notas{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.notas h3{margin:0 0 8px;font-size:1rem}
+.notas ul{margin:0 0 14px;padding-left:18px;color:var(--muted)} .notas li{margin:4px 0}
+.notas .perg{background:var(--chip);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:.9rem}
+.scroll{overflow-x:auto;border-radius:14px}
+.frame{min-width:960px;background:var(--mcanvas);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(20,40,35,.12)}
+.bar{display:flex;align-items:center;gap:6px;background:#e9ece7;padding:9px 12px;border-bottom:1px solid var(--mline)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c9cec7}
+.bar span{margin-left:10px;background:#fff;border-radius:999px;padding:3px 14px;font-size:12px;color:#5d6762;flex:1;max-width:420px}
+
+/* ===== telas do produto ===== */
+.m{color:var(--mink);font-size:14px;line-height:1.45;background:var(--mcanvas)}
+.m *{box-sizing:border-box}
+.m button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:640px}
+.side{background:var(--mpaper);border-right:1px solid var(--mline);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;padding:4px 8px 14px}
+.logo b{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--s),#5fb8aa);display:grid;place-items:center;color:#fff;font-size:13px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#4b5651;font-weight:500;min-height:44px}
+.nav.on{background:var(--sl);color:var(--sd);font-weight:700}
+.nav svg{width:18px;height:18px;flex:none}
+.main{padding:20px 24px 28px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;background:var(--s);color:#fff}
+.btn.r{background:var(--r)} .btn.g{background:#fff;color:var(--mink);border:1px solid var(--mline)} .btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.card{background:var(--mpaper);border:1px solid var(--mline);border-radius:18px;padding:18px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--sl);color:var(--sd)}
+.badge.ok{background:var(--okl);color:var(--ok)} .badge.w{background:var(--warnl);color:var(--warn)} .badge.o{background:var(--offl);color:var(--off)} .badge.r{background:var(--rl);color:var(--r)}
+.muted{color:var(--a)} .row{display:flex;gap:12px;align-items:center} .sp{flex:1}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;background:linear-gradient(135deg,#c13d5c,#e48ba1);overflow:hidden;position:relative}
+.av.p1{background:radial-gradient(circle at 50% 38%,#f1cdb8 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#c9a08c 0 40%,transparent 41%),linear-gradient(160deg,#cfe3df,#9fc4bd);color:transparent}
+.av.p2{background:radial-gradient(circle at 50% 38%,#e3b9a1 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#7a5a8a 0 40%,transparent 41%),linear-gradient(160deg,#f3dfe5,#e7b9c6);color:transparent}
+.av.p3{background:radial-gradient(circle at 50% 38%,#d9a98c 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#3d6a8a 0 40%,transparent 41%),linear-gradient(160deg,#e1ebf4,#b8cfe3);color:transparent}
+.field{display:flex;flex-direction:column;gap:4px} .field label{font-size:12px;font-weight:700;color:#4b5651}
+.inp{border:1px solid #cfd5cd;border-radius:10px;padding:10px 12px;background:#fff;min-height:44px;display:flex;align-items:center;color:var(--mink)}
+.seg{display:inline-flex;background:#e9ece7;border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 16px;border-radius:999px;font-weight:600;color:#4b5651;min-height:36px}
+.seg button.on{background:#fff;color:var(--sd);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mtabs{display:flex;gap:4px;border-bottom:1px solid var(--mline);margin-bottom:16px;overflow-x:auto}
+.mtabs button{border:0;background:transparent;padding:12px 16px;font-weight:600;color:var(--a);border-bottom:3px solid transparent;min-height:44px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.mtabs button.on{color:var(--sd);border-bottom-color:var(--s)}
+.mtabs .n{background:#e9ece7;border-radius:999px;font-size:11px;padding:1px 8px;color:#4b5651} .mtabs .on .n{background:var(--sl);color:var(--sd)}
+.sec h4{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--a)}
+.list>*{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--mline)} .list>*:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--s);flex:none}
+.phone{width:290px;background:#111;border-radius:34px;padding:10px;box-shadow:0 8px 28px rgba(20,40,35,.2);flex:none}
+.phone .scr{background:var(--mcanvas);border-radius:26px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.phones{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.cols2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.where .card{padding:14px}
+.small{font-size:12px;color:var(--a)}
+
+/* agenda */
+.ag{display:grid;grid-template-columns:268px minmax(0,1fr);gap:18px;align-items:start}
+.mini .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:800}
+.mini .hd button{border:0;background:#eef1ec;width:34px;height:34px;border-radius:50%}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal .w{font-size:11px;font-weight:700;color:var(--a);padding:4px 0}
+.cal button{border:0;background:transparent;border-radius:12px;aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;color:var(--mink);position:relative;min-height:36px}
+.cal button.out{color:#b3b9b2}
+.cal button:hover{background:#eef3f0}
+.cal button.hoje{box-shadow:inset 0 0 0 2px var(--r)}
+.cal button.sel{background:var(--s);color:#fff}
+.cal .pts{display:flex;gap:2px;height:5px}
+.cal .pts i{width:5px;height:5px;border-radius:50%;background:var(--s)} .cal button.sel .pts i{background:#fff} .cal .pts i.hot{background:var(--r)}
+.leg{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:12px;color:#4b5651}
+.leg span{display:flex;align-items:center;gap:8px}
+.leg i{width:12px;height:12px;border-radius:4px}
+.dia{display:grid;grid-template-columns:54px 1fr;position:relative}
+.hrs div{height:64px;font-size:11px;color:var(--a);transform:translateY(-7px);font-weight:600}
+.slots{position:relative;background:repeating-linear-gradient(to bottom,transparent 0 63px,var(--mline) 63px 64px)}
+.ev{position:absolute;left:8px;right:8px;border-radius:12px;padding:6px 10px;border-left:5px solid var(--s);background:var(--sl);overflow:hidden;font-size:12.5px;display:flex;gap:10px;align-items:flex-start}
+.ev b{display:block;font-size:13px} .ev.ok{background:var(--okl);border-color:var(--ok)} .ev.w{background:var(--warnl);border-color:var(--warn)} .ev.o{background:var(--offl);border-color:var(--off);opacity:.85} .ev.r{background:var(--rl);border-color:var(--r)}
+.agora{position:absolute;left:0;right:0;height:2px;background:var(--r);z-index:2} .agora::before{content:'';position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--r)}
+.sem{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));font-size:12px}
+.sem .cab{padding:6px 4px;text-align:center;font-weight:700;border-bottom:1px solid var(--mline)}
+.sem .cab.sel{color:var(--r)}
+.sem .col{position:relative;border-left:1px solid var(--mline);background:repeating-linear-gradient(to bottom,transparent 0 47px,var(--mline) 47px 48px)}
+.sem .ev{left:2px;right:2px;padding:3px 6px;font-size:11px;display:block;border-radius:8px}
+.sem .ev b{font-size:11px}
+
+/* mapa */
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.face{background:linear-gradient(#fff,#f7f4f2);border:1px solid var(--mline);border-radius:16px;padding:6px 6px 10px;text-align:center}
+.face svg{width:100%;height:auto;display:block;cursor:crosshair;touch-action:manipulation}
+.face h5{margin:0;font-size:12px;color:var(--a);letter-spacing:.04em;text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;color:var(--mink)}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--a);text-align:left;padding:6px;border-bottom:2px solid var(--mline)}
+.tbl td{padding:6px;border-bottom:1px solid var(--mline)} .tbl td.n{text-align:center;font-weight:700} .tbl tr.vz td{color:#b3b9b2}
+.etq{display:grid;grid-template-columns:1fr;gap:10px}
+#p-mapa .grid{grid-template-columns:minmax(0,1fr)} #p-mapa .frame{min-width:1040px}
+#p-mapa .notas{max-width:none} #p-mapa .notas ul{columns:2;column-gap:32px}
+.etq div{background:#efe9f6;border-radius:14px;padding:10px 12px;font-size:12px;color:#5a4a78}
+.etq b{display:block;font-size:12px;margin-bottom:6px}
+.etq span{display:flex;gap:8px;border-top:1px dashed #b9a8d6;padding-top:6px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #cfd5cd;background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.chip.on{background:var(--sl);border-color:var(--s);color:var(--sd)}
+
+/* login */
+.lg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:640px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:34px 38px;display:flex;flex-direction:column;gap:16px;background:#0d3a35}
+.hero.bk{background:#1d1626}
+.hero svg.gr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(svg.gr){position:relative}
+.hero .mk{display:flex;align-items:center;justify-content:space-between}
+.hero .mk b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.hero .mk b i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--s),#8fd9cc);display:grid;place-items:center;font-style:normal;font-size:13px}
+.hero.bk .mk b i{background:linear-gradient(135deg,var(--r),#e48ba1)}
+.pil{font-size:12px;border:1px solid rgba(143,217,204,.5);color:#8fd9cc;padding:3px 12px;border-radius:999px;display:flex;gap:7px;align-items:center}
+.hero.bk .pil{border-color:rgba(228,139,161,.6);color:#f2b3c3}
+.pil u{width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero h2{margin:6px 0 0;font-size:clamp(1.8rem,2.6vw,2.5rem);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:26rem}
+.hero h2 span{color:#8fd9cc} .hero.bk h2 span{color:#f2b3c3}
+.hero p.ld{margin:0;color:rgba(255,255,255,.82);max-width:30rem}
+.cab2{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px}
+.car{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px}
+.car .sg{display:flex;gap:5px;margin-bottom:10px}.car .sg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22)} .car .sg i.on{background:#8fd9cc}
+.car b{font-size:14px}.car p{margin:2px 0 0;font-size:12.5px;color:rgba(255,255,255,.75)}
+.bento{display:grid;gap:8px}
+.bento div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font-size:12px;color:rgba(255,255,255,.78)}
+.bento b{display:block;font-size:13px;color:#fff}
+.nov{background:rgba(143,217,204,.1);border:1px solid rgba(143,217,204,.35);border-radius:12px;padding:9px 12px;font-size:12.5px;color:rgba(255,255,255,.82)}
+.nov b{color:#fff}
+.selos{display:flex;gap:6px;flex-wrap:wrap}.selos span{font-size:11px;background:rgba(255,255,255,.1);border-radius:6px;padding:2px 8px}
+.formcol{background:#f4f6f3;display:grid;place-items:center;padding:30px}
+.loginbox{background:#fff;border:1px solid var(--mline);border-radius:20px;padding:28px;width:100%;max-width:370px;box-shadow:0 6px 22px rgba(20,40,35,.08)}
+.loginbox h3{margin:0 0 4px;font-size:22px} .loginbox .field{margin-top:14px}
+.loginbox .btn{width:100%;justify-content:center;margin-top:18px}
+@media (prefers-reduced-motion:no-preference){.pil u{animation:pis 1.8s infinite}@keyframes pis{50%{opacity:.3}}}
+</style>
+
+<div class="wrap">
+  <h1>Mockups E&amp;S — versão 0.10.0 (proposta)</h1>
+  <p class="lead">Cinco propostas para aprovar antes de programar. As telas são ilustrativas, com dados fictícios. Clique, alterne e role dentro dos quadros: partes importantes funcionam.</p>
+
+  <div class="tabs" role="tablist" id="abas">
+    <button role="tab" data-t="foto" aria-selected="true">1 · Foto do paciente</button>
+    <button role="tab" data-t="ficha" aria-selected="false">2 · Ficha com abas</button>
+    <button role="tab" data-t="agenda" aria-selected="false">3 · Agenda com calendário</button>
+    <button role="tab" data-t="mapa" aria-selected="false">4 · Mapa anatômico</button>
+    <button role="tab" data-t="login" aria-selected="false">5 · Tela de entrada</button>
+  </div>
+
+  <!-- 1 FOTO -->
+  <section class="painel" id="p-foto"><div class="grid">
+    <div>
+      <div class="scroll"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>esteticabeaute.duckdns.org/pacientes/12/editar</span></div>
+      <div class="m app" id="foto-app"></div></div></div>
+      <div class="where" id="foto-onde"></div>
+    </div>
+    <aside class="notas"><h3>Como funciona</h3>
+      <ul>
+        <li>Dois caminhos em um toque: <b>Tirar foto</b> (câmera do celular, tablet ou computador) e <b>Enviar arquivo</b> (galeria ou pasta).</li>
+        <li>A foto é recortada em quadrado, reduzida e salva com os exames, <b>privada</b> (só a equipe da clínica vê).</li>
+        <li>Sem foto, aparece um círculo com as iniciais, como hoje.</li>
+        <li>A foto aparece na ficha, na lista de pacientes, na agenda e no portal do paciente.</li>
+        <li>Antes de salvar, o sistema pergunta se o paciente autorizou (LGPD) e registra a data.</li>
+        <li>Quem não quer câmera pode remover a foto a qualquer momento.</li>
+      </ul>
+      <div class="perg"><b>Para decidir:</b> a foto deve aparecer também no portal do paciente, ou só para a equipe?</div>
+    </aside>
+  </div></section>
+
+  <!-- 2 FICHA -->
+  <section class="painel" id="p-ficha" hidden><div class="grid">
+    <div><div class="scroll"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>esteticabeaute.duckdns.org/pacientes/12</span></div>
+      <div class="m app" id="ficha-app"></div></div></div></div>
+    <aside class="notas"><h3>Como funciona</h3>
+      <ul>
+        <li>O cabeçalho (foto, nome, idade, alertas de alergia e botão <b>Atender</b>) fica sempre visível; as abas trocam só o miolo.</li>
+        <li><b>Dados</b> é o cadastro de hoje. <b>Procedimentos</b> é a linha do tempo de atendimentos. <b>Exames</b> traz os arquivos e o envio. <b>Protocolos</b> mostra as sessões e a próxima.</li>
+        <li>Os números nas abas mostram o que existe, sem abrir.</li>
+        <li>Cada aba tem a ação principal no topo (registrar atendimento, enviar exame, iniciar protocolo).</li>
+        <li>No celular, as abas rolam na horizontal.</li>
+      </ul>
+      <div class="perg"><b>Para decidir:</b> mapas de aplicação, suplementação e sintomas (que já existem) entram como abas extras nesta ficha, ou ficam num menu "Mais"?</div>
+    </aside>
+  </div></section>
+
+  <!-- 3 AGENDA -->
+  <section class="painel" id="p-agenda" hidden><div class="grid">
+    <div>
+      <div class="scroll"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>esteticabeaute.duckdns.org/atendimentos</span></div>
+      <div class="m app" id="agenda-app"></div></div></div>
+      <div class="phones"><div class="phone"><div class="scr m" id="agenda-cel"></div></div>
+        <div class="notas" style="flex:1;min-width:240px"><h3>No celular</h3><ul><li>O calendário vira uma <b>faixa da semana</b> no topo; toque no dia e a lista abaixo muda.</li><li>O botão <b>+</b> continua no centro da barra inferior.</li><li>Toque no atendimento para <b>Realizado</b>, <b>Faltou</b> ou <b>Remarcar</b> (como hoje).</li></ul></div></div>
+    </div>
+    <aside class="notas"><h3>Como funciona</h3>
+      <ul>
+        <li><b>Calendário do mês</b> à esquerda: cada dia mostra pontinhos pela quantidade de atendimentos (rosé = dia cheio).</li>
+        <li><b>Dia</b> mostra a linha do tempo por hora, com a linha vermelha de agora. <b>Semana</b> mostra sete colunas lado a lado.</li>
+        <li>Cor do cartão = situação (agendado, realizado, faltou, cancelado, aguardando confirmação do paciente).</li>
+        <li>Filtro por profissional em um toque.</li>
+        <li>Toque num horário vazio para <b>criar</b> o atendimento já com data e hora.</li>
+        <li>A lista que existe hoje continua disponível pelo botão <b>Lista</b>.</li>
+      </ul>
+      <div class="perg"><b>Para decidir:</b> a semana começa no domingo (como está) ou na segunda? E o horário de funcionamento padrão (aqui, 8h às 18h)?</div>
+    </aside>
+  </div></section>
+
+  <!-- 4 MAPA -->
+  <section class="painel" id="p-mapa" hidden><div class="grid">
+    <div><div class="scroll"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>esteticabeaute.duckdns.org/mapas-de-aplicacao/novo</span></div>
+      <div class="m app" id="mapa-app"></div></div></div></div>
+    <aside class="notas"><h3>Como funciona</h3>
+      <ul>
+        <li>Três vistas, como no formulário em papel: <b>lado direito</b>, <b>frente</b> e <b>lado esquerdo</b>.</li>
+        <li><b>Feminino ou masculino</b> troca o desenho (formato do rosto, mandíbula, cabelo, pescoço).</li>
+        <li><b>Pele ou Músculos</b>: a camada anatômica mostra a musculatura para planejar a aplicação.</li>
+        <li>Toque no rosto para marcar um ponto com as unidades; toque no ponto para remover. As regiões ficam numeradas para conferir.</li>
+        <li>A tabela ao lado (região, produto, quantidade direita/esquerda, agulha ou cânula, obs.) é preenchida a partir dos pontos.</li>
+        <li><b>Etiqueta, lote e validade</b> do produto ficam no mapa, para rastreio, como no papel. O PDF sai nesse formato.</li>
+      </ul>
+      <div class="perg"><b>Atenção:</b> o formulário que você enviou é de uma marca e os desenhos dele têm direitos autorais. Aqui desenhei rostos próprios (em vetor). Na versão final eu refino os traços; se quiser realismo de ilustração médica, o ideal é contratar ou licenciar uma arte própria.</div>
+    </aside>
+  </div></section>
+
+  <!-- 5 LOGIN -->
+  <section class="painel" id="p-login" hidden><div class="grid">
+    <div><div class="scroll"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>esteticabeaute.duckdns.org/login</span></div>
+      <div class="m" id="login-app"></div></div></div>
+      <div style="margin-top:14px" class="seg" id="login-var"><button class="on" data-v="c">Clínica</button><button data-v="b">Backoffice</button></div>
+    </div>
+    <aside class="notas"><h3>Como funciona</h3>
+      <ul>
+        <li>Mesmo esquema do AcertFácil: painel de apresentação à esquerda e formulário à direita.</li>
+        <li>Cores do E&amp;S: verde-sálvia profundo no painel, com o rosé nos destaques.</li>
+        <li>Faixa de <b>Novidades da versão</b> lida das notas de versão, como no AcertFácil aqui.</li>
+        <li>Aviso de <b>Caps Lock</b> no campo da senha e botão de mostrar a senha.</li>
+        <li>O backoffice (/plataforma) tem cor própria (ameixa) para não confundir com o login da clínica.</li>
+        <li>No celular, o painel encolhe para a marca e o título; o formulário vem primeiro.</li>
+      </ul>
+      <div class="perg"><b>Para decidir:</b> a frase do título ("Cuidar bem de quem cuida das pessoas") serve, ou prefere outra? Posso trocar por algo mais voltado à estética.</div>
+    </aside>
+  </div></section>
+</div>
+
+<script>
+(function(){
+const I={
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+ usr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>',
+ face:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="7" ry="9"/><path d="M9 10h.01M15 10h.01M9 16c2 1.5 4 1.5 6 0"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="14" r="4"/></svg>',
+ up:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>'
+};
+function shell(active, body){
+  const nav=[['home','Início'],['cal','Agenda'],['usr','Pacientes'],['doc','Exames'],['face','Mapas']];
+  return '<div class="side"><div class="logo"><b>E&amp;S</b>Estética e Saúde</div>'+nav.map(n=>'<div class="nav'+(n[1]===active?' on':'')+'">'+I[n[0]]+n[1]+'</div>').join('')+'<div class="sp"></div><div class="small" style="padding:8px">Versão 0.10.0</div></div><div class="main">'+body+'</div>';
+}
+const $=s=>document.querySelector(s);
+
+/* ---------- abas ---------- */
+const abas=document.querySelectorAll('#abas button');
+function ir(t){
+  abas.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('.painel').forEach(p=>p.hidden=p.id!=='p-'+t);
+  try{history.replaceState(null,'','#'+t)}catch(e){}
+}
+abas.forEach(b=>b.addEventListener('click',()=>ir(b.dataset.t)));
+const h=(location.hash||'').slice(1); if(['foto','ficha','agenda','mapa','login'].includes(h)) ir(h);
+
+/* ---------- 1 FOTO ---------- */
+$('#foto-app').innerHTML=shell('Pacientes',
+ '<div class="top"><h2>Editar paciente</h2><div class="row"><button class="btn g">Cancelar</button><button class="btn">Salvar</button></div></div>'+
+ '<div class="cols2"><div class="card"><div class="sec"><h4>Foto</h4></div>'+
+   '<div class="row" style="gap:18px;align-items:center"><div class="av p1" style="width:112px;height:112px">MD</div><div style="display:flex;flex-direction:column;gap:8px"><button class="btn">'+I.cam+'Tirar foto</button><button class="btn g">'+I.up+'Enviar arquivo</button><button class="btn g sm" style="color:var(--r)">Remover foto</button></div></div>'+
+   '<div class="inp" style="margin-top:14px;gap:10px;background:var(--sl);border-color:transparent"><input type="checkbox" checked aria-label="autorizou"> <span class="small" style="color:var(--sd)">Paciente autorizou o uso da foto no cadastro (LGPD) em 28/11/2026</span></div>'+
+   '<div class="sec" style="margin-top:18px"><h4>Dados</h4></div><div class="field"><label>Nome completo</label><div class="inp">Marina Duarte</div></div><div class="row" style="margin-top:10px"><div class="field sp"><label>WhatsApp</label><div class="inp">(85) 99999-0001</div></div><div class="field sp"><label>Nascimento</label><div class="inp">14/03/1992</div></div></div></div>'+
+ '<div class="card" style="background:#f0f4f2"><div class="row" style="margin-bottom:12px"><b>Foto do paciente</b><span class="sp"></span><span class="small">passo 1 de 2</span></div>'+
+   '<div class="seg" style="margin-bottom:12px"><button class="on">Câmera</button><button>Enviar arquivo</button></div>'+
+   '<div style="aspect-ratio:4/3;border-radius:16px;background:linear-gradient(160deg,#2b3a37,#142320);position:relative;overflow:hidden;display:grid;place-items:center"><svg viewBox="0 0 120 90" width="62%" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="5 4"><ellipse cx="60" cy="42" rx="26" ry="34"/><path d="M20 90c4-14 18-20 40-20s36 6 40 20"/></svg><span style="position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:12px;opacity:.85">Centralize o rosto na moldura</span></div>'+
+   '<div class="row" style="justify-content:center;margin-top:14px;gap:16px"><button class="btn g sm">Virar câmera</button><button style="width:64px;height:64px;border-radius:50%;border:5px solid #fff;background:var(--r);box-shadow:0 0 0 2px var(--r)" aria-label="Capturar"></button><button class="btn g sm">Cancelar</button></div>'+
+   '<p class="small" style="margin-top:12px;text-align:center">Depois de capturar: <b>Usar esta foto</b> ou <b>Tirar outra</b>. O recorte quadrado é automático.</p></div></div>');
+$('#foto-onde').innerHTML=
+ '<div class="card m"><div class="small" style="margin-bottom:8px;font-weight:700">Lista de pacientes</div><div class="row"><div class="av p1" style="width:40px;height:40px">MD</div><div><b>Marina Duarte</b><div class="small">Retorno em 18/03</div></div></div><div class="row" style="margin-top:10px"><div class="av p2" style="width:40px;height:40px">CL</div><div><b>Carla Lima</b><div class="small">Sem retorno</div></div></div><div class="row" style="margin-top:10px"><div class="av" style="width:40px;height:40px">JS</div><div><b>João Souza</b><div class="small">sem foto: iniciais</div></div></div></div>'+
+ '<div class="card m"><div class="small" style="margin-bottom:8px;font-weight:700">Agenda</div><div class="ev ok" style="position:static;gap:10px;align-items:center"><div class="av p1" style="width:34px;height:34px">MD</div><div><b>09:00 Marina Duarte</b>Toxina botulínica</div></div></div>'+
+ '<div class="card m"><div class="small" style="margin-bottom:8px;font-weight:700">Portal do paciente</div><div class="row" style="gap:12px"><div class="av p1" style="width:54px;height:54px">MD</div><div><b>Olá, Marina</b><div class="small">Sua próxima sessão é terça, 14h</div></div></div></div>';
+
+/* ---------- 2 FICHA ---------- */
+function fichaHTML(tab){
+ const head='<div class="card row" style="gap:18px;margin-bottom:16px"><div class="av p1" style="width:84px;height:84px">MD</div><div class="sp"><div class="row" style="gap:10px"><h2 style="margin:0;font-size:22px">Marina Duarte</h2><span class="badge r">Alergia: dipirona</span></div><div class="muted">34 anos · (85) 99999-0001 · Paciente desde 03/2025</div><div class="row" style="margin-top:6px;gap:6px"><span class="badge">Retorno em 18/03/2027</span><span class="badge ok">Portal ativo</span></div></div><div class="row"><button class="btn g">WhatsApp</button><button class="btn r">'+I.plus+' Atender</button></div></div>';
+ const tabs=[['dados','Dados',''],['proc','Procedimentos','12'],['exa','Exames','5'],['prot','Protocolos','2']];
+ const bar='<div class="mtabs">'+tabs.map(t=>'<button data-ft="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+(t[2]?'<span class="n">'+t[2]+'</span>':'')+'</button>').join('')+'</div>';
+ let c='';
+ if(tab==='dados') c='<div class="card"><div class="cols2"><div><div class="field"><label>Nome completo</label><div class="inp">Marina Duarte</div></div><div class="field" style="margin-top:10px"><label>CPF</label><div class="inp">•••.•••.•••-12</div></div></div><div><div class="field"><label>Alergias</label><div class="inp">Dipirona</div></div><div class="field" style="margin-top:10px"><label>Medicamentos em uso</label><div class="inp">Anticoncepcional</div></div></div></div></div>';
+ if(tab==='proc') c='<div class="row" style="margin-bottom:10px"><b>Linha do tempo</b><span class="sp"></span><button class="btn sm">'+I.plus+' Registrar atendimento</button></div><div class="card list">'+
+  [['18/11/2026','Toxina botulínica, terço superior','Dra. Helena','Realizado','ok'],['02/10/2026','Preenchimento labial','Dra. Helena','Realizado','ok'],['15/08/2026','Bioestimulador, sessão 2 de 4','Dr. Paulo','Realizado','ok'],['10/05/2026','Limpeza de pele profunda','Camila','Faltou','w'],['21/02/2026','Toxina botulínica, terço superior','Dra. Helena','Realizado','ok']].map(r=>'<div><div class="dot"></div><div style="width:92px;font-weight:700">'+r[0]+'</div><div class="sp"><b>'+r[1]+'</b><div class="small">'+r[2]+'</div></div><span class="badge '+r[4]+'">'+r[3]+'</span></div>').join('')+'</div>';
+ if(tab==='exa') c='<div class="row" style="margin-bottom:10px"><b>Exames enviados</b><span class="sp"></span><button class="btn sm">'+I.up+' Enviar exame</button></div><div class="card list">'+
+  [['Hemograma completo','12/11/2026','PDF'],['Perfil hormonal','12/11/2026','PDF'],['Vitamina D','03/06/2026','Foto'],['Ferritina','03/06/2026','PDF'],['TSH','21/02/2026','PDF']].map(r=>'<div><div class="av" style="width:38px;height:38px;border-radius:10px;background:var(--sl);color:var(--sd);font-size:11px">'+r[2]+'</div><div class="sp"><b>'+r[0]+'</b><div class="small">enviado em '+r[1]+'</div></div><button class="btn g sm">Ver</button></div>').join('')+'</div><div class="card" style="margin-top:12px;border-style:dashed;text-align:center;color:var(--a)">Arraste o arquivo aqui, escolha da galeria ou <b style="color:var(--sd)">tire uma foto do exame</b></div>';
+ if(tab==='prot') c='<div class="row" style="margin-bottom:10px"><b>Protocolos</b><span class="sp"></span><button class="btn sm">'+I.plus+' Iniciar protocolo</button></div><div class="cols2"><div class="card"><div class="row"><b class="sp">Bioestimulador de colágeno</b><span class="badge">Em andamento</span></div><div class="small" style="margin:4px 0 12px">Sessões a cada 30 dias · Dr. Paulo</div><div class="row" style="gap:8px">'+[1,2,3,4].map(n=>'<div class="av" style="width:36px;height:36px;font-size:13px;background:'+(n<=2?'var(--ok)':n===3?'var(--r)':'#d9ded8')+';color:'+(n<=3?'#fff':'#6b7068')+'">'+n+'</div>').join('')+'</div><div style="margin-top:12px"><b>Próxima:</b> sessão 3 · 18/12/2026, 14h</div></div><div class="card"><div class="row"><b class="sp">Manutenção facial</b><span class="badge ok">Concluído</span></div><div class="small" style="margin:4px 0 12px">3 sessões · fim em 21/02/2026</div><div class="row" style="gap:8px">'+[1,2,3].map(n=>'<div class="av" style="width:36px;height:36px;font-size:13px;background:var(--ok)">✓</div>').join('')+'</div></div></div>';
+ return shell('Pacientes',head+bar+c);
+}
+function fichaRender(tab){
+  $('#ficha-app').innerHTML=fichaHTML(tab);
+  document.querySelectorAll('[data-ft]').forEach(b=>b.addEventListener('click',()=>fichaRender(b.dataset.ft)));
+}
+fichaRender('proc');
+
+/* ---------- 3 AGENDA ---------- */
+const NOMES=['Marina Duarte','Carla Lima','João Souza','Paula Reis','Renata Alves','Bruno Matos','Lívia Costa','Sofia Nunes','Débora Pinto','Tatiana Melo'];
+const PROCS=['Toxina botulínica','Preenchimento labial','Limpeza de pele','Bioestimulador','Peeling','Drenagem','Avaliação'];
+const STS=['','ok','w','r','o'];
+function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+const EV={};
+function eventosDe(d){
+  if(EV[d]) return EV[d];
+  const dow=new Date(2026,10,d).getDay(); const out=[];
+  if(d===28){
+    [[8,0,60,'Marina Duarte','Toxina botulínica','ok'],[9,30,60,'Carla Lima','Preenchimento labial','ok'],[11,0,45,'João Souza','Avaliação','w'],[14,0,90,'Paula Reis','Bioestimulador','r'],[16,0,60,'Renata Alves','Limpeza de pele','']].forEach(e=>out.push({h:e[0],m:e[1],dur:e[2],n:e[3],p:e[4],s:e[5]}));
+  } else if(dow!==0){
+    const R=rnd(d), qtd=dow===6?2:3+Math.floor(R()*4); let h=8;
+    for(let i=0;i<qtd&&h<17;i++){const dur=[45,60,60,90][Math.floor(R()*4)];out.push({h,m:R()>.5?30:0,dur,n:NOMES[Math.floor(R()*NOMES.length)],p:PROCS[Math.floor(R()*PROCS.length)],s:d<28?(R()>.85?'w':'ok'):(R()>.7?'':'r')});h+=1+Math.floor(R()*2);}
+  }
+  return EV[d]=out;
+}
+let selDia=28, modo='dia', prof='Todos';
+function agendaRender(){
+  const hoje=28, offset=0 /* 1/nov/2026 = domingo */;
+  let cal='<div class="cal">'+['D','S','T','Q','Q','S','S'].map(x=>'<div class="w">'+x+'</div>').join('');
+  for(let i=0;i<offset;i++) cal+='<button class="out" disabled></button>';
+  for(let d=1;d<=30;d++){
+    const n=eventosDe(d).length; const pts=Array.from({length:Math.min(n,4)},(_,k)=>'<i class="'+(n>=5?'hot':'')+'"></i>').join('');
+    cal+='<button data-d="'+d+'" class="'+(d===hoje?'hoje ':'')+(d===selDia?'sel':'')+'">'+d+'<span class="pts">'+pts+'</span></button>';
+  }
+  cal+='<button class="out" disabled>1</button><button class="out" disabled>2</button><button class="out" disabled>3</button><button class="out" disabled>4</button><button class="out" disabled>5</button></div>';
+  const dias=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const dow=new Date(2026,10,selDia).getDay();
+  const st={'':'','ok':'ok','w':'w','r':'r','o':'o'};
+  let grade='';
+  if(modo==='dia'){
+    const evs=eventosDe(selDia);
+    const hrs=Array.from({length:11},(_,i)=>'<div>'+(8+i)+':00</div>').join('');
+    const cards=evs.map(e=>{const top=((e.h-8)*64)+(e.m/60*64), ht=Math.max(e.dur/60*64-4,36);return '<div class="ev '+st[e.s]+'" style="top:'+top+'px;height:'+ht+'px"><div class="av '+(e.n==='Marina Duarte'?'p1':e.n==='Carla Lima'?'p2':'')+'" style="width:30px;height:30px;font-size:11px">'+e.n.split(' ').map(x=>x[0]).join('')+'</div><div><b>'+String(e.h).padStart(2,'0')+':'+String(e.m).padStart(2,'0')+' · '+e.n+'</b>'+e.p+'</div></div>'}).join('');
+    const agora=selDia===28?'<div class="agora" style="top:'+((10.4-8)*64)+'px"></div>':'';
+    grade='<div class="dia"><div class="hrs">'+hrs+'</div><div class="slots" style="height:704px">'+agora+cards+(evs.length?'':'<div style="padding:40px;text-align:center" class="muted">Nenhum atendimento neste dia.<br><button class="btn sm" style="margin-top:10px">'+I.plus+' Novo atendimento</button></div>')+'</div></div>';
+  } else {
+    const ini=22; let cab='<div></div>'; let cols='<div>'+Array.from({length:11},(_,i)=>'<div style="height:48px;font-size:10px;color:var(--a);transform:translateY(-6px);text-align:right;padding-right:4px">'+(8+i)+'h</div>').join('')+'</div>';
+    ['dom','seg','ter','qua','qui','sex','sáb'].forEach((x,i)=>{const d=ini+i;cab+='<div class="cab '+(d===selDia?'sel':'')+'">'+x+' '+d+'</div>';
+      cols+='<div class="col" style="height:528px">'+eventosDe(d).map(e=>{const top=((e.h-8)*48)+(e.m/60*48),ht=Math.max(e.dur/60*48-3,26);return '<div class="ev '+st[e.s]+'" style="top:'+top+'px;height:'+ht+'px"><b>'+e.n.split(' ')[0]+'</b>'+e.p.split(' ')[0]+'</div>'}).join('')+'</div>'});
+    grade='<div class="sem">'+cab+cols+'</div>';
+  }
+  const tit=modo==='dia'?(dias[dow]+', '+selDia+' de novembro'):'22 a 28 de novembro de 2026';
+  const total=eventosDe(selDia).length;
+  $('#agenda-app').innerHTML=shell('Agenda',
+   '<div class="top"><h2>Agenda</h2><div class="row"><div class="seg" id="ag-modo"><button data-m="dia" class="'+(modo==='dia'?'on':'')+'">Dia</button><button data-m="sem" class="'+(modo==='sem'?'on':'')+'">Semana</button><button>Lista</button></div><button class="btn r">'+I.plus+' Novo</button></div></div>'+
+   '<div class="ag"><div class="card mini"><div class="hd"><button aria-label="mês anterior">‹</button>novembro 2026<button aria-label="próximo mês">›</button></div>'+cal+
+   '<div class="leg"><span><i style="background:var(--okl);border-left:4px solid var(--ok)"></i>Realizado</span><span><i style="background:var(--sl);border-left:4px solid var(--s)"></i>Agendado</span><span><i style="background:var(--rl);border-left:4px solid var(--r)"></i>Aguardando confirmação</span><span><i style="background:var(--warnl);border-left:4px solid var(--warn)"></i>Faltou</span><span><i style="background:var(--offl);border-left:4px solid var(--off)"></i>Cancelado</span></div></div>'+
+   '<div class="card" style="padding:14px 14px 10px"><div class="row" style="margin-bottom:10px;flex-wrap:wrap"><b style="font-size:16px;text-transform:capitalize">'+tit+'</b><span class="badge">'+total+' atendimentos</span><span class="sp"></span><div class="chips">'+['Todos','Dra. Helena','Dr. Paulo','Camila'].map(p=>'<span class="chip '+(p===prof?'on':'')+'" data-p="'+p+'" style="cursor:pointer">'+p+'</span>').join('')+'</div></div><div style="max-height:520px;overflow:auto">'+grade+'</div></div></div>');
+  document.querySelectorAll('#agenda-app .cal button[data-d]').forEach(b=>b.addEventListener('click',()=>{selDia=+b.dataset.d;agendaRender()}));
+  document.querySelectorAll('#ag-modo button[data-m]').forEach(b=>b.addEventListener('click',()=>{modo=b.dataset.m;agendaRender()}));
+  document.querySelectorAll('#agenda-app .chip[data-p]').forEach(b=>b.addEventListener('click',()=>{prof=b.dataset.p;agendaRender()}));
+}
+agendaRender();
+/* celular */
+(function(){
+  const dd=['D','S','T','Q','Q','S','S'];
+  const faixa=dd.map((x,i)=>'<div style="text-align:center;flex:1"><div class="small">'+x+'</div><div style="width:34px;height:34px;margin:2px auto;border-radius:50%;display:grid;place-items:center;font-weight:700;'+(22+i===28?'background:var(--s);color:#fff':'')+'">'+(22+i)+'</div></div>').join('');
+  const l=eventosDe(28).map(e=>'<div class="ev '+({'':'','ok':'ok','w':'w','r':'r'}[e.s])+'" style="position:static;margin-bottom:8px;padding:10px 12px"><div><b>'+String(e.h).padStart(2,'0')+':'+String(e.m).padStart(2,'0')+' · '+e.n+'</b>'+e.p+'</div></div>').join('');
+  $('#agenda-cel').innerHTML='<div style="padding:34px 14px 8px;background:#fff"><div class="row"><b style="font-size:17px">Novembro 2026</b><span class="sp"></span><span class="badge">Mês</span></div><div class="row" style="margin-top:10px;gap:0">'+faixa+'</div></div><div style="padding:12px 14px;flex:1;overflow:hidden"><div class="small" style="margin-bottom:8px;font-weight:700">Sábado, 28 · 5 atendimentos</div>'+l+'</div><div class="row" style="justify-content:space-around;background:#fff;padding:8px 0 14px;border-top:1px solid var(--mline)"><span class="small">Início</span><span class="small" style="color:var(--sd);font-weight:700">Agenda</span><span style="width:46px;height:46px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;margin-top:-22px;box-shadow:0 4px 12px rgba(193,61,92,.4)">'+I.plus+'</span><span class="small">Pacientes</span><span class="small">Mais</span></div>';
+})();
+
+/* ---------- 4 MAPA ---------- */
+const PELE={f:'#f1cdb9',m:'#e6bda2'}, CAB={f:'#3a2a26',m:'#2c2522'};
+function frente(sex,mus){
+  const f=sex==='f', pele=mus?'#e9a99a':PELE[sex], cab=CAB[sex];
+  const hairBack=f?'<path d="M52 92C36 32 68 8 100 10C132 8 164 32 148 92C158 140 152 205 142 238L124 238C136 190 140 140 142 100L58 100C60 140 64 190 76 238L58 238C48 205 42 140 52 92Z" fill="'+cab+'"/>':'';
+  const pesc=f?'<path d="M82 176L78 236L122 236L118 176Z" fill="'+pele+'"/>':'<path d="M76 172L68 236L132 236L124 172Z" fill="'+pele+'"/>';
+  const ombro=f?'<path d="M14 262C34 240 62 232 80 232L120 232C138 232 166 240 186 262Z" fill="'+(mus?'#d98c7d':'#e8dfe3')+'"/>':'<path d="M6 262C26 238 56 230 76 230L124 230C144 230 174 238 194 262Z" fill="'+(mus?'#d98c7d':'#d5dde6')+'"/>';
+  const rosto=f?'M100 28C66 28 56 60 58 98C60 140 74 176 100 186C126 176 140 140 142 98C144 60 134 28 100 28Z':'M100 28C68 28 58 60 58 98C58 138 66 170 84 184L100 190L116 184C134 170 142 138 142 98C142 60 132 28 100 28Z';
+  const orelhas='<path d="M58 98C47 94 44 118 58 126Z" fill="'+pele+'" stroke="#00000020"/><path d="M142 98C153 94 156 118 142 126Z" fill="'+pele+'" stroke="#00000020"/>';
+  const cabelo=f?'<path d="M56 78C60 42 86 28 100 30C114 28 140 42 144 78C132 56 114 46 100 46C86 46 68 56 56 78Z" fill="'+cab+'"/>':'<path d="M54 84C48 30 78 12 100 12C122 12 152 30 146 84C142 58 128 46 100 46C72 46 58 58 54 84Z" fill="'+cab+'"/><path d="M58 90L60 112L64 100Z M142 90L140 112L136 100Z" fill="'+cab+'"/>';
+  const olhos=(mus?'':'')+'<path d="M72 98Q84 90 96 98Q84 105 72 98Z" fill="#fff" stroke="#6b5148" stroke-width=".8"/><circle cx="84" cy="98" r="3.6" fill="#4a3329"/><path d="M104 98Q116 90 128 98Q116 105 104 98Z" fill="#fff" stroke="#6b5148" stroke-width=".8"/><circle cx="116" cy="98" r="3.6" fill="#4a3329"/>';
+  const sob=f?'<path d="M70 87Q84 79 97 86M103 86Q116 79 130 87" stroke="'+cab+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>':'<path d="M70 88Q84 81 97 86M103 86Q116 81 130 88" stroke="'+cab+'" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  const nariz='<path d="M100 100C99 114 96 124 93 130Q100 137 107 130C104 124 101 114 100 100" stroke="#a97c69" stroke-width="1.3" fill="none"/>';
+  const labios=f?'<path d="M85 152Q93 145 100 149Q107 145 115 152Q100 157 85 152Z" fill="#c8566f"/><path d="M85 152Q100 170 115 152Q100 158 85 152Z" fill="#d9778c"/>':'<path d="M87 153Q94 148 100 150Q106 148 113 153Q100 157 87 153Z" fill="#b9706a"/><path d="M87 153Q100 165 113 153Q100 158 87 153Z" fill="#c8837a"/>';
+  const musc=mus?'<g fill="none" stroke="#a63d35" stroke-opacity=".6" stroke-width="1.1"><path d="M62 60Q100 44 138 60M64 70Q100 55 136 70M66 80Q100 66 134 80"/><ellipse cx="84" cy="98" rx="17" ry="11"/><ellipse cx="116" cy="98" rx="17" ry="11"/><path d="M76 118L66 146M124 118L134 146M84 124L78 150M116 124L122 150"/><ellipse cx="100" cy="152" rx="20" ry="10"/><path d="M64 120C60 150 70 176 84 184M136 120C140 150 130 176 116 184"/><path d="M86 188Q100 196 114 188M84 200L84 232M100 200L100 232M116 200L116 232"/><path d="M84 112L100 118L116 112"/></g>':'';
+  return hairBack+pesc+ombro+'<path d="'+rosto+'" fill="'+pele+'"/>'+orelhas+musc+olhos+sob+nariz+labios+(f?'':'<path d="M70 168Q100 196 130 168" stroke="#00000012" stroke-width="6" fill="none"/>')+cabelo;
+}
+function perfil(sex,mus){
+  const f=sex==='f', pele=mus?'#e9a99a':PELE[sex], cab=CAB[sex];
+  const hairBack=f?'<path d="M112 22C146 20 166 60 150 128C146 170 138 214 134 236L110 236C124 190 128 150 128 124Z" fill="'+cab+'"/>':'';
+  const pesc='<path d="M92 190L96 246L'+(f?132:140)+' 246L'+(f?126:134)+' 170Z" fill="'+pele+'"/>';
+  const cr='M112 28C82 28 66 56 70 82L60 112Q56 120 66 122L69 126Q65 136 70 140Q63 146 69 150Q65 154 70 158Q72 168 76 172Q70 180 78 190L92 196L118 178L126 128C150 104 148 40 112 28Z';
+  const cabelo=f?'<path d="M112 24C84 24 68 48 70 70C80 52 100 44 118 46C134 52 142 70 146 96C154 60 140 26 112 24Z" fill="'+cab+'"/>':'<path d="M112 22C82 22 66 46 68 70C80 54 100 46 118 48C136 54 144 76 148 100C156 60 140 24 112 22Z" fill="'+cab+'"/>';
+  const orelha='<path d="M124 100C136 98 140 120 130 128C126 122 124 110 124 100Z" fill="'+pele+'" stroke="#00000022"/>';
+  const olho='<path d="M80 88Q88 82 94 88Q88 93 80 88Z" fill="#fff" stroke="#6b5148" stroke-width=".8"/><circle cx="86" cy="88" r="2.8" fill="#4a3329"/><path d="M78 80Q88 74 98 80" stroke="'+cab+'" stroke-width="'+(f?2.4:3.6)+'" fill="none" stroke-linecap="round"/>';
+  const boca='<path d="M70 146Q74 148 82 146" stroke="'+(f?'#c8566f':'#b9706a')+'" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M70 152Q76 156 82 152" stroke="'+(f?'#d9778c':'#c8837a')+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  const musc=mus?'<g fill="none" stroke="#a63d35" stroke-opacity=".6" stroke-width="1.1"><path d="M84 40Q110 34 134 54M84 52Q112 46 138 68"/><ellipse cx="88" cy="88" rx="12" ry="9"/><path d="M88 108L112 138M90 118L116 146"/><ellipse cx="76" cy="150" rx="8" ry="6"/><path d="M110 122C126 130 122 166 100 180M118 124C134 140 126 172 106 186"/><path d="M96 196L108 238M112 190L122 238"/></g>':'';
+  return hairBack+pesc+'<path d="M16 262C34 242 66 234 96 232L'+(f?130:138)+' 232C152 234 170 244 186 262Z" fill="'+(mus?'#d98c7d':f?'#e8dfe3':'#d5dde6')+'"/>'+'<path d="'+cr+'" fill="'+pele+'"/>'+orelha+musc+olho+boca+cabelo;
+}
+const ZF=[[1,100,50],[2,100,86],[3,66,66],[3,134,66],[4,66,102],[4,134,102],[5,84,114],[5,116,114],[6,72,128],[6,128,128],[7,100,122],[8,100,154],[9,86,142],[9,114,142],[10,100,168],[11,100,180],[12,64,160],[12,136,160],[13,100,198],[14,100,226]];
+const ZP=[[1,92,46],[2,76,84],[3,118,64],[4,96,96],[5,84,108],[6,102,120],[9,78,138],[8,74,148],[10,76,168],[11,80,184],[12,118,168],[13,96,198],[14,112,224]];
+let sexo='f', camada=false, pontos={d:[{x:86,y:48,u:10},{x:100,y:86,u:20},{x:70,y:98,u:6}],f:[{x:84,y:50,u:10},{x:100,y:86,u:20},{x:70,y:100,u:6},{x:130,y:100,u:6}],e:[{x:86,y:46,u:10},{x:74,y:84,u:20},{x:88,y:96,u:6}]};
+const REG=['Frontal','Glabelar','Temporal','Orbicular olhos','Infra-orbital','Malar','Nariz','Lábios','Nasolabial','Labiomentual','Mento','Mandíbula (ângulo)','Submento','Cervical'];
+const PLANO={0:[10,10,'A'],1:[20,0,'A'],3:[6,6,'A'],8:[0,0,'C'],11:[0,0,'C']};
+function mapaRender(){
+  const fr=sexo==='f'?frente:frente;
+  const vistas=[['d','Lado direito',()=>'<g transform="translate(200,0) scale(-1,1)">'+perfil(sexo,camada)+'</g>',false],['f','Frente',()=>frente(sexo,camada),true],['e','Lado esquerdo',()=>perfil(sexo,camada),false]];
+  const faces=vistas.map(v=>{
+    const zs=(v[3]?ZF:ZP).map(z=>{const x=(v[0]==='d')?200-z[1]:z[1];return '<g><circle cx="'+x+'" cy="'+z[2]+'" r="7" fill="#fff" fill-opacity=".55" stroke="#7a52a3" stroke-opacity=".6" stroke-dasharray="2 2"/><text x="'+x+'" y="'+(z[2]+3)+'" font-size="8" text-anchor="middle" fill="#5a3f82" font-weight="700">'+z[0]+'</text></g>'}).join('');
+    const ps=pontos[v[0]].map((p,i)=>'<g data-v="'+v[0]+'" data-i="'+i+'" style="cursor:pointer"><circle cx="'+p.x+'" cy="'+p.y+'" r="8.5" fill="#c13d5c" stroke="#fff" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+3.4)+'" font-size="8.5" text-anchor="middle" fill="#fff" font-weight="800">'+p.u+'</text></g>').join('');
+    return '<div class="face"><svg viewBox="0 0 200 262" data-v="'+v[0]+'" role="img" aria-label="'+v[1]+'">'+v[2]()+zs+ps+'</svg><h5>'+v[1]+'</h5></div>';
+  }).join('');
+  const total=Object.values(pontos).flat().reduce((a,p)=>a+p.u,0);
+  const linhas=REG.map((r,i)=>{const p=PLANO[i];return '<tr class="'+(p?'':'vz')+'"><td class="n">'+(i+1)+'</td><td>'+r+'</td><td class="n">'+(p?p[0]:'')+' / '+(p?p[1]:'')+'</td><td class="n">'+(p?p[2]:'')+'</td></tr>'}).join('');
+  $('#mapa-app').innerHTML=shell('Mapas',
+   '<div class="top"><h2>Mapa de aplicação</h2><div class="row"><button class="btn g">Gerar PDF</button><button class="btn">Salvar mapa</button></div></div>'+
+   '<div class="card" style="margin-bottom:14px"><div class="row" style="flex-wrap:wrap;gap:14px"><div class="field" style="min-width:200px"><label>Paciente</label><div class="inp">Marina Duarte</div></div><div class="field" style="min-width:200px"><label>Procedimento</label><div class="inp">Toxina botulínica</div></div><div class="field"><label>Data</label><div class="inp">28/11/2026</div></div><span class="sp"></span><div class="field"><label>Desenho</label><div class="seg" id="mp-sex"><button data-s="f" class="'+(sexo==='f'?'on':'')+'">Feminino</button><button data-s="m" class="'+(sexo==='m'?'on':'')+'">Masculino</button></div></div><div class="field"><label>Camada</label><div class="seg" id="mp-cam"><button data-c="0" class="'+(!camada?'on':'')+'">Pele</button><button data-c="1" class="'+(camada?'on':'')+'">Músculos</button></div></div></div></div>'+
+   '<div><div class="faces">'+faces+'</div><div class="row small" style="margin-top:8px"><span>Toque no rosto para marcar um ponto. Toque no ponto para remover.</span><span class="sp"></span><b style="color:var(--mink)">Total: '+total+' U</b></div></div>'+
+   '<div class="cols2" style="margin-top:14px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><div class="card" style="padding:12px"><table class="tbl"><thead><tr><th>#</th><th>Região</th><th title="direita / esquerda">D / E (U)</th><th>A / C</th></tr></thead><tbody>'+linhas+'</tbody></table><div class="small" style="margin-top:6px">A = agulha · C = cânula · Obs. por região</div></div>'+
+   '<div class="sec"><h4>Rastreio do produto</h4><div class="etq">'+[1,2,3].map(n=>'<div><b>Produto '+n+'</b>'+(n===1?'Toxina A · 100 U':'—')+'<span><i style="flex:1;font-style:normal">Lote: '+(n===1?'B2214':'')+'</i><i style="font-style:normal">Val.: '+(n===1?'08/2027':'')+'</i></span></div>').join('')+'</div></div></div>');
+  document.querySelectorAll('#mp-sex button').forEach(b=>b.addEventListener('click',()=>{sexo=b.dataset.s;mapaRender()}));
+  document.querySelectorAll('#mp-cam button').forEach(b=>b.addEventListener('click',()=>{camada=b.dataset.c==='1';mapaRender()}));
+  document.querySelectorAll('#mapa-app svg[data-v]').forEach(svg=>svg.addEventListener('click',ev=>{
+    const g=ev.target.closest('g[data-i]'); const v=svg.dataset.v;
+    if(g){pontos[v].splice(+g.dataset.i,1);mapaRender();return}
+    const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+    pontos[v].push({x:Math.round(q.x),y:Math.round(q.y),u:4});mapaRender();
+  }));
+}
+mapaRender();
+
+/* ---------- 5 LOGIN ---------- */
+function loginRender(v){
+  const bk=v==='b';
+  $('#login-app').innerHTML='<div class="lg"><aside class="hero'+(bk?' bk':'')+'"><svg class="gr" aria-hidden="true"><defs><pattern id="gp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs><rect width="100%" height="100%" fill="url(#gp)"/><circle cx="85%" cy="12%" r="170" fill="'+(bk?'#c13d5c':'#5fb8aa')+'" fill-opacity=".12"/><circle cx="6%" cy="96%" r="150" fill="#fff" fill-opacity=".05"/></svg>'+
+   '<div class="mk"><b><i>E&amp;S</i>Estética e Saúde</b><span class="pil"><u></u>'+(bk?'Área administrativa':'Agenda · Exames · Protocolos')+'</span></div>'+
+   '<div><h2>'+(bk?'Gestão da plataforma <span>E&amp;S.</span>':'Cuidar bem de quem cuida <span>das pessoas.</span>')+'</h2><p class="ld" style="margin-top:12px">'+(bk?'Clínicas, planos, suspensão e vendas em um só lugar. Esta área não é o sistema usado pelas clínicas.':'Agenda, ficha do paciente, exames e protocolos em um só lugar, simples no celular e no computador.')+'</p></div>'+
+   '<div class="cab2"><div class="car"><div class="sg"><i class="on"></i><i></i><i></i><i></i></div><b>'+(bk?'Clínicas e planos':'Agenda do dia')+'</b><p>'+(bk?'Criar, suspender e reativar clínicas, com limites por plano.':'Veja os atendimentos do dia, confirme e marque como realizado em um toque.')+'</p>'+
+    '<svg viewBox="0 0 300 70" width="100%" style="margin-top:10px"><g fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35"><rect x="6" y="6" width="130" height="18" rx="6"/><rect x="6" y="28" width="170" height="18" rx="6" fill="'+(bk?'#c13d5c':'#5fb8aa')+'" fill-opacity=".35"/><rect x="6" y="50" width="110" height="16" rx="6"/></g><g fill="#fff" font-size="10"><text x="14" y="19">09:00 · Marina D.</text><text x="14" y="41">10:30 · Carla L.</text><text x="14" y="62">14:00 · Paula R.</text></g></svg></div>'+
+   '<div class="bento"><div><b>'+(bk?'Vendas':'Retornos')+'</b>'+(bk?'MRR e clínicas ativas':'Quem precisa voltar')+'</div><div><b>'+(bk?'Auditoria':'Portal')+'</b>'+(bk?'Acessos registrados':'Paciente confirma pelo link')+'</div><div><b>'+(bk?'LGPD':'Mapas')+'</b>'+(bk?'Dados protegidos':'Aplicação e diluição')+'</div></div></div>'+
+   '<div class="nov"><b>Novidades da versão 0.10.0:</b> foto do paciente · ficha com abas · agenda com calendário · mapa anatômico</div>'+
+   '<div class="selos"><span>LGPD</span><span>Agenda</span><span>Exames</span><span>Protocolos</span><span>Portal do paciente</span></div></aside>'+
+   '<div class="formcol"><div class="loginbox"><h3>'+(bk?'Entrar no backoffice':'Entrar')+'</h3><div class="muted">'+(bk?'Acesso restrito à equipe E&amp;S.':'Use o e-mail e a senha da sua clínica.')+'</div>'+
+   '<div class="field"><label>E-mail</label><div class="inp">voce@clinica.com.br</div></div><div class="field"><label>Senha</label><div class="inp" style="justify-content:space-between">••••••••<span class="small">mostrar</span></div><div class="small" style="color:var(--warn);font-weight:600;margin-top:4px">⚠ Caps Lock ligado</div></div>'+
+   '<div class="row" style="margin-top:12px"><label class="row small" style="gap:8px"><input type="checkbox" checked> Manter conectado</label><span class="sp"></span><span class="small" style="color:var(--sd);font-weight:700">Esqueci a senha</span></div>'+
+   '<button class="btn" style="'+(bk?'background:#5b2a6b':'')+'">Entrar</button><div class="small" style="text-align:center;margin-top:14px">'+(bk?'Os acessos são registrados.':'Problemas para entrar? Fale com o suporte.')+'</div></div></div></div>';
+}
+loginRender('c');
+document.querySelectorAll('#login-var button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#login-var button').forEach(x=>x.classList.toggle('on',x===b));loginRender(b.dataset.v)}));
+})();
+</script>

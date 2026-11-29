@@ -58,7 +58,13 @@ Cobrem isolamento entre clínicas, cálculo de retorno, CPF, leitura da ajuda e 
 
 Envio automático pelo WhatsApp (depende de provedor oficial; inclui o link do portal nos lembretes).
 
-O mapa de aplicação (v0.8.0) guarda pontos `{x, y, u, nome}` em JSON (%, desenho 100x120), sanitizados e limitados a 60 em `MapaAplicacao::sanear`; a conta de diluição fica em `App\Domain\Aplicacao\Diluicao` (só aritmética, sem dose sugerida). O desenho do rosto é um partial Blade (`partials/rosto-base`) compartilhado entre o campo de toque e o PDF.
+**Anotado para depois (segurança):**
+- **Cofre próprio do E&S**, no modelo do cofre do AcertFácil (reimplementado, com chaves separadas; nunca compartilhar o cofre nem mexer no AcertFácil): chave pública no `app`, chave privada só no `worker` (Docker secret), uma chave por clínica. Serve para guardar credenciais por clínica (token do provedor de WhatsApp, SMTP próprio). Implementar junto com o WhatsApp.
+- **Criptografia dos exames em repouso**: hoje os arquivos ficam em disco sem criptografia. O `app` precisa abrir o exame, então o modelo é chave de dados por clínica protegida por chave mestra (não o sealed box só-escrita). Módulo à parte.
+
+O mapa de aplicação guarda pontos `{id, v, x, y, r, u, nome}` em JSON (v = vista `d`/`f`/`e`, desenho 200x262, r = região 1–14), sanitizados e limitados a 60 em `MapaAplicacao::sanear` (pontos antigos sem vista viram vista de frente); `sexo` (f/m) e `rastreio` (etiquetas e agulha/cânula por região) ficam na própria linha. O desenho vetorial próprio, as zonas e a tabela por região estão em `App\Domain\Aplicacao\RostoAnatomico`, usado pelo campo de toque e pelo PDF. A conta de diluição fica em `App\Domain\Aplicacao\Diluicao` (só aritmética, sem dose sugerida).
+
+v0.10.0: foto do paciente (`FotoPaciente`, disco privado `docs`, entregue só por rotas autenticadas), ficha com abas (`ViewPaciente` + RelationManagers), agenda em calendário (`Pages\Agenda`, `GradeAgenda`; semana e horário em `contas.agenda_*`, tela `ConfiguracaoAgenda`) e login com hero.
 
 O alerta de interações (v0.7.0) é por palavras de atenção cadastradas pela clínica em cada suplemento, cruzadas com alergias e medicamentos da ficha (`App\Domain\Suplementacao\AlertaDeInteracoes`); não há base clínica embutida e o alerta nunca bloqueia.
 

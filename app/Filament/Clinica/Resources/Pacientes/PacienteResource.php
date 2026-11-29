@@ -8,6 +8,9 @@ use App\Domain\Procedimentos\Models\Procedimento;
 use App\Filament\Clinica\Resources\Pacientes\Pages\CreatePaciente;
 use App\Filament\Clinica\Resources\Pacientes\Pages\EditPaciente;
 use App\Filament\Clinica\Resources\Pacientes\Pages\ListPacientes;
+use App\Filament\Clinica\Resources\Pacientes\Pages\ViewPaciente;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Tables\Columns\ImageColumn;
 use App\Rules\CpfValido;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -56,6 +59,8 @@ class PacienteResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
+            // A foto precisa de um paciente já salvo (a rota guarda o arquivo na ficha): aparece só na edição.
+            \Filament\Schemas\Components\View::make('components.foto-paciente-campo')->visibleOn('edit'),
             Section::make('Dados do paciente')
                 ->icon(Heroicon::OutlinedUser)
                 ->columns(['default' => 1, 'md' => 2])
@@ -121,6 +126,12 @@ class PacienteResource extends Resource
     {
         return $table
             ->columns([
+                ImageColumn::make('avatar')
+                    ->label('')
+                    ->state(fn (Paciente $r) => $r->avatarUrl())
+                    ->circular()
+                    ->imageSize(44)
+                    ->checkFileExistence(false),
                 TextColumn::make('nome')
                     ->label('Paciente')
                     ->searchable()
@@ -149,8 +160,18 @@ class PacienteResource extends Resource
             ->searchPlaceholder('Buscar por nome, CPF ou telefone')
             ->emptyStateHeading('Nenhum paciente ainda')
             ->emptyStateDescription('Cadastre o primeiro paciente em poucos segundos.')
-            ->recordUrl(fn (Paciente $r) => static::getUrl('edit', ['record' => $r]))
-            ->recordActions([
+            ->recordUrl(fn (Paciente $r) => static::getUrl('view', ['record' => $r]))
+            ->recordActions(static::acoesDeLinha());
+    }
+
+    /**
+     * Ações do paciente, usadas na linha da lista e no topo da ficha.
+     *
+     * @return list<Action|\Filament\Actions\ActionGroup>
+     */
+    public static function acoesDeLinha(): array
+    {
+        return [
                 // Um toque para agendar: o paciente já vem escolhido.
                 Action::make('novoAtendimento')
                     ->label('Atender')
@@ -271,7 +292,7 @@ class PacienteResource extends Resource
                         ->url(fn (Paciente $r) => \App\Filament\Clinica\Resources\Exames\ResultadoExameResource::getUrl('create', ['paciente' => $r->id])),
                     EditAction::make()->label('Editar'),
                 ]),
-            ]);
+        ];
     }
 
     public static function getPages(): array
@@ -279,7 +300,48 @@ class PacienteResource extends Resource
         return [
             'index' => ListPacientes::route('/'),
             'create' => CreatePaciente::route('/novo'),
+            'view' => ViewPaciente::route('/{record}'),
             'edit' => EditPaciente::route('/{record}/editar'),
         ];
+    }
+
+    /** Abas da ficha: o que o paciente já tem, sem sair da página dele. */
+    public static function getRelations(): array
+    {
+        return [
+            RelationManagers\AtendimentosRelationManager::class,
+            RelationManagers\ExamesRelationManager::class,
+            RelationManagers\ProtocolosRelationManager::class,
+            RelationManagers\MapasRelationManager::class,
+            RelationManagers\SuplementacaoRelationManager::class,
+        ];
+    }
+
+    /** Aba "Dados" da ficha (somente leitura; editar leva ao formulário). */
+    public static function infolist(\Filament\Schemas\Schema $schema): \Filament\Schemas\Schema
+    {
+        return $schema->columns(1)->components([
+            \Filament\Schemas\Components\Grid::make(['default' => 1, 'xl' => 2])->schema([
+                Section::make('Contato')->icon(Heroicon::OutlinedUser)->columns(['default' => 1, 'sm' => 2])->schema([
+                    TextEntry::make('telefone')->label('WhatsApp / telefone')->placeholder('—'),
+                    TextEntry::make('email')->label('E-mail')->placeholder('—'),
+                    TextEntry::make('data_nascimento')->label('Nascimento')->date('d/m/Y')->placeholder('—'),
+                    TextEntry::make('cpf')->label('CPF')->placeholder('—'),
+                ]),
+                Section::make('Saúde')->icon(Heroicon::OutlinedHeart)->columns(['default' => 1, 'sm' => 2])->schema([
+                    TextEntry::make('alergias')->label('Alergias')->placeholder('Nenhuma informada')->color('danger'),
+                    TextEntry::make('medicamentos')->label('Medicamentos em uso')->placeholder('Nenhum informado'),
+                    TextEntry::make('observacoes')->label('Observações')->placeholder('—')->columnSpanFull(),
+                ]),
+            ]),
+            Section::make('Privacidade')->icon(Heroicon::OutlinedShieldCheck)->columns(['default' => 1, 'sm' => 3])->schema([
+                TextEntry::make('aceite_lgpd_em')->label('Autorizou o uso dos dados (LGPD)')->dateTime('d/m/Y')->placeholder('Ainda não')
+                    ->badge()->color(fn ($state) => $state ? 'success' : 'warning'),
+                TextEntry::make('foto_autorizada_em')->label('Autorizou o uso da foto')->dateTime('d/m/Y')->placeholder('Sem foto')
+                    ->badge()->color(fn ($state) => $state ? 'success' : 'gray'),
+                TextEntry::make('aceita_lembretes')->label('Aceita lembretes')->badge()
+                    ->formatStateUsing(fn ($state) => $state ? 'Sim' : 'Não')->color(fn ($state) => $state ? 'success' : 'gray'),
+            ]),
+        ]);
     }
 }

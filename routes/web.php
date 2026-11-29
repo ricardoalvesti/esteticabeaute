@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ExamesController;
+use App\Http\Controllers\FotoPacienteController;
 use App\Http\Controllers\LembretesController;
 use App\Http\Controllers\MapasAplicacaoController;
 use App\Http\Controllers\PortalController;
@@ -16,6 +17,9 @@ Route::middleware(['auth:web', DefinirContaAtual::class])->group(function () {
     Route::get('/suplementacao/{id}/pdf', [ExamesController::class, 'suplementacaoPdf'])->name('suplementacao.pdf');
     Route::get('/mapas-de-aplicacao/{id}/pdf', [MapasAplicacaoController::class, 'pdf'])->name('mapas-aplicacao.pdf');
     Route::get('/resultados-de-exames/{id}/arquivo', [ExamesController::class, 'arquivo'])->name('resultados-exame.arquivo');
+    Route::get('/pacientes/{id}/foto', [FotoPacienteController::class, 'ver'])->name('pacientes.foto');
+    Route::post('/pacientes/{id}/foto', [FotoPacienteController::class, 'salvar'])->middleware('throttle:30,1')->name('pacientes.foto.salvar');
+    Route::delete('/pacientes/{id}/foto', [FotoPacienteController::class, 'remover'])->name('pacientes.foto.remover');
 });
 
 // Portal do paciente: acesso por link seguro (sem senha). A entrada tem limite de tentativas.
@@ -27,5 +31,6 @@ Route::middleware(PortalAutenticado::class)->prefix('portal')->group(function ()
     Route::post('/atendimentos/{id}/confirmar', [PortalController::class, 'confirmar'])->name('portal.confirmar');
     Route::post('/atendimentos/{id}/remarcar', [PortalController::class, 'remarcar'])->name('portal.remarcar');
     Route::post('/exames', [PortalController::class, 'enviarExame'])->middleware('throttle:10,60')->name('portal.exame');
+    Route::get('/foto', [PortalController::class, 'foto'])->name('portal.foto');
     Route::post('/sair', [PortalController::class, 'sair'])->name('portal.sair');
 });

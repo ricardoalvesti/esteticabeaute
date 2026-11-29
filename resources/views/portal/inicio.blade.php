@@ -4,8 +4,15 @@
 @section('clinica', $clinica->nome)
 
 @section('conteudo')
-    <h1>Olá, {{ str($paciente->nome)->before(' ') }}!</h1>
-    <p class="sub">Aqui você confirma seus horários e envia seus exames.</p>
+    <div style="display:flex;align-items:center;gap:14px">
+        @if($paciente->foto_path)
+            <img src="{{ route('portal.foto', ['v' => $paciente->foto_atualizada_em?->timestamp]) }}" alt="" width="64" height="64" style="border-radius:50%;object-fit:cover;flex:none">
+        @endif
+        <div>
+            <h1>Olá, {{ str($paciente->nome)->before(' ') }}!</h1>
+            <p class="sub">Aqui você confirma seus horários e envia seus exames.</p>
+        </div>
+    </div>
 
     <h2>Próximos atendimentos</h2>
     @forelse($proximos as $a)

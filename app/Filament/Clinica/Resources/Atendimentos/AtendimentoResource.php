@@ -38,9 +38,9 @@ class AtendimentoResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Atendimento';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Agenda e atendimentos';
+    protected static ?string $navigationLabel = 'Lista de atendimentos';
 
     protected static ?string $modelLabel = 'atendimento';
 

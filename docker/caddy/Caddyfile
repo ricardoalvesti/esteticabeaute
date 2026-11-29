@@ -1,0 +1,16 @@
+# Proxy HTTPS com certificado automático (Let's Encrypt). DOMINIO vem do ambiente (ex.: app.suaclinica.com.br).
+{$DOMINIO} {
+	encode zstd gzip
+
+	# Uploads de exames (o app limita a 10 MB; sobra folga para o formulário)
+	request_body {
+		max_size 25MB
+	}
+
+	reverse_proxy app:8000
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

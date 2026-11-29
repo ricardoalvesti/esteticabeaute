@@ -19,7 +19,7 @@
         <a href="{{ AtendimentoResource::getUrl('create') }}" wire:navigate class="mais" aria-label="Novo atendimento">
             <x-filament::icon icon="heroicon-o-plus" class="h-7 w-7" />
         </a>
-        <a href="{{ AtendimentoResource::getUrl('index') }}" wire:navigate @class(['ativo' => str_contains($rota, 'atendimentos')])>
+        <a href="{{ \App\Filament\Clinica\Pages\Agenda::getUrl() }}" wire:navigate @class(['ativo' => str_contains($rota, 'agenda') || str_contains($rota, 'atendimentos')])>
             <x-filament::icon icon="heroicon-o-calendar-days" class="h-6 w-6" />
             Agenda
         </a>
