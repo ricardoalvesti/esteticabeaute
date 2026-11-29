@@ -28,8 +28,9 @@ class CreatePaciente extends CreateRecord
         parent::mount();
     }
 
+    /** Vai para a ficha: é lá que se adiciona a foto e se registra o primeiro atendimento. */
     protected function getRedirectUrl(): string
     {
-        return PacienteResource::getUrl('index');
+        return PacienteResource::getUrl('view', ['record' => $this->getRecord()]);
     }
 }

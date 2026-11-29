@@ -1,5 +1,21 @@
 # Notas da versão
 
+## 0.10.0 — 28/11/2026
+
+Ficha do paciente com foto e abas, agenda em calendário e mapa de aplicação com o rosto completo.
+
+### Novidades
+- **Foto do paciente.** Tire a foto pela câmera ou envie um arquivo, com a confirmação de que o paciente autorizou. A foto aparece nas listas, na ficha e no portal do paciente, e fica protegida: só a equipe da clínica e o próprio paciente a veem.
+- **Ficha do paciente com abas.** Ao tocar no paciente, abre a ficha com Dados, Procedimentos, Exames, Protocolos, Mapas e Suplementação, cada uma com o botão de ação ao lado.
+- **Agenda em calendário.** Calendário do mês com pontinhos nos dias ocupados, visão por Dia ou Semana, filtro por profissional, cores por situação e um toque no horário vazio para marcar. A lista antiga continua em *Ver em lista*.
+- **Configurar agenda.** O administrador escolhe se a semana começa no domingo ou na segunda e o horário de abrir e fechar a clínica.
+- **Mapa de aplicação com rosto completo.** Três vistas (lado direito, frente e lado esquerdo), desenho feminino e masculino, camada de pele ou de músculos, regiões numeradas escolhidas sozinhas ao tocar, tabela por região (direita/esquerda e agulha/cânula) e etiquetas de produto, lote e validade. O PDF segue o mesmo formato.
+- **Nova tela de entrada.** Página de login renovada, com as novidades da versão.
+
+### Melhorias
+- Mapas antigos continuam abrindo: os pontos passam para a vista de frente.
+- Nos celulares, o atalho *Agenda* abre o novo calendário.
+
 ## 0.9.0 — 28/11/2026
 
 Base de produção: mais segurança e operação confiável para abrir o sistema a clientes.

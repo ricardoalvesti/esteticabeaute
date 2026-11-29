@@ -54,6 +54,7 @@ class PlataformaPanelProvider extends PanelProvider
                 NavigationGroup::make('Comercial'),
             ])
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.hooks.rodape-menu', ['plataforma' => true]))
+            ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, fn () => view('filament.hooks.login-hero', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, fn () => view('filament.hooks.login-rodape'))
             ->pages([\Filament\Pages\Dashboard::class])
             ->discoverResources(in: app_path('Filament/Plataforma/Resources'), for: 'App\\Filament\\Plataforma\\Resources')

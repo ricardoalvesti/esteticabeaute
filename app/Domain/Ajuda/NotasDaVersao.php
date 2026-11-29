@@ -40,6 +40,22 @@ class NotasDaVersao
         return $v ? ['numero' => $v['numero'], 'data' => $v['data']] : null;
     }
 
+    /**
+     * Títulos curtos das novidades da versão atual (o trecho em negrito no começo de cada item), para a tela de entrada.
+     *
+     * @return list<string>
+     */
+    public function destaquesAtual(int $max = 4): array
+    {
+        $md = $this->indice()[0]['md'] ?? '';
+
+        if (! preg_match_all('/^- \*\*(.+?)\*\*/mu', $md, $m)) {
+            return [];
+        }
+
+        return array_slice(array_map(fn (string $t) => rtrim(trim($t), '.:'), $m[1]), 0, $max);
+    }
+
     /** @return list<array{numero: string, data: string, md: string}> */
     public function indice(): array
     {

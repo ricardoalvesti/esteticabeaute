@@ -13,6 +13,7 @@ use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -93,6 +94,8 @@ class MapaAplicacaoResource extends Resource
             Section::make('Mapa')
                 ->icon(Heroicon::OutlinedMapPin)->columnSpanFull()
                 ->schema([
+                    Hidden::make('sexo')->default(fn () => static::repetir()?->sexo ?? 'f'),
+                    Hidden::make('rastreio')->default(fn () => static::repetir()?->rastreio ? ['etiquetas' => array_map(fn ($e) => ['produto' => $e['produto'] ?? '', 'lote' => '', 'validade' => ''], static::repetir()->rastreio['etiquetas'] ?? []), 'instr' => static::repetir()->rastreio['instr'] ?? []] : null),
                     ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
                         ->default(fn () => static::repetir()?->pontos ?? []),
                     Textarea::make('observacoes')->label('Observações')->rows(2),

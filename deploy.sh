@@ -35,6 +35,10 @@ for chave in DOMINIO APP_URL DB_PASSWORD DB_ADMIN_PASSWORD REDIS_PASSWORD; do
     [ -n "$(valor "$chave")" ] || falha "$chave está vazio no .env."
 done
 APP_PORT="$(valor APP_PORT)"; APP_PORT="${APP_PORT:-8100}"
+if [ "$(valor COMPOSE_PROFILES)" = "caddy" ]; then
+    [ -f docker/caddy/Caddyfile ] || falha "docker/caddy/Caddyfile não existe (ou virou pasta). Copie o arquivo do projeto; se for pasta vazia: sudo rmdir docker/caddy/Caddyfile."
+    echo "Atenção: COMPOSE_PROFILES=caddy sobe o Caddy nas portas 80/443. Se o servidor já tem Nginx/Caddy nelas, deixe COMPOSE_PROFILES vazio."
+fi
 
 if [ "$SEM_PULL" -eq 0 ]; then
     if [ -d .git ]; then

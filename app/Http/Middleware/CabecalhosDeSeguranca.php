@@ -21,7 +21,7 @@ class CabecalhosDeSeguranca
             'X-Content-Type-Options' => 'nosniff',
             'X-Frame-Options' => 'SAMEORIGIN',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
-            'Permissions-Policy' => 'microphone=(), geolocation=(), payment=(), usb=()',
+            'Permissions-Policy' => 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()',
         ];
 
         // HSTS só com HTTPS de verdade e em produção: em desenvolvimento travaria o navegador em https.

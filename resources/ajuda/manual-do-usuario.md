@@ -35,6 +35,12 @@ A tela Início responde três perguntas:
 
 O CPF é conferido automaticamente. Se aparecer *"Esse CPF não parece correto"*, confira os números. Um mesmo CPF não pode ser cadastrado duas vezes na clínica.
 
+## Foto e ficha do paciente
+
+- Ao tocar no paciente (em **Pacientes**), abre a **ficha**, com as abas **Dados**, **Procedimentos**, **Exames**, **Protocolos**, **Mapas** e **Suplementação**. Em cada aba há o botão para registrar algo novo.
+- Para a **foto**, toque no círculo com a câmera: **Tirar foto** (câmera do aparelho; permita o acesso quando o navegador pedir), **Enviar arquivo** ou **Remover foto**. Marque que o **paciente autorizou** e toque em **Usar esta foto**.
+- A foto é recortada em quadrado e fica protegida: só a equipe da clínica e o próprio paciente (no portal) a veem. Sem foto, aparece um círculo com as iniciais.
+
 ## Encontrar um paciente
 
 - Em **Pacientes**, digite no campo de busca: o sistema procura por **nome, CPF ou telefone**.
@@ -59,7 +65,22 @@ O CPF é conferido automaticamente. Se aparecer *"Esse CPF não parece correto"*
 
 Na **Agenda e atendimentos**, cada linha agendada tem o botão verde **Realizado**: um toque e pronto. No menu **⋯** ao lado estão **Paciente faltou**, **Cancelar** e **Editar**.
 
-## Agenda e atendimentos
+## Agenda em calendário
+
+Em **Atendimento → Agenda** (e no botão **Agenda** da barra inferior do celular):
+
+- À esquerda, o **calendário do mês**: o dia de hoje tem um contorno, o dia escolhido fica colorido e **dias com atendimento** têm um pontinho. Toque num dia para vê-lo.
+- À direita, escolha **Dia** ou **Semana**. As setas **‹ ›** andam um dia (ou uma semana). **Hoje** volta para o dia atual.
+- Com mais de um profissional, use **Profissional** para ver só a agenda de um deles.
+- **Toque num horário vazio** para marcar um atendimento já nesse dia e hora (ou use **+ Novo**). Se o paciente ainda não existe, toque no **+** do campo *Paciente*.
+- **Toque num atendimento** para **abrir a ficha** do paciente ou marcar **Realizado**, **Faltou** ou **Cancelar**.
+- Cores: azul agendado, verde confirmado pelo paciente, amarelo pediu para remarcar, cinza realizado, vermelho faltou. A linha vermelha mostra a hora de agora.
+- A lista de sempre continua em **Ver em lista** (ou **Atendimento → Lista de atendimentos**).
+
+### Configurar a agenda (administrador)
+Em **Administração → Configurar agenda**, escolha se a semana começa no **domingo** ou na **segunda-feira** e o horário em que a clínica **abre** e **fecha** (começa em 8h e 18h). Atendimentos fora desse horário continuam aparecendo.
+
+## Lista de atendimentos
 
 A tela tem quatro abas:
 
@@ -231,12 +252,17 @@ Nada é gravado: é só uma conta rápida.
 ### Fazer o mapa de aplicação
 1. Em **Pacientes**, toque no **⋯** e em **Novo mapa de aplicação** (ou **Atendimento → Mapa de aplicação → Novo mapa**).
 2. Preencha **produto**, **lote**, **validade** e, se quiser, a diluição (**unidades no frasco** e **diluente**).
-3. **Toque no rosto** para marcar cada ponto. A quantidade padrão fica em **Unidades ao tocar**.
-4. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5), nome da região (opcional), **Espelhar do outro lado** ou **Remover**.
-5. O **total** aparece na hora. Com a diluição informada, mostra também o **volume total** e as marcas na seringa.
-6. Toque em **Salvar mapa**. Na lista, **PDF** abre o registro para imprimir.
+3. Escolha o **desenho** (**Feminino** ou **Masculino**) e a **camada** (**Pele** ou **Músculos**).
+4. **Toque no rosto** para marcar cada ponto, em qualquer das três vistas: **lado direito**, **frente** e **lado esquerdo**. A quantidade padrão fica em **Unidades ao tocar**. A **região** (os números do desenho) é escolhida sozinha.
+5. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5), trocar a **região**, **Espelhar do outro lado** ou **Remover**.
+6. A **tabela por região** soma as unidades da **direita (D)** e da **esquerda (E)**. Ao lado, marque **A** (agulha) ou **C** (cânula) em cada região.
+7. Em **Rastreio do produto**, anote até 3 etiquetas: produto, lote e validade (mês/ano).
+8. O **total** aparece na hora. Com a diluição informada, mostra também o **volume total** e as marcas na seringa.
+9. Toque em **Salvar mapa**. Na lista, **PDF** abre o registro, com as três vistas e a tabela, para imprimir.
 
-O lado **D** da figura é o lado **direito do paciente**.
+O lado **D** é o **direito do paciente** (na vista de frente, fica à esquerda da figura). O desenho é esquemático.
+
+Mapas feitos antes da versão 0.10.0 continuam abrindo: os pontos passam para a vista de frente.
 
 ### Repetir a aplicação anterior
 Em **Pacientes → ⋯ → Repetir último mapa** (ou **⋯ → Repetir este mapa** na lista). Entram os pontos, o produto e a diluição do último mapa. **Lote e validade não são copiados**: informe os do frasco de hoje.

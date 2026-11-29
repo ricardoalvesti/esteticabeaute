@@ -26,6 +26,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-**/caddy
-frankenphp
+/caddy
+/frankenphp
 frankenphp-worker.php

@@ -1,6 +1,9 @@
 @php
+    use App\Domain\Aplicacao\RostoAnatomico;
+
     $f = fn ($n, $c = 2) => \App\Domain\Aplicacao\Diluicao::formatar((float) $n, $c);
     $dil = $mapa->diluicao();
+    $tabela = RostoAnatomico::tabela($mapa->pontos, $mapa->rastreio['instr'] ?? []);
 @endphp
 <!doctype html>
 <html lang="pt-BR">
@@ -26,6 +29,15 @@
         .assinatura { margin-top: 50px; text-align: center; }
         .assinatura .linha { width: 280px; border-top: 1px solid #26302d; margin: 0 auto 4px; }
         footer { margin-top: 20px; font-size: 10px; color: #6b7068; text-align: center; }
+        .faces { display: flex; gap: 8px; justify-content: space-between; }
+        .face-cx { width: 32%; text-align: center; }
+        .face { width: 100%; }
+        .face-rot { font-weight: 700; font-size: 12px; }
+        table.reg { width: 100%; margin-top: 10px; font-size: 11px; }
+        table.reg td { padding: 2px 6px; }
+        tr.vz td { color: #9aa3a0; }
+        .etiquetas { display: flex; gap: 8px; }
+        .etq { border: 1px dashed #9aa3a0; border-radius: 6px; padding: 6px 10px; width: 32%; font-size: 11px; }
     </style>
 </head>
 <body>
@@ -49,33 +61,35 @@
     @endif
 </div>
 
-<div class="corpo">
-    <svg class="rosto" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-        @include('partials.rosto-base')
-        @foreach($mapa->pontos as $p)
-            <circle cx="{{ $p['x'] }}" cy="{{ $p['y'] }}" r="4" fill="#14b8a6" stroke="white" stroke-width="0.8" />
-            <text x="{{ $p['x'] }}" y="{{ $p['y'] + 1.4 }}" text-anchor="middle" font-size="3.6" font-weight="700" fill="white">{{ $f($p['u'], 1) }}</text>
-        @endforeach
-    </svg>
-
-    <div>
-        <table>
-            <thead><tr><th>#</th><th>Região</th><th>Unidades</th></tr></thead>
-            <tbody>
-            @forelse($mapa->pontos as $i => $p)
-                <tr><td>{{ $i + 1 }}</td><td>{{ $p['nome'] ?: '—' }}</td><td>{{ $f($p['u']) }} U</td></tr>
-            @empty
-                <tr><td colspan="3">Nenhum ponto marcado.</td></tr>
-            @endforelse
-            </tbody>
-        </table>
-        <div class="total">Total: {{ $f($mapa->total_unidades) }} U
-            @if($dil && $mapa->total_unidades > 0)
-                <div style="font-size:12px;font-weight:400;color:#6b7068">Volume total: {{ $f($dil->volumeMl($mapa->total_unidades), 3) }} mL</div>
-            @endif
-        </div>
-    </div>
+<div class="faces">
+    @foreach(RostoAnatomico::VISTAS as $v => $rotulo)
+        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $mapa->sexo ?? 'f', false, $mapa->pontos) !!}<div class="face-rot">{{ $rotulo }}</div></div>
+    @endforeach
 </div>
+
+<table class="reg">
+    <thead><tr><th>#</th><th>Região</th><th>D (U)</th><th>E (U)</th><th>Agulha / Cânula</th></tr></thead>
+    <tbody>
+    @foreach($tabela as $n => $l)
+        <tr @class(['vz' => $l['d'] + $l['e'] == 0])><td>{{ $n }}</td><td>{{ $l['nome'] }}</td><td>{{ $l['d'] ? $f($l['d'], 1) : '' }}</td><td>{{ $l['e'] ? $f($l['e'], 1) : '' }}</td><td>{{ $l['instr'] === 'A' ? 'Agulha' : ($l['instr'] === 'C' ? 'Cânula' : '') }}</td></tr>
+    @endforeach
+    </tbody>
+</table>
+<div class="total">Total: {{ $f($mapa->total_unidades) }} U
+    @if($dil && $mapa->total_unidades > 0)
+        <span style="font-size:12px;font-weight:400;color:#6b7068"> · Volume total: {{ $f($dil->volumeMl($mapa->total_unidades), 3) }} mL</span>
+    @endif
+</div>
+
+@php($etiquetas = collect($mapa->rastreio['etiquetas'] ?? [])->filter(fn ($e) => ($e['produto'] ?? '') !== '' || ($e['lote'] ?? '') !== ''))
+@if($etiquetas->isNotEmpty())
+    <h2>Rastreio do produto</h2>
+    <div class="etiquetas">
+        @foreach($etiquetas as $e)
+            <div class="etq"><strong>{{ $e['produto'] ?: '—' }}</strong><br>Lote: {{ $e['lote'] ?: '—' }} · Val.: {{ $e['validade'] ?: '—' }}</div>
+        @endforeach
+    </div>
+@endif
 
 @if($mapa->observacoes)
     <h2>Observações</h2>
@@ -87,6 +101,6 @@
     <div>{{ $mapa->profissional?->name ?? 'Profissional responsável' }}</div>
 </div>
 
-<footer>Registro de apoio. Lado D = direito do paciente. Gerado pelo E&amp;S — Estética e Saúde.</footer>
+<footer>Registro de apoio. Lado D = direito do paciente, E = esquerdo. Desenho esquemático, sem escala. Gerado pelo E&amp;S — Estética e Saúde.</footer>
 </body>
 </html>

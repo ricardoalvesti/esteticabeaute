@@ -9,7 +9,9 @@ use App\Domain\Exames\Models\SolicitacaoExame;
 use App\Domain\Portal\Models\PortalAcesso;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 /** Portal do paciente. Tudo aqui é filtrado pelo paciente do acesso e pela clínica ativa (ContaScope). */
 class PortalController extends Controller
@@ -61,6 +63,16 @@ class PortalController extends Controller
             'solicitacoes' => $solicitacoes,
             'enviados' => $enviados,
         ]);
+    }
+
+    /** A foto do próprio paciente. O middleware já definiu a clínica; não há como pedir a foto de outra pessoa. */
+    public function foto(Request $request): Response
+    {
+        $paciente = $request->attributes->get('paciente');
+
+        abort_unless($paciente->foto_path && Storage::disk('docs')->exists($paciente->foto_path), 404);
+
+        return Storage::disk('docs')->response($paciente->foto_path, null, ['Content-Type' => 'image/jpeg', 'X-Content-Type-Options' => 'nosniff']);
     }
 
     public function confirmar(Request $request, int $id): RedirectResponse

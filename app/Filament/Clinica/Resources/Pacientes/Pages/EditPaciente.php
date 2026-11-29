@@ -21,6 +21,6 @@ class EditPaciente extends EditRecord
 
     protected function getRedirectUrl(): string
     {
-        return PacienteResource::getUrl('index');
+        return PacienteResource::getUrl('view', ['record' => $this->getRecord()]);
     }
 }
