@@ -133,6 +133,7 @@ Os quadros em vermelho são **alertas** (por exemplo, gestação ou uso de antic
 1. Toque em **Continuar para o termo** e **entregue o aparelho ao paciente**. A tela não mostra o menu da clínica.
 2. O paciente lê, marca os dois aceites, escolhe se **autoriza o uso de imagem** (é opcional) e **assina com o dedo**.
 3. Ele toca em **Assinar e devolver**. Depois disso, respostas e termo **não mudam mais**.
+4. Ao pegar o aparelho de volta, **digite sua senha**. Enquanto ele está com o paciente, o restante do sistema fica fechado.
 
 Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. Se ele desistir antes do procedimento, use **Revogar consentimento**; nada é apagado.
 

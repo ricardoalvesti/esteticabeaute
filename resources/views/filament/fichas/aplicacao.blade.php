@@ -20,7 +20,7 @@
                 <div class="flex flex-wrap gap-3">
                     @foreach ($mapa->fotos_etiquetas as $n => $caminho)
                         <a href="{{ route('fichas.etiqueta', [$ficha->id, $mapa->id, $n]) }}" target="_blank">
-                            <img src="{{ route('fichas.etiqueta', [$ficha->id, $mapa->id, $n]) }}?v={{ $mapa->updated_at->timestamp }}" alt="Etiqueta {{ $n }}" class="h-32 rounded-lg border border-gray-200">
+                            <img src="{{ route('fichas.etiqueta', [$ficha->id, $mapa->id, $n]) }}?v={{ $mapa->updated_at->timestamp }}" alt="Etiqueta {{ $n }}" class="rounded-lg border border-gray-200" style="height: 8rem; width: auto">
                         </a>
                     @endforeach
                 </div>

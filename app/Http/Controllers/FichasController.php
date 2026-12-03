@@ -11,6 +11,8 @@ use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TermoRenderizado;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Http\Controllers\Concerns\GeraPdf;
+use App\Http\Middleware\TravaTelaDoPaciente;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -30,11 +32,17 @@ class FichasController extends Controller
             return redirect(FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica'));
         }
 
+        $pendencias = FichaFluxo::pendencias($ficha);
+
+        if (! $pendencias) {
+            $request->session()->put(TravaTelaDoPaciente::CHAVE, $ficha->id);
+        }
+
         return view('fichas.termo', [
             'ficha' => $ficha,
             'textos' => TermoRenderizado::de($ficha),
             'selo' => FichaFluxo::selo($ficha),
-            'pendencias' => FichaFluxo::pendencias($ficha),
+            'pendencias' => $pendencias,
             'voltar' => FichaResource::getUrl('anamnese', ['record' => $ficha], panel: 'clinica'),
         ]);
     }
@@ -70,6 +78,8 @@ class FichasController extends Controller
             return redirect(FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica'));
         }
 
+        $request->session()->put(TravaTelaDoPaciente::CHAVE, $ficha->id);
+
         return view('fichas.revogar', [
             'ficha' => $ficha,
             'textos' => TermoRenderizado::de($ficha),
@@ -96,7 +106,25 @@ class FichasController extends Controller
     {
         $ficha = $this->ficha($request, $id);
 
-        return view('fichas.devolver', ['ficha' => $ficha, 'voltar' => FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica')]);
+        return view('fichas.devolver', [
+            'ficha' => $ficha,
+            'travada' => $request->session()->has(TravaTelaDoPaciente::CHAVE),
+            'voltar' => FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica'),
+        ]);
+    }
+
+    /** A equipe pega o aparelho de volta: confere a senha de quem está logado e libera o painel. */
+    public function destravar(Request $request, int $id): RedirectResponse
+    {
+        $ficha = $this->ficha($request, $id);
+
+        if (! Hash::check((string) $request->input('senha'), $request->user()->password)) {
+            return back()->withErrors(['senha' => 'Senha incorreta.']);
+        }
+
+        $request->session()->forget(TravaTelaDoPaciente::CHAVE);
+
+        return redirect(FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica'));
     }
 
     public function etiqueta(Request $request, int $id, int $mapa, int $n): Response

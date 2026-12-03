@@ -8,11 +8,13 @@ use App\Http\Controllers\MapasAplicacaoController;
 use App\Http\Controllers\PortalController;
 use App\Http\Middleware\DefinirContaAtual;
 use App\Http\Middleware\PortalAutenticado;
+use App\Http\Middleware\TravaTelaDoPaciente;
 use Illuminate\Support\Facades\Route;
 
 // As telas da equipe ficam a cargo dos painéis Filament (clínica em "/" e plataforma em "/plataforma").
 // Abaixo, só documentos (PDF e arquivos) da clínica, sempre com login e clínica ativa.
-Route::middleware(['auth:web', DefinirContaAtual::class])->group(function () {
+Route::middleware(['auth:web', DefinirContaAtual::class, TravaTelaDoPaciente::class])->group(function () {
+    Route::post('/fichas/{id}/devolver', [FichasController::class, 'destravar'])->middleware('throttle:10,1')->name('fichas.destravar');
     Route::get('/solicitacoes-de-exames/{id}/pdf', [ExamesController::class, 'pdf'])->name('solicitacoes-exame.pdf');
     Route::get('/lembretes/{id}/whatsapp', [LembretesController::class, 'whatsapp'])->name('lembretes.whatsapp');
     Route::get('/suplementacao/{id}/pdf', [ExamesController::class, 'suplementacaoPdf'])->name('suplementacao.pdf');

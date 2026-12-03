@@ -221,7 +221,7 @@
 <div class="assinaturas">
     <div class="assinatura">
         <div class="quadro">@if ($img = $imagem($ficha->assinatura_profissional_path))<img src="{{ $img }}" alt="Assinatura do profissional">@endif</div>
-        <div>Profissional de saúde{{ $ficha->finalizada_em ? ': '.$ficha->profissional?->name : '' }}<br>
+        <div>Profissional de saúde{{ $ficha->finalizada_em ? ': '.($ficha->profissional_nome ?? $ficha->profissional?->name) : '' }}<br>
             Conselho e nº de inscrição: {{ $ficha->conselho ? $ficha->conselho.' '.$ficha->conselho_numero : '______________' }}
             @if ($ficha->finalizada_em)<br>{{ $ficha->finalizada_em->format('d/m/Y H:i') }}@endif</div>
     </div>
@@ -240,7 +240,7 @@
 
 <footer>
     @if ($assinada)
-        Assinado eletronicamente na tela (assinatura eletrônica simples). Código de verificação: {{ $ficha->hash }}
+        Assinado eletronicamente na tela (assinatura eletrônica simples){{ $ficha->assinada_conduzida_nome ? ', conduzido por '.$ficha->assinada_conduzida_nome : '' }}. Código de verificação: {{ $ficha->hash }}
     @else
         Documento ainda não assinado no sistema.
     @endif

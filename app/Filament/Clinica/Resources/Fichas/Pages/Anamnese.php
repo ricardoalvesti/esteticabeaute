@@ -2,6 +2,7 @@
 
 namespace App\Filament\Clinica\Resources\Fichas\Pages;
 
+use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
@@ -9,6 +10,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
 use Filament\Schemas\Components\Section;
@@ -107,9 +109,18 @@ class Anamnese extends Page
         $this->salvar();
     }
 
-    public function salvar(): void
+    public function salvar(): bool
     {
-        FichaFluxo::salvarRespostas($this->ficha(), $this->data['respostas'] ?? [], $this->data['opcao'] ?? null, $this->data['produto'] ?? null);
+        try {
+            FichaFluxo::salvarRespostas($this->ficha(), $this->data['respostas'] ?? [], $this->data['opcao'] ?? null, $this->data['produto'] ?? null);
+        } catch (FichaTravada) {
+            Notification::make()->title('Esta ficha já foi assinada')->body('Para corrigir, crie uma nova versão.')->warning()->send();
+            $this->redirect(FichaResource::getUrl('view', ['record' => $this->record]));
+
+            return false;
+        }
+
+        return true;
     }
 
     protected function getHeaderActions(): array
@@ -117,7 +128,12 @@ class Anamnese extends Page
         return [
             // Sem navegação SPA: a tela do paciente não tem o menu da equipe.
             Action::make('termo')->label('Continuar para o termo')->icon(Heroicon::OutlinedPencil)
-                ->url(fn () => route('fichas.termo', $this->record->getKey())),
+                ->action(function (): void {
+                    // Salva o que acabou de ser digitado antes de sair da tela.
+                    if ($this->salvar()) {
+                        $this->redirect(route('fichas.termo', $this->record->getKey()));
+                    }
+                }),
             Action::make('fechar')->label('Fechar')->color('gray')
                 ->url(fn () => FichaResource::getUrl('view', ['record' => $this->record])),
         ];

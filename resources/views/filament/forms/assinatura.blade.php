@@ -19,7 +19,7 @@
         class="space-y-2"
     >
         <canvas x-ref="quadro" width="720" height="240" aria-label="Quadro de assinatura"
-            class="block w-full rounded-xl border-2 border-dashed border-primary-600 bg-white" style="height: 170px; touch-action: none; cursor: crosshair"
+            class="block w-full rounded-xl border-2 border-dashed border-primary-600 bg-white" style="height: 170px; touch-action: none; cursor: crosshair; border: 2px dashed #2a7c71"
             @pointerdown.prevent="comecar($event)" @pointermove="riscar($event)" @pointerup="parar()" @pointercancel="parar()"></canvas>
         <x-filament::button type="button" color="gray" x-on:click="limpar()">Limpar</x-filament::button>
     </div>

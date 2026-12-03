@@ -25,7 +25,7 @@
         .principal { background: var(--sal); border-color: var(--sal); color: #fff; font-weight: 700; width: 100%; text-align: center; }
         .perigo { background: var(--rose); border-color: var(--rose); }
         button:disabled { opacity: .6; cursor: default; }
-        input[type=text] { font: inherit; width: 100%; min-height: 48px; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
+        input[type=text], input[type=password] { font: inherit; width: 100%; min-height: 48px; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
         .erro { background: #fbe8ee; color: #8c2340; border-radius: 14px; padding: 12px 16px; font-weight: 600; }
         :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
     </style>

@@ -73,7 +73,7 @@
     <thead><tr><th>#</th><th>Região</th><th>D ({{ $un }})</th><th>E ({{ $un }})</th><th>Agulha / Cânula</th></tr></thead>
     <tbody>
     @foreach($tabela as $n => $l)
-        <tr @class(['vz' => $l['d'] + $l['e'] == 0])><td>{{ $n }}</td><td>{{ $l['nome'] }}</td><td>{{ $l['d'] ? $f($l['d'], 1) : '' }}</td><td>{{ $l['e'] ? $f($l['e'], 1) : '' }}</td><td>{{ $l['instr'] === 'A' ? 'Agulha' : ($l['instr'] === 'C' ? 'Cânula' : '') }}</td></tr>
+        <tr @class(['vz' => $l['d'] + $l['e'] == 0])><td>{{ $n }}</td><td>{{ $l['nome'] }}</td><td>{{ $l['d'] ? $f($l['d'], 2) : '' }}</td><td>{{ $l['e'] ? $f($l['e'], 2) : '' }}</td><td>{{ $l['instr'] === 'A' ? 'Agulha' : ($l['instr'] === 'C' ? 'Cânula' : '') }}</td></tr>
     @endforeach
     </tbody>
 </table>

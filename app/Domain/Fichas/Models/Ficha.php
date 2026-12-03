@@ -30,7 +30,7 @@ class Ficha extends Model
     /** O que o paciente assinou: não muda depois do rascunho. */
     private const TRAVADOS = [
         'paciente_id', 'copia_modelo', 'respostas', 'alertas', 'opcao', 'produto_informado', 'aceites',
-        'assinatura_paciente_path', 'assinada_em', 'assinada_conduzida_por', 'hash', 'ip', 'aparelho',
+        'assinatura_paciente_path', 'assinada_em', 'assinada_conduzida_por', 'assinada_conduzida_nome', 'hash', 'ip', 'aparelho',
     ];
 
     protected static function booted(): void

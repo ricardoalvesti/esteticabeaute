@@ -51,10 +51,23 @@ class FichaFluxo
     /** Salva o rascunho: descarta o que não pertence ao modelo e recalcula os alertas. */
     public static function salvarRespostas(Ficha $ficha, array $respostas, ?string $opcao, ?array $produto): Ficha
     {
-        if (! $ficha->rascunho()) {
-            throw new FichaTravada;
-        }
+        // Relê a ficha com trava: uma assinatura feita agora há pouco não pode ser sobrescrita.
+        return DB::transaction(function () use ($ficha, $respostas, $opcao, $produto) {
+            $atual = Ficha::query()->lockForUpdate()->findOrFail($ficha->id);
 
+            if (! $atual->rascunho()) {
+                throw new FichaTravada;
+            }
+
+            self::gravarRascunho($atual, $respostas, $opcao, $produto);
+            $ficha->setRawAttributes($atual->getAttributes(), true);
+
+            return $ficha;
+        });
+    }
+
+    private static function gravarRascunho(Ficha $ficha, array $respostas, ?string $opcao, ?array $produto): void
+    {
         $perguntas = $ficha->copia_modelo['perguntas'] ?? [];
         $limpas = [];
 
@@ -93,8 +106,6 @@ class FichaFluxo
             'produto_informado' => array_filter($produto) === [] ? null : $produto,
             'alertas' => Alertas::calcular($perguntas, $limpas, $ficha->paciente),
         ]);
-
-        return $ficha;
     }
 
     /** Retrato do que o paciente está lendo: se algo mudar, a assinatura é recusada. */
@@ -161,6 +172,7 @@ class FichaFluxo
                 'assinatura_paciente_path' => $caminho,
                 'assinada_em' => $quando,
                 'assinada_conduzida_por' => $conduzidaPor->id,
+                'assinada_conduzida_nome' => $conduzidaPor->name,
                 'hash' => hash('sha256', self::canonico([$selo, $textos, $aceites, $quando->toIso8601String(), hash('sha256', (string) Storage::disk('docs')->get($caminho))])),
                 'ip' => $ip,
                 'aparelho' => $aparelho === null ? null : mb_substr($aparelho, 0, 255),
@@ -332,6 +344,7 @@ class FichaFluxo
                 'finalizada_em' => now(),
                 'finalizada_por' => $por->id,
                 'profissional_id' => $por->id,
+                'profissional_nome' => $por->name,
                 'conselho' => $conselho,
                 'conselho_numero' => $numero,
             ]);
