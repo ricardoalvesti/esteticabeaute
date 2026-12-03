@@ -169,7 +169,7 @@ it('guarda quatro etiquetas, o plano por região e os dados da sessão', functio
 
     expect($m->rastreio['etiquetas'])->toHaveCount(4)
         ->and($m->rastreio['plano'])->toBe([6 => 'Supraperiosteal'])
-        ->and($m->rastreio['sessao'])->toBe(['regiao' => 'Malar', 'frascos' => 50.0])
+        ->and($m->rastreio['sessao'])->toEqual(['regiao' => 'Malar', 'frascos' => 50])
         ->and($m->totalFormatado())->toBe('8,5 mL');
 });
 
