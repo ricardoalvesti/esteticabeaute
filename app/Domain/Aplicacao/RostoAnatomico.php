@@ -21,26 +21,44 @@ class RostoAnatomico
         8 => 'Lábios', 9 => 'Nasolabial', 10 => 'Labiomentual', 11 => 'Mento', 12 => 'Mandíbula (ângulo)', 13 => 'Submento', 14 => 'Cervical',
     ];
 
+    /** Regiões da toxina botulínica, pelos músculos. "Outras" não tem zona no desenho: escolhe-se na lista. */
+    public const REGIOES_TOXINA = [
+        1 => 'Frontal', 2 => 'Corrugador', 3 => 'Prócero', 4 => 'Orbicular dos olhos', 5 => 'Nariz', 6 => 'Orbicular da boca', 7 => 'Mentoniano', 8 => 'Outras',
+    ];
+
+    public const CONJUNTOS = ['padrao' => 'Regiões da face', 'toxina' => 'Músculos (toxina)'];
+
+    private const ZONAS_TOXINA_FRENTE = [[1, 100, 50], [2, 84, 84], [2, 116, 84], [3, 100, 96], [4, 52, 100], [4, 148, 100], [5, 100, 122], [6, 86, 152], [6, 114, 152], [7, 100, 180]];
+
+    private const ZONAS_TOXINA_PERFIL = [[1, 84, 66], [2, 72, 84], [3, 66, 96], [4, 100, 96], [5, 70, 118], [6, 80, 152], [7, 82, 182]];
+
+    public static function regioes(string $conjunto = 'padrao'): array
+    {
+        return $conjunto === 'toxina' ? self::REGIOES_TOXINA : self::REGIOES;
+    }
+
     private const ZONAS_FRENTE = [[1, 100, 50], [2, 100, 86], [3, 66, 66], [3, 134, 66], [4, 66, 102], [4, 134, 102], [5, 84, 114], [5, 116, 114], [6, 72, 128], [6, 128, 128], [7, 100, 122], [8, 100, 154], [9, 86, 142], [9, 114, 142], [10, 100, 168], [11, 100, 180], [12, 64, 160], [12, 136, 160], [13, 100, 198], [14, 100, 226]];
 
     private const ZONAS_PERFIL = [[1, 84, 66], [2, 76, 84], [3, 110, 84], [4, 96, 96], [5, 84, 108], [6, 102, 120], [9, 78, 138], [8, 74, 148], [10, 76, 168], [11, 80, 184], [12, 118, 168], [13, 96, 198], [14, 112, 224]];
 
     /** Zonas de uma vista: lista de [região, x, y]. A vista do lado direito é o perfil espelhado. */
-    public static function zonas(string $vista): array
+    public static function zonas(string $vista, string $conjunto = 'padrao'): array
     {
+        $toxina = $conjunto === 'toxina';
+
         if ($vista === 'f') {
-            return self::ZONAS_FRENTE;
+            return $toxina ? self::ZONAS_TOXINA_FRENTE : self::ZONAS_FRENTE;
         }
 
-        return array_map(fn ($z) => [$z[0], $vista === 'd' ? self::LARGURA - $z[1] : $z[1], $z[2]], self::ZONAS_PERFIL);
+        return array_map(fn ($z) => [$z[0], $vista === 'd' ? self::LARGURA - $z[1] : $z[1], $z[2]], $toxina ? self::ZONAS_TOXINA_PERFIL : self::ZONAS_PERFIL);
     }
 
-    public static function regiaoMaisProxima(string $vista, float $x, float $y): int
+    public static function regiaoMaisProxima(string $vista, float $x, float $y, string $conjunto = 'padrao'): int
     {
         $melhor = 1;
         $menor = PHP_FLOAT_MAX;
 
-        foreach (self::zonas($vista) as [$r, $zx, $zy]) {
+        foreach (self::zonas($vista, $conjunto) as [$r, $zx, $zy]) {
             $d = ($zx - $x) ** 2 + ($zy - $y) ** 2;
 
             if ($d < $menor) {
@@ -401,12 +419,12 @@ class RostoAnatomico
     }
 
     /** SVG completo (tag <svg> incluída) com pontos numerados e, opcionalmente, as zonas — usado no PDF. */
-    public static function svgCompleto(string $vista, string $sexo, bool $musculos, array $pontos, bool $zonas = true): string
+    public static function svgCompleto(string $vista, string $sexo, bool $musculos, array $pontos, bool $zonas = true, string $conjunto = 'padrao', bool $valores = true): string
     {
         $s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '.self::LARGURA.' '.self::ALTURA.'" class="face">'.self::desenho($vista, $sexo, $musculos);
 
         if ($zonas) {
-            foreach (self::zonas($vista) as [$r, $x, $y]) {
+            foreach (self::zonas($vista, $conjunto) as [$r, $x, $y]) {
                 $s .= '<circle cx="'.$x.'" cy="'.$y.'" r="7" fill="#fff" fill-opacity=".55" stroke="#7a52a3" stroke-opacity=".6" stroke-dasharray="2 2"/>'
                     .'<text x="'.$x.'" y="'.($y + 3).'" font-size="8" text-anchor="middle" fill="#5a3f82" font-weight="700">'.$r.'</text>';
             }
@@ -418,7 +436,7 @@ class RostoAnatomico
             }
 
             $s .= '<circle cx="'.$p['x'].'" cy="'.$p['y'].'" r="8.5" fill="#c13d5c" stroke="#fff" stroke-width="2"/>'
-                .'<text x="'.$p['x'].'" y="'.($p['y'] + 3.4).'" font-size="8.5" text-anchor="middle" fill="#fff" font-weight="800">'.Diluicao::formatar((float) $p['u'], 1).'</text>';
+                .'<text x="'.$p['x'].'" y="'.($p['y'] + 3.4).'" font-size="8.5" text-anchor="middle" fill="#fff" font-weight="800">'.($valores ? Diluicao::formatar((float) $p['u'], 1) : ($p['r'] ?? '')).'</text>';
         }
 
         return $s.'</svg>';
@@ -429,11 +447,11 @@ class RostoAnatomico
      *
      * @return array<int, array{nome: string, d: float, e: float, instr: string}>
      */
-    public static function tabela(array $pontos, array $instrumentos = []): array
+    public static function tabela(array $pontos, array $instrumentos = [], string $conjunto = 'padrao'): array
     {
         $linhas = [];
 
-        foreach (self::REGIOES as $n => $nome) {
+        foreach (self::regioes($conjunto) as $n => $nome) {
             $linhas[$n] = ['nome' => $nome, 'd' => 0.0, 'e' => 0.0, 'instr' => in_array($instrumentos[$n] ?? '', ['A', 'C'], true) ? $instrumentos[$n] : ''];
         }
 

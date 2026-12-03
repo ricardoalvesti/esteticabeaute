@@ -6,6 +6,9 @@ use App\Domain\Aplicacao\Diluicao;
 use App\Domain\Aplicacao\RostoAnatomico;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Contas\Concerns\PertenceAConta;
+use App\Domain\Fichas\Exceptions\FichaTravada;
+use App\Domain\Fichas\Models\Ficha;
+use App\Domain\Fichas\StatusFicha;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -18,6 +21,10 @@ class MapaAplicacao extends Model
     use PertenceAConta, SoftDeletes;
 
     public const MAX_PONTOS = 60;
+
+    public const MAX_ETIQUETAS = 4;
+
+    public const UNIDADES = ['U', 'mL', 'frasco'];
 
     protected $table = 'mapas_aplicacao';
 
@@ -33,27 +40,37 @@ class MapaAplicacao extends Model
             'frasco_unidades' => 'float',
             'diluente_ml' => 'float',
             'total_unidades' => 'float',
+            'fotos_etiquetas' => 'array',
+            'sessao' => 'integer',
         ];
     }
 
     protected static function booted(): void
     {
         static::saving(function (self $mapa) {
-            $mapa->pontos = self::sanear($mapa->pontos ?? []);
-            $mapa->total_unidades = collect($mapa->pontos)->sum('u');
+            $mapa->garantirFichaAberta();
+            $mapa->unidade = in_array($mapa->unidade, self::UNIDADES, true) ? $mapa->unidade : 'U';
+            $mapa->conjunto_regioes = array_key_exists((string) $mapa->conjunto_regioes, RostoAnatomico::CONJUNTOS) ? $mapa->conjunto_regioes : 'padrao';
+            $mapa->pontos = self::sanear($mapa->pontos ?? [], $mapa->conjunto_regioes);
             $mapa->sexo = $mapa->sexo === 'm' ? 'm' : 'f';
-            $mapa->rastreio = self::sanearRastreio($mapa->rastreio);
+            $mapa->rastreio = self::sanearRastreio($mapa->rastreio, $mapa->conjunto_regioes);
+            // Em sessões o que se conta são os frascos; os pontos só mostram onde foi.
+            $mapa->total_unidades = $mapa->unidade === 'frasco'
+                ? (float) ($mapa->rastreio['sessao']['frascos'] ?? 0)
+                : collect($mapa->pontos)->sum('u');
         });
+
+        static::deleting(fn (self $mapa) => $mapa->garantirFichaAberta());
     }
 
     /** Aceita só pontos bem formados dentro do desenho, com unidades razoáveis. */
-    public static function sanear(mixed $pontos): array
+    public static function sanear(mixed $pontos, string $conjunto = 'padrao'): array
     {
         if (! is_array($pontos)) {
             return [];
         }
 
-        return collect($pontos)->take(self::MAX_PONTOS)->map(function ($p, $i) {
+        return collect($pontos)->take(self::MAX_PONTOS)->map(function ($p, $i) use ($conjunto) {
             if (! is_array($p) || ! is_numeric($p['x'] ?? null) || ! is_numeric($p['y'] ?? null)) {
                 return null;
             }
@@ -78,30 +95,75 @@ class MapaAplicacao extends Model
                 'v' => $v,
                 'x' => $x,
                 'y' => $y,
-                'r' => isset(RostoAnatomico::REGIOES[$r]) ? $r : RostoAnatomico::regiaoMaisProxima($v, $x, $y),
+                'r' => isset(RostoAnatomico::regioes($conjunto)[$r]) ? $r : RostoAnatomico::regiaoMaisProxima($v, $x, $y, $conjunto),
                 'u' => round(max(0, min(500, Diluicao::numero($p['u'] ?? 0))), 2),
                 'nome' => mb_substr(trim((string) ($p['nome'] ?? '')), 0, 40),
             ];
         })->filter()->values()->all();
     }
 
-    /** Etiquetas (até 3 produtos com lote e validade) e agulha/cânula por região. */
-    public static function sanearRastreio(mixed $r): array
+    /** Etiquetas (até 4 produtos com lote e validade), agulha/cânula e plano por região, e dados da sessão. */
+    public static function sanearRastreio(mixed $r, string $conjunto = 'padrao'): array
     {
         $r = is_array($r) ? $r : [];
         $texto = fn ($v, int $max) => mb_substr(trim((string) $v), 0, $max);
 
-        $etiquetas = collect($r['etiquetas'] ?? [])->filter(fn ($e) => is_array($e))->take(3)->map(fn ($e) => [
+        $etiquetas = collect($r['etiquetas'] ?? [])->filter(fn ($e) => is_array($e))->take(self::MAX_ETIQUETAS)->map(fn ($e) => [
             'produto' => $texto($e['produto'] ?? '', 80),
             'lote' => $texto($e['lote'] ?? '', 40),
             'validade' => $texto($e['validade'] ?? '', 7),
         ])->values()->all();
 
         $instr = collect(is_array($r['instr'] ?? null) ? $r['instr'] : [])
-            ->filter(fn ($v, $k) => isset(RostoAnatomico::REGIOES[(int) $k]) && in_array($v, ['A', 'C'], true))
+            ->filter(fn ($v, $k) => isset(RostoAnatomico::regioes($conjunto)[(int) $k]) && in_array($v, ['A', 'C'], true))
             ->mapWithKeys(fn ($v, $k) => [(int) $k => $v])->all();
 
-        return ['etiquetas' => $etiquetas, 'instr' => $instr];
+        $saida = ['etiquetas' => $etiquetas, 'instr' => $instr];
+
+        $plano = collect(is_array($r['plano'] ?? null) ? $r['plano'] : [])
+            ->filter(fn ($v, $k) => isset(RostoAnatomico::regioes($conjunto)[(int) $k]) && is_string($v) && trim($v) !== '')
+            ->mapWithKeys(fn ($v, $k) => [(int) $k => $texto($v, 60)])->all();
+
+        if ($plano) {
+            $saida['plano'] = $plano;
+        }
+
+        if (is_array($r['sessao'] ?? null)) {
+            $saida['sessao'] = [
+                'regiao' => $texto($r['sessao']['regiao'] ?? '', 120),
+                'frascos' => (float) round(max(0, min(50, Diluicao::numero($r['sessao']['frascos'] ?? 0))), 2),
+            ];
+        }
+
+        return $saida;
+    }
+
+    /** Mapa ligado a uma ficha só muda enquanto o consentimento vale e ela não foi finalizada. */
+    private function garantirFichaAberta(): void
+    {
+        foreach (array_unique(array_filter([$this->getOriginal('ficha_id'), $this->ficha_id])) as $id) {
+            $ficha = Ficha::find($id);
+
+            if (! $ficha || $ficha->status !== StatusFicha::Assinada || (int) $ficha->paciente_id !== (int) $this->paciente_id) {
+                throw new FichaTravada('A aplicação só pode ser registrada em ficha assinada e ainda não finalizada.');
+            }
+        }
+    }
+
+    public function totalFormatado(): string
+    {
+        $n = Diluicao::formatar((float) $this->total_unidades);
+
+        return match ($this->unidade) {
+            'mL' => $n.' mL',
+            'frasco' => $n.((float) $this->total_unidades === 1.0 ? ' frasco' : ' frascos'),
+            default => $n.' U',
+        };
+    }
+
+    public function ficha(): BelongsTo
+    {
+        return $this->belongsTo(Ficha::class);
     }
 
     public function diluicao(): ?Diluicao

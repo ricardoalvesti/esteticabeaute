@@ -3,7 +3,11 @@
 
     $caminho = $getStatePath();
     $base = preg_replace('/pontos$/', '', $caminho);
-    $zonas = collect(array_keys(R::VISTAS))->mapWithKeys(fn ($v) => [$v => R::zonas($v)])->all();
+    $conjunto = $conjunto ?? 'padrao';
+    $unidade = $unidade ?? 'U';
+    $emMl = $unidade === 'mL';
+    $soMarcas = $unidade === 'frasco';
+    $zonas = collect(array_keys(R::VISTAS))->mapWithKeys(fn ($v) => [$v => R::zonas($v, $conjunto)])->all();
 @endphp
 
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
@@ -14,13 +18,14 @@
             rastreio: $wire.$entangle('{{ $base }}rastreio'),
             camada: 'musculos',
             sel: null,
-            padrao: 2,
+            padrao: {{ $emMl ? 0.1 : ($soMarcas ? 0 : 2) }},
+            unidade: @js($unidade),
             zonas: @js($zonas),
-            regioes: @js(R::REGIOES),
+            regioes: @js(R::regioes($conjunto)),
             vistas: @js(R::VISTAS),
             init() { if (!this.sexo) this.sexo = 'f'; },
             lista() { return Array.isArray(this.pontos) ? this.pontos : []; },
-            etiquetas() { const e = (this.rastreio && this.rastreio.etiquetas) || []; return [0, 1, 2].map(i => e[i] || { produto: '', lote: '', validade: '' }); },
+            etiquetas() { const e = (this.rastreio && this.rastreio.etiquetas) || []; return [0, 1, 2, 3].map(i => e[i] || { produto: '', lote: '', validade: '' }); },
             instr(r) { return (this.rastreio && this.rastreio.instr && this.rastreio.instr[r]) || ''; },
             setEtiqueta(i, campo, valor) {
                 const e = this.etiquetas(); e[i] = { ...e[i], [campo]: valor };
@@ -31,6 +36,8 @@
                 if (m[r] === valor) delete m[r]; else m[r] = valor;
                 this.rastreio = { ...(this.rastreio || {}), instr: m };
             },
+            plano(r) { return (this.rastreio && this.rastreio.plano && this.rastreio.plano[r]) || ''; },
+            setPlano(r, valor) { this.rastreio = { ...(this.rastreio || {}), plano: { ...((this.rastreio && this.rastreio.plano) || {}), [r]: valor } }; },
             regiaoPerto(v, x, y) {
                 let melhor = 1, menor = Infinity;
                 for (const [r, zx, zy] of this.zonas[v]) { const d = (zx - x) ** 2 + (zy - y) ** 2; if (d < menor) { menor = d; melhor = r; } }
@@ -94,10 +101,12 @@
                     <button type="button" class="min-h-11 px-4 text-sm font-medium" :class="camada === 'musculos' ? 'bg-primary-600 text-white' : ''" @click="camada = 'musculos'">Músculos</button>
                 </div>
             </div>
+            @unless ($soMarcas)
             <div class="flex items-center gap-2">
-                <label class="text-sm font-medium" for="padrao-unidades">Unidades ao tocar</label>
-                <input id="padrao-unidades" type="number" step="0.5" min="0" x-model="padrao" class="w-24 rounded-lg border border-gray-300 bg-white px-2 py-2 text-sm dark:border-white/20 dark:bg-white/5" />
+                <label class="text-sm font-medium" for="padrao-unidades">{{ $emMl ? 'mL ao tocar' : 'Unidades ao tocar' }}</label>
+                <input id="padrao-unidades" type="number" step="{{ $emMl ? 0.1 : 0.5 }}" min="0" x-model="padrao" class="w-24 rounded-lg border border-gray-300 bg-white px-2 py-2 text-sm dark:border-white/20 dark:bg-white/5" />
             </div>
+            @endunless
         </div>
 
         <p class="text-sm text-gray-500 dark:text-gray-400">Toque no rosto para marcar um ponto (a região é escolhida sozinha). Toque num ponto para ajustar.</p>
@@ -120,7 +129,7 @@
                     <template x-for="p in lista().filter(p => p.v === '{{ $v }}')" :key="p.id">
                         <button type="button" @click.stop="sel = p.id" class="absolute flex items-center justify-center rounded-full font-bold text-white shadow"
                             :style="`left:${p.x / {{ R::LARGURA }} * 100}%;top:${p.y / {{ R::ALTURA }} * 100}%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);font-size:min(3.2cqw, 12px);background:${sel === p.id ? '#8a1f3c' : '#c13d5c'};border:2px solid ${sel === p.id ? '#f59e0b' : 'white'}`"
-                            :aria-label="'Ponto de ' + p.u + ' unidades'" x-text="fmt(p.u, 1)"></button>
+                            :aria-label="'Ponto de ' + p.u + ' ' + unidade" x-text="unidade === 'frasco' ? p.r : fmt(p.u, 2)"></button>
                     </template>
                     </div>
                     <figcaption class="mt-1 text-sm font-semibold">{{ $rotulo }}</figcaption>
@@ -130,10 +139,11 @@
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="space-y-4">
+                @unless ($soMarcas)
                 <div class="rounded-xl bg-primary-50 p-4 dark:bg-primary-500/10">
                     <div class="text-sm text-gray-500 dark:text-gray-400">Total</div>
-                    <div class="text-2xl font-semibold"><span x-text="fmt(total())"></span> U <span class="text-sm font-normal text-gray-500">em <span x-text="lista().length"></span> <span x-text="lista().length === 1 ? 'ponto' : 'pontos'"></span></span></div>
-                    <template x-if="conc() > 0">
+                    <div class="text-2xl font-semibold"><span x-text="fmt(total())"></span> {{ $unidade }} <span class="text-sm font-normal text-gray-500">em <span x-text="lista().length"></span> <span x-text="lista().length === 1 ? 'ponto' : 'pontos'"></span></span></div>
+                    <template x-if="unidade === 'U' && conc() > 0">
                         <div class="text-sm text-gray-500 dark:text-gray-400">
                             Concentração <span x-text="fmt(conc())"></span> U/mL · volume total
                             <span x-text="fmt(total() / conc(), 3)"></span> mL
@@ -142,14 +152,15 @@
                     </template>
                 </div>
 
+                @endunless
                 <template x-if="atual()">
                     <div class="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-white/10">
                         <div class="text-sm font-medium">Ponto selecionado <span class="text-gray-500" x-text="'· ' + vistas[atual().v] + ' · região ' + atual().r"></span></div>
                         <div class="flex items-center gap-2">
-                            <button type="button" class="h-11 w-11 rounded-lg border border-gray-300 text-lg dark:border-white/20" @click="passo(-0.5)" aria-label="Menos 0,5 unidade">−</button>
-                            <input type="number" step="0.5" min="0" max="500" class="w-24 rounded-lg border border-gray-300 bg-white px-2 py-2 text-center dark:border-white/20 dark:bg-white/5" :value="atual().u" @input="mudar('u', $event.target.value)" aria-label="Unidades do ponto" />
-                            <button type="button" class="h-11 w-11 rounded-lg border border-gray-300 text-lg dark:border-white/20" @click="passo(0.5)" aria-label="Mais 0,5 unidade">+</button>
-                            <span class="text-sm text-gray-500">unidades</span>
+                            <button type="button" class="h-11 w-11 rounded-lg border border-gray-300 text-lg dark:border-white/20" @click="passo(-{{ $emMl ? 0.1 : 0.5 }})" aria-label="Menos">−</button>
+                            <input type="number" step="{{ $emMl ? 0.1 : 0.5 }}" min="0" max="500" class="w-24 rounded-lg border border-gray-300 bg-white px-2 py-2 text-center dark:border-white/20 dark:bg-white/5" :value="atual().u" @input="mudar('u', $event.target.value)" aria-label="Unidades do ponto" />
+                            <button type="button" class="h-11 w-11 rounded-lg border border-gray-300 text-lg dark:border-white/20" @click="passo({{ $emMl ? 0.1 : 0.5 }})" aria-label="Mais">+</button>
+                            <span class="text-sm text-gray-500">{{ $emMl ? 'mL' : 'unidades' }}</span>
                         </div>
                         <select class="w-full min-h-11 rounded-lg border border-gray-300 bg-white px-3 text-sm dark:border-white/20 dark:bg-white/5" :value="atual().r" @change="mudar('r', Number($event.target.value)); mudar('nome', regioes[$event.target.value])" aria-label="Região">
                             <template x-for="(nome, r) in regioes" :key="r"><option :value="r" :selected="Number(r) === Number(atual().r)" x-text="r + ' · ' + nome"></option></template>
@@ -164,16 +175,18 @@
                 <button type="button" class="text-sm text-gray-500 underline" x-show="lista().length" @click="limpar()">Limpar mapa</button>
             </div>
 
+            @unless ($soMarcas)
             {{-- Tabela por região --}}
             <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-white/10">
                 <table class="w-full text-sm">
-                    <thead><tr class="text-left text-xs uppercase text-gray-500"><th class="p-2">#</th><th class="p-2">Região</th><th class="p-2" title="Unidades: direita / esquerda do paciente">D / E (U)</th><th class="p-2" title="A = agulha · C = cânula">A / C</th></tr></thead>
+                    <thead><tr class="text-left text-xs uppercase text-gray-500"><th class="p-2">#</th><th class="p-2">Região</th><th class="p-2" title="Unidades: direita / esquerda do paciente">D / E ({{ $unidade }})</th>@if ($emMl)<th class="p-2">Plano de aplicação</th>@endif<th class="p-2" title="A = agulha · C = cânula">A / C</th></tr></thead>
                     <tbody>
                         <template x-for="l in linhas()" :key="l.r">
                             <tr class="border-t border-gray-100 dark:border-white/5" :class="l.tem ? '' : 'opacity-50'">
                                 <td class="p-2" x-text="l.r"></td>
                                 <td class="p-2" x-text="l.nome"></td>
-                                <td class="p-2 whitespace-nowrap" x-text="l.tem ? fmt(l.d, 1) + ' / ' + fmt(l.e, 1) : ''"></td>
+                                <td class="p-2 whitespace-nowrap" x-text="l.tem ? fmt(l.d, 2) + ' / ' + fmt(l.e, 2) : ''"></td>
+                                @if ($emMl)<td class="p-1"><input type="text" maxlength="60" class="min-h-11 w-40 rounded-lg border border-gray-300 bg-white px-2 text-sm dark:border-white/20 dark:bg-white/5" :aria-label="'Plano de aplicação: ' + l.nome" :value="plano(l.r)" @input="setPlano(l.r, $event.target.value)" /></td>@endif
                                 <td class="p-1 whitespace-nowrap">
                                     <button type="button" class="h-9 w-9 rounded-md border text-xs font-semibold" :class="instr(l.r) === 'A' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="setInstr(l.r, 'A')" aria-label="Agulha">A</button>
                                     <button type="button" class="h-9 w-9 rounded-md border text-xs font-semibold" :class="instr(l.r) === 'C' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="setInstr(l.r, 'C')" aria-label="Cânula">C</button>
@@ -184,13 +197,15 @@
                 </table>
                 <p class="p-2 text-xs text-gray-500">D = direita do paciente · E = esquerda · A = agulha · C = cânula</p>
             </div>
+            @endunless
         </div>
 
+        @unless ($soMarcas)
         {{-- Rastreio do produto --}}
         <div>
             <div class="mb-1 text-sm font-medium">Rastreio do produto (etiquetas)</div>
             <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-                <template x-for="i in [0, 1, 2]" :key="i">
+                <template x-for="i in [0, 1, 2, 3]" :key="i">
                     <div class="space-y-2 rounded-xl border border-dashed border-gray-300 p-3 dark:border-white/20">
                         <div class="text-xs font-semibold text-gray-500" x-text="'Produto ' + (i + 1)"></div>
                         <input type="text" maxlength="80" placeholder="Produto" class="w-full min-h-11 rounded-lg border border-gray-300 bg-white px-3 text-sm dark:border-white/20 dark:bg-white/5" :value="etiquetas()[i].produto" @input="setEtiqueta(i, 'produto', $event.target.value)" aria-label="Produto" />
@@ -202,5 +217,6 @@
                 </template>
             </div>
         </div>
+        @endunless
     </div>
 </x-dynamic-component>

@@ -3,10 +3,14 @@
 use App\Domain\Aplicacao\Diluicao;
 use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Aplicacao\RostoAnatomico;
+use App\Domain\Fichas\Exceptions\FichaTravada;
+use App\Domain\Fichas\StatusFicha;
+use App\Filament\Clinica\Resources\Aplicacao\MapaAplicacaoResource;
 use App\Domain\Pacientes\Models\Paciente;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 
-require_once __DIR__.'/../Support.php';
+require_once __DIR__.'/../FichaSupport.php';
 
 function novoMapa($conta, Paciente $p, array $extra = []): MapaAplicacao
 {
@@ -139,4 +143,60 @@ it('o PDF de mapa de outra clínica dá 404', function () {
     $m = novoMapa($a, $pa);
 
     $this->actingAs(criarUsuario($b))->get("/mapas-de-aplicacao/{$m->id}/pdf")->assertNotFound();
+});
+
+it('o conjunto da toxina numera pelos músculos', function () {
+    expect(RostoAnatomico::regioes('toxina')[7])->toBe('Mentoniano')
+        ->and(RostoAnatomico::regiaoMaisProxima('f', 100, 180, 'toxina'))->toBe(7)
+        ->and(RostoAnatomico::regioes()[7])->toBe('Nariz');
+
+    $conta = criarConta();
+    $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana']));
+    $m = novoMapa($conta, $p, ['conjunto_regioes' => 'toxina', 'pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 180, 'u' => 2, 'r' => 99]]]);
+
+    expect($m->pontos[0]['r'])->toBe(7);
+});
+
+it('guarda quatro etiquetas, o plano por região e os dados da sessão', function () {
+    $conta = criarConta();
+    $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana']));
+
+    $m = novoMapa($conta, $p, ['unidade' => 'mL', 'rastreio' => [
+        'etiquetas' => array_fill(0, 6, ['produto' => 'P', 'lote' => 'L', 'validade' => '08/2027']),
+        'plano' => [6 => ' Supraperiosteal ', 99 => 'x'],
+        'sessao' => ['regiao' => 'Malar', 'frascos' => 999],
+    ]]);
+
+    expect($m->rastreio['etiquetas'])->toHaveCount(4)
+        ->and($m->rastreio['plano'])->toBe([6 => 'Supraperiosteal'])
+        ->and($m->rastreio['sessao'])->toBe(['regiao' => 'Malar', 'frascos' => 50.0])
+        ->and($m->totalFormatado())->toBe('8,5 mL');
+});
+
+it('repetir ignora mapa em mL e mapa de ficha', function () {
+    $conta = criarConta();
+    $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana']));
+    $toxina = novoMapa($conta, $p, ['aplicada_em' => today()->subMonth()]);
+    novoMapa($conta, $p, ['unidade' => 'mL']);
+
+    comoConta($conta, fn () => expect(MapaAplicacaoResource::ultimoDoPaciente($p->id)->id)->toBe($toxina->id));
+});
+
+it('mapa de ficha só grava com a ficha assinada', function () {
+    Storage::fake('docs');
+    $conta = criarConta();
+    $rascunho = fichaPronta($conta);
+    $assinada = assinar($conta, fichaPronta($conta));
+
+    comoConta($conta, function () use ($rascunho, $assinada) {
+        $dados = fn ($f) => ['paciente_id' => $f->paciente_id, 'ficha_id' => $f->id, 'aplicada_em' => today(), 'pontos' => []];
+
+        expect(fn () => MapaAplicacao::create($dados($rascunho)))->toThrow(FichaTravada::class);
+
+        $m = MapaAplicacao::create($dados($assinada));
+        $assinada->update(['status' => StatusFicha::Finalizada]);
+
+        expect(fn () => $m->fresh()->update(['produto' => 'x']))->toThrow(FichaTravada::class)
+            ->and(fn () => $m->fresh()->delete())->toThrow(FichaTravada::class);
+    });
 });

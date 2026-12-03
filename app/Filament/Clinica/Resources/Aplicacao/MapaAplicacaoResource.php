@@ -7,6 +7,7 @@ use App\Domain\Pacientes\Models\Paciente;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\CreateMapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\EditMapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\ListMapasAplicacao;
+use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Models\User;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -48,7 +49,8 @@ class MapaAplicacaoResource extends Resource
     /** Último mapa do paciente, base para "repetir". */
     public static function ultimoDoPaciente(?int $pacienteId): ?MapaAplicacao
     {
-        return $pacienteId ? MapaAplicacao::where('paciente_id', $pacienteId)->latest('aplicada_em')->latest('id')->first() : null;
+        // Só mapas avulsos em unidades: volume e frascos de fichas não se repetem aqui.
+        return $pacienteId ? MapaAplicacao::where('paciente_id', $pacienteId)->where('unidade', 'U')->whereNull('ficha_id')->latest('aplicada_em')->latest('id')->first() : null;
     }
 
     private static function repetir(): ?MapaAplicacao
@@ -111,7 +113,7 @@ class MapaAplicacaoResource extends Resource
                 TextColumn::make('paciente.nome')->label('Paciente')->searchable()->sortable()->weight('semibold'),
                 TextColumn::make('produto')->label('Produto')->placeholder('—')->toggleable(),
                 TextColumn::make('total_unidades')->label('Total')->badge()->color('primary')
-                    ->formatStateUsing(fn ($state) => rtrim(rtrim(number_format((float) $state, 2, ',', '.'), '0'), ',').' U'),
+                    ->formatStateUsing(fn (MapaAplicacao $record) => $record->totalFormatado()),
                 TextColumn::make('lote')->label('Lote')->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('aplicada_em', 'desc')
@@ -124,13 +126,16 @@ class MapaAplicacaoResource extends Resource
                     ->icon(Heroicon::OutlinedPrinter)
                     ->color('primary')
                     ->url(fn (MapaAplicacao $r) => route('mapas-aplicacao.pdf', $r), shouldOpenInNewTab: true),
+                Action::make('ficha')->label('Ficha')->icon(Heroicon::OutlinedClipboardDocumentCheck)
+                    ->visible(fn (MapaAplicacao $r) => $r->ficha_id !== null && FichaResource::canAccess())
+                    ->url(fn (MapaAplicacao $r) => FichaResource::getUrl('view', ['record' => $r->ficha_id])),
                 ActionGroup::make([
                     Action::make('repetir')
                         ->label('Repetir este mapa')
                         ->icon(Heroicon::OutlinedDocumentDuplicate)
                         ->url(fn (MapaAplicacao $r) => static::getUrl('create', ['paciente' => $r->paciente_id, 'repetir' => 1])),
                     EditAction::make()->label('Editar'),
-                ]),
+                ])->visible(fn (MapaAplicacao $r) => $r->ficha_id === null),
             ]);
     }
 

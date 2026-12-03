@@ -3,7 +3,9 @@
 
     $f = fn ($n, $c = 2) => \App\Domain\Aplicacao\Diluicao::formatar((float) $n, $c);
     $dil = $mapa->diluicao();
-    $tabela = RostoAnatomico::tabela($mapa->pontos, $mapa->rastreio['instr'] ?? []);
+    $conjunto = $mapa->conjunto_regioes ?: 'padrao';
+    $un = $mapa->unidade === 'mL' ? 'mL' : 'U';
+    $tabela = RostoAnatomico::tabela($mapa->pontos, $mapa->rastreio['instr'] ?? [], $conjunto);
 @endphp
 <!doctype html>
 <html lang="pt-BR">
@@ -63,19 +65,19 @@
 
 <div class="faces">
     @foreach(RostoAnatomico::VISTAS as $v => $rotulo)
-        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $mapa->sexo ?? 'f', true, $mapa->pontos) !!}<div class="face-rot">{{ $rotulo }}</div></div>
+        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $mapa->sexo ?? 'f', true, $mapa->pontos, true, $conjunto, $mapa->unidade !== 'frasco') !!}<div class="face-rot">{{ $rotulo }}</div></div>
     @endforeach
 </div>
 
 <table class="reg">
-    <thead><tr><th>#</th><th>Região</th><th>D (U)</th><th>E (U)</th><th>Agulha / Cânula</th></tr></thead>
+    <thead><tr><th>#</th><th>Região</th><th>D ({{ $un }})</th><th>E ({{ $un }})</th><th>Agulha / Cânula</th></tr></thead>
     <tbody>
     @foreach($tabela as $n => $l)
         <tr @class(['vz' => $l['d'] + $l['e'] == 0])><td>{{ $n }}</td><td>{{ $l['nome'] }}</td><td>{{ $l['d'] ? $f($l['d'], 1) : '' }}</td><td>{{ $l['e'] ? $f($l['e'], 1) : '' }}</td><td>{{ $l['instr'] === 'A' ? 'Agulha' : ($l['instr'] === 'C' ? 'Cânula' : '') }}</td></tr>
     @endforeach
     </tbody>
 </table>
-<div class="total">Total: {{ $f($mapa->total_unidades) }} U
+<div class="total">Total: {{ $mapa->totalFormatado() }}
     @if($dil && $mapa->total_unidades > 0)
         <span style="font-size:12px;font-weight:400;color:#6b7068"> · Volume total: {{ $f($dil->volumeMl($mapa->total_unidades), 3) }} mL</span>
     @endif

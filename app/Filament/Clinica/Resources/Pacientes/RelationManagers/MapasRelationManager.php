@@ -41,13 +41,13 @@ class MapasRelationManager extends RelationManager
                 TextColumn::make('aplicada_em')->label('Data')->date('d/m/Y')->weight('semibold'),
                 TextColumn::make('produto')->label('Produto')->placeholder('—'),
                 TextColumn::make('lote')->label('Lote')->placeholder('—')->toggleable(),
-                TextColumn::make('total_unidades')->label('Total')->suffix(' U')->numeric(decimalPlaces: 0),
+                TextColumn::make('total_unidades')->label('Total')->formatStateUsing(fn (MapaAplicacao $record) => $record->totalFormatado()),
             ])
             ->headerActions([
                 Action::make('novo')->label('Novo mapa')->icon(Heroicon::OutlinedPlusCircle)->color('accent')
                     ->url(fn () => MapaAplicacaoResource::getUrl('create', ['paciente' => $this->getOwnerRecord()->id])),
                 Action::make('repetir')->label('Repetir último')->icon(Heroicon::OutlinedDocumentDuplicate)->color('gray')
-                    ->visible(fn () => $this->getOwnerRecord()->mapas()->exists())
+                    ->visible(fn () => MapaAplicacaoResource::ultimoDoPaciente($this->getOwnerRecord()->id) !== null)
                     ->url(fn () => MapaAplicacaoResource::getUrl('create', ['paciente' => $this->getOwnerRecord()->id, 'repetir' => 1])),
             ])
             ->recordActions([

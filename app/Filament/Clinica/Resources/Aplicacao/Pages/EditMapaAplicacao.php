@@ -21,4 +21,14 @@ class EditMapaAplicacao extends EditRecord
     {
         return MapaAplicacaoResource::getUrl('index');
     }
+
+    /** Mapa de ficha é editado pela própria ficha, que controla a situação e quem pode. */
+    public function mount(int|string $record): void
+    {
+        parent::mount($record);
+
+        if ($ficha = $this->getRecord()->ficha_id) {
+            $this->redirect(\App\Filament\Clinica\Resources\Fichas\FichaResource::getUrl('view', ['record' => $ficha]));
+        }
+    }
 }
