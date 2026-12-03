@@ -6,7 +6,9 @@ use App\Domain\Fichas\Exceptions\FichaInvalida;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
+use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
+use App\Domain\Fichas\TipoPlano;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
@@ -50,6 +52,9 @@ class VerFicha extends Page
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('aplicacao')->label('Registrar aplicação')->icon(Heroicon::OutlinedMapPin)
+                ->visible(fn () => $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()) && $this->ficha()->tipoPlano() !== TipoPlano::Nenhum)
+                ->url(fn () => FichaResource::getUrl('aplicacao', ['record' => $this->record])),
             Action::make('termo')->label('Termo e assinatura')->icon(Heroicon::OutlinedPencil)->color('accent')
                 ->visible(fn () => $this->ficha()->rascunho())
                 ->url(fn () => route('fichas.termo', $this->record->getKey())),

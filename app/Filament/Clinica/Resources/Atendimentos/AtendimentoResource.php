@@ -58,6 +58,7 @@ class AtendimentoResource extends Resource
                     Select::make('paciente_id')
                         ->label('Paciente')
                         ->relationship('paciente', 'nome')
+                        ->default(fn () => request()->query('paciente'))
                         ->searchable()
                         ->preload()
                         ->required()

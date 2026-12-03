@@ -6,8 +6,10 @@ use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
+use App\Domain\Fichas\TipoPlano;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Filament\Clinica\Resources\Fichas\Pages\Anamnese;
+use App\Filament\Clinica\Resources\Fichas\Pages\Aplicacao;
 use App\Filament\Clinica\Resources\Fichas\Pages\CreateFicha;
 use App\Filament\Clinica\Resources\Fichas\Pages\ListFichas;
 use App\Filament\Clinica\Resources\Fichas\Pages\VerFicha;
@@ -93,10 +95,16 @@ class FichaResource extends Resource
     /** O próximo passo de cada ficha, a um toque. */
     public static function acaoPrincipal(): Action
     {
+        $passo = fn (Ficha $r) => match (true) {
+            $r->rascunho() => ['Continuar', 'anamnese'],
+            $r->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()) && $r->tipoPlano() !== TipoPlano::Nenhum => ['Registrar aplicação', 'aplicacao'],
+            default => ['Abrir', 'view'],
+        };
+
         return Action::make('abrir')
-            ->label(fn (Ficha $r) => $r->rascunho() ? 'Continuar' : 'Abrir')
+            ->label(fn (Ficha $r) => $passo($r)[0])
             ->icon(Heroicon::OutlinedArrowRightCircle)
-            ->url(fn (Ficha $r) => static::getUrl($r->rascunho() ? 'anamnese' : 'view', ['record' => $r]));
+            ->url(fn (Ficha $r) => static::getUrl($passo($r)[1], ['record' => $r]));
     }
 
     public static function getPages(): array
@@ -106,6 +114,7 @@ class FichaResource extends Resource
             'create' => CreateFicha::route('/nova'),
             'view' => VerFicha::route('/{record}'),
             'anamnese' => Anamnese::route('/{record}/anamnese'),
+            'aplicacao' => Aplicacao::route('/{record}/aplicacao'),
         ];
     }
 }

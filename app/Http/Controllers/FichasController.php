@@ -12,7 +12,9 @@ use App\Domain\Fichas\TermoRenderizado;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 /** Telas que o paciente segura (sem o menu da equipe) e documentos das fichas. */
 class FichasController extends Controller
@@ -92,6 +94,19 @@ class FichasController extends Controller
         $ficha = $this->ficha($request, $id);
 
         return view('fichas.devolver', ['ficha' => $ficha, 'voltar' => FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica')]);
+    }
+
+    public function etiqueta(Request $request, int $id, int $mapa, int $n): Response
+    {
+        $caminho = $this->ficha($request, $id)->mapas()->findOrFail($mapa)->fotos_etiquetas[$n] ?? null;
+
+        abort_unless($caminho && Storage::disk('docs')->exists($caminho), 404);
+
+        return Storage::disk('docs')->response($caminho, null, [
+            'Content-Type' => 'image/jpeg',
+            'Cache-Control' => 'private, max-age=3600',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     private function ficha(Request $request, int $id): Ficha

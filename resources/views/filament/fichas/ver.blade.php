@@ -22,6 +22,19 @@
         </dl>
     </x-filament::section>
 
+    @if (($mapas = $ficha->mapas()->orderBy('sessao')->orderBy('id')->get())->isNotEmpty())
+        <x-filament::section heading="Aplicação">
+            <ul class="divide-y divide-gray-100 text-sm dark:divide-white/10">
+                @foreach ($mapas as $m)
+                    <li class="flex flex-wrap justify-between gap-2 py-2">
+                        <span class="font-medium">{{ $m->sessao ? $m->sessao.'ª sessão · ' : '' }}{{ $m->aplicada_em->format('d/m/Y') }}{{ $m->produto ? ' · '.$m->produto : '' }}</span>
+                        <span>{{ $m->totalFormatado() }} · <a class="underline" target="_blank" href="{{ route('mapas-aplicacao.pdf', $m->id) }}">Mapa em PDF</a></span>
+                    </li>
+                @endforeach
+            </ul>
+        </x-filament::section>
+    @endif
+
     @if ($ficha->aceites)
         <x-filament::section heading="Consentimento">
             <div class="space-y-1 text-sm">

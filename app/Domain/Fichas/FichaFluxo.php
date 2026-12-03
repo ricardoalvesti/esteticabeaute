@@ -2,6 +2,7 @@
 
 namespace App\Domain\Fichas;
 
+use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Fichas\Exceptions\FichaInvalida;
 use App\Domain\Fichas\Exceptions\FichaTravada;
@@ -9,6 +10,7 @@ use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Models\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -223,6 +225,89 @@ class FichaFluxo
 
             return $nova;
         });
+    }
+
+    public const MAX_SESSOES = 20;
+
+    /** Cria ou atualiza o plano de tratamento: um mapa por ficha, ou um por sessão. */
+    public static function registrarAplicacao(Ficha $ficha, array $dados, User $por, ?int $sessao = null): MapaAplicacao
+    {
+        self::exigirQuemAplica($por);
+
+        return DB::transaction(function () use ($ficha, $dados, $por, $sessao) {
+            $atual = Ficha::query()->lockForUpdate()->findOrFail($ficha->id);
+
+            if ($atual->status !== StatusFicha::Assinada) {
+                throw new FichaTravada('A aplicação só pode ser registrada em ficha assinada e ainda não finalizada.');
+            }
+
+            $tipo = $atual->tipoPlano();
+
+            if ($tipo === TipoPlano::Nenhum) {
+                throw new FichaInvalida('Esta ficha não tem plano de tratamento.');
+            }
+
+            if ($tipo === TipoPlano::Sessoes ? ($sessao === null || $sessao < 1 || $sessao > self::MAX_SESSOES) : $sessao !== null) {
+                throw new FichaInvalida('Escolha a sessão.');
+            }
+
+            $mapa = $atual->mapas()->where('sessao', $sessao)->first() ?? new MapaAplicacao([
+                'ficha_id' => $atual->id,
+                'paciente_id' => $atual->paciente_id,
+                'atendimento_id' => $atual->atendimento_id,
+                'profissional_id' => $por->id,
+                'sessao' => $sessao,
+            ]);
+
+            $mapa->fill(Arr::only($dados, ['aplicada_em', 'produto', 'lote', 'validade', 'frasco_unidades', 'diluente_ml', 'pontos', 'sexo', 'rastreio', 'observacoes']));
+            $mapa->unidade = $tipo->unidade();
+            $mapa->conjunto_regioes = $atual->copia_modelo['conjunto_regioes'] ?? 'padrao';
+            $mapa->pontos ??= [];
+            $mapa->aplicada_em ??= today();
+            $mapa->save();
+
+            if ($atual->profissional_id === null) {
+                $atual->update(['profissional_id' => $por->id]);
+            }
+
+            return $mapa;
+        });
+    }
+
+    public static function guardarEtiqueta(MapaAplicacao $mapa, int $n, string $bytes, User $por): void
+    {
+        self::exigirQuemAplica($por);
+
+        if ($n < 1 || $n > MapaAplicacao::MAX_ETIQUETAS) {
+            throw new FichaInvalida('Escolha uma das etiquetas.');
+        }
+
+        $caminho = 'etiquetas/'.$mapa->conta_id.'/'.str()->random(40).'.jpg';
+        $jpeg = EtiquetaImagem::preparar($bytes);
+        $fotos = $mapa->fotos_etiquetas ?? [];
+        $anterior = $fotos[$n] ?? null;
+        $fotos[$n] = $caminho;
+
+        Storage::disk('docs')->put($caminho, $jpeg);
+
+        try {
+            $mapa->update(['fotos_etiquetas' => $fotos]);
+        } catch (FichaTravada $e) {
+            Storage::disk('docs')->delete($caminho);
+
+            throw $e;
+        }
+
+        if ($anterior) {
+            Storage::disk('docs')->delete($anterior);
+        }
+    }
+
+    private static function exigirQuemAplica(User $por): void
+    {
+        if (! PermissoesFicha::aplica($por)) {
+            throw new FichaInvalida('Só o profissional ou o administrador registra a aplicação.');
+        }
     }
 
     /** Log de atividades: só quem, quando e qual ficha. Nunca respostas de saúde. */

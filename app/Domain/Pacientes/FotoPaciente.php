@@ -48,6 +48,25 @@ class FotoPaciente
     /** Recorte quadrado central, reduzido para LADO x LADO, em JPEG. Recusa o que não for imagem decodificável. */
     public static function prepararJpeg(string $bytes): string
     {
+        [$origem, $w, $h] = self::decodificar($bytes);
+        $lado = min($w, $h);
+        $destino = imagecreatetruecolor(self::LADO, self::LADO);
+        imagefill($destino, 0, 0, imagecolorallocate($destino, 255, 255, 255));
+        imagecopyresampled($destino, $origem, 0, 0, intdiv($w - $lado, 2), intdiv($h - $lado, 2), self::LADO, self::LADO, $lado, $lado);
+
+        ob_start();
+        imagejpeg($destino, null, 85);
+
+        return (string) ob_get_clean();
+    }
+
+    /**
+     * Confere e decodifica uma foto enviada, já na orientação certa.
+     *
+     * @return array{0: \GdImage, 1: int, 2: int} imagem, largura e altura
+     */
+    public static function decodificar(string $bytes): array
+    {
         if ($bytes === '' || strlen($bytes) > self::MAX_BYTES) {
             throw new InvalidArgumentException('A imagem está vazia ou é grande demais.');
         }
@@ -66,17 +85,8 @@ class FotoPaciente
         }
 
         $origem = self::corrigirOrientacao($origem, $bytes, $info[2]);
-        $w = imagesx($origem);
-        $h = imagesy($origem);
-        $lado = min($w, $h);
-        $destino = imagecreatetruecolor(self::LADO, self::LADO);
-        imagefill($destino, 0, 0, imagecolorallocate($destino, 255, 255, 255));
-        imagecopyresampled($destino, $origem, 0, 0, intdiv($w - $lado, 2), intdiv($h - $lado, 2), self::LADO, self::LADO, $lado, $lado);
 
-        ob_start();
-        imagejpeg($destino, null, 85);
-
-        return (string) ob_get_clean();
+        return [$origem, imagesx($origem), imagesy($origem)];
     }
 
     private static function corrigirOrientacao(\GdImage $img, string $bytes, int $tipo): \GdImage
