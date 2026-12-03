@@ -102,6 +102,21 @@ npm audit                               # pacotes do front (na máquina que gera
 
 As imagens usam tags de série (`postgres:17`, `redis:7`, `gotenberg:8`, `caddy:2`), que recebem correções sem mudar de versão maior. Mudança de versão maior (Laravel 13, Filament 5, PostgreSQL 18) é migração planejada, com testes. Dependabot/Renovate exigem repositório Git e ainda não estão ligados. Cópias do PostgreSQL só sobem de versão maior com dump e restauração (seção 5).
 
+### Gotenberg 8 (pendência conhecida, conferida em 03/12/2026)
+
+A 8.40.0 é a última versão da série 8. Há avisos sem correção nela; a correção definitiva é migrar para o **Gotenberg 9** (versão maior, ainda não aplicada). Enquanto isso, o `docker-compose.yml` desliga o LibreOffice, as rotas de PDF, o webhook, o `downloadFrom`, o JavaScript e o acesso do Chromium à rede, e o serviço não publica porta nenhuma.
+
+| Aviso | Severidade | Situação com a configuração atual |
+|---|---|---|
+| GHSA-3v3v-7mvv-p8cw (SSRF por documento assinado) | Crítica | Rota do LibreOffice desligada |
+| GHSA-2m5g-g83x-jqp7 (negação de serviço nas rotas Markdown) | Alta | **Continua**: não há como desligar só essa rota. Só alcançável de dentro da rede do Docker; o sistema não a usa |
+| GHSA-w3mr-8whx-jc49 (leitura de arquivos) | Alta | Depende de opção que não ligamos |
+| GHSA-7wvh-7j69-w56q (porta de depuração do Chromium) | Média | Bloqueada por `CHROMIUM_DENY_PRIVATE_IPS` |
+| GHSA-2hmf-8jxv-q3p7 (leitura de PDF) | Média | Rotas de PDF desligadas |
+| GHSA-vx35-gjgc-xcch (ZIP extraído no Windows) | Média | Não se aplica: o sistema não gera nem extrai ZIP |
+| GHSA-f47w-2mr6-4rwm (regras do LibreOffice) | Baixa | LibreOffice desligado |
+| GHSA-g85v-3gpx-4gw5 (dados em log de depuração) | Baixa | Não se aplica: o log fica no nível padrão (`info`) |
+
 ## 10. Antes de abrir para clientes
 
 - [ ] `es:producao:verificar` sem críticos (inclui a auditoria de CVE).
