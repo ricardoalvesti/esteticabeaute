@@ -11,7 +11,7 @@ Tem dois painéis:
 
 ## Stack (a mesma do analisa-facil)
 
-Laravel 12 · PHP 8.4 (FrankenPHP + Octane) · Filament 4 (Livewire) · PostgreSQL 17 · Redis 7 · Horizon · Gotenberg 8 · Pest 3 · Tailwind 4 + Vite · Docker Compose.
+Laravel 12 · PHP 8.4 (FrankenPHP + Octane) · Filament 4 (Livewire) · PostgreSQL 17 · Redis 7 · Horizon · Gotenberg 9 · Pest 3 · Tailwind 4 + Vite · Docker Compose.
 
 ## Rodando localmente
 

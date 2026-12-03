@@ -6,7 +6,7 @@ Atualização de segurança. Nada muda no uso do dia a dia.
 
 ### Segurança
 - Componentes da interface atualizados para corrigir falhas conhecidas (login, permissões de botões, editor de texto, exportações e notificações).
-- Gerador de PDF restrito ao que o sistema realmente usa.
+- Gerador de PDF atualizado para uma versão nova, com correções de segurança, e restrito ao que o sistema realmente usa.
 
 ## 0.12.0 — 03/12/2026
 

@@ -38,13 +38,14 @@ services:
     image: redis:7
     command: redis-server --appendonly no --save ""
 
-  # O app só usa a conversão HTML -> PDF (Chromium). O resto fica desligado para reduzir falhas conhecidas,
-  # inclusive as sem correção na série 8 (veja docs/PRODUCAO.md, seção 9). Nunca publique a porta deste serviço.
+  # O app só usa a conversão HTML -> PDF (Chromium). O resto fica desligado para reduzir a superfície de ataque
+  # (veja docs/PRODUCAO.md, seção 9). Nunca publique a porta deste serviço.
   gotenberg:
-    image: gotenberg/gotenberg:8
+    image: gotenberg/gotenberg:9
     environment:
       LIBREOFFICE_DISABLE_ROUTES: "true"
-      PDFENGINES_DISABLE_ROUTES: "true"
+      PDF_DISABLE_ROUTES: "true"
+      PDF_DISABLE_STAGES: "true"
       WEBHOOK_DISABLE: "true"
       API_DISABLE_DOWNLOAD_FROM: "true"
       CHROMIUM_DISABLE_JAVASCRIPT: "true"
