@@ -303,6 +303,47 @@ class FichaFluxo
         }
     }
 
+    /** O profissional assina a declaração: a ficha e a aplicação ficam fechadas. */
+    public static function finalizar(Ficha $ficha, User $por, string $dataUrl, string $conselho, string $numero): Ficha
+    {
+        self::exigirQuemAplica($por);
+
+        $conselho = self::texto($conselho, 40);
+        $numero = self::texto($numero, 40);
+
+        return DB::transaction(function () use ($ficha, $por, $dataUrl, $conselho, $numero) {
+            $atual = Ficha::query()->lockForUpdate()->findOrFail($ficha->id);
+
+            if ($atual->status !== StatusFicha::Assinada) {
+                throw new FichaTravada('Só dá para finalizar uma ficha assinada pelo paciente.');
+            }
+
+            if ($conselho === null || $numero === null) {
+                throw new FichaInvalida('Informe o conselho e o número de inscrição.');
+            }
+
+            if ($atual->tipoPlano() !== TipoPlano::Nenhum && ! $atual->mapas()->exists()) {
+                throw new FichaInvalida('Registre a aplicação antes de finalizar.');
+            }
+
+            $atual->update([
+                'status' => StatusFicha::Finalizada,
+                'assinatura_profissional_path' => AssinaturaImagem::salvar($dataUrl, $atual->conta_id),
+                'finalizada_em' => now(),
+                'finalizada_por' => $por->id,
+                'profissional_id' => $por->id,
+                'conselho' => $conselho,
+                'conselho_numero' => $numero,
+            ]);
+
+            $por->forceFill(['conselho' => $conselho, 'conselho_numero' => $numero])->save();
+
+            self::registrar($atual, $por, 'finalizada');
+
+            return $atual;
+        });
+    }
+
     private static function exigirQuemAplica(User $por): void
     {
         if (! PermissoesFicha::aplica($por)) {

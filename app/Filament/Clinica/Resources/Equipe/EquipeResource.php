@@ -67,6 +67,8 @@ class EquipeResource extends Resource
                         ->required(fn (string $operation) => $operation === 'create')
                         ->dehydrated(fn ($state) => filled($state))
                         ->helperText(fn (string $operation) => $operation === 'edit' ? 'Deixe em branco para manter a senha atual.' : 'No mínimo 8 caracteres.'),
+                    TextInput::make('conselho')->label('Conselho de classe')->placeholder('Ex.: CRBM, CRM, COREN')->maxLength(40),
+                    TextInput::make('conselho_numero')->label('Nº de inscrição no conselho')->maxLength(40),
                     Toggle::make('ativo')->label('Pode entrar no sistema')->default(true),
                 ]),
         ]);

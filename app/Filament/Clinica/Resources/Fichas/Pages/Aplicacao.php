@@ -180,9 +180,8 @@ class Aplicacao extends Page
 
         Notification::make()->title('Aplicação salva')->success()->send();
 
-        if ($this->porSessoes()) {
-            $this->redirect(FichaResource::getUrl('aplicacao', ['record' => $this->record]));
-        }
+        // Sessões voltam aos cartões; nos outros planos o próximo passo (finalizar) está na tela da ficha.
+        $this->redirect(FichaResource::getUrl($this->porSessoes() ? 'aplicacao' : 'view', ['record' => $this->record]));
     }
 
     public function getTitle(): string|Htmlable

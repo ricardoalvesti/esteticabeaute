@@ -8,9 +8,12 @@ use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
+use App\Domain\Fichas\TermoRenderizado;
 use App\Domain\Fichas\TipoPlano;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use Filament\Actions\Action;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\ViewField;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
@@ -52,6 +55,28 @@ class VerFicha extends Page
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('finalizar')->label('Finalizar e assinar')->icon(Heroicon::OutlinedCheckBadge)->color('success')
+                ->visible(fn () => $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()))
+                ->modalHeading('Declaração do profissional')
+                ->modalDescription(fn () => TermoRenderizado::de($this->ficha())['profissional'])
+                ->modalSubmitActionLabel('Assinar e finalizar')
+                ->fillForm(fn () => ['conselho' => auth()->user()->conselho, 'conselho_numero' => auth()->user()->conselho_numero])
+                ->schema([
+                    TextInput::make('conselho')->label('Conselho de classe')->placeholder('Ex.: CRBM, CRM, COREN')->required()->maxLength(40),
+                    TextInput::make('conselho_numero')->label('Nº de inscrição')->required()->maxLength(40),
+                    ViewField::make('assinatura')->label('Sua assinatura')->view('filament.forms.assinatura'),
+                ])
+                ->action(function (array $data, Action $action): void {
+                    try {
+                        FichaFluxo::finalizar($this->ficha(), auth()->user(), (string) ($data['assinatura'] ?? ''), $data['conselho'], $data['conselho_numero']);
+                    } catch (FichaInvalida|FichaTravada $e) {
+                        Notification::make()->title($e->getMessage())->danger()->send();
+                        $action->halt();
+                    }
+
+                    $this->record = $this->ficha()->fresh();
+                    Notification::make()->title('Ficha finalizada')->success()->send();
+                }),
             Action::make('aplicacao')->label('Registrar aplicação')->icon(Heroicon::OutlinedMapPin)
                 ->visible(fn () => $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()) && $this->ficha()->tipoPlano() !== TipoPlano::Nenhum)
                 ->url(fn () => FichaResource::getUrl('aplicacao', ['record' => $this->record])),
