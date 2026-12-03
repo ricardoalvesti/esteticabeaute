@@ -114,6 +114,45 @@ Em **Cadastros → Procedimentos** a clínica mantém a lista do que oferece.
 
 > **Importante:** os intervalos são definidos pela clínica e pelo responsável técnico. O sistema só faz a conta.
 
+## Fichas de anamnese e termo de consentimento
+
+A ficha reúne a **anamnese**, o **termo de consentimento** assinado pelo paciente e o **plano de tratamento**. O sistema já vem com três modelos: **Toxina botulínica**, **Ácido hialurônico** e **Bioestimulador**.
+
+### Criar a ficha e preencher a anamnese
+
+1. Na ficha do paciente, abra a aba **Fichas** e toque em **Nova ficha** (ou, na lista de atendimentos, nos três pontinhos, **Ficha de anamnese**).
+2. Escolha o **modelo**. Vindo de um atendimento, o modelo do procedimento já vem marcado.
+3. Responda as perguntas com **Sim**, **Não** ou **Não sei**. Cada resposta é salva sozinha.
+4. Alergias e medicamentos já vêm do cadastro. Confira com o paciente.
+5. Se quiser que o termo registre que o paciente viu a embalagem, preencha antes **lote e validade** em *Produto que será usado*.
+
+Os quadros em vermelho são **alertas** (por exemplo, gestação ou uso de anticoagulante). Eles avisam, mas **não bloqueiam**: a decisão é do profissional.
+
+### Termo e assinatura
+
+1. Toque em **Continuar para o termo** e **entregue o aparelho ao paciente**. A tela não mostra o menu da clínica.
+2. O paciente lê, marca os dois aceites, escolhe se **autoriza o uso de imagem** (é opcional) e **assina com o dedo**.
+3. Ele toca em **Assinar e devolver**. Depois disso, respostas e termo **não mudam mais**.
+
+Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. Se ele desistir antes do procedimento, use **Revogar consentimento**; nada é apagado.
+
+> A assinatura na tela é uma assinatura eletrônica simples; **não é certificado digital**. Peça ao seu advogado para revisar os textos dos termos antes de usar.
+
+### Registrar a aplicação (profissional ou administrador)
+
+- **Toxina botulínica:** toque no rosto para marcar as unidades por músculo; informe data, lote, validade, unidades no frasco e volume de reconstituição.
+- **Ácido hialurônico:** marque os volumes em mL, o **plano de aplicação** e agulha ou cânula; anote até quatro etiquetas e, depois de salvar, use **Fotografar etiqueta**.
+- **Bioestimulador:** há um cartão para cada **sessão**, com região, número de frascos ou seringas, lote e validade. Dá para adicionar sessões.
+
+### Finalizar e imprimir
+
+Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de inscrição** (ficam guardados para a próxima) e assine. O botão **PDF** gera o documento completo; antes da assinatura, ele sai com espaços para assinar no papel.
+
+### Modelos de ficha e quem pode preencher (administrador)
+
+- Em **Cadastros → Modelos de ficha**, ajuste perguntas, produtos, substâncias e textos, ligue o modelo aos procedimentos ou **copie** um modelo para criar outro. Fichas já criadas guardam o texto da época.
+- Em **Administração → Configurar fichas**, ligue a opção para a **recepção** preencher a anamnese e colher a assinatura. Desligada, a recepção não vê as fichas.
+
 ## Exames
 
 O E&S organiza os exames em três passos: **catálogo**, **solicitação** e **resultados**.

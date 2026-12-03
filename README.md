@@ -66,6 +66,8 @@ O mapa de aplicação guarda pontos `{id, v, x, y, r, u, nome}` em JSON (v = vis
 
 v0.10.0: foto do paciente (`FotoPaciente`, disco privado `docs`, entregue só por rotas autenticadas), ficha com abas (`ViewPaciente` + RelationManagers), agenda em calendário (`Pages\Agenda`, `GradeAgenda`; semana e horário em `contas.agenda_*`, tela `ConfiguracaoAgenda`) e login com hero.
 
+v0.11.0: fichas de anamnese (`App\Domain\Fichas`). `FichaModelo` é editável pela clínica; cada `Ficha` guarda a cópia do modelo e, ao ser assinada, o texto aceito, a assinatura (disco privado `docs`) e um hash. As mudanças de situação passam só por `FichaFluxo`; o plano de tratamento usa `mapas_aplicacao` ligado à ficha. A tela do paciente (`/fichas/{id}/termo-do-paciente`) não tem o menu da equipe. A origem dos textos padrão está em `docs/modelos/ORIGEM-DOS-TEXTOS.md` (interno).
+
 O alerta de interações (v0.7.0) é por palavras de atenção cadastradas pela clínica em cada suplemento, cruzadas com alergias e medicamentos da ficha (`App\Domain\Suplementacao\AlertaDeInteracoes`); não há base clínica embutida e o alerta nunca bloqueia.
 
 O portal do paciente (v0.6.0) é por **link pessoal sem senha** (`/p/{token}`; só o hash sha256 fica no banco, validade 7–60 dias, um link ativo por paciente, exige aceite LGPD). Expõe presença, remarcação (pedido) e envio de exames; nenhum dado de saúde.

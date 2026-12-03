@@ -1,5 +1,16 @@
 # Notas da versão
 
+## 0.11.0 — 03/12/2026
+
+Fichas de anamnese com termo de consentimento assinado na tela e plano de tratamento.
+
+### Novidades
+- **Fichas de anamnese** para toxina botulínica, ácido hialurônico e bioestimulador, com perguntas em um toque, salvamento automático e alertas que avisam o profissional.
+- **Termo de consentimento assinado na tela.** O paciente lê e assina com o dedo; a autorização de imagem é separada e opcional. Depois de assinada a ficha não muda, e a desistência fica registrada sem apagar nada.
+- **Plano de tratamento na ficha:** unidades por músculo, volume e plano de aplicação com foto das etiquetas, ou sessões com frascos, lote e validade.
+- **Finalização e PDF:** o profissional assina com o número do conselho e imprime o documento completo.
+- **Modelos de ficha:** o administrador ajusta perguntas e textos, cria cópias e escolhe se a recepção pode preencher.
+
 ## 0.10.0 — 28/11/2026
 
 Ficha do paciente com foto e abas, agenda em calendário e mapa de aplicação com o rosto completo.

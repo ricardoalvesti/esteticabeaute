@@ -48,6 +48,10 @@ class DemoClinicaSeeder extends Seeder
             $toxina = Procedimento::create(['nome' => 'Toxina botulínica', 'duracao_minutos' => 45, 'intervalo_manutencao_meses' => 4]);
             $limpeza = Procedimento::create(['nome' => 'Limpeza de pele', 'duracao_minutos' => 60, 'intervalo_manutencao_meses' => 1]);
             $avaliacao = Procedimento::create(['nome' => 'Avaliação inicial', 'duracao_minutos' => 30]);
+            Procedimento::create(['nome' => 'Ácido hialurônico', 'duracao_minutos' => 60, 'intervalo_manutencao_meses' => 12]);
+            Procedimento::create(['nome' => 'Bioestimulador', 'duracao_minutos' => 60, 'intervalo_manutencao_meses' => 12]);
+            // Liga cada procedimento ao seu modelo de ficha.
+            \App\Domain\Fichas\ModelosPadrao::criarPara($conta);
 
             $pacientes = [
                 ['nome' => 'Marina Alves', 'telefone' => '(85) 98811-2233', 'data_nascimento' => '1988-04-12'],
