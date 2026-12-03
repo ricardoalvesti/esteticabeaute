@@ -116,3 +116,11 @@ it('o quadro do profissional e as fotos de etiqueta não dependem do CSS recompi
     expect(file_get_contents(resource_path('views/filament/forms/assinatura.blade.php')))->toContain('border: 2px dashed')
         ->and(file_get_contents(resource_path('views/filament/fichas/aplicacao.blade.php')))->toContain('height: 8rem');
 });
+
+it('no plano em mL a tabela ocupa a largura toda, para a coluna agulha/cânula caber no tablet', function () {
+    $acido = assinar($this->conta, fichaPronta($this->conta, 'acido_hialuronico'));
+    $toxina = assinar($this->conta, fichaPronta($this->conta));
+
+    $this->actingAs($this->user)->get("/fichas/{$acido->id}/aplicacao")->assertOk()->assertSee('data-mapa-colunas="1"', false);
+    $this->actingAs($this->user)->get("/fichas/{$toxina->id}/aplicacao")->assertOk()->assertSee('data-mapa-colunas="2"', false);
+});

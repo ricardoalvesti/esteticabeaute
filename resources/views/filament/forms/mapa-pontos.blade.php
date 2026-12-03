@@ -137,7 +137,8 @@
             @endforeach
         </div>
 
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {{-- Em mL a tabela tem mais colunas: ocupa a largura toda. --}}
+        <div @class(['grid grid-cols-1 gap-4', 'md:grid-cols-2' => ! $emMl]) data-mapa-colunas="{{ $emMl ? 1 : 2 }}">
             <div class="space-y-4">
                 @unless ($soMarcas)
                 <div class="rounded-xl bg-primary-50 p-4 dark:bg-primary-500/10">
@@ -179,7 +180,7 @@
             {{-- Tabela por região --}}
             <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-white/10">
                 <table class="w-full text-sm">
-                    <thead><tr class="text-left text-xs uppercase text-gray-500"><th class="p-2">#</th><th class="p-2">Região</th><th class="p-2" title="Unidades: direita / esquerda do paciente">D / E ({{ $unidade }})</th>@if ($emMl)<th class="p-2">Plano de aplicação</th>@endif<th class="p-2" title="A = agulha · C = cânula">A / C</th></tr></thead>
+                    <thead><tr class="text-left text-xs uppercase text-gray-500"><th class="p-2">#</th><th class="p-2">Região</th><th class="p-2 whitespace-nowrap" title="Direita / esquerda do paciente">D / E ({{ $unidade }})</th>@if ($emMl)<th class="p-2">Plano de aplicação</th>@endif<th class="p-2" title="A = agulha · C = cânula">A / C</th></tr></thead>
                     <tbody>
                         <template x-for="l in linhas()" :key="l.r">
                             <tr class="border-t border-gray-100 dark:border-white/5" :class="l.tem ? '' : 'opacity-50'">
