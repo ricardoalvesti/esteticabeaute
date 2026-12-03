@@ -5,6 +5,7 @@ namespace App\Domain\Fichas\Models;
 use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Contas\Concerns\PertenceAConta;
+use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TipoPlano;
 use App\Domain\Pacientes\Models\Paciente;
@@ -25,6 +26,34 @@ class Ficha extends Model
     protected $attributes = [
         'status' => 'rascunho',
     ];
+
+    /** O que o paciente assinou: não muda depois do rascunho. */
+    private const TRAVADOS = [
+        'paciente_id', 'copia_modelo', 'respostas', 'alertas', 'opcao', 'produto_informado', 'aceites',
+        'assinatura_paciente_path', 'assinada_em', 'assinada_conduzida_por', 'hash', 'ip', 'aparelho',
+    ];
+
+    protected static function booted(): void
+    {
+        static::updating(function (self $ficha) {
+            $antes = $ficha->getOriginal('status');
+
+            if ($antes === StatusFicha::Rascunho) {
+                return;
+            }
+
+            // Finalizada, revogada e substituída são o fim da linha; assinada nunca volta a rascunho.
+            if ($antes !== StatusFicha::Assinada || $ficha->status === StatusFicha::Rascunho || $ficha->isDirty(self::TRAVADOS)) {
+                throw new FichaTravada;
+            }
+        });
+
+        static::deleting(function (self $ficha) {
+            if ($ficha->getOriginal('status') !== StatusFicha::Rascunho) {
+                throw new FichaTravada('Ficha assinada não pode ser excluída.');
+            }
+        });
+    }
 
     protected function casts(): array
     {
