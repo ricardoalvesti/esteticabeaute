@@ -55,6 +55,8 @@ class VerFicha extends Page
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('pdf')->label('PDF')->icon(Heroicon::OutlinedPrinter)->color('gray')
+                ->url(fn () => route('fichas.pdf', $this->record->getKey()), shouldOpenInNewTab: true),
             Action::make('finalizar')->label('Finalizar e assinar')->icon(Heroicon::OutlinedCheckBadge)->color('success')
                 ->visible(fn () => $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()))
                 ->modalHeading('Declaração do profissional')

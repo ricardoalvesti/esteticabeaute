@@ -54,7 +54,7 @@ class FichasRelationManager extends RelationManager
                 Action::make('nova')->label('Nova ficha')->icon(Heroicon::OutlinedPlusCircle)->color('accent')
                     ->url(fn () => FichaResource::getUrl('create', ['paciente' => $this->getOwnerRecord()->id])),
             ])
-            ->recordActions([FichaResource::acaoPrincipal()])
+            ->recordActions([FichaResource::acaoPrincipal(), FichaResource::acaoPdf()])
             ->recordUrl(fn (Ficha $r) => FichaResource::getUrl('view', ['record' => $r]))
             ->emptyStateHeading('Nenhuma ficha ainda')
             ->emptyStateDescription('Crie a ficha antes do procedimento.');

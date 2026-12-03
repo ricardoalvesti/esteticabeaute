@@ -87,9 +87,15 @@ class FichaResource extends Resource
             ->filters([SelectFilter::make('status')->label('Situação')->options(StatusFicha::class)->multiple()])
             ->defaultSort('created_at', 'desc')
             ->recordUrl(fn (Ficha $r) => static::getUrl('view', ['record' => $r]))
-            ->recordActions([static::acaoPrincipal()])
+            ->recordActions([static::acaoPrincipal(), static::acaoPdf()])
             ->emptyStateHeading('Nenhuma ficha ainda')
             ->emptyStateDescription('Crie a primeira ficha antes do procedimento.');
+    }
+
+    public static function acaoPdf(): Action
+    {
+        return Action::make('pdf')->label('PDF')->icon(Heroicon::OutlinedPrinter)->color('gray')
+            ->url(fn (Ficha $r) => route('fichas.pdf', $r->id), shouldOpenInNewTab: true);
     }
 
     /** O próximo passo de cada ficha, a um toque. */

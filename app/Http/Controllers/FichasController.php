@@ -10,6 +10,7 @@ use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TermoRenderizado;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
+use App\Http\Controllers\Concerns\GeraPdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -19,6 +20,8 @@ use Symfony\Component\HttpFoundation\Response;
 /** Telas que o paciente segura (sem o menu da equipe) e documentos das fichas. */
 class FichasController extends Controller
 {
+    use GeraPdf;
+
     public function termo(Request $request, int $id): View|RedirectResponse
     {
         $ficha = $this->ficha($request, $id);
@@ -107,6 +110,16 @@ class FichasController extends Controller
             'Cache-Control' => 'private, max-age=3600',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    public function pdf(Request $request, int $id): Response
+    {
+        $ficha = $this->ficha($request, $id);
+
+        return $this->pdfDe(
+            view('pdf.ficha', ['ficha' => $ficha])->render(),
+            'ficha-'.str($ficha->nome().' '.$ficha->paciente->nome)->slug().'.pdf',
+        );
     }
 
     private function ficha(Request $request, int $id): Ficha

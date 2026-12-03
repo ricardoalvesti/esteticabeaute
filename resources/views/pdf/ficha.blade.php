@@ -1,0 +1,250 @@
+@php
+    use App\Domain\Aplicacao\Diluicao;
+    use App\Domain\Aplicacao\RostoAnatomico;
+    use App\Domain\Fichas\StatusFicha;
+    use App\Domain\Fichas\TermoRenderizado;
+    use App\Domain\Fichas\TipoPlano;
+    use Illuminate\Support\Facades\Storage;
+
+    $paciente = $ficha->paciente;
+    $textos = TermoRenderizado::de($ficha);
+    $copia = $ficha->copia_modelo;
+    $tipo = $ficha->tipoPlano();
+    $conjunto = $copia['conjunto_regioes'] ?? 'padrao';
+    $mapas = $ficha->mapas()->orderBy('sessao')->orderBy('id')->get();
+    $f = fn ($n, $c = 2) => Diluicao::formatar((float) $n, $c);
+
+    $imagem = function (?string $caminho, string $mime = 'image/png') {
+        return $caminho && Storage::disk('docs')->exists($caminho)
+            ? 'data:'.$mime.';base64,'.base64_encode(Storage::disk('docs')->get($caminho))
+            : null;
+    };
+
+    $assinada = $ficha->assinada_em !== null;
+    $faixa = match ($ficha->status) {
+        StatusFicha::Revogada => 'CONSENTIMENTO REVOGADO',
+        StatusFicha::Substituida => 'FICHA SUBSTITUÍDA POR UMA NOVA VERSÃO',
+        default => null,
+    };
+    $marca = fn (bool $sim) => $sim ? '☑' : '☐';
+    $produto = $ficha->produto_informado ?? [];
+@endphp
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <title>Ficha de anamnese</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: "Helvetica Neue", Arial, sans-serif; color: #26302d; font-size: 12px; line-height: 1.5; margin: 0; }
+        header { border-bottom: 3px solid #2a7c71; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .clinica { font-size: 20px; font-weight: 700; color: #2a7c71; }
+        .titulo { font-size: 14px; font-weight: 700; text-align: right; }
+        h2 { font-size: 13px; margin: 16px 0 6px; color: #2a7c71; text-transform: uppercase; letter-spacing: .05em; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #d5dad3; padding: 4px 8px; text-align: left; vertical-align: top; }
+        th { background: #e3f0ed; font-size: 11px; }
+        tr { break-inside: avoid; }
+        .faixa { background: #c13d5c; color: #fff; font-weight: 700; text-align: center; padding: 6px; border-radius: 6px; margin-bottom: 10px; }
+        .alerta { border: 1px solid #c13d5c; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+        .texto { white-space: pre-line; text-align: justify; }
+        .faces { display: flex; gap: 8px; justify-content: space-between; margin-top: 8px; break-inside: avoid; }
+        .face-cx { width: 32%; text-align: center; }
+        .face { width: 100%; max-height: 230px; }
+        .assinaturas { display: flex; gap: 30px; margin-top: 18px; break-inside: avoid; }
+        .assinatura { flex: 1; text-align: center; }
+        .assinatura .quadro { height: 70px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #26302d; margin-bottom: 4px; }
+        .assinatura img { max-height: 68px; max-width: 100%; }
+        .caixa { border: 1px solid #d5dad3; border-radius: 8px; padding: 8px 12px; margin-top: 14px; break-inside: avoid; }
+        .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .etq { border: 1px dashed #9aa3a0; border-radius: 6px; padding: 6px; width: 23%; min-height: 60px; font-size: 10px; break-inside: avoid; }
+        .etq img { max-width: 100%; }
+        footer { margin-top: 18px; font-size: 9.5px; color: #6b7068; text-align: center; word-break: break-all; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="clinica">{{ $ficha->conta->nome }}</div>
+    <div class="titulo">Ficha de anamnese · {{ $ficha->nome() }}<br><span style="font-weight:400">{{ $ficha->created_at->format('d/m/Y') }} · {{ $ficha->status->getLabel() }}</span></div>
+</header>
+
+@if ($faixa)<div class="faixa">{{ $faixa }}</div>@endif
+
+<div><strong>Paciente:</strong> {{ $paciente->nome }}@if ($paciente->idade() !== null) · {{ $paciente->idade() }} anos @endif @if ($paciente->telefone) · {{ $paciente->telefone }} @endif</div>
+
+@if (! empty($ficha->alertas))
+    <div class="alerta"><strong>Atenção:</strong> {{ implode(' · ', $ficha->alertas) }}</div>
+@endif
+
+<h2>Anamnese</h2>
+<table>
+    @foreach ($copia['perguntas'] as $p)
+        @php $r = $ficha->respostas[$p['id']] ?? null; @endphp
+        <tr>
+            <td style="width:60%">{{ $p['texto'] }}</td>
+            <td>
+                @if ($p['tipo'] === 'sim_nao')
+                    @if ($r)
+                        {{ ['sim' => 'Sim', 'nao' => 'Não', 'nao_sei' => 'Não sei'][$r['v']] ?? '' }}{{ filled($r['detalhe'] ?? null) ? ' — '.$r['detalhe'] : '' }}
+                    @else
+                        (&nbsp;&nbsp;&nbsp;) Sim &nbsp; (&nbsp;&nbsp;&nbsp;) Não
+                    @endif
+                @else
+                    {{ $r['v'] ?? '' }}
+                @endif
+            </td>
+        </tr>
+    @endforeach
+</table>
+
+@if ($tipo !== TipoPlano::Nenhum)
+    <h2>Plano de tratamento</h2>
+
+    @if ($tipo === TipoPlano::Sessoes)
+        @if ($ficha->opcao)<p><strong>Substância:</strong> {{ $ficha->opcao }}</p>@endif
+        @php $porSessao = $mapas->keyBy('sessao'); @endphp
+        <table>
+            <tr><th>Sessão</th><th>Data</th><th>Região tratada</th><th>Frascos / seringas</th><th>Produto</th><th>Lote · validade</th></tr>
+            @foreach (range(1, max((int) ($copia['sessoes_padrao'] ?? 3), (int) $porSessao->keys()->max(), 1)) as $n)
+                @php $m = $porSessao->get($n); @endphp
+                <tr style="height:26px">
+                    <td>{{ $n }}ª sessão</td>
+                    <td>{{ $m?->aplicada_em->format('d/m/Y') }}</td>
+                    <td>{{ $m?->rastreio['sessao']['regiao'] ?? '' }}</td>
+                    <td>{{ $m?->totalFormatado() }}</td>
+                    <td>{{ $m?->produto }}</td>
+                    <td>{{ $m ? trim(($m->lote ?: '—').' · '.($m->validade?->format('m/Y') ?? '—')) : '' }}</td>
+                </tr>
+            @endforeach
+        </table>
+        @foreach ($mapas->filter(fn ($m) => ! empty($m->pontos)) as $m)
+            <p><strong>{{ $m->sessao }}ª sessão</strong></p>
+            <div class="faces">
+                @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
+                    <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $m->sexo ?? 'f', true, $m->pontos, true, $conjunto, false) !!}<div>{{ $rotulo }}</div></div>
+                @endforeach
+            </div>
+        @endforeach
+    @else
+        @php
+            $m = $mapas->first();
+            $un = $tipo === TipoPlano::Volume ? 'mL' : 'U';
+            $linhas = RostoAnatomico::tabela($m?->pontos ?? [], $m?->rastreio['instr'] ?? [], $conjunto);
+            if ($tipo === TipoPlano::Volume && $m) {
+                $linhas = array_filter($linhas, fn ($l) => $l['d'] + $l['e'] > 0);
+            }
+        @endphp
+        <table>
+            <tr>
+                <th>Região</th>
+                @if ($tipo === TipoPlano::Volume)<th>Volume aplicado</th><th>Plano de aplicação</th><th>Agulha / Cânula</th>@else<th>Unidades (U)</th>@endif
+            </tr>
+            @foreach ($linhas as $n => $l)
+                <tr>
+                    <td>{{ $l['nome'] }}</td>
+                    <td>{{ $l['d'] + $l['e'] > 0 ? $f($l['d'] + $l['e']).' '.$un : '' }}</td>
+                    @if ($tipo === TipoPlano::Volume)
+                        <td>{{ $m?->rastreio['plano'][$n] ?? '' }}</td>
+                        <td>{{ ['A' => 'Agulha', 'C' => 'Cânula'][$l['instr']] ?? '' }}</td>
+                    @endif
+                </tr>
+            @endforeach
+            <tr><th>Total</th><th @if ($tipo === TipoPlano::Volume) colspan="3" @endif>{{ $m?->totalFormatado() }}</th></tr>
+        </table>
+        <p>
+            <strong>Produto:</strong> {{ $m?->produto ?: '________________' }} ·
+            <strong>Data de aplicação:</strong> {{ $m?->aplicada_em->format('d/m/Y') ?? '___/___/_____' }} ·
+            <strong>Validade:</strong> {{ $m?->validade?->format('d/m/Y') ?? '___/___/_____' }} ·
+            <strong>Nº do lote:</strong> {{ $m?->lote ?: '____________' }}
+            @if ($tipo === TipoPlano::Unidades) · <strong>Volume de reconstituição:</strong> {{ $m?->diluente_ml ? $f($m->diluente_ml).' mL' : '________' }} @endif
+        </p>
+        @if ($m && ! empty($m->pontos))
+            <div class="faces">
+                @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
+                    <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $m->sexo ?? 'f', true, $m->pontos, true, $conjunto) !!}<div>{{ $rotulo }}</div></div>
+                @endforeach
+            </div>
+        @endif
+        @if ($tipo === TipoPlano::Volume)
+            <div class="etiquetas">
+                @foreach (range(1, 4) as $n)
+                    @php $e = $m?->rastreio['etiquetas'][$n - 1] ?? null; @endphp
+                    @php $foto = $imagem($m?->fotos_etiquetas[$n] ?? null, 'image/jpeg'); @endphp
+                    <div class="etq">
+                        @if ($foto)<img src="{{ $foto }}" alt="Etiqueta {{ $n }}">@endif
+                        @if ($e && (($e['produto'] ?? '') !== '' || ($e['lote'] ?? '') !== ''))
+                            <div><strong>{{ $e['produto'] ?: '—' }}</strong><br>Lote: {{ $e['lote'] ?: '—' }} · Val.: {{ $e['validade'] ?: '—' }}</div>
+                        @elseif (! $foto)
+                            Cole aqui a etiqueta
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    @endif
+
+    @foreach ($mapas->filter(fn ($m) => filled($m->observacoes)) as $m)
+        <p><strong>Observações{{ $m->sessao ? " ({$m->sessao}ª sessão)" : '' }}:</strong> {{ $m->observacoes }}</p>
+    @endforeach
+@endif
+
+<h2>Termo de consentimento</h2>
+<div class="texto">{{ $textos['paciente'] }}</div>
+@if ($textos['produto'])
+    <p>{{ $textos['produto'] }}<br><strong>Produto:</strong> {{ $produto['nome'] ?? '—' }} · <strong>Lote:</strong> {{ $produto['lote'] ?? '—' }} · <strong>Validade:</strong> {{ $produto['validade'] ?? '—' }}</p>
+@endif
+
+<p>
+    {{ $marca($assinada) }} Li, entendi e autorizo o procedimento. Não escondi informações sobre minha saúde.<br>
+    {{ $marca($assinada) }} Estou ciente das orientações e cuidados antes e depois.
+</p>
+@if ($textos['imagem'])
+    <p>
+        @if ($assinada)
+            <strong>Uso de imagem (opcional): {{ ($ficha->aceites['imagem'] ?? false) ? 'autorizado' : 'não autorizado' }}.</strong>
+        @else
+            ☐ <strong>Opcional:</strong>
+        @endif
+        {{ $textos['imagem'] }}
+    </p>
+@endif
+
+<div class="assinaturas">
+    <div class="assinatura">
+        <div class="quadro">@if ($img = $imagem($ficha->assinatura_paciente_path))<img src="{{ $img }}" alt="Assinatura do paciente">@endif</div>
+        <div>Assinatura do paciente<br>{{ $paciente->nome }}@if ($assinada)<br>{{ $ficha->assinada_em->format('d/m/Y H:i') }}@endif</div>
+    </div>
+</div>
+
+<h2>Declaração do profissional de saúde</h2>
+<div class="texto">{{ $textos['profissional'] }}</div>
+<div class="assinaturas">
+    <div class="assinatura">
+        <div class="quadro">@if ($img = $imagem($ficha->assinatura_profissional_path))<img src="{{ $img }}" alt="Assinatura do profissional">@endif</div>
+        <div>Profissional de saúde{{ $ficha->finalizada_em ? ': '.$ficha->profissional?->name : '' }}<br>
+            Conselho e nº de inscrição: {{ $ficha->conselho ? $ficha->conselho.' '.$ficha->conselho_numero : '______________' }}
+            @if ($ficha->finalizada_em)<br>{{ $ficha->finalizada_em->format('d/m/Y H:i') }}@endif</div>
+    </div>
+</div>
+
+<div class="caixa">
+    <strong>Revogação do consentimento</strong>
+    <div class="texto">{{ $textos['revogacao'] }}</div>
+    @if ($ficha->revogada_em)
+        <p><strong>Revogado em {{ $ficha->revogada_em->format('d/m/Y H:i') }}.</strong> {{ $ficha->revogacao_motivo }}</p>
+        @if ($img = $imagem($ficha->revogacao_assinatura_path))<img src="{{ $img }}" alt="Assinatura da revogação" style="max-height:60px">@endif
+    @else
+        <p>Data: ___/___/_____ &nbsp;&nbsp; Assinatura do paciente: ________________________________</p>
+    @endif
+</div>
+
+<footer>
+    @if ($assinada)
+        Assinado eletronicamente na tela (assinatura eletrônica simples). Código de verificação: {{ $ficha->hash }}
+    @else
+        Documento ainda não assinado no sistema.
+    @endif
+    <br>Gerado pelo E&amp;S — Estética e Saúde.
+</footer>
+</body>
+</html>
