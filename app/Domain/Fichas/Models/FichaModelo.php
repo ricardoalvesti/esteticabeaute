@@ -30,6 +30,47 @@ class FichaModelo extends Model
         'ativo' => true,
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $modelo) {
+            $modelo->perguntas = self::sanearPerguntas($modelo->perguntas ?? []);
+            $modelo->opcoes = collect($modelo->opcoes ?? [])->filter(fn ($o) => is_array($o) && filled($o['nome'] ?? null))
+                ->map(fn ($o) => ['nome' => trim((string) $o['nome']), 'descricao' => trim((string) ($o['descricao'] ?? ''))])->values()->all();
+            $modelo->produtos = array_values(array_filter(array_map(fn ($p) => trim((string) $p), $modelo->produtos ?? [])));
+
+            // A versão sobe só quando o conteúdo da ficha muda.
+            if ($modelo->exists && $modelo->isDirty(self::CONTEUDO)) {
+                $modelo->versao++;
+            }
+        });
+    }
+
+    /** Formato fixo, com um código único e estável por pergunta (é ele que liga a resposta à pergunta). */
+    public static function sanearPerguntas(array $perguntas): array
+    {
+        $usados = [];
+
+        return collect($perguntas)->filter(fn ($p) => is_array($p) && trim((string) ($p['texto'] ?? '')) !== '')
+            ->map(function (array $p) use (&$usados) {
+                $id = (string) ($p['id'] ?? '');
+
+                if ($id === '' || ! preg_match('/^[a-z0-9_]{1,40}$/i', $id) || isset($usados[$id])) {
+                    $id = 'p_'.strtolower(str()->random(8));
+                }
+
+                $usados[$id] = true;
+                $tipo = ($p['tipo'] ?? '') === 'texto' ? 'texto' : 'sim_nao';
+
+                return [
+                    'id' => $id,
+                    'texto' => mb_substr(trim((string) $p['texto']), 0, 200),
+                    'tipo' => $tipo,
+                    'alerta' => $tipo === 'sim_nao' && ! empty($p['alerta']),
+                    'origem' => in_array($p['origem'] ?? null, ['alergias', 'medicamentos'], true) ? $p['origem'] : null,
+                ];
+            })->values()->all();
+    }
+
     protected function casts(): array
     {
         return [

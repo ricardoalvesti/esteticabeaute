@@ -14,7 +14,7 @@ it('carrega as telas da clínica para um usuário logado', function (string $url
     $user = criarUsuario(criarConta());
 
     $this->actingAs($user)->get($url)->assertOk();
-})->with(['/', '/pacientes', '/pacientes/novo', '/atendimentos', '/atendimentos/novo', '/procedimentos', '/procedimentos/novo', '/equipe', '/ajuda', '/notas-da-versao', '/fichas', '/fichas/nova', '/configurar-fichas']);
+})->with(['/', '/pacientes', '/pacientes/novo', '/atendimentos', '/atendimentos/novo', '/procedimentos', '/procedimentos/novo', '/equipe', '/ajuda', '/notas-da-versao', '/fichas', '/fichas/nova', '/configurar-fichas', '/modelos-de-ficha', '/modelos-de-ficha/novo']);
 
 it('manda visitante sem login para a entrada', function () {
     $this->get('/pacientes')->assertRedirect('/login');
