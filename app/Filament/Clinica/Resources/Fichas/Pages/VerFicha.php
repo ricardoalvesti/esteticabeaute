@@ -45,6 +45,9 @@ class VerFicha extends Page
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('termo')->label('Termo e assinatura')->icon(Heroicon::OutlinedPencil)->color('accent')
+                ->visible(fn () => $this->ficha()->rascunho())
+                ->url(fn () => route('fichas.termo', $this->record->getKey())),
             Action::make('continuar')->label('Continuar anamnese')->icon(Heroicon::OutlinedPencilSquare)
                 ->visible(fn () => $this->ficha()->rascunho())
                 ->url(fn () => FichaResource::getUrl('anamnese', ['record' => $this->record])),

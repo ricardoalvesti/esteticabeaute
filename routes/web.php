@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ExamesController;
+use App\Http\Controllers\FichasController;
 use App\Http\Controllers\FotoPacienteController;
 use App\Http\Controllers\LembretesController;
 use App\Http\Controllers\MapasAplicacaoController;
@@ -17,6 +18,9 @@ Route::middleware(['auth:web', DefinirContaAtual::class])->group(function () {
     Route::get('/suplementacao/{id}/pdf', [ExamesController::class, 'suplementacaoPdf'])->name('suplementacao.pdf');
     Route::get('/mapas-de-aplicacao/{id}/pdf', [MapasAplicacaoController::class, 'pdf'])->name('mapas-aplicacao.pdf');
     Route::get('/resultados-de-exames/{id}/arquivo', [ExamesController::class, 'arquivo'])->name('resultados-exame.arquivo');
+    Route::get('/fichas/{id}/termo-do-paciente', [FichasController::class, 'termo'])->name('fichas.termo');
+    Route::post('/fichas/{id}/termo-do-paciente', [FichasController::class, 'assinar'])->middleware('throttle:30,1')->name('fichas.assinar');
+    Route::get('/fichas/{id}/devolver', [FichasController::class, 'devolver'])->name('fichas.devolver');
     Route::get('/pacientes/{id}/foto', [FotoPacienteController::class, 'ver'])->name('pacientes.foto');
     Route::post('/pacientes/{id}/foto', [FotoPacienteController::class, 'salvar'])->middleware('throttle:30,1')->name('pacientes.foto.salvar');
     Route::delete('/pacientes/{id}/foto', [FotoPacienteController::class, 'remover'])->name('pacientes.foto.remover');

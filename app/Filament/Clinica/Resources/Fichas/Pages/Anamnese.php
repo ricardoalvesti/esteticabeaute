@@ -115,6 +115,9 @@ class Anamnese extends Page
     protected function getHeaderActions(): array
     {
         return [
+            // Sem navegação SPA: a tela do paciente não tem o menu da equipe.
+            Action::make('termo')->label('Continuar para o termo')->icon(Heroicon::OutlinedPencil)
+                ->url(fn () => route('fichas.termo', $this->record->getKey())),
             Action::make('fechar')->label('Fechar')->color('gray')
                 ->url(fn () => FichaResource::getUrl('view', ['record' => $this->record])),
         ];
