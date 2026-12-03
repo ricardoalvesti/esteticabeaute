@@ -53,8 +53,8 @@ it('traz o plano de tratamento de cada tipo', function (string $chave, array $da
         expect($h)->toContain($texto);
     }
 })->with([
-    'unidades' => ['toxina', ['pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 50, 'u' => 12, 'r' => 1]]], null, ['Corrugador', '12 U']],
-    'volume' => ['acido_hialuronico', ['pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 154, 'u' => 0.7, 'r' => 8]], 'rastreio' => ['plano' => [8 => 'Submucoso']]], null, ['Lábios', '0,7 mL', 'Submucoso']],
+    'unidades' => ['toxina', ['pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 50, 'u' => 12, 'r' => 1]]], null, ['Zigomático', '12 U', '12 centro']],
+    'volume' => ['acido_hialuronico', ['pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 154, 'u' => 0.7, 'r' => 9]], 'rastreio' => ['plano' => [9 => 'Submucoso']]], null, ['Lábios', '0,7 mL', 'Submucoso']],
     'sessões' => ['bioestimulador', ['pontos' => [], 'rastreio' => ['sessao' => ['regiao' => 'Terço médio', 'frascos' => 2]]], 1, ['Terço médio', '2 frascos']],
 ]);
 

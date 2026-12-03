@@ -3,6 +3,7 @@
 
     $f = fn ($n, $c = 2) => \App\Domain\Aplicacao\Diluicao::formatar((float) $n, $c);
     $dil = $mapa->diluicao();
+    $foto = $mapa->desenho !== 'vetor';
     $conjunto = $mapa->conjunto_regioes ?: 'padrao';
     $un = $mapa->unidade === 'mL' ? 'mL' : 'U';
     $tabela = RostoAnatomico::tabela($mapa->pontos, $mapa->rastreio['instr'] ?? [], $conjunto);
@@ -34,6 +35,16 @@
         .faces { display: flex; gap: 8px; justify-content: space-between; }
         .face-cx { width: 32%; text-align: center; }
         .face { width: 100%; }
+        .rosto-foto { width: 215px; margin: 0 auto 4px; }
+        .compacto header { margin-bottom: 10px; }
+        .compacto .dados { margin-bottom: 8px; padding: 6px 12px; }
+        .compacto .assinatura { margin-top: 28px; }
+        .compacto footer { margin-top: 8px; }
+        table.anatomica { width: 100%; font-size: 11px; margin-top: 6px; }
+        table.anatomica th, table.anatomica td { border: 1px solid #d5dad3; padding: 2px 6px; }
+        table.anatomica th { background: #e3f0ed; }
+        .cores { font-size: 11px; margin: 4px 0; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .face-rot { font-weight: 700; font-size: 12px; }
         table.reg { width: 100%; margin-top: 10px; font-size: 11px; }
         table.reg td { padding: 2px 6px; }
@@ -42,7 +53,7 @@
         .etq { border: 1px dashed #9aa3a0; border-radius: 6px; padding: 6px 10px; width: 32%; font-size: 11px; }
     </style>
 </head>
-<body>
+<body @class(['compacto' => $mapa->desenho !== 'vetor'])>
 <header>
     <div class="clinica">{{ $clinica->nome }}</div>
     <div class="titulo">Mapa de aplicação</div>
@@ -63,9 +74,15 @@
     @endif
 </div>
 
+@if ($foto)
+    <div class="rosto-foto">{!! RostoAnatomico::svgFoto($mapa->sexo ?? 'f', $mapa->pontos, $mapa->unidade) !!}</div>
+    @if ($mapa->unidade !== 'frasco')
+        @include('pdf.partials.tabela-anatomica', ['mapa' => $mapa, 'unidade' => $un])
+    @endif
+@else
 <div class="faces">
     @foreach(RostoAnatomico::VISTAS as $v => $rotulo)
-        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $mapa->sexo ?? 'f', true, $mapa->pontos, true, $conjunto, $mapa->unidade !== 'frasco') !!}<div class="face-rot">{{ $rotulo }}</div></div>
+        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $mapa->sexo ?? 'f', false, $mapa->pontos, true, $conjunto, $mapa->unidade !== 'frasco') !!}<div class="face-rot">{{ $rotulo }}</div></div>
     @endforeach
 </div>
 
@@ -77,11 +94,14 @@
     @endforeach
     </tbody>
 </table>
-<div class="total">Total: {{ $mapa->totalFormatado() }}
-    @if($dil && $mapa->total_unidades > 0)
-        <span style="font-size:12px;font-weight:400;color:#6b7068"> · Volume total: {{ $f($dil->volumeMl($mapa->total_unidades), 3) }} mL</span>
-    @endif
-</div>
+@endif
+{{-- Na foto a soma já está no fim da tabela. --}}
+@if (! $foto || $mapa->unidade === 'frasco')
+    <div class="total">Total: {{ $mapa->totalFormatado() }}</div>
+@endif
+@if($dil && $mapa->total_unidades > 0)
+    <div style="font-size:12px;color:#6b7068">Volume total: {{ $f($dil->volumeMl($mapa->total_unidades), 3) }} mL</div>
+@endif
 
 @php($etiquetas = collect($mapa->rastreio['etiquetas'] ?? [])->filter(fn ($e) => ($e['produto'] ?? '') !== '' || ($e['lote'] ?? '') !== ''))
 @if($etiquetas->isNotEmpty())
@@ -103,6 +123,6 @@
     <div>{{ $mapa->profissional?->name ?? 'Profissional responsável' }}</div>
 </div>
 
-<footer>Registro de apoio. Lado D = direito do paciente, E = esquerdo. Desenho esquemático, sem escala. Gerado pelo E&amp;S — Estética e Saúde.</footer>
+<footer>Registro de apoio. Lado D = direito do paciente, E = esquerdo. Imagem ilustrativa, sem escala. Gerado pelo E&amp;S — Estética e Saúde.</footer>
 </body>
 </html>

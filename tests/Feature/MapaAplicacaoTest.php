@@ -59,6 +59,7 @@ it('guarda vista, região e rastreio e converte mapa antigo para a vista de fren
     $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana']));
 
     $m = novoMapa($conta, $p, [
+        'desenho' => 'vetor',
         'sexo' => 'x',
         'pontos' => [
             ['id' => 'a', 'v' => 'd', 'x' => 108, 'y' => 46, 'u' => 6],
@@ -133,7 +134,7 @@ it('gera o PDF do mapa', function () {
 
     $this->actingAs(criarUsuario($conta))->get("/mapas-de-aplicacao/{$m->id}/pdf")->assertOk()->assertHeader('Content-Type', 'application/pdf');
 
-    Http::assertSent(fn ($r) => str_contains($r->body(), 'Mapa de aplicação') && str_contains($r->body(), 'Total: 8,5 U') && str_contains($r->body(), '40 U/mL'));
+    Http::assertSent(fn ($r) => str_contains($r->body(), 'Mapa de aplicação') && str_contains($r->body(), 'Total de unidades') && str_contains($r->body(), '8,5 U') && str_contains($r->body(), '40 U/mL'));
 });
 
 it('o PDF de mapa de outra clínica dá 404', function () {
@@ -152,7 +153,7 @@ it('o conjunto da toxina numera pelos músculos', function () {
 
     $conta = criarConta();
     $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana']));
-    $m = novoMapa($conta, $p, ['conjunto_regioes' => 'toxina', 'pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 180, 'u' => 2, 'r' => 99]]]);
+    $m = novoMapa($conta, $p, ['desenho' => 'vetor', 'conjunto_regioes' => 'toxina', 'pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 180, 'u' => 2, 'r' => 99]]]);
 
     expect($m->pontos[0]['r'])->toBe(7);
 });

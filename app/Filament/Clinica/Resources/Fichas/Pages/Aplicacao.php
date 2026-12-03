@@ -137,7 +137,8 @@ class Aplicacao extends Page
     {
         $tipo = $this->ficha()->tipoPlano();
         $copia = $this->ficha()->copia_modelo;
-        $conjunto = $copia['conjunto_regioes'] ?? 'padrao';
+        $mapa = $this->mapa();
+        $desenho = $mapa?->desenho ?? 'foto';
 
         return $schema->statePath('data')->components([
             Section::make('Dados do produto')->icon(Heroicon::OutlinedBeaker)
@@ -156,7 +157,7 @@ class Aplicacao extends Page
                 Hidden::make('sexo'),
                 Hidden::make('rastreio'),
                 ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
-                    ->viewData(['conjunto' => $conjunto, 'unidade' => $tipo->unidade()]),
+                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade()]),
                 Textarea::make('observacoes')->label('Observações')->rows(2),
             ]),
         ]);

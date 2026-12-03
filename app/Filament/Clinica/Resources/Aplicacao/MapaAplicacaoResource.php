@@ -97,8 +97,14 @@ class MapaAplicacaoResource extends Resource
                 ->icon(Heroicon::OutlinedMapPin)->columnSpanFull()
                 ->schema([
                     Hidden::make('sexo')->default(fn () => static::repetir()?->sexo ?? 'f'),
-                    Hidden::make('rastreio')->default(fn () => static::repetir()?->rastreio ? ['etiquetas' => array_map(fn ($e) => ['produto' => $e['produto'] ?? '', 'lote' => '', 'validade' => ''], static::repetir()->rastreio['etiquetas'] ?? []), 'instr' => static::repetir()->rastreio['instr'] ?? []] : null),
+                    // Repetir um mapa antigo mantém o desenho antigo, para os pontos caírem no mesmo lugar.
+                    Hidden::make('desenho')->default(fn () => static::repetir()?->desenho ?? 'foto'),
+                    Hidden::make('rastreio')->default(fn () => static::repetir()?->rastreio ? ['etiquetas' => array_map(fn ($e) => ['produto' => $e['produto'] ?? '', 'lote' => '', 'validade' => ''], static::repetir()->rastreio['etiquetas'] ?? []), 'instr' => static::repetir()->rastreio['instr'] ?? [], 'produtos' => static::repetir()->rastreio['produtos'] ?? [], 'plano' => static::repetir()->rastreio['plano'] ?? [], 'extras' => static::repetir()->rastreio['extras'] ?? []] : null),
                     ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
+                        ->viewData(fn (?MapaAplicacao $record) => [
+                            'desenho' => $record?->desenho ?? static::repetir()?->desenho ?? 'foto',
+                            'conjunto' => $record?->conjunto_regioes ?? 'padrao',
+                        ])
                         ->default(fn () => static::repetir()?->pontos ?? []),
                     Textarea::make('observacoes')->label('Observações')->rows(2),
                 ]),

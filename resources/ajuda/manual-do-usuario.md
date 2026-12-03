@@ -141,7 +141,7 @@ Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. 
 
 ### Registrar a aplicação (profissional ou administrador)
 
-- **Toxina botulínica:** toque no rosto para marcar as unidades por músculo; informe data, lote, validade, unidades no frasco e volume de reconstituição.
+- **Toxina botulínica:** escolha a cor das unidades e toque no rosto; informe data, lote, validade, unidades no frasco e volume de reconstituição. A tabela por região anatômica soma tudo no final.
 - **Ácido hialurônico:** marque os volumes em mL, o **plano de aplicação** e agulha ou cânula; anote até quatro etiquetas e, depois de salvar, use **Fotografar etiqueta**.
 - **Bioestimulador:** há um cartão para cada **sessão**, com região, número de frascos ou seringas, lote e validade. Dá para adicionar sessões.
 

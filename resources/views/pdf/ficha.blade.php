@@ -51,6 +51,13 @@
         .faces { display: flex; gap: 8px; justify-content: space-between; margin-top: 8px; break-inside: avoid; }
         .face-cx { width: 32%; text-align: center; }
         .face { width: 100%; max-height: 230px; }
+        .rostos-foto { display: flex; justify-content: center; gap: 16px; margin: 6px 0; break-inside: avoid; }
+        .rostos-foto div { width: 210px; }
+        .rostos-foto .face { max-height: none; }
+        table.anatomica { font-size: 10.5px; }
+        table.anatomica th, table.anatomica td { padding: 1.5px 6px; }
+        .cores { font-size: 10.5px; margin: 4px 0; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .assinaturas { display: flex; gap: 30px; margin-top: 18px; break-inside: avoid; }
         .assinatura { flex: 1; text-align: center; }
         .assinatura .quadro { height: 70px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #26302d; margin-bottom: 4px; }
@@ -119,21 +126,39 @@
         </table>
         @foreach ($mapas->filter(fn ($m) => ! empty($m->pontos)) as $m)
             <p><strong>{{ $m->sessao }}ª sessão</strong></p>
-            <div class="faces">
-                @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
-                    <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $m->sexo ?? 'f', true, $m->pontos, true, $conjunto, false) !!}<div>{{ $rotulo }}</div></div>
-                @endforeach
-            </div>
+            @if ($m->desenho !== 'vetor')
+                <div class="rostos-foto"><div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, 'frasco') !!}</div></div>
+            @else
+                <div class="faces">
+                    @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
+                        <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $m->sexo ?? 'f', false, $m->pontos, true, $m->conjunto_regioes, false) !!}<div>{{ $rotulo }}</div></div>
+                    @endforeach
+                </div>
+            @endif
         @endforeach
     @else
         @php
             $m = $mapas->first();
             $un = $tipo === TipoPlano::Volume ? 'mL' : 'U';
+            $foto = ! $m || $m->desenho !== 'vetor';
+            $conjunto = $m?->conjunto_regioes ?? $conjunto;
             $linhas = RostoAnatomico::tabela($m?->pontos ?? [], $m?->rastreio['instr'] ?? [], $conjunto);
             if ($tipo === TipoPlano::Volume && $m) {
                 $linhas = array_filter($linhas, fn ($l) => $l['d'] + $l['e'] > 0);
             }
         @endphp
+        @if ($foto)
+            <div class="rostos-foto">
+                @if ($m)
+                    <div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, $un) !!}</div>
+                @else
+                    {{-- Em branco, para marcar no papel. --}}
+                    <div>{!! RostoAnatomico::svgFoto('f', [], $un) !!}</div>
+                    <div>{!! RostoAnatomico::svgFoto('m', [], $un) !!}</div>
+                @endif
+            </div>
+            @include('pdf.partials.tabela-anatomica', ['mapa' => $m, 'unidade' => $un])
+        @else
         <table>
             <tr>
                 <th>Região</th>
@@ -151,6 +176,7 @@
             @endforeach
             <tr><th>Total</th><th @if ($tipo === TipoPlano::Volume) colspan="3" @endif>{{ $m?->totalFormatado() }}</th></tr>
         </table>
+        @endif
         <p>
             <strong>Produto:</strong> {{ $m?->produto ?: '________________' }} ·
             <strong>Data de aplicação:</strong> {{ $m?->aplicada_em->format('d/m/Y') ?? '___/___/_____' }} ·
@@ -158,10 +184,10 @@
             <strong>Nº do lote:</strong> {{ $m?->lote ?: '____________' }}
             @if ($tipo === TipoPlano::Unidades) · <strong>Volume de reconstituição:</strong> {{ $m?->diluente_ml ? $f($m->diluente_ml).' mL' : '________' }} @endif
         </p>
-        @if ($m && ! empty($m->pontos))
+        @if (! $foto && $m && ! empty($m->pontos))
             <div class="faces">
                 @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
-                    <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $m->sexo ?? 'f', true, $m->pontos, true, $conjunto) !!}<div>{{ $rotulo }}</div></div>
+                    <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $m->sexo ?? 'f', false, $m->pontos, true, $conjunto) !!}<div>{{ $rotulo }}</div></div>
                 @endforeach
             </div>
         @endif

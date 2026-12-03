@@ -105,11 +105,11 @@ it('termo com perguntas pendentes não trava o aparelho', function () {
 it('o PDF do mapa não arredonda o volume em mL', function () {
     Http::fake(['*' => Http::response('%PDF-1.4 fake', 200)]);
     $f = assinar($this->conta, fichaPronta($this->conta, 'acido_hialuronico'));
-    $m = comoConta($this->conta, fn () => FichaFluxo::registrarAplicacao($f, ['pontos' => [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 154, 'u' => 0.25, 'r' => 8]]], $this->user));
+    $m = comoConta($this->conta, fn () => FichaFluxo::registrarAplicacao($f, ['pontos' => [['id' => 'a', 'v' => 'f', 'x' => 90, 'y' => 184, 'u' => 0.25, 'r' => 9]]], $this->user));
 
     $this->actingAs($this->user)->get("/mapas-de-aplicacao/{$m->id}/pdf")->assertOk();
 
-    Http::assertSent(fn ($r) => str_contains($r->body(), '<td>0,25</td>'));
+    Http::assertSent(fn ($r) => str_contains($r->body(), '0,25 / 0'));
 });
 
 it('o quadro do profissional e as fotos de etiqueta não dependem do CSS recompilado', function () {

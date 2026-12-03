@@ -24,14 +24,14 @@ function pontos(float $u = 4): array
     return [['id' => 'a', 'v' => 'f', 'x' => 100, 'y' => 50, 'u' => $u]];
 }
 
-it('mantém um só mapa por ficha em unidades, com músculos', function () {
+it('mantém um só mapa por ficha em unidades, com a tabela anatômica', function () {
     $f = assinar($this->conta, fichaPronta($this->conta));
 
     comoConta($this->conta, function () use ($f) {
         FichaFluxo::registrarAplicacao($f, ['aplicada_em' => today(), 'pontos' => pontos()], $this->user);
         $m = FichaFluxo::registrarAplicacao($f, ['aplicada_em' => today(), 'pontos' => pontos(6), 'lote' => 'L2'], $this->user);
 
-        expect($f->mapas()->count())->toBe(1)->and($m->unidade)->toBe('U')->and($m->conjunto_regioes)->toBe('toxina')
+        expect($f->mapas()->count())->toBe(1)->and($m->unidade)->toBe('U')->and($m->conjunto_regioes)->toBe('foto')
             ->and($m->total_unidades)->toEqual(6)->and($m->lote)->toBe('L2')->and($m->paciente_id)->toBe($f->paciente_id);
     });
 });
@@ -68,7 +68,7 @@ it('abre a tela dos três tipos', function (string $chave, string $texto) {
     $f = assinar($this->conta, fichaPronta($this->conta, $chave));
 
     $this->actingAs($this->user)->get("/fichas/{$f->id}/aplicacao")->assertOk()->assertSee($texto);
-})->with([['toxina', 'Corrugador'], ['acido_hialuronico', 'Plano de aplicação'], ['bioestimulador', '3ª sessão']]);
+})->with([['toxina', 'Região anatômica'], ['acido_hialuronico', 'Plano de aplicação'], ['bioestimulador', '3ª sessão']]);
 
 it('registra pela tela, com o produto informado antes já preenchido', function () {
     $f = assinar($this->conta, fichaPronta($this->conta, 'bioestimulador', ['nome' => 'Produto X', 'lote' => 'L9', 'validade' => '08/2027']));

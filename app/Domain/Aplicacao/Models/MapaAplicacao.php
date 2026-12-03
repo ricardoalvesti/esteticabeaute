@@ -30,6 +30,12 @@ class MapaAplicacao extends Model
 
     protected $guarded = ['id', 'conta_id', 'total_unidades'];
 
+    /** Mapas novos são marcados sobre a foto de frente; "vetor" é o desenho antigo. */
+    protected $attributes = ['desenho' => 'foto'];
+
+    /** Linhas livres no fim da tabela anatômica. */
+    public const LINHAS_LIVRES = 2;
+
     protected function casts(): array
     {
         return [
@@ -50,27 +56,33 @@ class MapaAplicacao extends Model
         static::saving(function (self $mapa) {
             $mapa->garantirFichaAberta();
             $mapa->unidade = in_array($mapa->unidade, self::UNIDADES, true) ? $mapa->unidade : 'U';
-            $mapa->conjunto_regioes = array_key_exists((string) $mapa->conjunto_regioes, RostoAnatomico::CONJUNTOS) ? $mapa->conjunto_regioes : 'padrao';
-            $mapa->pontos = self::sanear($mapa->pontos ?? [], $mapa->conjunto_regioes);
+            $mapa->desenho = $mapa->desenho === 'vetor' ? 'vetor' : 'foto';
+            // A foto tem sempre a mesma tabela; o desenho antigo guarda o conjunto com que foi marcado.
+            $mapa->conjunto_regioes = match (true) {
+                $mapa->desenho === 'foto' => 'foto',
+                $mapa->conjunto_regioes === 'toxina' => 'toxina',
+                default => 'padrao',
+            };
             $mapa->sexo = $mapa->sexo === 'm' ? 'm' : 'f';
+            $mapa->pontos = self::sanear($mapa->pontos ?? [], $mapa->conjunto_regioes, $mapa->sexo);
             $mapa->rastreio = self::sanearRastreio($mapa->rastreio, $mapa->conjunto_regioes);
             // Em sessões o que se conta são os frascos; os pontos só mostram onde foi.
             $mapa->total_unidades = $mapa->unidade === 'frasco'
                 ? (float) ($mapa->rastreio['sessao']['frascos'] ?? 0)
-                : collect($mapa->pontos)->sum('u');
+                : collect($mapa->pontos)->sum('u') + collect($mapa->rastreio['extras'] ?? [])->sum('qtd');
         });
 
         static::deleting(fn (self $mapa) => $mapa->garantirFichaAberta());
     }
 
     /** Aceita só pontos bem formados dentro do desenho, com unidades razoáveis. */
-    public static function sanear(mixed $pontos, string $conjunto = 'padrao'): array
+    public static function sanear(mixed $pontos, string $conjunto = 'padrao', string $sexo = 'f'): array
     {
         if (! is_array($pontos)) {
             return [];
         }
 
-        return collect($pontos)->take(self::MAX_PONTOS)->map(function ($p, $i) use ($conjunto) {
+        return collect($pontos)->take(self::MAX_PONTOS)->map(function ($p, $i) use ($conjunto, $sexo) {
             if (! is_array($p) || ! is_numeric($p['x'] ?? null) || ! is_numeric($p['y'] ?? null)) {
                 return null;
             }
@@ -90,12 +102,16 @@ class MapaAplicacao extends Model
             $y = round(max(0, min(RostoAnatomico::ALTURA, $y)), 1);
             $r = (int) ($p['r'] ?? 0);
 
+            if ($conjunto === 'foto') {
+                $v = 'f';
+            }
+
             return [
                 'id' => (string) ($p['id'] ?? $i + 1),
                 'v' => $v,
                 'x' => $x,
                 'y' => $y,
-                'r' => isset(RostoAnatomico::regioes($conjunto)[$r]) ? $r : RostoAnatomico::regiaoMaisProxima($v, $x, $y, $conjunto),
+                'r' => isset(RostoAnatomico::regioes($conjunto)[$r]) ? $r : RostoAnatomico::regiaoMaisProxima($v, $x, $y, $conjunto, $sexo),
                 'u' => round(max(0, min(500, Diluicao::numero($p['u'] ?? 0))), 2),
                 'nome' => mb_substr(trim((string) ($p['nome'] ?? '')), 0, 40),
             ];
@@ -126,6 +142,29 @@ class MapaAplicacao extends Model
 
         if ($plano) {
             $saida['plano'] = $plano;
+        }
+
+        $produtos = collect(is_array($r['produtos'] ?? null) ? $r['produtos'] : [])
+            ->filter(fn ($v, $k) => isset(RostoAnatomico::regioes($conjunto)[(int) $k]) && is_string($v) && trim($v) !== '')
+            ->mapWithKeys(fn ($v, $k) => [(int) $k => $texto($v, 80)])->all();
+
+        if ($produtos) {
+            $saida['produtos'] = $produtos;
+        }
+
+        if (is_array($r['extras'] ?? null)) {
+            $livres = array_values($r['extras']);
+            $saida['extras'] = array_map(function (int $i) use ($livres, $texto) {
+                $e = is_array($livres[$i] ?? null) ? $livres[$i] : [];
+
+                return [
+                    'nome' => $texto($e['nome'] ?? '', 60),
+                    'produto' => $texto($e['produto'] ?? '', 80),
+                    'qtd' => (float) round(max(0, min(500, Diluicao::numero($e['qtd'] ?? 0))), 2),
+                    'plano' => $texto($e['plano'] ?? '', 60),
+                    'instr' => in_array($e['instr'] ?? '', ['A', 'C'], true) ? $e['instr'] : '',
+                ];
+            }, range(0, self::LINHAS_LIVRES - 1));
         }
 
         if (is_array($r['sessao'] ?? null)) {

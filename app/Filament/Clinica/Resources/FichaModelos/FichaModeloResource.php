@@ -2,7 +2,6 @@
 
 namespace App\Filament\Clinica\Resources\FichaModelos;
 
-use App\Domain\Aplicacao\RostoAnatomico;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\TipoPlano;
 use App\Domain\Procedimentos\Models\Procedimento;
@@ -78,7 +77,6 @@ class FichaModeloResource extends Resource
                 ]),
                 Tab::make('Plano de tratamento')->schema([
                     Select::make('tipo_plano')->label('Como registrar a aplicação')->options(TipoPlano::class)->default(TipoPlano::Nenhum)->required()->native(false)->live(),
-                    Select::make('conjunto_regioes')->label('Regiões do rosto')->options(RostoAnatomico::CONJUNTOS)->default('padrao')->required()->native(false),
                     TextInput::make('sessoes_padrao')->label('Quantidade de sessões')->numeric()->minValue(1)->maxValue(20)->default(3)->required(),
                     TagsInput::make('produtos')->label('Produtos usados')->placeholder('Digite e tecle Enter'),
                     Repeater::make('opcoes')->label('Substâncias para escolher no termo (opcional)')->addActionLabel('Adicionar substância')->defaultItems(0)

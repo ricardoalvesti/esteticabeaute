@@ -1,5 +1,19 @@
 # Notas da versão
 
+## 0.12.0 — 03/12/2026
+
+Mapa de aplicação com rosto em foto e tabela anatômica completa.
+
+### Novidades
+- **Rosto de frente em foto**, feminino e masculino, no mapa de aplicação, nas fichas e nos PDFs.
+- **Bolinhas por cor:** azul 1 U, amarela 2 U, verde 3 U, laranja 4 U; outros valores em rosa.
+- **Tabela por região anatômica** com Produto, Quantidade (direita / esquerda), Agulha ou Cânula, duas linhas livres e a **soma no final**.
+- **Números das regiões** escondidos por padrão; ligue em *Mostrar números das regiões*.
+
+### Melhorias
+- A camada de músculos deixou de ser mostrada.
+- Mapas salvos antes desta versão continuam no desenho antigo, para os pontos ficarem no mesmo lugar.
+
 ## 0.11.0 — 03/12/2026
 
 Fichas de anamnese com termo de consentimento assinado na tela e plano de tratamento.

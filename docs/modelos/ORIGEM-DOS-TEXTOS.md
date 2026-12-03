@@ -26,3 +26,6 @@
 | A declaração "não ter ocultado informações" foi incluída nos termos de toxina e bioestimulador | Nas três fichas o paciente preenche a anamnese |
 
 A transcrição foi feita a partir das imagens: **conferir contra o PDF antes de liberar a clientes**.
+
+## Fotos dos rostos (v0.12.0)
+`public/img/mapa/rosto-f.jpg` e `rosto-m.jpg` foram recortadas da página 2 do PDF acima (impresso do fabricante), a pedido do responsável pelo produto, por terem melhor qualidade que as de `imagens/`. **O direito de uso das fotografias (fabricante e pessoas retratadas) ainda não foi confirmado.** Para trocar, basta substituir os dois arquivos (400 × 524, rosto de frente).

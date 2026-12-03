@@ -26,7 +26,100 @@ class RostoAnatomico
         1 => 'Frontal', 2 => 'Corrugador', 3 => 'Prócero', 4 => 'Orbicular dos olhos', 5 => 'Nariz', 6 => 'Orbicular da boca', 7 => 'Mentoniano', 8 => 'Outras',
     ];
 
-    public const CONJUNTOS = ['padrao' => 'Regiões da face', 'toxina' => 'Músculos (toxina)'];
+    public const CONJUNTOS = ['padrao' => 'Regiões da face', 'toxina' => 'Músculos (toxina)', 'foto' => 'Tabela anatômica'];
+
+    /** Regiões e ordem da tabela usada nos mapas sobre a foto (todas as fichas). */
+    public const REGIOES_FOTO = [
+        1 => 'Frontal', 2 => 'Temporal', 3 => 'Glabelar', 4 => 'Orbicular dos olhos', 5 => 'Infra-orbital', 6 => 'Zigomático', 7 => 'Malar', 8 => 'Nariz',
+        9 => 'Lábios', 10 => 'Nasolabial', 11 => 'Labiomentual', 12 => 'Mandíbula (ângulo)', 13 => 'Mandíbula (corpo)', 14 => 'Mento', 15 => 'Submento', 16 => 'Cervical',
+    ];
+
+    /** Zonas sobre a foto feminina de frente (mesmo espaço 200 x 262). */
+    private const ZONAS_FOTO = [
+        [1, 100, 84], [2, 58, 98], [2, 142, 98], [3, 100, 108], [4, 57, 121], [4, 143, 121], [5, 78, 137], [5, 122, 137], [6, 58, 142], [6, 142, 142],
+        [7, 71, 154], [7, 129, 154], [8, 100, 149], [9, 100, 184], [10, 83, 170], [10, 117, 170], [11, 85, 196], [11, 115, 196], [12, 60, 172], [12, 140, 172],
+        [13, 69, 193], [13, 131, 193], [14, 100, 208], [15, 100, 224], [16, 100, 242],
+    ];
+
+    /** Distância do meio do rosto em que o ponto não é nem direito nem esquerdo. */
+    private const FAIXA_CENTRAL = 3;
+
+    /** Cor da bolinha conforme as unidades. Fora de 1 a 4 U, rosa escuro; em mL e frascos, uma cor só. */
+    private const CORES_UNIDADES = ['1' => '#1e88e5', '2' => '#fdd835', '3' => '#43a047', '4' => '#fb8c00'];
+
+    public const COR_OUTRO = '#d81b60';
+
+    public const COR_UNICA = '#c13d5c';
+
+    public static function cor(float $u, string $unidade = 'U'): string
+    {
+        if ($unidade !== 'U') {
+            return self::COR_UNICA;
+        }
+
+        return self::CORES_UNIDADES[(string) $u] ?? self::COR_OUTRO;
+    }
+
+    /** @return array<string, string> */
+    public static function coresUnidades(): array
+    {
+        return self::CORES_UNIDADES;
+    }
+
+    public static function caminhoFoto(string $sexo): string
+    {
+        return 'img/mapa/rosto-'.($sexo === 'm' ? 'm' : 'f').'.jpg';
+    }
+
+    /** No rosto masculino olhos, nariz e boca ficam um pouco mais altos. */
+    private static function zonasFoto(string $sexo): array
+    {
+        if ($sexo !== 'm') {
+            return self::ZONAS_FOTO;
+        }
+
+        return array_map(function (array $z) {
+            [$r, $x, $y] = $z;
+            $sobe = match (true) {
+                $y >= 100 && $y < 135 => 6,
+                $y >= 135 && $y < 165 => 8,
+                $y >= 165 && $y < 200 => 5,
+                $y >= 200 && $y < 215 => 3,
+                default => 0,
+            };
+
+            return [$r, $x - 2, $y - $sobe];
+        }, self::ZONAS_FOTO);
+    }
+
+    /** Rosto de frente em foto, com os pontos como bolinhas coloridas (para os PDFs). */
+    public static function svgFoto(string $sexo, array $pontos, string $unidade = 'U'): string
+    {
+        $foto = 'data:image/jpeg;base64,'.base64_encode((string) file_get_contents(public_path(self::caminhoFoto($sexo))));
+        $s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '.self::LARGURA.' '.self::ALTURA.'" class="face"><image href="'.$foto.'" width="'.self::LARGURA.'" height="'.self::ALTURA.'"/>';
+
+        foreach ($pontos as $p) {
+            $s .= '<circle cx="'.(float) $p['x'].'" cy="'.(float) $p['y'].'" r="3.6" fill="'.self::cor((float) $p['u'], $unidade).'" stroke="#fff" stroke-width="1"/>';
+        }
+
+        return $s.'</svg>';
+    }
+
+    /** Texto da coluna "Quantidade (dir. / esq.)". */
+    public static function quantidade(array $linha): string
+    {
+        $partes = [];
+
+        if ($linha['d'] + $linha['e'] > 0) {
+            $partes[] = Diluicao::formatar($linha['d']).' / '.Diluicao::formatar($linha['e']);
+        }
+
+        if (($linha['c'] ?? 0) > 0) {
+            $partes[] = Diluicao::formatar($linha['c']).' centro';
+        }
+
+        return implode(' + ', $partes);
+    }
 
     private const ZONAS_TOXINA_FRENTE = [[1, 100, 50], [2, 84, 84], [2, 116, 84], [3, 100, 96], [4, 52, 100], [4, 148, 100], [5, 100, 122], [6, 86, 152], [6, 114, 152], [7, 100, 180]];
 
@@ -34,7 +127,11 @@ class RostoAnatomico
 
     public static function regioes(string $conjunto = 'padrao'): array
     {
-        return $conjunto === 'toxina' ? self::REGIOES_TOXINA : self::REGIOES;
+        return match ($conjunto) {
+            'toxina' => self::REGIOES_TOXINA,
+            'foto' => self::REGIOES_FOTO,
+            default => self::REGIOES,
+        };
     }
 
     private const ZONAS_FRENTE = [[1, 100, 50], [2, 100, 86], [3, 66, 66], [3, 134, 66], [4, 66, 102], [4, 134, 102], [5, 84, 114], [5, 116, 114], [6, 72, 128], [6, 128, 128], [7, 100, 122], [8, 100, 154], [9, 86, 142], [9, 114, 142], [10, 100, 168], [11, 100, 180], [12, 64, 160], [12, 136, 160], [13, 100, 198], [14, 100, 226]];
@@ -42,8 +139,12 @@ class RostoAnatomico
     private const ZONAS_PERFIL = [[1, 84, 66], [2, 76, 84], [3, 110, 84], [4, 96, 96], [5, 84, 108], [6, 102, 120], [9, 78, 138], [8, 74, 148], [10, 76, 168], [11, 80, 184], [12, 118, 168], [13, 96, 198], [14, 112, 224]];
 
     /** Zonas de uma vista: lista de [região, x, y]. A vista do lado direito é o perfil espelhado. */
-    public static function zonas(string $vista, string $conjunto = 'padrao'): array
+    public static function zonas(string $vista, string $conjunto = 'padrao', string $sexo = 'f'): array
     {
+        if ($conjunto === 'foto') {
+            return $vista === 'f' ? self::zonasFoto($sexo) : [];
+        }
+
         $toxina = $conjunto === 'toxina';
 
         if ($vista === 'f') {
@@ -53,12 +154,12 @@ class RostoAnatomico
         return array_map(fn ($z) => [$z[0], $vista === 'd' ? self::LARGURA - $z[1] : $z[1], $z[2]], $toxina ? self::ZONAS_TOXINA_PERFIL : self::ZONAS_PERFIL);
     }
 
-    public static function regiaoMaisProxima(string $vista, float $x, float $y, string $conjunto = 'padrao'): int
+    public static function regiaoMaisProxima(string $vista, float $x, float $y, string $conjunto = 'padrao', string $sexo = 'f'): int
     {
         $melhor = 1;
         $menor = PHP_FLOAT_MAX;
 
-        foreach (self::zonas($vista, $conjunto) as [$r, $zx, $zy]) {
+        foreach (self::zonas($vista, $conjunto, $sexo) as [$r, $zx, $zy]) {
             $d = ($zx - $x) ** 2 + ($zy - $y) ** 2;
 
             if ($d < $menor) {
@@ -452,7 +553,7 @@ class RostoAnatomico
         $linhas = [];
 
         foreach (self::regioes($conjunto) as $n => $nome) {
-            $linhas[$n] = ['nome' => $nome, 'd' => 0.0, 'e' => 0.0, 'instr' => in_array($instrumentos[$n] ?? '', ['A', 'C'], true) ? $instrumentos[$n] : ''];
+            $linhas[$n] = ['nome' => $nome, 'd' => 0.0, 'e' => 0.0, 'c' => 0.0, 'instr' => in_array($instrumentos[$n] ?? '', ['A', 'C'], true) ? $instrumentos[$n] : ''];
         }
 
         foreach ($pontos as $p) {
@@ -462,7 +563,8 @@ class RostoAnatomico
                 continue;
             }
 
-            $lado = self::lado($p['v'] ?? 'f', (float) $p['x']);
+            $central = $conjunto === 'foto' && abs((float) $p['x'] - self::LARGURA / 2) <= self::FAIXA_CENTRAL;
+            $lado = $central ? 'C' : self::lado($p['v'] ?? 'f', (float) $p['x']);
             $linhas[$r][strtolower($lado)] += (float) $p['u'];
         }
 
