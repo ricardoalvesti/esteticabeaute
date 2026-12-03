@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockups E&amp;S: fichas de anamnese</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><style>body{margin:0;background:#e9ece7;color:#1f2a28;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:24px 16px 64px}
+header,section{max-width:1280px;margin:0 auto}nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{background:#fff;border-radius:999px;padding:12px 16px;text-decoration:none;font-weight:700;font-size:14px;color:#1f5f56}
+h2{margin:40px 0 12px;font-size:20px}.rolo{overflow-x:auto}.quadro{margin:0 auto;border:1px solid #cfd5ce;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 28px rgba(20,40,35,.12)}
+td{padding:11px 14px;border-top:1px solid #e2e6e0}#Acido td{padding:13px 14px}#Pdf td,#Pdf th{border:1px solid #d5dad3;padding:6px 10px;text-align:left}
+#Bio input{font:inherit;box-sizing:border-box;width:100%;min-height:44px;border-radius:10px;border:1px solid #cfd5ce;padding:0 12px}a{color:#2a7c71}</style></head>
+<body><header><h1>E&amp;S: fichas de anamnese (proposta v0.11.0)</h1><p>Telas ilustrativas com dados fictícios. Nada disto está implementado ainda.</p><nav><a href="#Main">1. Ficha do paciente</a><a href="#Anamnese">2. Anamnese (tablet)</a><a href="#Termo">3. Termo e assinatura</a><a href="#Toxina">4. Toxina botulínica</a><a href="#Acido">5. Ácido hialurônico</a><a href="#Bio">6. Bioestimulador</a><a href="#Modelos">7. Modelos de ficha</a><a href="#Pdf">8. PDF assinado</a></nav></header>
+<section id="Main"><h2>1. Ficha do paciente</h2><div class="rolo"><div class="quadro" style="width:1280px"><div style="font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#f6f7f5;min-height:860px;display:flex;flex-wrap:wrap">
+  <div style="width:220px;flex-grow:1;max-width:240px;background:#ffffff;border-right:1px solid #e2e6e0;padding:22px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600">
+    <div style="font-size:18px;font-weight:800;color:#2a7c71;padding:0 10px 16px">E&amp;S</div>
+    <div style="padding:12px 10px">Início</div>
+    <div style="padding:12px 10px;background:#e3f0ed;color:#1f5f56;border-radius:12px">Pacientes</div>
+    <div style="padding:12px 10px">Agenda</div>
+    <div style="padding:12px 10px">Fichas de anamnese</div>
+    <div style="padding:12px 10px">Mapa de aplicação</div>
+    <div style="padding:12px 10px">Modelos de ficha</div>
+  </div>
+  <div style="flex:999 1 600px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <div style="width:64px;height:64px;border-radius:50%;background:#fbe8ee;color:#a32f4c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px">MA</div>
+      <div style="flex:1 1 240px">
+        <div style="font-size:26px;font-weight:800">Marina Alves</div>
+        <div style="color:#5d6762;font-size:14px">38 anos · (85) 98811-2233 · paciente fictícia de exemplo</div>
+      </div>
+      <button style="font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:#c13d5c;color:#ffffff">+ Nova ficha</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #e2e6e0;padding-bottom:10px;font-size:14px;font-weight:600">
+      <div style="padding:10px 14px">Dados</div><div style="padding:10px 14px">Procedimentos</div>
+      <div style="padding:10px 14px;background:#2a7c71;color:#ffffff;border-radius:999px">Fichas · 3</div>
+      <div style="padding:10px 14px">Exames</div><div style="padding:10px 14px">Protocolos</div><div style="padding:10px 14px">Mapas</div><div style="padding:10px 14px">Suplementação</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <div style="font-weight:700">Nova ficha: escolha o modelo <span style="color:#5d6762;font-weight:500">(o procedimento de hoje já vem marcado)</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+        <button style="font:inherit;text-align:left;border:2px solid #2a7c71;background:#e3f0ed;border-radius:16px;padding:16px;min-height:96px"><strong>Toxina botulínica</strong><br><span style="color:#5d6762;font-size:13px">Unidades por músculo · sugerida pela agenda de hoje</span></button>
+        <button style="font:inherit;text-align:left;border:1px solid #e2e6e0;background:#ffffff;border-radius:16px;padding:16px;min-height:96px"><strong>Ácido hialurônico</strong><br><span style="color:#5d6762;font-size:13px">Volume por região · etiquetas</span></button>
+        <button style="font:inherit;text-align:left;border:1px solid #e2e6e0;background:#ffffff;border-radius:16px;padding:16px;min-height:96px"><strong>Bioestimulador</strong><br><span style="color:#5d6762;font-size:13px">Sessões · frascos e lotes</span></button>
+      </div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;overflow:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:620px">
+        <thead><tr style="text-align:left;color:#5d6762"><th style="padding:14px 20px">Data</th><th style="padding:14px">Ficha</th><th style="padding:14px">Situação</th><th style="padding:14px">Alertas</th><th style="padding:14px"></th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid #e2e6e0"><td style="padding:16px 20px">03/12/2026</td><td style="padding:14px"><strong>Toxina botulínica</strong></td><td style="padding:14px"><span style="background:#fbf0d9;color:#7a4f10;padding:5px 12px;border-radius:999px;font-weight:700">Assinada pelo paciente</span></td><td style="padding:14px;color:#a32f4c;font-weight:700">1 alerta</td><td style="padding:14px"><a href="#Toxina" style="font-weight:700">Registrar aplicação</a></td></tr>
+          <tr style="border-top:1px solid #e2e6e0"><td style="padding:16px 20px">14/08/2026</td><td style="padding:14px"><strong>Ácido hialurônico</strong></td><td style="padding:14px"><span style="background:#dff3e9;color:#13613f;padding:5px 12px;border-radius:999px;font-weight:700">Finalizada</span></td><td style="padding:14px;color:#5d6762">—</td><td style="padding:14px"><a href="#Pdf" style="font-weight:700">PDF</a></td></tr>
+          <tr style="border-top:1px solid #e2e6e0"><td style="padding:16px 20px">02/05/2026</td><td style="padding:14px"><strong>Bioestimulador</strong></td><td style="padding:14px"><span style="background:#eceeea;color:#4c524e;padding:5px 12px;border-radius:999px;font-weight:700">Rascunho</span></td><td style="padding:14px;color:#5d6762">—</td><td style="padding:14px"><a href="#Anamnese" style="font-weight:700">Continuar</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></div></div></section>
+<section id="Anamnese"><h2>2. Anamnese (tablet)</h2><div class="rolo"><div class="quadro" style="width:834px"><div style="width:834px;height:1180px;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#f6f7f5;padding:28px;display:flex;flex-direction:column;gap:14px;font-size:15px">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-size:23px;font-weight:800">Toxina botulínica</div><div style="color:#5d6762">Marina Alves · 03/12/2026 · rascunho salvo</div></div>
+    <button style="font:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff;font-weight:600">Fechar</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:13px;font-weight:700;text-align:center">
+    <div style="padding:10px;border-radius:12px;background:#2a7c71;color:#ffffff">1. Anamnese</div>
+    <div style="padding:10px;border-radius:12px;background:#ffffff;border:1px solid #e2e6e0">2. Termo</div>
+    <div style="padding:10px;border-radius:12px;background:#ffffff;border:1px solid #e2e6e0">3. Aplicação</div>
+    <div style="padding:10px;border-radius:12px;background:#ffffff;border:1px solid #e2e6e0">4. Finalizar</div>
+  </div>
+  <div role="status" style="background:#fbe8ee;color:#8c2340;border-radius:16px;padding:14px 18px"><strong>Atenção (1):</strong> usa AAS: pode favorecer hematomas. Avalie antes de aplicar.</div>
+  <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:6px 20px;display:flex;flex-direction:column">
+    <div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e2e6e0"><div style="flex:1;font-weight:600">Está grávida ou amamentando?</div><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Sim</button><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff;font-weight:700">Não</button><button style="font:inherit;width:88px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Não sei</button></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e2e6e0"><div style="flex:1;font-weight:600">Tem doença neuromuscular?</div><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Sim</button><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff;font-weight:700">Não</button><button style="font:inherit;width:88px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Não sei</button></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e2e6e0"><div style="flex:1;font-weight:600">Tem doença autoimune ou reumática?</div><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Sim</button><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff;font-weight:700">Não</button><button style="font:inherit;width:88px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Não sei</button></div>
+    <div style="padding:12px 0;border-bottom:1px solid #e2e6e0;display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:12px;align-items:center"><div style="flex:1;font-weight:600">Usa anticoagulante, AAS, vitamina E acima de 400 mg/dia ou Ginkgo biloba?</div><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:0;background:#c13d5c;color:#ffffff;font-weight:700">Sim</button><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Não</button><button style="font:inherit;width:88px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Não sei</button></div><input aria-label="Qual e quanto" value="AAS 100 mg por dia" style="font:inherit;min-height:44px;border-radius:12px;border:1px solid #cfd5ce;padding:0 14px"></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e2e6e0"><div style="flex:1;font-weight:600">Está usando antibiótico aminoglicosídeo?</div><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Sim</button><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff;font-weight:700">Não</button><button style="font:inherit;width:88px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Não sei</button></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px 0"><div style="flex:1;font-weight:600">Tem infecção ou lesão na área a tratar?</div><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Sim</button><button style="font:inherit;width:76px;height:44px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff;font-weight:700">Não</button><button style="font:inherit;width:88px;height:44px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Não sei</button></div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+    <label style="font-weight:700" for="al">Alergias <span style="color:#5d6762;font-weight:500">(vem do cadastro)</span></label>
+    <input id="al" value="Nenhuma conhecida" style="font:inherit;min-height:44px;border-radius:12px;border:1px solid #cfd5ce;padding:0 14px">
+    <label style="font-weight:700;margin-top:8px" for="qx">Queixa principal e expectativa</label>
+    <textarea id="qx" rows="2" style="font:inherit;border-radius:12px;border:1px solid #cfd5ce;padding:12px 14px">Suavizar linhas da testa, mantendo expressão natural.</textarea>
+  </div>
+  <button style="font:inherit;font-weight:800;min-height:56px;border:0;border-radius:16px;background:#2a7c71;color:#ffffff;margin-top:auto">Continuar para o termo</button>
+</div></div></div></section>
+<section id="Termo"><h2>3. Termo e assinatura</h2><div class="rolo"><div class="quadro" style="width:834px"><div style="width:834px;height:1180px;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#ffffff;padding:36px 44px;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.55">
+  <div style="color:#2a7c71;font-weight:700;font-size:14px">Clínica Aurora (demonstração) · tela do paciente</div>
+  <div style="font-size:27px;font-weight:800;line-height:1.2">Marina, leia com calma antes de assinar</div>
+  <div style="color:#5d6762">Termo de consentimento: toxina botulínica A. Pode perguntar o que quiser à profissional.</div>
+  <div style="border:1px solid #e2e6e0;border-radius:18px;padding:18px 22px;background:#fafbf9;display:flex;flex-direction:column;gap:10px;font-size:16px">
+    <strong>O que é</strong>
+    <div>Aplicação por pequenas injeções para suavizar linhas de expressão. [Texto completo do termo da clínica]</div>
+    <strong>Resultado</strong>
+    <div>Costuma aparecer em 2 a 3 dias, com efeito máximo em 10 a 14 dias, e durar de 3 a 4 meses. Varia de pessoa para pessoa.</div>
+    <strong>Riscos e contraindicações</strong>
+    <div>Hematoma, inchaço e incômodo passageiros; raramente queda da pálpebra ou alteração na visão. [Lista completa]</div>
+    <div style="color:#5d6762;font-size:14px">Role para ler tudo</div>
+  </div>
+  <label style="display:flex;gap:14px;align-items:flex-start;min-height:44px"><input type="checkbox" checked style="width:28px;height:28px;accent-color:#2a7c71"><span><strong>Li, entendi e autorizo o procedimento.</strong> Não escondi informações sobre minha saúde.</span></label>
+  <label style="display:flex;gap:14px;align-items:flex-start;min-height:44px"><input type="checkbox" checked style="width:28px;height:28px;accent-color:#2a7c71"><span>Vou seguir os cuidados antes e depois.</span></label>
+  <label style="display:flex;gap:14px;align-items:flex-start;border:1px dashed #cfd5ce;border-radius:14px;padding:14px"><input type="checkbox" style="width:28px;height:28px;accent-color:#2a7c71"><span><strong>Opcional:</strong> autorizo o uso das minhas imagens, sem me identificar, para fins científicos. Dizer não não muda o seu atendimento.</span></label>
+  <div style="font-weight:700">Assine com o dedo</div>
+  <div style="height:170px;border:2px dashed #2a7c71;border-radius:18px;position:relative">
+    <svg viewBox="0 0 400 120" width="400" height="120" role="img" aria-label="Exemplo de assinatura" style="position:absolute;left:40px;top:20px"><path d="M10 80 C30 10 50 20 45 70 S80 30 95 65 S120 40 135 70 C150 90 160 35 185 55 S230 80 250 50 S290 70 330 45" fill="none" stroke="#1f2a28" stroke-width="2.5" stroke-linecap="round"></path></svg>
+    <button style="font:inherit;font-size:14px;position:absolute;right:10px;top:10px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cfd5ce;background:#ffffff">Limpar</button>
+  </div>
+  <button style="font:inherit;font-weight:800;min-height:58px;border:0;border-radius:16px;background:#2a7c71;color:#ffffff;margin-top:auto">Assinar e devolver à profissional</button>
+  <div style="font-size:13px;color:#5d6762;text-align:center">Registramos data, hora e a cópia exata deste texto. Você pode desistir antes do procedimento.</div>
+</div></div></div></section>
+<section id="Toxina"><h2>4. Toxina botulínica</h2><div class="rolo"><div class="quadro" style="width:1280px"><div style="font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#f6f7f5;min-height:980px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:18px;font-size:14px">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+    <div><div style="font-size:24px;font-weight:800">Toxina botulínica · aplicação</div><div style="color:#5d6762">Marina Alves · 38 anos · termo assinado em 03/12/2026 14:02</div></div>
+    <button style="font:inherit;font-weight:700;min-height:44px;padding:0 22px;border:0;border-radius:12px;background:#2a7c71;color:#ffffff">Finalizar e assinar</button>
+  </div>
+  <div role="status" style="background:#fbe8ee;color:#8c2340;border-radius:14px;padding:12px 16px"><strong>Alerta da anamnese:</strong> usa AAS 100 mg por dia.</div>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1 1 440px;background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="font-weight:700">Toque no rosto para marcar os pontos</div>
+      <svg viewBox="0 0 200 262" width="360" height="472" role="img" aria-label="Rosto com pontos marcados">
+        <path d="M40 100C40 40 70 18 100 18s60 22 60 82c0 52-28 108-60 108S40 152 40 100Z" fill="#f3d2bf"></path>
+        <path d="M38 104C28 30 78 8 104 10c40 2 66 30 58 96-4-34-14-52-26-60-22 14-54 18-84 14-8 10-12 24-14 44Z" fill="#4a3128"></path>
+        <path d="M84 200v34c10 8 22 8 32 0v-34" fill="#e8c0aa"></path>
+        <path d="M62 90q13-7 26 0M112 90q13-7 26 0M100 100v34q-8 6 0 8t10-2M82 164q18-10 36 0-18 14-36 0Z" fill="none" stroke="#9c6b58" stroke-width="2"></path>
+        <ellipse cx="75" cy="102" rx="9" ry="4" fill="#6b4a32"></ellipse><ellipse cx="125" cy="102" rx="9" ry="4" fill="#6b4a32"></ellipse>
+        <g fill="#2a7c71" stroke="#ffffff" stroke-width="1.5"><circle cx="72" cy="62" r="7"></circle><circle cx="100" cy="58" r="7"></circle><circle cx="128" cy="62" r="7"></circle><circle cx="89" cy="85" r="7"></circle><circle cx="111" cy="85" r="7"></circle><circle cx="100" cy="95" r="7"></circle><circle cx="55" cy="105" r="7"></circle><circle cx="145" cy="105" r="7"></circle></g>
+        <g fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle"><text x="72" y="64.5">4</text><text x="100" y="60.5">4</text><text x="128" y="64.5">4</text><text x="89" y="87.5">5</text><text x="111" y="87.5">5</text><text x="100" y="97.5">4</text><text x="55" y="107.5">9</text><text x="145" y="107.5">9</text></g>
+      </svg>
+      <div style="color:#5d6762">Rosto ilustrativo: no sistema entra o desenho atual do mapa de aplicação.</div>
+    </div>
+    <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:14px">
+      <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;overflow:hidden">
+        <table style="width:100%;border-collapse:collapse">
+          <thead><tr style="background:#e3f0ed;text-align:left"><th style="padding:12px 14px">Região</th><th style="padding:12px 14px;text-align:right">Unidades (U)</th></tr></thead>
+          <tbody>
+            <tr><td>Frontal</td><td style="text-align:right;font-weight:700">12</td></tr>
+            <tr><td>Corrugador</td><td style="text-align:right;font-weight:700">10</td></tr>
+            <tr><td>Prócero</td><td style="text-align:right;font-weight:700">4</td></tr>
+            <tr><td>Orbicular dos olhos</td><td style="text-align:right;font-weight:700">18</td></tr>
+            <tr><td>Nariz</td><td style="text-align:right;color:#5d6762">—</td></tr>
+            <tr><td>Orbicular da boca</td><td style="text-align:right;color:#5d6762">—</td></tr>
+            <tr><td>Mentoniano</td><td style="text-align:right;color:#5d6762">—</td></tr>
+            <tr><td>Outras</td><td style="text-align:right;color:#5d6762">—</td></tr>
+            <tr style="background:#f1f3ef"><td><strong>Total de unidades</strong></td><td style="text-align:right;font-weight:800;font-size:18px">44</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <div style="grid-column:1 / -1;font-weight:700">Dados do produto</div>
+        <label>Data de aplicação<input value="03/12/2026" style="font:inherit;box-sizing:border-box;width:100%;min-height:44px;border-radius:10px;border:1px solid #cfd5ce;padding:0 12px"></label>
+        <label>Validade<input value="30/09/2027" style="font:inherit;box-sizing:border-box;width:100%;min-height:44px;border-radius:10px;border:1px solid #cfd5ce;padding:0 12px"></label>
+        <label>Volume de reconstituição<input value="2 mL" style="font:inherit;box-sizing:border-box;width:100%;min-height:44px;border-radius:10px;border:1px solid #cfd5ce;padding:0 12px"></label>
+        <label>Nº do lote<input value="LOTE-EXEMPLO" style="font:inherit;box-sizing:border-box;width:100%;min-height:44px;border-radius:10px;border:1px solid #cfd5ce;padding:0 12px"></label>
+        <button style="grid-column:1 / -1;font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1px solid #2a7c71;background:#ffffff;color:#1f5f56">Repetir a última aplicação</button>
+      </div>
+    </div>
+  </div>
+</div></div></div></section>
+<section id="Acido"><h2>5. Ácido hialurônico</h2><div class="rolo"><div class="quadro" style="width:1280px"><div style="font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#f6f7f5;min-height:980px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:18px;font-size:14px">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+    <div><div style="font-size:24px;font-weight:800">Ácido hialurônico · aplicação</div><div style="color:#5d6762">Marina Alves · termo assinado</div></div>
+    <button style="font:inherit;font-weight:700;min-height:44px;padding:0 22px;border:0;border-radius:12px;background:#2a7c71;color:#ffffff">Finalizar e assinar</button>
+  </div>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1 1 380px;background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:20px;display:flex;justify-content:center">
+      <svg viewBox="0 0 200 262" width="320" height="420" role="img" aria-label="Rosto com regiões numeradas">
+        <path d="M40 100C40 40 70 18 100 18s60 22 60 82c0 52-28 108-60 108S40 152 40 100Z" fill="#f3d2bf"></path>
+        <path d="M38 104C28 30 78 8 104 10c40 2 66 30 58 96-4-34-14-52-26-60-22 14-54 18-84 14-8 10-12 24-14 44Z" fill="#4a3128"></path>
+        <path d="M84 200v34c10 8 22 8 32 0v-34" fill="#e8c0aa"></path>
+        <path d="M62 90q13-7 26 0M112 90q13-7 26 0M100 100v34q-8 6 0 8t10-2M82 164q18-10 36 0-18 14-36 0Z" fill="none" stroke="#9c6b58" stroke-width="2"></path>
+        <ellipse cx="75" cy="102" rx="9" ry="4" fill="#6b4a32"></ellipse><ellipse cx="125" cy="102" rx="9" ry="4" fill="#6b4a32"></ellipse>
+        <g fill="#c13d5c" stroke="#ffffff" stroke-width="1.5"><circle cx="68" cy="126" r="8"></circle><circle cx="132" cy="126" r="8"></circle><circle cx="100" cy="166" r="8"></circle><circle cx="100" cy="192" r="8"></circle></g>
+        <g fill="#ffffff" font-size="8" font-weight="700" text-anchor="middle"><text x="68" y="129">1</text><text x="132" y="129">1</text><text x="100" y="169">2</text><text x="100" y="195">3</text></g>
+      </svg>
+    </div>
+    <div style="flex:2 1 600px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:18px">
+        <label style="font-weight:700">Produto<input value="Preenchedor (exemplo)" style="font:inherit;box-sizing:border-box;width:100%;min-height:44px;border-radius:10px;border:1px solid #cfd5ce;padding:0 12px"></label>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;overflow:auto">
+        <table style="width:100%;border-collapse:collapse;min-width:540px">
+          <thead><tr style="background:#e3f0ed;text-align:left"><th style="padding:12px 14px">Região tratada</th><th style="padding:12px 14px">Volume aplicado</th><th style="padding:12px 14px">Plano de aplicação</th><th style="padding:12px 14px">Instrumento</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1 · Malar D e E</strong></td><td>1,0 mL</td><td>Supraperiosteal</td><td>Cânula</td></tr>
+            <tr><td><strong>2 · Lábios</strong></td><td>0,7 mL</td><td>Submucoso</td><td>Agulha</td></tr>
+            <tr><td><strong>3 · Mento</strong></td><td>0,8 mL</td><td>Supraperiosteal</td><td>Agulha</td></tr>
+            <tr style="background:#f1f3ef"><td><strong>Total</strong></td><td style="font-weight:800;font-size:17px">2,5 mL</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div style="padding:12px 14px;border-top:1px solid #e2e6e0"><button style="font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #2a7c71;background:#ffffff;color:#1f5f56">+ Região</button></div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-weight:700">Etiquetas dos produtos <span style="color:#5d6762;font-weight:500">(fotografe ou digite lote e validade)</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+          <div style="border-radius:14px;background:#e3f0ed;padding:14px;min-height:92px"><strong>Etiqueta 1</strong><br>Lote EX-001<br>Val. 08/2027</div>
+          <div style="border-radius:14px;background:#e3f0ed;padding:14px;min-height:92px"><strong>Etiqueta 2</strong><br>Lote EX-002<br>Val. 08/2027</div>
+          <button style="font:inherit;border-radius:14px;border:2px dashed #cfd5ce;background:#ffffff;min-height:92px">Fotografar etiqueta</button>
+          <button style="font:inherit;border-radius:14px;border:2px dashed #cfd5ce;background:#ffffff;min-height:92px">Fotografar etiqueta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></div></section>
+<section id="Bio"><h2>6. Bioestimulador</h2><div class="rolo"><div class="quadro" style="width:1280px"><div style="font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#f6f7f5;min-height:980px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:18px;font-size:14px">
+  <div><div style="font-size:24px;font-weight:800">Bioestimulador · plano de tratamento</div><div style="color:#5d6762">Marina Alves · 1 de 3 sessões feita</div></div>
+  <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-weight:700">Substância <span style="color:#5d6762;font-weight:500">(a mesma que o paciente leu no termo)</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button style="font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff">Ácido poli-L-láctico (PLLA)</button><button style="font:inherit;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">Hidroxiapatita de cálcio (CaHA)</button></div>
+    <label style="font-weight:700;max-width:420px">Produto<input value="Produto PLLA (lista da clínica)"></label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+    <div style="background:#ffffff;border:2px solid #1f8f5f;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:18px">1ª sessão</strong><span style="background:#dff3e9;color:#13613f;border-radius:999px;padding:4px 12px;font-weight:700">Feita</span></div>
+      <div><span style="color:#5d6762">Data</span><br><strong>03/12/2026</strong></div>
+      <div><span style="color:#5d6762">Região tratada</span><br><strong>Terço médio e mandíbula</strong></div>
+      <div><span style="color:#5d6762">Frascos / seringas</span><br><strong>2 frascos</strong></div>
+      <div><span style="color:#5d6762">Lote · validade</span><br><strong>EX-104 · 06/2027</strong></div>
+      <button style="font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1px solid #2a7c71;background:#ffffff;color:#1f5f56">Ver rosto marcado</button>
+    </div>
+    <div style="background:#ffffff;border:2px solid #2a7c71;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:18px">2ª sessão</strong><span style="background:#fbf0d9;color:#7a4f10;border-radius:999px;padding:4px 12px;font-weight:700">Registrar</span></div>
+      <label>Data<input value="14/01/2027"></label>
+      <label>Região tratada<input value="Terço médio e mandíbula"></label>
+      <label>Nº de frascos / seringas<input value="2"></label>
+      <label>Nº do lote<input placeholder="Digite o lote"></label>
+      <label>Validade<input placeholder="mm/aaaa"></label>
+      <button style="font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1px solid #2a7c71;background:#ffffff;color:#1f5f56">Marcar no rosto</button>
+      <button style="font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff">Salvar sessão</button>
+    </div>
+    <div style="background:#ffffff;border:1px dashed #cfd5ce;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <strong style="font-size:18px">3ª sessão</strong>
+      <div style="color:#5d6762">Ainda não realizada. A data prevista aparece nos retornos.</div>
+      <button style="font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1px solid #2a7c71;background:#ffffff;color:#1f5f56">Agendar</button>
+    </div>
+  </div>
+  <button style="font:inherit;font-weight:700;align-self:flex-start;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #cfd5ce;background:#ffffff">+ Adicionar sessão</button>
+</div></div></div></section>
+<section id="Modelos"><h2>7. Modelos de ficha</h2><div class="rolo"><div class="quadro" style="width:1280px"><div style="font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#f6f7f5;min-height:900px;box-sizing:border-box;padding:28px 32px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;font-size:14px">
+  <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:24px;font-weight:800">Modelos de ficha</div>
+    <button style="font:inherit;text-align:left;padding:14px 16px;min-height:64px;border-radius:16px;border:2px solid #2a7c71;background:#e3f0ed"><strong>Toxina botulínica</strong><br><span style="color:#5d6762">Plano por unidades · versão 2</span></button>
+    <button style="font:inherit;text-align:left;padding:14px 16px;min-height:64px;border-radius:16px;border:1px solid #e2e6e0;background:#ffffff"><strong>Ácido hialurônico</strong><br><span style="color:#5d6762">Plano por volume · versão 1</span></button>
+    <button style="font:inherit;text-align:left;padding:14px 16px;min-height:64px;border-radius:16px;border:1px solid #e2e6e0;background:#ffffff"><strong>Bioestimulador</strong><br><span style="color:#5d6762">Plano por sessões · versão 1</span></button>
+    <button style="font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1px dashed #2a7c71;background:#ffffff;color:#1f5f56">+ Novo modelo (copiar um existente)</button>
+  </div>
+  <div style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-weight:700"><div style="padding:10px 16px;border-radius:999px;background:#2a7c71;color:#ffffff">Perguntas</div><div style="padding:10px 16px;border-radius:999px;background:#ffffff">Plano de tratamento</div><div style="padding:10px 16px;border-radius:999px;background:#ffffff">Termos</div><div style="padding:10px 16px;border-radius:999px;background:#ffffff">Procedimentos ligados</div></div>
+    <div style="background:#ffffff;border:1px solid #e2e6e0;border-radius:20px;padding:6px 20px">
+      <div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e2e6e0;flex-wrap:wrap"><div style="flex:1 1 280px;font-weight:600">Está grávida ou amamentando?</div><span>Sim / Não</span><span style="background:#fbe8ee;color:#8c2340;border-radius:999px;padding:4px 12px;font-weight:700">Alerta se Sim</span><button style="font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cfd5ce;background:#ffffff">Editar</button></div>
+      <div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e2e6e0;flex-wrap:wrap"><div style="flex:1 1 280px;font-weight:600">Tem doença neuromuscular?</div><span>Sim / Não</span><span style="background:#fbe8ee;color:#8c2340;border-radius:999px;padding:4px 12px;font-weight:700">Alerta se Sim</span><button style="font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cfd5ce;background:#ffffff">Editar</button></div>
+      <div style="display:flex;gap:14px;align-items:center;padding:14px 0;flex-wrap:wrap"><div style="flex:1 1 280px;font-weight:600">Queixa principal e expectativa</div><span>Texto</span><button style="font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cfd5ce;background:#ffffff">Editar</button></div>
+    </div>
+    <button style="font:inherit;font-weight:700;align-self:flex-start;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #2a7c71;background:#ffffff;color:#1f5f56">+ Pergunta</button>
+    <div style="background:#fbf0d9;color:#6b450d;border-radius:14px;padding:14px 18px">Ao salvar, vale para as próximas fichas. As já assinadas guardam o texto da época.</div>
+    <button style="font:inherit;font-weight:800;align-self:flex-start;min-height:48px;padding:0 26px;border-radius:12px;border:0;background:#2a7c71;color:#ffffff">Salvar modelo</button>
+  </div>
+</div></div></div></section>
+<section id="Pdf"><h2>8. PDF assinado</h2><div class="rolo"><div class="quadro" style="width:794px"><div style="width:794px;height:1123px;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;color:#1f2a28;background:#ffffff;padding:52px 56px;display:flex;flex-direction:column;gap:12px;font-size:12.5px;line-height:1.5">
+  <div style="display:flex;justify-content:space-between;border-bottom:3px solid #2a7c71;padding-bottom:10px"><div><div style="font-size:19px;font-weight:800">Ficha de anamnese · Ácido hialurônico</div><div>Clínica Aurora (demonstração)</div></div><div style="text-align:right">14/08/2026<br>Versão 1 · página 1 de 3</div></div>
+  <div><strong>Paciente:</strong> Marina Alves (fictícia) · 38 anos · (85) 98811-2233</div>
+  <div style="font-weight:800;color:#1f5f56">Anamnese</div>
+  <table style="border-collapse:collapse;width:100%"><tbody>
+    <tr><td>Grávida ou amamentando</td><td>Não</td></tr>
+    <tr><td>Doença autoimune ou reumática</td><td>Não</td></tr>
+    <tr><td>Anticoagulante, AAS, vitamina E ou Ginkgo</td><td>Não</td></tr>
+    <tr><td>Alergia a ácido hialurônico ou anestésico</td><td>Não</td></tr>
+  </tbody></table>
+  <div style="font-weight:800;color:#1f5f56">Plano de tratamento</div>
+  <table style="border-collapse:collapse;width:100%"><thead><tr style="background:#e3f0ed"><th>Região</th><th>Volume</th><th>Plano</th><th>Lote · validade</th></tr></thead><tbody>
+    <tr><td>Malar D e E</td><td>1,0 mL</td><td>Supraperiosteal</td><td>EX-001 · 08/2027</td></tr>
+    <tr><td>Lábios</td><td>0,7 mL</td><td>Submucoso</td><td>EX-002 · 08/2027</td></tr>
+  </tbody></table>
+  <div style="font-weight:800;color:#1f5f56">Termo de consentimento</div>
+  <div>[Texto integral aceito pelo paciente, exatamente como foi mostrado na tela]</div>
+  <div>☑ Li, entendi e autorizo o procedimento.<br>☑ Vou seguir os cuidados antes e depois.<br>☐ Uso de imagem (opcional): não autorizado.</div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:auto">
+    <div style="border-top:1px solid #1f2a28;padding-top:6px;text-align:center">Assinatura do paciente<br>14/08/2026 10:12</div>
+    <div style="border-top:1px solid #1f2a28;padding-top:6px;text-align:center">Profissional de saúde<br>Conselho e nº: [preenchido do cadastro]</div>
+  </div>
+  <div style="border:1px solid #d5dad3;border-radius:8px;padding:10px 12px"><strong>Revogação:</strong> o consentimento pode ser retirado antes do procedimento.<br>Data: ___/___/_____ &nbsp; Assinatura: ______________________________</div>
+  <div style="color:#5d6762;font-size:11px">Assinado eletronicamente na tela. Código de verificação: [gerado pelo sistema]</div>
+</div></div></div></section>
+</body></html>
