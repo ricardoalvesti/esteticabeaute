@@ -1,0 +1,1 @@
+Autorizo a publicação, exibição ou uso de minhas imagens, relacionadas ao procedimento, pelo profissional de saúde e pela clínica, somente com finalidade científica e em ambiente adequado, de forma a colaborar com a difusão de conhecimento profissional, desde que assegurado o anonimato.

@@ -1,0 +1,1 @@
+Declaro ter explicado ostensivamente ao paciente a natureza e finalidade do tratamento com o produto, incluindo benefícios, efeitos colaterais, riscos e cuidados pré e pós-procedimento. Dei ao paciente informações e respondi-lhe de forma compreensível as questões colocadas sobre seu procedimento com {procedimento}.

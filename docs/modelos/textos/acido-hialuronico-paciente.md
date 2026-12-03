@@ -9,7 +9,7 @@ i) Pequenos hematomas desaparecem tipicamente de forma espontânea em 1 ou 2 dia
 ii) Sensação de incômodo, peso, inchaço, hematoma (manchas roxas) e vermelhidão no local, em geral transitórios e reversíveis;
 iii) Complicações como infecções são incomuns; complicações não imediatas e raras são: formação de granulomas (pequenos nódulos no local da injeção), reações alérgicas nos locais de injeção e, muito raramente, necrose do tecido (decomposição dos tecidos) e complicações oculares;
 iv) Mulheres grávidas ou em fase de amamentação e pessoas com alergia conhecida ao ácido hialurônico não devem se submeter a esse procedimento;
-v) O procedimento é contraindicado para portadores de doenças autoimunes e reumáticas ativas, tipo lúpus eritematoso sistêmico e cutâneo;
+v) O procedimento é contraindicado para portadores de doenças autoimunes, reumáticas ativas, tipo lúpus eritematoso sistêmico e cutâneo;
 vi) Substâncias à base de ácido acetilsalicílico (AAS, Aspirina, Sonrisal e outros), vitamina E (na dose superior a 400 mg/dia) e Ginkgo biloba podem favorecer a formação de pequenos hematomas nos locais de injeção;
 vii) Caso faça o uso de algum medicamento indicado acima ou outro, comunique o seu profissional de saúde antes de realizar o procedimento;
 viii) Outros tipos de reação são muito raros, mas aproximadamente um em cada dois mil pacientes tratados experimentam reações localizadas que se pensam ser de natureza de hipersensibilidade;

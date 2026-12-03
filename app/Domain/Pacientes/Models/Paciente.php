@@ -5,6 +5,7 @@ namespace App\Domain\Pacientes\Models;
 use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Exames\Models\ResultadoExame;
+use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Protocolos\Models\Acompanhamento;
 use App\Domain\Suplementacao\Models\IndicacaoSuplementacao;
 use App\Domain\Contas\Concerns\PertenceAConta;
@@ -63,6 +64,11 @@ class Paciente extends Model
     public function mapas(): HasMany
     {
         return $this->hasMany(MapaAplicacao::class);
+    }
+
+    public function fichas(): HasMany
+    {
+        return $this->hasMany(Ficha::class);
     }
 
     public function indicacoes(): HasMany

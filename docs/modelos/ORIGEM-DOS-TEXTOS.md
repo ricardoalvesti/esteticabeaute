@@ -22,5 +22,7 @@
 | Termo do profissional usa `{procedimento}` (o impresso do bioestimulador dizia "ácido hialurônico") | Correção |
 | "ROXINA" → "TOXINA"; "áciso" → "ácido"; "adeuuado" → "adequado"; "drávidas" → "grávidas"; "alergias conhecida" → "alergia conhecida"; "muitos raros" → "muito raros" | Digitação |
 | "conforme orientado pelo médico" → "conforme orientado pelo profissional de saúde" | A aplicação nem sempre é feita por médico |
+| "angioderma" → "angioedema"; "caso as reações permanecerem" → "caso as reações permaneçam" | Correção |
+| A declaração "não ter ocultado informações" foi incluída nos termos de toxina e bioestimulador | Nas três fichas o paciente preenche a anamnese |
 
 A transcrição foi feita a partir das imagens: **conferir contra o PDF antes de liberar a clientes**.

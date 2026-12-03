@@ -3,6 +3,7 @@
 namespace App\Domain\Contas\Models;
 
 use App\Domain\Contas\StatusConta;
+use App\Domain\Fichas\ModelosPadrao;
 use App\Domain\Planos\Models\Plano;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -29,6 +30,12 @@ class Conta extends Model
             'contratada_em' => 'datetime',
             'suspensa_em' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // Toda clínica nova já começa com os modelos de ficha de anamnese.
+        static::created(fn (self $conta) => ModelosPadrao::criarPara($conta));
     }
 
     public function plano(): BelongsTo
