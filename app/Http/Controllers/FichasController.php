@@ -7,6 +7,7 @@ use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\PermissoesFicha;
+use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TermoRenderizado;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use Illuminate\Http\RedirectResponse;
@@ -49,6 +50,36 @@ class FichasController extends Controller
             );
         } catch (FichaTravada) {
             // Toque duplo ou página antiga: a primeira assinatura continua valendo.
+        } catch (FichaInvalida $e) {
+            return back()->withInput($request->except('assinatura'))->withErrors(['assinatura' => $e->getMessage()]);
+        }
+
+        return redirect()->route('fichas.devolver', $ficha->id);
+    }
+
+    public function revogacao(Request $request, int $id): View|RedirectResponse
+    {
+        $ficha = $this->ficha($request, $id);
+
+        if ($ficha->status !== StatusFicha::Assinada) {
+            return redirect(FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica'));
+        }
+
+        return view('fichas.revogar', [
+            'ficha' => $ficha,
+            'textos' => TermoRenderizado::de($ficha),
+            'voltar' => FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica'),
+        ]);
+    }
+
+    public function revogar(Request $request, int $id): RedirectResponse
+    {
+        $ficha = $this->ficha($request, $id);
+
+        try {
+            FichaFluxo::revogar($ficha, (string) $request->input('assinatura'), $request->input('motivo'), $request->user());
+        } catch (FichaTravada) {
+            // Já revogada (toque duplo) ou finalizada: a tela da ficha mostra a situação.
         } catch (FichaInvalida $e) {
             return back()->withInput($request->except('assinatura'))->withErrors(['assinatura' => $e->getMessage()]);
         }

@@ -20,6 +20,8 @@ Route::middleware(['auth:web', DefinirContaAtual::class])->group(function () {
     Route::get('/resultados-de-exames/{id}/arquivo', [ExamesController::class, 'arquivo'])->name('resultados-exame.arquivo');
     Route::get('/fichas/{id}/termo-do-paciente', [FichasController::class, 'termo'])->name('fichas.termo');
     Route::post('/fichas/{id}/termo-do-paciente', [FichasController::class, 'assinar'])->middleware('throttle:30,1')->name('fichas.assinar');
+    Route::get('/fichas/{id}/revogar', [FichasController::class, 'revogacao'])->name('fichas.revogacao');
+    Route::post('/fichas/{id}/revogar', [FichasController::class, 'revogar'])->middleware('throttle:30,1')->name('fichas.revogar');
     Route::get('/fichas/{id}/devolver', [FichasController::class, 'devolver'])->name('fichas.devolver');
     Route::get('/pacientes/{id}/foto', [FotoPacienteController::class, 'ver'])->name('pacientes.foto');
     Route::post('/pacientes/{id}/foto', [FotoPacienteController::class, 'salvar'])->middleware('throttle:30,1')->name('pacientes.foto.salvar');

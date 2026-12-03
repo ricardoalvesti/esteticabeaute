@@ -170,6 +170,61 @@ class FichaFluxo
         });
     }
 
+    /** O paciente desiste antes do procedimento: nada é apagado. */
+    public static function revogar(Ficha $ficha, string $dataUrl, ?string $motivo, User $por): Ficha
+    {
+        return DB::transaction(function () use ($ficha, $dataUrl, $motivo, $por) {
+            $atual = Ficha::query()->lockForUpdate()->findOrFail($ficha->id);
+
+            if ($atual->status !== StatusFicha::Assinada) {
+                throw new FichaTravada('Só dá para revogar uma ficha assinada e ainda não finalizada.');
+            }
+
+            $atual->update([
+                'status' => StatusFicha::Revogada,
+                'revogada_em' => now(),
+                'revogacao_motivo' => self::texto($motivo, 500),
+                'revogacao_assinatura_path' => AssinaturaImagem::salvar($dataUrl, $atual->conta_id),
+            ]);
+
+            self::registrar($atual, $por, 'revogada');
+
+            return $atual;
+        });
+    }
+
+    /** Para corrigir uma ficha assinada: rascunho novo, com o modelo atual, que pede nova assinatura. */
+    public static function novaVersao(Ficha $ficha, User $por): Ficha
+    {
+        return DB::transaction(function () use ($ficha, $por) {
+            $antiga = Ficha::query()->lockForUpdate()->findOrFail($ficha->id);
+
+            if (! in_array($antiga->status, [StatusFicha::Assinada, StatusFicha::Revogada], true)) {
+                throw new FichaTravada('Só dá para fazer nova versão de ficha assinada ou revogada.');
+            }
+
+            if ($antiga->status === StatusFicha::Assinada && $antiga->mapas()->exists()) {
+                throw new FichaInvalida('Esta ficha já tem aplicação registrada. Crie uma ficha nova.');
+            }
+
+            if (! $antiga->modelo) {
+                throw new FichaInvalida('O modelo desta ficha não existe mais. Crie uma ficha nova.');
+            }
+
+            $nova = self::criar($antiga->paciente, $antiga->modelo, $antiga->atendimento, $por);
+            self::salvarRespostas($nova, $antiga->respostas ?? [], $antiga->opcao, $antiga->produto_informado);
+            $nova->update(['versao_anterior_id' => $antiga->id]);
+
+            if ($antiga->status === StatusFicha::Assinada) {
+                $antiga->update(['status' => StatusFicha::Substituida]);
+            }
+
+            self::registrar($antiga, $por, 'nova versão');
+
+            return $nova;
+        });
+    }
+
     /** Log de atividades: só quem, quando e qual ficha. Nunca respostas de saúde. */
     private static function registrar(Ficha $ficha, User $por, string $o_que): void
     {
