@@ -8,6 +8,7 @@ use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\LimitesDoPlano;
 use Filament\Support\Exceptions\Halt;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\CreateAtendimento;
+use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\EditAtendimento;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\ListAtendimentos;
 use App\Models\User;
@@ -148,6 +149,9 @@ class AtendimentoResource extends Resource
                             ->send();
                     }),
                 ActionGroup::make([
+                    Action::make('ficha')->label('Ficha de anamnese')->icon(Heroicon::OutlinedClipboardDocumentCheck)
+                        ->visible(fn () => FichaResource::canAccess())
+                        ->url(fn (Atendimento $r) => FichaResource::getUrl('create', ['atendimento' => $r->id])),
                     Action::make('faltou')->label('Paciente faltou')->icon(Heroicon::OutlinedExclamationCircle)->color('warning')
                         ->visible(fn (Atendimento $r) => $r->status === StatusAtendimento::Agendado)
                         ->action(fn (Atendimento $r) => $r->update(['status' => StatusAtendimento::Faltou])),

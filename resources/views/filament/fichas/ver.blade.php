@@ -1,0 +1,39 @@
+@php($ficha = $this->ficha())
+<x-filament-panels::page>
+    @include('filament.fichas.alertas', ['ficha' => $ficha])
+
+    <x-filament::section heading="Anamnese">
+        <dl class="divide-y divide-gray-100 text-sm dark:divide-white/10">
+            @foreach ($ficha->copia_modelo['perguntas'] as $p)
+                @php($r = $ficha->respostas[$p['id']] ?? null)
+                <div class="flex flex-wrap justify-between gap-2 py-2">
+                    <dt class="font-medium">{{ $p['texto'] }}</dt>
+                    <dd>
+                        @if (! $r)
+                            <span class="text-gray-400">Sem resposta</span>
+                        @elseif ($p['tipo'] === 'sim_nao')
+                            {{ ['sim' => 'Sim', 'nao' => 'Não', 'nao_sei' => 'Não sei'][$r['v']] ?? '—' }}{{ filled($r['detalhe'] ?? null) ? ' · '.$r['detalhe'] : '' }}
+                        @else
+                            {{ $r['v'] }}
+                        @endif
+                    </dd>
+                </div>
+            @endforeach
+        </dl>
+    </x-filament::section>
+
+    @if ($ficha->aceites)
+        <x-filament::section heading="Consentimento">
+            <div class="space-y-1 text-sm">
+                <p>Assinado em {{ $ficha->assinada_em?->format('d/m/Y H:i') }}.</p>
+                <p>Uso de imagem (opcional): <strong>{{ ($ficha->aceites['imagem'] ?? false) ? 'autorizado' : 'não autorizado' }}</strong>.</p>
+                @if ($ficha->revogada_em)
+                    <p class="text-danger-600">Revogado em {{ $ficha->revogada_em->format('d/m/Y H:i') }}{{ $ficha->revogacao_motivo ? ': '.$ficha->revogacao_motivo : '' }}.</p>
+                @endif
+                @if ($ficha->finalizada_em)
+                    <p>Finalizada em {{ $ficha->finalizada_em->format('d/m/Y H:i') }} · {{ $ficha->conselho }} {{ $ficha->conselho_numero }}.</p>
+                @endif
+            </div>
+        </x-filament::section>
+    @endif
+</x-filament-panels::page>

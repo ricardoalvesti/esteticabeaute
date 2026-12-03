@@ -310,6 +310,7 @@ class PacienteResource extends Resource
     {
         return [
             RelationManagers\AtendimentosRelationManager::class,
+            RelationManagers\FichasRelationManager::class,
             RelationManagers\ExamesRelationManager::class,
             RelationManagers\ProtocolosRelationManager::class,
             RelationManagers\MapasRelationManager::class,

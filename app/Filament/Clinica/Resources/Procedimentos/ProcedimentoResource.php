@@ -2,12 +2,14 @@
 
 namespace App\Filament\Clinica\Resources\Procedimentos;
 
+use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\CreateProcedimento;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\EditProcedimento;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\ListProcedimentos;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
@@ -61,6 +63,11 @@ class ProcedimentoResource extends Resource
                         ->label('Manutenção a cada (meses)')
                         ->numeric()->minValue(1)->maxValue(60)
                         ->helperText('Ao realizar o atendimento, o sistema calcula a data do retorno. Deixe vazio se não há manutenção.'),
+                    Select::make('ficha_modelo_id')
+                        ->label('Ficha de anamnese')
+                        ->options(fn () => FichaModelo::query()->where('ativo', true)->orderBy('nome')->pluck('nome', 'id'))
+                        ->native(false)
+                        ->helperText('Sugerida ao criar a ficha a partir do atendimento.'),
                     Toggle::make('ativo')->label('Ativo')->default(true),
                 ]),
         ]);

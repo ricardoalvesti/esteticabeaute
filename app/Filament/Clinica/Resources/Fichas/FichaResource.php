@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Filament\Clinica\Resources\Fichas;
+
+use App\Domain\Fichas\Models\Ficha;
+use App\Domain\Fichas\Models\FichaModelo;
+use App\Domain\Fichas\PermissoesFicha;
+use App\Domain\Fichas\StatusFicha;
+use App\Domain\Pacientes\Models\Paciente;
+use App\Filament\Clinica\Resources\Fichas\Pages\Anamnese;
+use App\Filament\Clinica\Resources\Fichas\Pages\CreateFicha;
+use App\Filament\Clinica\Resources\Fichas\Pages\ListFichas;
+use App\Filament\Clinica\Resources\Fichas\Pages\VerFicha;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Select;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use UnitEnum;
+
+/** Fichas de anamnese: dados de saúde, então o acesso depende do perfil (PermissoesFicha). */
+class FichaResource extends Resource
+{
+    protected static ?string $model = Ficha::class;
+
+    protected static ?string $slug = 'fichas';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Atendimento';
+
+    protected static ?int $navigationSort = 4;
+
+    protected static ?string $modelLabel = 'ficha de anamnese';
+
+    protected static ?string $pluralModelLabel = 'fichas de anamnese';
+
+    protected static ?string $navigationLabel = 'Fichas de anamnese';
+
+    public static function canAccess(): bool
+    {
+        return PermissoesFicha::atende(auth()->user());
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            Section::make('Nova ficha')
+                ->icon(Heroicon::OutlinedClipboardDocumentCheck)->columnSpanFull()
+                ->schema([
+                    Hidden::make('atendimento_id'),
+                    Select::make('paciente_id')
+                        ->label('Paciente')
+                        ->options(fn () => Paciente::query()->orderBy('nome')->pluck('nome', 'id'))
+                        ->searchable()->required(),
+                    Radio::make('ficha_modelo_id')
+                        ->label('Modelo da ficha')
+                        ->options(fn () => FichaModelo::query()->where('ativo', true)->orderBy('nome')->pluck('nome', 'id'))
+                        ->descriptions(fn () => FichaModelo::query()->where('ativo', true)->get()
+                            ->mapWithKeys(fn (FichaModelo $m) => [$m->id => $m->tipo_plano->getLabel()])->all())
+                        ->required(),
+                ]),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->modifyQueryUsing(fn ($query) => $query->with('paciente'))
+            ->columns([
+                TextColumn::make('created_at')->label('Data')->date('d/m/Y')->sortable(),
+                TextColumn::make('paciente.nome')->label('Paciente')->searchable()->sortable()->weight('semibold'),
+                TextColumn::make('nome')->label('Ficha')->state(fn (Ficha $r) => $r->nome()),
+                TextColumn::make('status')->label('Situação')->badge(),
+                TextColumn::make('qtd_alertas')->label('Alertas')->badge()->color('danger')
+                    ->state(fn (Ficha $r) => count($r->alertas ?? []) ?: null)->placeholder('—'),
+            ])
+            ->filters([SelectFilter::make('status')->label('Situação')->options(StatusFicha::class)->multiple()])
+            ->defaultSort('created_at', 'desc')
+            ->recordUrl(fn (Ficha $r) => static::getUrl('view', ['record' => $r]))
+            ->recordActions([static::acaoPrincipal()])
+            ->emptyStateHeading('Nenhuma ficha ainda')
+            ->emptyStateDescription('Crie a primeira ficha antes do procedimento.');
+    }
+
+    /** O próximo passo de cada ficha, a um toque. */
+    public static function acaoPrincipal(): Action
+    {
+        return Action::make('abrir')
+            ->label(fn (Ficha $r) => $r->rascunho() ? 'Continuar' : 'Abrir')
+            ->icon(Heroicon::OutlinedArrowRightCircle)
+            ->url(fn (Ficha $r) => static::getUrl($r->rascunho() ? 'anamnese' : 'view', ['record' => $r]));
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListFichas::route('/'),
+            'create' => CreateFicha::route('/nova'),
+            'view' => VerFicha::route('/{record}'),
+            'anamnese' => Anamnese::route('/{record}/anamnese'),
+        ];
+    }
+}
