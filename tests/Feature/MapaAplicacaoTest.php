@@ -81,6 +81,31 @@ it('aceita ajuste do diluente e avisa fora do padrão', fn () => naCalculadora(f
         ->set('frasco', '300')->assertSet('diluente', '3');
 }));
 
+it('calcula o diluente do Dysport pelo fator', fn () => naCalculadora(function ($tela) {
+    $tela->set('frasco', '150')->set('dose', '4')
+        ->call('escolherProduto', 'dysport')->assertSet('frasco', '')->assertSet('dose', '')->assertSet('fator', '2.5')
+        ->set('frasco', '500')->assertSet('diluente', '2')->assertSee('250 U Speywood/mL')
+        ->assertSee('Unidades Speywood não são intercambiáveis com outras marcas. Confira a bula.')
+        ->set('dose', '10')->assertSee('0,04 mL')
+        ->call('escolherTipo', 'molhada')->assertSet('diluente', '4')
+        ->call('escolherTipo', 'seca')->call('escolherFator', '3')->assertSet('diluente', '1,67')->assertDontSee('Diluente fora do padrão')
+        ->call('escolher', 'frasco', '300')->assertSet('diluente', '1')
+        ->call('limpar')->assertSet('produto', 'padrao')->assertSet('fator', '2.5');
+}));
+
+it('protege o Dysport de ajustes e valores inválidos', fn () => naCalculadora(function ($tela) {
+    $tela->set('frasco', '150')->call('escolherFator', '3')->assertSet('diluente', '1,5')
+        ->call('escolherProduto', 'outro')->assertSet('produto', 'padrao')
+        ->call('escolherProduto', 'dysport')->call('escolherFator', '9')->assertSet('fator', '2.5')
+        ->set('frasco', '500')->set('diluente', '5')
+        ->assertSee('Diluente fora do padrão. Para este frasco: seca 2 mL, molhada 4 mL.');
+}));
+
+// Com debounce, um toque em Dysport logo após digitar deixava a dose do outro produto no campo.
+it('envia os campos da calculadora sem atraso', fn () => naCalculadora(function ($tela) {
+    $tela->assertSeeHtml('wire:model.live="dose"')->assertDontSeeHtml('wire:model.live.debounce');
+}));
+
 it('lida com frasco vazio, enorme e tipo inválido', fn () => naCalculadora(function ($tela) {
     $tela->set('frasco', '100000')->assertSet('diluente', '1000')
         ->set('frasco', 'abc')->assertSet('diluente', '')

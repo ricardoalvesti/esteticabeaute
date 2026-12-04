@@ -1,5 +1,16 @@
 # Notas da versão
 
+## 0.14.0 — 03/12/2026
+
+A calculadora de diluição agora trata o Dysport, que usa unidades Speywood.
+
+### Novidades
+- **Escolha do produto.** Botox / Botulift / Xeomin continua como antes. Em Dysport, escolha o fator 2,5 (padrão) ou 3 e o diluente vem calculado. Com um frasco de 500 U e fator 2,5: 2 mL na seca ou 4 mL na molhada.
+- **Atalhos próprios.** No Dysport, frasco de 300 U ou 500 U.
+
+### Atenção
+- Unidades Speywood não são intercambiáveis com outras marcas, e o sistema não converte doses. Confira sempre a bula.
+
 ## 0.13.0 — 03/12/2026
 
 A calculadora de diluição ficou mais rápida: escolha o preparo e o frasco, e o diluente já vem calculado.

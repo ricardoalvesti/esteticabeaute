@@ -289,6 +289,16 @@ Em **Atendimento → Calculadora de diluição**:
 4. O sistema mostra a **concentração** (U/mL e U em 0,1 mL).
 5. Informe a **dose desejada** e veja o **volume a aspirar**, em mL e em **marcas na seringa de 1 mL (100 marcas)**, e quantas doses o frasco rende.
 
+#### Dysport (unidades Speywood)
+Toque em **Dysport** no campo **Produto**. As unidades Speywood **não são intercambiáveis** com as de outras marcas.
+
+- Escolha o **fator do Dysport**: **2,5** (já selecionado) ou **3**. O sistema divide as unidades do frasco por esse fator antes de calcular o diluente.
+- Exemplo com frasco de 500 U e fator 2,5: **2 mL** na seca e **4 mL** na molhada. Com fator 3: 1,67 mL e 3,33 mL.
+- Os atalhos do frasco passam a ser 300 e 500 U. A **dose** é digitada em unidades Speywood: o sistema não converte dose entre marcas.
+- Trocar de produto esvazia o frasco, o diluente e a dose.
+
+Confira sempre a bula do produto e o fator adotado pelo profissional responsável.
+
 Nada é gravado: é só uma conta rápida.
 
 ### Fazer o mapa de aplicação
