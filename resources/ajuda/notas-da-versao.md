@@ -1,5 +1,14 @@
 # Notas da versão
 
+## 0.13.0 — 03/12/2026
+
+A calculadora de diluição ficou mais rápida: escolha o preparo e o frasco, e o diluente já vem calculado.
+
+### Novidades
+- **Diluição seca ou molhada.** Seca (1:1) usa 1 mL de soro a cada 100 U; molhada (1:2) usa 2 mL. Com um frasco de 150 U: 1,5 mL ou 3 mL.
+- **Diluente automático, com ajuste livre.** Se o valor ajustado não corresponder a nenhum dos dois preparos, a tela avisa.
+- **Novos atalhos.** Frasco: 150 U e 300 U. Diluente: 0,5 mL e 3 mL (saiu o 2,5 mL).
+
 ## 0.12.1 — 03/12/2026
 
 Atualização de segurança. Nada muda no uso do dia a dia.

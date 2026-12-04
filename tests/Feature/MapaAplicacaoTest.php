@@ -3,12 +3,15 @@
 use App\Domain\Aplicacao\Diluicao;
 use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Aplicacao\RostoAnatomico;
+use App\Domain\Aplicacao\TipoDiluicao;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\StatusFicha;
+use App\Filament\Clinica\Pages\CalculadoraDiluicao;
 use App\Filament\Clinica\Resources\Aplicacao\MapaAplicacaoResource;
 use App\Domain\Pacientes\Models\Paciente;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 
 require_once __DIR__.'/../FichaSupport.php';
 
@@ -34,9 +37,56 @@ it('recusa valores vazios, zero, negativos ou texto', function (mixed $u, mixed 
     expect(Diluicao::tente($u, $ml))->toBeNull();
 })->with([[0, 2], [100, 0], ['', ''], ['abc', 2], [-10, 2], [100, -1]]);
 
+it('calcula o diluente de cada tipo', function (int $u, float $seca, float $molhada) {
+    expect(TipoDiluicao::Seca->diluenteMl($u))->toBe($seca)
+        ->and(TipoDiluicao::Molhada->diluenteMl($u))->toBe($molhada);
+})->with([[150, 1.5, 3.0], [300, 3.0, 6.0]]);
+
+it('identifica o tipo pelo diluente', function () {
+    expect(TipoDiluicao::identificar(150, 1.5))->toBe(TipoDiluicao::Seca)
+        ->and(TipoDiluicao::identificar(150, 3))->toBe(TipoDiluicao::Molhada)
+        ->and(TipoDiluicao::identificar(150, 2))->toBeNull()
+        ->and(TipoDiluicao::identificar(0, 0))->toBeNull()
+        ->and(TipoDiluicao::identificar(33.3, 0.33))->toBe(TipoDiluicao::Seca)
+        ->and(TipoDiluicao::identificar(33, 0.66))->toBe(TipoDiluicao::Molhada);
+});
+
 it('formata números em português sem zeros inúteis', function () {
     expect(Diluicao::formatar(40.0))->toBe('40')->and(Diluicao::formatar(0.125, 3))->toBe('0,125')->and(Diluicao::formatar(1234.5))->toBe('1.234,5');
 });
+
+function naCalculadora(Closure $teste): void
+{
+    $conta = criarConta();
+    test()->actingAs(criarUsuario($conta));
+    comoConta($conta, fn () => $teste(Livewire::test(CalculadoraDiluicao::class)));
+}
+
+it('preenche o diluente pelo tipo e pelo frasco', fn () => naCalculadora(function ($tela) {
+    $tela->assertSet('tipo', 'seca')
+        ->set('frasco', '150')->assertSet('diluente', '1,5')
+        ->call('escolherTipo', 'molhada')->assertSet('diluente', '3')
+        ->call('escolher', 'frasco', '300')->assertSet('diluente', '6')
+        ->set('dose', '4')->assertSee('50 U/mL')->assertSee('0,08 mL')
+        ->call('limpar')->assertSet('tipo', 'seca')->assertSet('diluente', '');
+}));
+
+it('aceita ajuste do diluente e avisa fora do padrão', fn () => naCalculadora(function ($tela) {
+    $tela->set('frasco', '150')
+        ->call('escolher', 'diluente', '3')->assertSet('tipo', 'molhada')->assertDontSee('Diluente fora do padrão')
+        ->set('diluente', '1.5')->assertSet('tipo', 'seca')
+        ->set('diluente', '1,50')->assertDontSee('Diluente fora do padrão')
+        ->set('diluente', '2')->assertSet('tipo', 'seca')
+        ->assertSee('Diluente fora do padrão. Para este frasco: seca 1,5 mL, molhada 3 mL.')->assertSee('75 U/mL')
+        ->set('frasco', '300')->assertSet('diluente', '3');
+}));
+
+it('lida com frasco vazio, enorme e tipo inválido', fn () => naCalculadora(function ($tela) {
+    $tela->set('frasco', '100000')->assertSet('diluente', '1000')
+        ->set('frasco', 'abc')->assertSet('diluente', '')
+        ->set('frasco', '')->assertSet('diluente', '')
+        ->call('escolherTipo', 'outro')->assertSet('tipo', 'seca');
+}));
 
 it('soma o total e sanea os pontos ao salvar', function () {
     $conta = criarConta();

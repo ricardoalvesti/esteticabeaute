@@ -283,9 +283,11 @@ Para registrar **onde** e **quantas unidades** foram aplicadas, e fazer a conta 
 ### Calculadora de diluição
 Em **Atendimento → Calculadora de diluição**:
 
-1. Informe as **unidades do frasco** e o **diluente (mL)**. Há atalhos com valores comuns (50, 100, 200, 500 U; 1, 2, 2,5, 4 mL).
-2. O sistema mostra a **concentração** (U/mL e U em 0,1 mL).
-3. Informe a **dose desejada** e veja o **volume a aspirar**, em mL e em **marcas na seringa de 1 mL (100 marcas)**, e quantas doses o frasco rende.
+1. Escolha o **tipo de diluição**: **Seca (1:1)** usa 1 mL de soro a cada 100 U; **Molhada (1:2)** usa 2 mL a cada 100 U. A tela abre em Seca.
+2. Informe as **unidades do frasco** (atalhos: 50, 100, 150, 200, 300 e 500 U). O **diluente (mL)** vem calculado. Exemplo com frasco de 150 U: 1,5 mL na seca e 3 mL na molhada.
+3. Se precisar, ajuste o diluente digitando ou pelos atalhos (0,5, 1, 2, 3 e 4 mL). Quando o valor não corresponde a seca nem a molhada, aparece o aviso **Diluente fora do padrão** e a conta usa o valor que você informou. Mudar o tipo ou o frasco calcula o diluente de novo.
+4. O sistema mostra a **concentração** (U/mL e U em 0,1 mL).
+5. Informe a **dose desejada** e veja o **volume a aspirar**, em mL e em **marcas na seringa de 1 mL (100 marcas)**, e quantas doses o frasco rende.
 
 Nada é gravado: é só uma conta rápida.
 

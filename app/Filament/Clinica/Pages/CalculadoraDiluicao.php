@@ -3,6 +3,7 @@
 namespace App\Filament\Clinica\Pages;
 
 use App\Domain\Aplicacao\Diluicao;
+use App\Domain\Aplicacao\TipoDiluicao;
 use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
@@ -25,22 +26,70 @@ class CalculadoraDiluicao extends Page
 
     protected string $view = 'filament.pages.calculadora-diluicao';
 
+    public string $tipo = 'seca';
+
     public string $frasco = '';
 
     public string $diluente = '';
 
     public string $dose = '';
 
+    public function escolherTipo(string $tipo): void
+    {
+        if (TipoDiluicao::tryFrom($tipo)) {
+            $this->tipo = $tipo;
+            $this->preencherDiluente();
+        }
+    }
+
     public function escolher(string $campo, string $valor): void
     {
-        if (in_array($campo, ['frasco', 'diluente'], true)) {
-            $this->{$campo} = $valor;
+        if ($campo === 'frasco') {
+            $this->frasco = $valor;
+            $this->updatedFrasco();
+        } elseif ($campo === 'diluente') {
+            $this->diluente = $valor;
+            $this->updatedDiluente();
         }
+    }
+
+    public function updatedFrasco(): void
+    {
+        $this->preencherDiluente();
+    }
+
+    /** Um ajuste manual que bate com um tipo passa a selecioná-lo. */
+    public function updatedDiluente(): void
+    {
+        $identificado = TipoDiluicao::identificar(Diluicao::numero($this->frasco), Diluicao::numero($this->diluente));
+        $this->tipo = $identificado?->value ?? $this->tipo;
     }
 
     public function limpar(): void
     {
         $this->frasco = $this->diluente = $this->dose = '';
+        $this->tipo = TipoDiluicao::Seca->value;
+    }
+
+    /** Tipo destacado na tela; null quando o diluente está fora do padrão. */
+    public function getTipoDestacadoProperty(): ?TipoDiluicao
+    {
+        $d = $this->diluicao;
+
+        return $d
+            ? TipoDiluicao::identificar($d->frascoUnidades, $d->diluenteMl)
+            : TipoDiluicao::tryFrom($this->tipo);
+    }
+
+    private function preencherDiluente(): void
+    {
+        $frasco = Diluicao::numero($this->frasco);
+        $tipo = TipoDiluicao::tryFrom($this->tipo) ?? TipoDiluicao::Seca;
+
+        // Sem separador de milhar: o campo é lido de volta como número.
+        $this->diluente = $frasco > 0
+            ? rtrim(rtrim(number_format($tipo->diluenteMl($frasco), 2, ',', ''), '0'), ',')
+            : '';
     }
 
     public function getDiluicaoProperty(): ?Diluicao
