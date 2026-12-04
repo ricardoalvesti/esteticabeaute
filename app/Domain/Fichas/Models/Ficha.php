@@ -2,6 +2,7 @@
 
 namespace App\Domain\Fichas\Models;
 
+use App\Domain\Acesso\DocumentoProfissional;
 use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Contas\Concerns\PertenceAConta;
@@ -13,11 +14,12 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /** Ficha de anamnese de um paciente, com a cópia do modelo usado. */
 class Ficha extends Model
 {
-    use PertenceAConta;
+    use PertenceAConta, SoftDeletes;
 
     protected $table = 'fichas';
 
@@ -48,9 +50,10 @@ class Ficha extends Model
             }
         });
 
+        // Excluir só esconde (exclusão lógica); apagar de vez nunca.
         static::deleting(function (self $ficha) {
-            if ($ficha->getOriginal('status') !== StatusFicha::Rascunho) {
-                throw new FichaTravada('Ficha assinada não pode ser excluída.');
+            if ($ficha->isForceDeleting() || ! in_array($ficha->getOriginal('status'), [StatusFicha::Rascunho, StatusFicha::Revogada], true)) {
+                throw new FichaTravada('Só ficha em rascunho ou revogada pode ser excluída.');
             }
         });
     }
@@ -83,6 +86,12 @@ class Ficha extends Model
     public function tipoPlano(): TipoPlano
     {
         return TipoPlano::tryFrom((string) ($this->copia_modelo['tipo_plano'] ?? '')) ?? TipoPlano::Nenhum;
+    }
+
+    /** Documento de quem finalizou, como estava naquele dia. */
+    public function documentoProfissional(): ?string
+    {
+        return DocumentoProfissional::montar($this->conselho, $this->conselho_numero, $this->profissional_cpf);
     }
 
     public function paciente(): BelongsTo

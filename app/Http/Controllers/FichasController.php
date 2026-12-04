@@ -142,7 +142,7 @@ class FichasController extends Controller
 
     public function pdf(Request $request, int $id): Response
     {
-        $ficha = $this->ficha($request, $id);
+        $ficha = $this->ficha($request, $id, excluidas: true);
 
         return $this->pdfDe(
             view('pdf.ficha', ['ficha' => $ficha])->render(),
@@ -150,9 +150,9 @@ class FichasController extends Controller
         );
     }
 
-    private function ficha(Request $request, int $id): Ficha
+    private function ficha(Request $request, int $id, bool $excluidas = false): Ficha
     {
-        $ficha = Ficha::with('paciente')->findOrFail($id);
+        $ficha = Ficha::with('paciente')->when($excluidas, fn ($query) => $query->withTrashed())->findOrFail($id);
 
         abort_unless(PermissoesFicha::atende($request->user()), 403);
 

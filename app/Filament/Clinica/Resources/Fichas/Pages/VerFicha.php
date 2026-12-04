@@ -19,6 +19,7 @@ use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Model;
 
 /** Resumo da ficha e os próximos passos. */
 class VerFicha extends Page
@@ -32,6 +33,12 @@ class VerFicha extends Page
     public function mount(int|string $record): void
     {
         $this->record = $this->resolveRecord($record);
+    }
+
+    /** Só esta tela abre ficha excluída (para consulta); as de edição continuam sem encontrá-la. */
+    protected function resolveRecord(int|string $key): Model
+    {
+        return Ficha::withTrashed()->findOrFail($key);
     }
 
     public function ficha(): Ficha
@@ -49,7 +56,14 @@ class VerFicha extends Page
 
     public function getSubheading(): ?string
     {
-        return $this->ficha()->paciente->nome.' · '.$this->ficha()->status->getLabel();
+        $paciente = $this->ficha()->paciente;
+
+        return implode(' · ', array_filter([$paciente->nome, $paciente->idadeTexto(), $this->ficha()->status->getLabel(), $this->ficha()->trashed() ? 'Excluída' : null]));
+    }
+
+    private function aberta(): bool
+    {
+        return ! $this->ficha()->trashed();
     }
 
     protected function getHeaderActions(): array
@@ -58,7 +72,7 @@ class VerFicha extends Page
             Action::make('pdf')->label('PDF')->icon(Heroicon::OutlinedPrinter)->color('gray')
                 ->url(fn () => route('fichas.pdf', $this->record->getKey()), shouldOpenInNewTab: true),
             Action::make('finalizar')->label('Finalizar e assinar')->icon(Heroicon::OutlinedCheckBadge)->color('success')
-                ->visible(fn () => $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()))
+                ->visible(fn () => $this->aberta() && $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()))
                 ->modalHeading('Declaração do profissional')
                 ->modalDescription(fn () => TermoRenderizado::de($this->ficha())['profissional'])
                 ->modalSubmitActionLabel('Assinar e finalizar')
@@ -80,17 +94,17 @@ class VerFicha extends Page
                     Notification::make()->title('Ficha finalizada')->success()->send();
                 }),
             Action::make('aplicacao')->label('Registrar aplicação')->icon(Heroicon::OutlinedMapPin)
-                ->visible(fn () => $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()) && $this->ficha()->tipoPlano() !== TipoPlano::Nenhum)
+                ->visible(fn () => $this->aberta() && $this->ficha()->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()) && $this->ficha()->tipoPlano() !== TipoPlano::Nenhum)
                 ->url(fn () => FichaResource::getUrl('aplicacao', ['record' => $this->record])),
             Action::make('termo')->label('Termo e assinatura')->icon(Heroicon::OutlinedPencil)->color('accent')
-                ->visible(fn () => $this->ficha()->rascunho())
+                ->visible(fn () => $this->aberta() && $this->ficha()->rascunho())
                 ->url(fn () => route('fichas.termo', $this->record->getKey())),
             Action::make('continuar')->label('Continuar anamnese')->icon(Heroicon::OutlinedPencilSquare)
-                ->visible(fn () => $this->ficha()->rascunho())
+                ->visible(fn () => $this->aberta() && $this->ficha()->rascunho())
                 ->url(fn () => FichaResource::getUrl('anamnese', ['record' => $this->record])),
             Action::make('novaVersao')->label('Corrigir (nova versão)')->icon(Heroicon::OutlinedDocumentDuplicate)->color('gray')
-                ->visible(fn () => $this->ficha()->status === StatusFicha::Revogada
-                    || ($this->ficha()->status === StatusFicha::Assinada && ! $this->ficha()->mapas()->exists()))
+                ->visible(fn () => $this->aberta() && ($this->ficha()->status === StatusFicha::Revogada
+                    || ($this->ficha()->status === StatusFicha::Assinada && ! $this->ficha()->mapas()->exists())))
                 ->requiresConfirmation()
                 ->modalDescription('Cria uma cópia em rascunho, com o modelo atual. O paciente precisa assinar de novo.')
                 ->action(function (): void {
@@ -105,8 +119,14 @@ class VerFicha extends Page
                     $this->redirect(FichaResource::getUrl('anamnese', ['record' => $nova]));
                 }),
             Action::make('revogar')->label('Revogar consentimento')->icon(Heroicon::OutlinedNoSymbol)->color('danger')
-                ->visible(fn () => $this->ficha()->status === StatusFicha::Assinada)
+                ->visible(fn () => $this->aberta() && $this->ficha()->status === StatusFicha::Assinada)
                 ->url(fn () => route('fichas.revogacao', $this->record->getKey())),
+            FichaResource::acaoExcluir()->record(fn () => $this->ficha())
+                ->after(function (): void {
+                    if (Ficha::withTrashed()->find($this->record->getKey())?->trashed()) {
+                        $this->redirect(FichaResource::getUrl('index'));
+                    }
+                }),
         ];
     }
 }

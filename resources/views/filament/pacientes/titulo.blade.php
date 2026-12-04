@@ -4,7 +4,8 @@
     <div class="min-w-0">
         <div class="truncate text-2xl font-bold tracking-tight">{{ $paciente->nome }}</div>
         <div class="mt-0.5 text-sm font-normal text-gray-500 dark:text-gray-400">
-            {{ $paciente->idade() !== null ? $paciente->idade().' anos' : 'Idade não informada' }}
+            {{ $paciente->idadeTexto() ?? 'Idade não informada' }}
+            @if($paciente->sexo) · {{ $paciente::SEXOS[$paciente->sexo] ?? '' }} @endif
             @if($paciente->telefone) · {{ $paciente->telefone }} @endif
             · Paciente desde {{ $paciente->created_at?->format('m/Y') }}
         </div>

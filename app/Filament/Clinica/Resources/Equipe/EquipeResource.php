@@ -7,6 +7,7 @@ use App\Filament\Clinica\Resources\Equipe\Pages\CreateEquipe;
 use App\Filament\Clinica\Resources\Equipe\Pages\EditEquipe;
 use App\Filament\Clinica\Resources\Equipe\Pages\ListEquipe;
 use App\Models\User;
+use App\Rules\CpfValido;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -69,6 +70,8 @@ class EquipeResource extends Resource
                         ->helperText(fn (string $operation) => $operation === 'edit' ? 'Deixe em branco para manter a senha atual.' : 'No mínimo 8 caracteres.'),
                     TextInput::make('conselho')->label('Conselho de classe')->placeholder('Ex.: CRBM, CRM, COREN')->maxLength(40),
                     TextInput::make('conselho_numero')->label('Nº de inscrição no conselho')->maxLength(40),
+                    TextInput::make('cpf')->label('CPF (opcional)')->mask('999.999.999-99')->placeholder('000.000.000-00')->rules([new CpfValido])
+                        ->helperText('O conselho e o CPF aparecem sob o nome nos documentos assinados.'),
                     Toggle::make('ativo')->label('Pode entrar no sistema')->default(true),
                 ]),
         ]);

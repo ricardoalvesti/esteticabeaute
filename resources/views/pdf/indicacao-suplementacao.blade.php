@@ -29,7 +29,7 @@
 </header>
 
 <div class="dados">
-    <div><span class="rotulo">Paciente</span><br><strong>{{ $indicacao->paciente->nome }}</strong>@if($indicacao->paciente->idade() !== null) · {{ $indicacao->paciente->idade() }} anos @endif</div>
+    <div><span class="rotulo">Paciente</span><br><strong>{{ $indicacao->paciente->nome }}</strong>@if($idade = $indicacao->paciente->idadeTexto($indicacao->indicada_em)) · {{ $idade }} @endif</div>
     <div><span class="rotulo">Data</span> {{ $indicacao->indicada_em->format('d/m/Y') }}</div>
     @if($indicacao->sintomas->isNotEmpty())
         <div><span class="rotulo">Queixas consideradas</span><br>{{ $indicacao->sintomas->pluck('nome')->join(', ') }}</div>
@@ -65,6 +65,7 @@
 <div class="assinatura">
     <div class="linha"></div>
     {{ $indicacao->profissional?->name ?? 'Profissional responsável' }}
+    @if ($doc = $indicacao->profissional?->documento())<br>{{ $doc }}@endif
 </div>
 
 <footer>Documento gerado pelo E&amp;S · Estética e Saúde em {{ now()->format('d/m/Y H:i') }}.</footer>

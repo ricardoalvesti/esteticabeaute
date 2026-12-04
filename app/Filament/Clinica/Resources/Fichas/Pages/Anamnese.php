@@ -62,7 +62,9 @@ class Anamnese extends Page
 
     public function getSubheading(): ?string
     {
-        return $this->ficha()->paciente->nome.' · '.$this->ficha()->created_at->format('d/m/Y').' · salva a cada resposta';
+        $paciente = $this->ficha()->paciente;
+
+        return implode(' · ', array_filter([$paciente->nome, $paciente->idadeTexto(), $this->ficha()->created_at->format('d/m/Y'), 'salva a cada resposta']));
     }
 
     public function form(Schema $schema): Schema

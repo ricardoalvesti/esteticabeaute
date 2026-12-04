@@ -29,7 +29,7 @@
 </header>
 
 <div class="dados">
-    <div><span class="rotulo">Paciente</span><br><strong>{{ $solicitacao->paciente->nome }}</strong>@if($solicitacao->paciente->idade() !== null) · {{ $solicitacao->paciente->idade() }} anos @endif</div>
+    <div><span class="rotulo">Paciente</span><br><strong>{{ $solicitacao->paciente->nome }}</strong>@if($idade = $solicitacao->paciente->idadeTexto($solicitacao->solicitada_em)) · {{ $idade }} @endif</div>
     <div><span class="rotulo">Data</span> {{ $solicitacao->solicitada_em->format('d/m/Y') }}</div>
     @if($solicitacao->indicacao)
         <div><span class="rotulo">Indicação clínica</span><br>{{ $solicitacao->indicacao }}</div>
@@ -54,6 +54,7 @@
 <div class="assinatura">
     <div class="linha"></div>
     {{ $solicitacao->profissional?->name ?? 'Profissional responsável' }}
+    @if ($doc = $solicitacao->profissional?->documento())<br>{{ $doc }}@endif
 </div>
 
 <footer>Documento gerado pelo E&amp;S · Estética e Saúde em {{ now()->format('d/m/Y H:i') }}. Leve este documento ao laboratório e, depois, traga ou envie o resultado para a clínica.</footer>

@@ -1,5 +1,9 @@
 @php($ficha = $this->ficha())
 <x-filament-panels::page>
+    @if ($ficha->trashed())
+        <div role="status" class="rounded-xl bg-gray-100 p-4 text-sm font-medium dark:bg-white/10">Ficha excluída em {{ $ficha->deleted_at->format('d/m/Y H:i') }}. Disponível só para consulta.</div>
+    @endif
+
     @include('filament.fichas.alertas', ['ficha' => $ficha])
 
     <x-filament::section heading="Anamnese">
@@ -44,7 +48,7 @@
                     <p class="text-danger-600">Revogado em {{ $ficha->revogada_em->format('d/m/Y H:i') }}{{ $ficha->revogacao_motivo ? ': '.$ficha->revogacao_motivo : '' }}.</p>
                 @endif
                 @if ($ficha->finalizada_em)
-                    <p>Finalizada em {{ $ficha->finalizada_em->format('d/m/Y H:i') }} · {{ $ficha->conselho }} {{ $ficha->conselho_numero }}.</p>
+                    <p>Finalizada em {{ $ficha->finalizada_em->format('d/m/Y H:i') }} · {{ $ficha->documentoProfissional() }}.</p>
                 @endif
             </div>
         </x-filament::section>

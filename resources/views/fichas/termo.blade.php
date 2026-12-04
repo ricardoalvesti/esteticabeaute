@@ -2,6 +2,7 @@
 @section('titulo', 'Termo de consentimento')
 @section('conteudo')
     <h1>{{ str($ficha->paciente->nome)->before(' ') }}, leia com calma antes de assinar</h1>
+    <p class="suave">{{ implode(' · ', array_filter([$ficha->paciente->nome, $ficha->paciente->idadeTexto()])) }}</p>
     <p class="suave">Termo de consentimento: {{ $ficha->nome() }}. Pode perguntar o que quiser à equipe.</p>
 
     @if ($pendencias)

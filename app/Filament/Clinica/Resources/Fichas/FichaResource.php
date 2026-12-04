@@ -2,6 +2,9 @@
 
 namespace App\Filament\Clinica\Resources\Fichas;
 
+use App\Domain\Fichas\Exceptions\FichaInvalida;
+use App\Domain\Fichas\Exceptions\FichaTravada;
+use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\PermissoesFicha;
@@ -18,12 +21,14 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
@@ -84,10 +89,14 @@ class FichaResource extends Resource
                 TextColumn::make('qtd_alertas')->label('Alertas')->badge()->color('danger')
                     ->state(fn (Ficha $r) => count($r->alertas ?? []) ?: null)->placeholder('—'),
             ])
-            ->filters([SelectFilter::make('status')->label('Situação')->options(StatusFicha::class)->multiple()])
+            ->filters([
+                SelectFilter::make('status')->label('Situação')->options(StatusFicha::class)->multiple(),
+                TrashedFilter::make('excluidas')->label('Excluídas')
+                    ->placeholder('Esconder excluídas')->trueLabel('Mostrar todas')->falseLabel('Só as excluídas'),
+            ])
             ->defaultSort('created_at', 'desc')
             ->recordUrl(fn (Ficha $r) => static::getUrl('view', ['record' => $r]))
-            ->recordActions([static::acaoPrincipal(), static::acaoPdf()])
+            ->recordActions([static::acaoPrincipal(), static::acaoPdf(), static::acaoExcluir()])
             ->emptyStateHeading('Nenhuma ficha ainda')
             ->emptyStateDescription('Crie a primeira ficha antes do procedimento.');
     }
@@ -98,10 +107,33 @@ class FichaResource extends Resource
             ->url(fn (Ficha $r) => route('fichas.pdf', $r->id), shouldOpenInNewTab: true);
     }
 
+    public static function acaoExcluir(): Action
+    {
+        return Action::make('excluir')->label('Excluir')->icon(Heroicon::OutlinedTrash)->color('danger')
+            ->visible(fn (Ficha $record) => PermissoesFicha::exclui(auth()->user(), $record))
+            ->requiresConfirmation()
+            ->modalHeading('Excluir esta ficha?')
+            ->modalDescription(fn (Ficha $record) => 'Ela sai das listas, mas continua guardada: use o filtro "Excluídas" para consultar.'
+                .($record->versao_anterior_id ? ' A versão anterior continua como "Substituída" e não volta a valer.' : ''))
+            ->modalSubmitActionLabel('Excluir')
+            ->action(function (Ficha $record): void {
+                try {
+                    FichaFluxo::excluir($record, auth()->user());
+                } catch (FichaInvalida|FichaTravada $e) {
+                    Notification::make()->title($e->getMessage())->danger()->send();
+
+                    return;
+                }
+
+                Notification::make()->title('Ficha excluída')->success()->send();
+            });
+    }
+
     /** O próximo passo de cada ficha, a um toque. */
     public static function acaoPrincipal(): Action
     {
         $passo = fn (Ficha $r) => match (true) {
+            $r->trashed() => ['Abrir', 'view'],
             $r->rascunho() => ['Continuar', 'anamnese'],
             $r->status === StatusFicha::Assinada && PermissoesFicha::aplica(auth()->user()) && $r->tipoPlano() !== TipoPlano::Nenhum => ['Registrar aplicação', 'aplicacao'],
             default => ['Abrir', 'view'],

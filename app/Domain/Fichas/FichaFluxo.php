@@ -239,6 +239,25 @@ class FichaFluxo
         });
     }
 
+    /** Esconde a ficha das telas; o registro, as assinaturas e os mapas são preservados. */
+    public static function excluir(Ficha $ficha, User $por): void
+    {
+        DB::transaction(function () use ($ficha, $por) {
+            $atual = Ficha::query()->lockForUpdate()->findOrFail($ficha->id);
+
+            if (! in_array($atual->status, [StatusFicha::Rascunho, StatusFicha::Revogada], true)) {
+                throw new FichaTravada('Só ficha em rascunho ou revogada pode ser excluída.');
+            }
+
+            if (! PermissoesFicha::exclui($por, $atual)) {
+                throw new FichaInvalida('Você não tem permissão para excluir esta ficha.');
+            }
+
+            $atual->delete();
+            self::registrar($atual, $por, 'excluída');
+        });
+    }
+
     public const MAX_SESSOES = 20;
 
     /** Cria ou atualiza o plano de tratamento: um mapa por ficha, ou um por sessão. */
@@ -347,6 +366,7 @@ class FichaFluxo
                 'profissional_nome' => $por->name,
                 'conselho' => $conselho,
                 'conselho_numero' => $numero,
+                'profissional_cpf' => $por->cpf,
             ]);
 
             $por->forceFill(['conselho' => $conselho, 'conselho_numero' => $numero])->save();

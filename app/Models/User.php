@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domain\Acesso\DocumentoProfissional;
 use App\Domain\Acesso\PapelUsuario;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Planos\LimitesDoPlano;
@@ -45,6 +46,11 @@ class User extends Authenticatable implements FilamentUser
     public function conta(): BelongsTo
     {
         return $this->belongsTo(Conta::class);
+    }
+
+    public function documento(): ?string
+    {
+        return DocumentoProfissional::montar($this->conselho, $this->conselho_numero, $this->cpf);
     }
 
     public function ehAdmin(): bool

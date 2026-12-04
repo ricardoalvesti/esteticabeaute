@@ -21,6 +21,8 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\ToggleButtons;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
@@ -79,9 +81,16 @@ class PacienteResource extends Resource
                         ->helperText('Usado para lembretes e envio de orientações.'),
                     DatePicker::make('data_nascimento')
                         ->label('Data de nascimento')
+                        ->live()
+                        ->helperText(fn (Get $get) => ($idade = (new Paciente(['data_nascimento' => $get('data_nascimento') ?: null]))->idadeTexto()) ? 'Idade: '.$idade : null)
                         ->native(false)
                         ->displayFormat('d/m/Y')
                         ->maxDate(now()),
+                    ToggleButtons::make('sexo')
+                        ->label('Sexo')
+                        ->options(Paciente::SEXOS)
+                        ->inline()
+                        ->helperText('Define o rosto do mapa de aplicação.'),
                     TextInput::make('cpf')
                         ->label('CPF')
                         ->mask('999.999.999-99')
@@ -137,7 +146,7 @@ class PacienteResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->weight('semibold')
-                    ->description(fn (Paciente $r) => $r->idade() !== null ? $r->idade().' anos' : null),
+                    ->description(fn (Paciente $r) => $r->idadeTexto()),
                 TextColumn::make('telefone')
                     ->label('WhatsApp')
                     ->icon(Heroicon::OutlinedChatBubbleLeftRight)
@@ -327,6 +336,8 @@ class PacienteResource extends Resource
                     TextEntry::make('telefone')->label('WhatsApp / telefone')->placeholder('—'),
                     TextEntry::make('email')->label('E-mail')->placeholder('—'),
                     TextEntry::make('data_nascimento')->label('Nascimento')->date('d/m/Y')->placeholder('—'),
+                    TextEntry::make('idade')->label('Idade')->state(fn (Paciente $r) => $r->idadeTexto())->placeholder('—'),
+                    TextEntry::make('sexo')->label('Sexo')->formatStateUsing(fn (?string $state) => Paciente::SEXOS[$state] ?? null)->placeholder('—'),
                     TextEntry::make('cpf')->label('CPF')->placeholder('—'),
                 ]),
                 Section::make('Saúde')->icon(Heroicon::OutlinedHeart)->columns(['default' => 1, 'sm' => 2])->schema([

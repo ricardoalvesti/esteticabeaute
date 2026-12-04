@@ -26,7 +26,7 @@ A tela Início responde três perguntas:
 
 1. Em **Início**, toque em **Novo paciente** (ou em **Pacientes → Novo paciente**).
 2. Preencha só o **nome** e o **WhatsApp**. Isso já basta para salvar; o resto pode ser completado depois.
-3. Se quiser, informe data de nascimento, CPF e e-mail.
+3. Se quiser, informe data de nascimento, **sexo**, CPF e e-mail. A **idade** é calculada pela data de nascimento, e o sexo escolhe o rosto do mapa de aplicação.
 4. Na seção **Saúde**, anote **alergias**, **medicamentos em uso** e observações importantes.
 5. Na seção **Privacidade**, marque que o paciente autorizou o uso dos dados (veja *Privacidade e LGPD*).
 6. Toque em **Criar**.
@@ -40,6 +40,7 @@ O CPF é conferido automaticamente. Se aparecer *"Esse CPF não parece correto"*
 - Ao tocar no paciente (em **Pacientes**), abre a **ficha**, com as abas **Dados**, **Procedimentos**, **Exames**, **Protocolos**, **Mapas** e **Suplementação**. Em cada aba há o botão para registrar algo novo.
 - Para a **foto**, toque no círculo com a câmera: **Tirar foto** (câmera do aparelho; permita o acesso quando o navegador pedir), **Enviar arquivo** ou **Remover foto**. Marque que o **paciente autorizou** e toque em **Usar esta foto**.
 - A foto é recortada em quadrado e fica protegida: só a equipe da clínica e o próprio paciente (no portal) a veem. Sem foto, aparece um círculo com as iniciais.
+- No **iPhone** ou **iPad**, se a imagem da câmera não começar sozinha, toque em **Toque para ver a câmera**.
 
 ## Encontrar um paciente
 
@@ -139,6 +140,12 @@ Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. 
 
 > A assinatura na tela é uma assinatura eletrônica simples; **não é certificado digital**. Peça ao seu advogado para revisar os textos dos termos antes de usar.
 
+### Excluir uma ficha
+
+- Só fichas em **Rascunho** ou **Revogadas** podem ser excluídas, pelo botão **Excluir** na lista ou na ficha. Rascunho: quem preenche fichas. Revogada: profissional ou administrador.
+- A ficha sai das listas, mas **continua guardada**, com assinaturas e aplicações. Em **Fichas de anamnese**, use o filtro **Excluídas** para abrir (só consulta) e gerar o PDF.
+- Excluir o rascunho criado por **Corrigir (nova versão)** não faz a ficha anterior voltar a valer.
+
 ### Registrar a aplicação (profissional ou administrador)
 
 - **Toxina botulínica:** escolha a cor das unidades e toque no rosto; informe data, lote, validade, unidades no frasco e volume de reconstituição. A tabela por região anatômica soma tudo no final.
@@ -147,7 +154,7 @@ Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. 
 
 ### Finalizar e imprimir
 
-Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de inscrição** (ficam guardados para a próxima) e assine. O botão **PDF** gera o documento completo; antes da assinatura, ele sai com espaços para assinar no papel.
+Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de inscrição** (ficam guardados para a próxima) e assine. Esses dados, e o **CPF** cadastrado em *Equipe*, aparecem sob o nome na assinatura. O botão **PDF** gera o documento completo; antes da assinatura, ele sai com espaços para assinar no papel.
 
 ### Modelos de ficha e quem pode preencher (administrador)
 
@@ -304,7 +311,7 @@ Nada é gravado: é só uma conta rápida.
 ### Fazer o mapa de aplicação
 1. Em **Pacientes**, toque no **⋯** e em **Novo mapa de aplicação** (ou **Atendimento → Mapa de aplicação → Novo mapa**).
 2. Preencha **produto**, **lote**, **validade** e, se quiser, a diluição (**unidades no frasco** e **diluente**).
-3. Escolha o **desenho** (**Feminino** ou **Masculino**) e a **camada**: **Músculos** (já abre nela, mostrando os músculos da face e do pescoço) ou **Pele**. O PDF sai com a camada de músculos.
+3. O rosto segue o **sexo** do cadastro do paciente. Sem sexo informado, escolha o **desenho** (**Feminino** ou **Masculino**). Num mapa já salvo, a troca continua disponível.
 4. **Toque no rosto** para marcar cada ponto, em qualquer das três vistas: **lado direito**, **frente** e **lado esquerdo**. A quantidade padrão fica em **Unidades ao tocar**. A **região** (os números do desenho) é escolhida sozinha.
 5. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5), trocar a **região**, **Espelhar do outro lado** ou **Remover**.
 6. A **tabela por região** soma as unidades da **direita (D)** e da **esquerda (E)**. Ao lado, marque **A** (agulha) ou **C** (cânula) em cada região.
@@ -353,7 +360,7 @@ O portal **não mostra** dados de saúde (alergias, medicamentos, histórico) ne
 Só o **administrador** vê o menu **Administração → Equipe**.
 
 1. Toque em **Novo usuário**.
-2. Informe nome, e-mail, a **função** e uma senha com pelo menos 8 caracteres.
+2. Informe nome, e-mail, a **função** e uma senha com pelo menos 8 caracteres. Para quem assina documentos, preencha também o **conselho**, o **número de inscrição** e, se quiser, o **CPF**: eles saem sob o nome nos PDFs.
 3. Toque em **Criar**.
 
 | Função | Para quem |

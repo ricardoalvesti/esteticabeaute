@@ -111,7 +111,7 @@ class Aplicacao extends Page
             'frasco_unidades' => $mapa?->frasco_unidades,
             'diluente_ml' => $mapa?->diluente_ml,
             'pontos' => $mapa?->pontos ?? [],
-            'sexo' => $mapa?->sexo ?? 'f',
+            'sexo' => $mapa?->sexo ?? $this->ficha()->paciente->sexo ?? 'f',
             'rastreio' => $mapa?->rastreio,
             'sessao_regiao' => $mapa?->rastreio['sessao']['regiao'] ?? null,
             'sessao_frascos' => $mapa?->rastreio['sessao']['frascos'] ?? null,
@@ -157,7 +157,7 @@ class Aplicacao extends Page
                 Hidden::make('sexo'),
                 Hidden::make('rastreio'),
                 ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
-                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade()]),
+                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo)]),
                 Textarea::make('observacoes')->label('Observações')->rows(2),
             ]),
         ]);
@@ -192,7 +192,9 @@ class Aplicacao extends Page
 
     public function getSubheading(): ?string
     {
-        return $this->ficha()->paciente->nome.' · termo assinado em '.$this->ficha()->assinada_em?->format('d/m/Y H:i');
+        $paciente = $this->ficha()->paciente;
+
+        return implode(' · ', array_filter([$paciente->nome, $paciente->idadeTexto(), 'termo assinado em '.$this->ficha()->assinada_em?->format('d/m/Y H:i')]));
     }
 
     protected function getHeaderActions(): array

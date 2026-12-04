@@ -1,5 +1,18 @@
 # Notas da versão
 
+## 0.15.0 — 03/12/2026
+
+Cadastro mais completo de pacientes e profissionais, exclusão de fichas e câmera no iPhone e iPad.
+
+### Novidades
+- **Documento de quem assina.** O conselho, o número de inscrição e o CPF (novo, opcional, em Equipe) aparecem sob o nome nos PDFs de ficha, mapa, exames e suplementação.
+- **Sexo do paciente.** Com o sexo informado, o mapa de aplicação já abre no rosto certo, e o PDF em branco mostra só esse rosto.
+- **Idade calculada** pela data de nascimento, no cadastro e nas fichas. Nos documentos, é a idade na data do documento.
+- **Excluir fichas** em rascunho ou revogadas. Elas saem das listas, mas ficam guardadas: use o filtro *Excluídas* para consultar.
+
+### Correções
+- **Câmera no iPhone e iPad:** ajuste para a imagem aparecer antes da captura. Se ela não começar sozinha, toque em *Toque para ver a câmera*.
+
 ## 0.14.0 — 03/12/2026
 
 A calculadora de diluição agora trata o Dysport, que usa unidades Speywood.

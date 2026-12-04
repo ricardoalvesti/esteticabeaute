@@ -13,6 +13,7 @@ use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Pacientes\FotoPaciente;
 use App\Domain\Planos\LimitesDoPlano;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -24,6 +25,9 @@ class Paciente extends Model
     protected $table = 'pacientes';
 
     protected $guarded = ['id', 'conta_id'];
+
+    /** O sexo define o rosto usado no mapa de aplicação. */
+    public const SEXOS = ['f' => 'Feminino', 'm' => 'Masculino'];
 
     protected static function booted(): void
     {
@@ -90,9 +94,20 @@ class Paciente extends Model
         return $this->fotoUrl() ?? FotoPaciente::avatarIniciais($this->nome);
     }
 
-    public function idade(): ?int
+    /** Anos completos na data informada (hoje, se não vier nenhuma). Null sem nascimento ou antes dele. */
+    public function idade(?CarbonInterface $em = null): ?int
     {
-        return $this->data_nascimento?->age;
+        $nascimento = $this->data_nascimento?->copy()->startOfDay();
+        $em = ($em ?? today())->copy()->startOfDay();
+
+        return $nascimento && $nascimento->lte($em) ? (int) $nascimento->diff($em)->y : null;
+    }
+
+    public function idadeTexto(?CarbonInterface $em = null): ?string
+    {
+        $anos = $this->idade($em);
+
+        return $anos === null ? null : $anos.($anos === 1 ? ' ano' : ' anos');
     }
 
     /** Número com DDI do Brasil, só dígitos, para o link do WhatsApp. */

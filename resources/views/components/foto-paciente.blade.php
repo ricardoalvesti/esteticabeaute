@@ -8,15 +8,22 @@
 <div
     x-data="{
         aberto: false, menu: false, etapa: 'escolher', url: @js($paciente->avatarUrl()), tem: @js($paciente->foto_path !== null),
-        previa: null, blob: null, autorizada: @js($paciente->foto_autorizada_em !== null), erro: '', enviando: false, stream: null,
+        previa: null, blob: null, pronta: false, tocar: false, autorizada: @js($paciente->foto_autorizada_em !== null), erro: '', enviando: false, stream: null,
         rota: @js(route('pacientes.foto.salvar', $paciente->id)), rotaRemover: @js(route('pacientes.foto.remover', $paciente->id)), token: @js(csrf_token()),
         abrir(etapa) { this.menu = false; this.erro = ''; this.aberto = true; this.etapa = etapa; if (etapa === 'camera') this.iniciarCamera(); },
         fechar() { this.pararCamera(); this.aberto = false; this.previa = null; this.blob = null; },
         async iniciarCamera() {
+            this.pronta = false; this.tocar = false;
             try {
                 this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
-                await this.$nextTick(); this.$refs.video.srcObject = this.stream;
+                await this.$nextTick();
+                const v = this.$refs.video; v.muted = true; v.playsInline = true; v.srcObject = this.stream;
+                this.reproduzir();
             } catch (e) { this.etapa = 'escolher'; this.erro = 'Não consegui abrir a câmera. Permita o acesso ou use “Enviar arquivo”.'; }
+        },
+        // iPhone e iPad nem sempre começam o vídeo sozinhos: manda tocar e, se recusarem, oferece o botão.
+        async reproduzir() {
+            try { await this.$refs.video.play(); this.tocar = false; } catch (e) { this.tocar = true; }
         },
         pararCamera() { if (this.stream) { this.stream.getTracks().forEach(t => t.stop()); this.stream = null; } },
         recortar(fonte, w, h) {
@@ -79,12 +86,13 @@
 
                 <div x-show="etapa === 'camera'">
                     <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-900">
-                        <video x-ref="video" autoplay playsinline muted class="h-full w-full object-cover" style="transform: scaleX(-1)"></video>
+                        <video x-ref="video" autoplay playsinline muted x-on:playing="pronta = true; tocar = false" class="h-full w-full object-cover" style="transform: scaleX(-1)"></video>
                         <svg viewBox="0 0 120 90" class="pointer-events-none absolute inset-0 m-auto w-3/5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" stroke-dasharray="5 4"><ellipse cx="60" cy="42" rx="26" ry="34"/></svg>
+                        <button type="button" x-show="tocar" x-on:click="reproduzir()" class="absolute inset-0 grid place-items-center text-sm font-semibold text-white" style="background: rgba(0,0,0,.6)">Toque para ver a câmera</button>
                     </div>
                     <p class="mt-2 text-center text-xs text-gray-500">Centralize o rosto na moldura.</p>
                     <div class="mt-3 flex justify-center">
-                        <button type="button" x-on:click="capturar()" class="h-16 w-16 rounded-full border-4 border-white bg-accent-600 shadow ring-2 ring-accent-600 hover:opacity-90" aria-label="Capturar foto"></button>
+                        <button type="button" x-on:click="capturar()" :disabled="!pronta" :style="pronta ? '' : 'opacity:.4'" class="h-16 w-16 rounded-full border-4 border-white bg-accent-600 shadow ring-2 ring-accent-600 hover:opacity-90" aria-label="Capturar foto"></button>
                     </div>
                 </div>
 

@@ -21,6 +21,8 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ViewField;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -58,6 +60,11 @@ class MapaAplicacaoResource extends Resource
         return request()->boolean('repetir') ? static::ultimoDoPaciente((int) request()->query('paciente')) : null;
     }
 
+    private static function sexoDe(mixed $pacienteId): ?string
+    {
+        return $pacienteId ? Paciente::find((int) $pacienteId)?->sexo : null;
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
@@ -69,7 +76,13 @@ class MapaAplicacaoResource extends Resource
                         ->label('Paciente')
                         ->options(fn () => Paciente::query()->orderBy('nome')->pluck('nome', 'id'))
                         ->searchable()->required()
-                        ->default(fn () => request()->query('paciente')),
+                        ->default(fn () => request()->query('paciente'))
+                        ->live()
+                        ->afterStateUpdated(function ($state, Set $set, ?MapaAplicacao $record): void {
+                            if ($record === null && ($sexo = static::sexoDe($state))) {
+                                $set('sexo', $sexo);
+                            }
+                        }),
                     DatePicker::make('aplicada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(now())->required(),
                     Select::make('profissional_id')
                         ->label('Profissional')
@@ -96,12 +109,13 @@ class MapaAplicacaoResource extends Resource
             Section::make('Mapa')
                 ->icon(Heroicon::OutlinedMapPin)->columnSpanFull()
                 ->schema([
-                    Hidden::make('sexo')->default(fn () => static::repetir()?->sexo ?? 'f'),
+                    Hidden::make('sexo')->default(fn () => static::sexoDe(request()->query('paciente')) ?? static::repetir()?->sexo ?? 'f'),
                     // Repetir um mapa antigo mantém o desenho antigo, para os pontos caírem no mesmo lugar.
                     Hidden::make('desenho')->default(fn () => static::repetir()?->desenho ?? 'foto'),
                     Hidden::make('rastreio')->default(fn () => static::repetir()?->rastreio ? ['etiquetas' => array_map(fn ($e) => ['produto' => $e['produto'] ?? '', 'lote' => '', 'validade' => ''], static::repetir()->rastreio['etiquetas'] ?? []), 'instr' => static::repetir()->rastreio['instr'] ?? [], 'produtos' => static::repetir()->rastreio['produtos'] ?? [], 'plano' => static::repetir()->rastreio['plano'] ?? [], 'extras' => static::repetir()->rastreio['extras'] ?? []] : null),
                     ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
-                        ->viewData(fn (?MapaAplicacao $record) => [
+                        ->viewData(fn (?MapaAplicacao $record, Get $get) => [
+                            'escolherSexo' => $record !== null || blank(static::sexoDe($get('paciente_id'))),
                             'desenho' => $record?->desenho ?? static::repetir()?->desenho ?? 'foto',
                             'conjunto' => $record?->conjunto_regioes ?? 'padrao',
                         ])

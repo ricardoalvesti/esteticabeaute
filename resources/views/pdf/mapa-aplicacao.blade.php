@@ -60,7 +60,7 @@
 </header>
 
 <div class="dados">
-    <div><span class="rotulo">Paciente</span><br><strong>{{ $mapa->paciente->nome }}</strong></div>
+    <div><span class="rotulo">Paciente</span><br><strong>{{ $mapa->paciente->nome }}</strong>@if ($idade = $mapa->paciente->idadeTexto($mapa->aplicada_em)) · {{ $idade }} @endif</div>
     <div><span class="rotulo">Data</span> {{ $mapa->aplicada_em->format('d/m/Y') }}
         @if($mapa->profissional) · <span class="rotulo">Profissional</span> {{ $mapa->profissional->name }} @endif</div>
     @if($mapa->produto || $mapa->lote || $mapa->validade)
@@ -121,6 +121,7 @@
 <div class="assinatura">
     <div class="linha"></div>
     <div>{{ $mapa->profissional?->name ?? 'Profissional responsável' }}</div>
+    @if ($doc = $mapa->profissional?->documento())<div>{{ $doc }}</div>@endif
 </div>
 
 <footer>Registro de apoio. Lado D = direito do paciente, E = esquerdo. Imagem ilustrativa, sem escala. Gerado pelo E&amp;S — Estética e Saúde.</footer>

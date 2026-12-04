@@ -110,6 +110,7 @@
     >
         {{-- Desenho, unidades e números --}}
         <div class="flex flex-wrap items-end gap-4">
+            @if ($escolherSexo ?? true)
             <div>
                 <div class="mb-1 text-xs font-medium text-gray-500">Desenho</div>
                 <div class="inline-flex overflow-hidden rounded-lg border border-gray-300 dark:border-white/20" role="group" aria-label="Desenho">
@@ -117,6 +118,7 @@
                     <button type="button" class="{{ $botao }}" :class="sexo === 'm' ? 'bg-primary-600 text-white' : ''" @click="sexo = 'm'">Masculino</button>
                 </div>
             </div>
+            @endif
 
             @if ($foto && $unidade === 'U')
                 <div>

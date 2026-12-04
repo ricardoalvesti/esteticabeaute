@@ -135,3 +135,11 @@ it('abre a ficha do paciente com as abas', function () {
         ->assertSee('Ana Souza')->assertSee('dipirona')
         ->assertSee('Dados')->assertSee('Procedimentos')->assertSee('Exames')->assertSee('Protocolos')->assertSee('Mapas')->assertSee('Suplementação');
 });
+
+it('manda a câmera tocar, para a prévia aparecer no iPhone e no iPad', function () {
+    $user = criarUsuario($conta = criarConta('Câmera'));
+    $p = comoConta($conta, fn () => App\Domain\Pacientes\Models\Paciente::create(['nome' => 'Ana Câmera']));
+
+    $this->actingAs($user)->get("/pacientes/{$p->id}/editar")->assertOk()
+        ->assertSee('playsinline', false)->assertSee('.play()', false)->assertSee('Toque para ver a câmera');
+});

@@ -21,10 +21,13 @@
     };
 
     $assinada = $ficha->assinada_em !== null;
-    $faixa = match ($ficha->status) {
+    $faixa = match (true) {
+        $ficha->trashed() => 'FICHA EXCLUÍDA',
+        default => match ($ficha->status) {
         StatusFicha::Revogada => 'CONSENTIMENTO REVOGADO',
         StatusFicha::Substituida => 'FICHA SUBSTITUÍDA POR UMA NOVA VERSÃO',
         default => null,
+        },
     };
     $marca = fn (bool $sim) => $sim ? '☑' : '☐';
     $produto = $ficha->produto_informado ?? [];
@@ -77,7 +80,7 @@
 
 @if ($faixa)<div class="faixa">{{ $faixa }}</div>@endif
 
-<div><strong>Paciente:</strong> {{ $paciente->nome }}@if ($paciente->idade() !== null) · {{ $paciente->idade() }} anos @endif @if ($paciente->telefone) · {{ $paciente->telefone }} @endif</div>
+<div><strong>Paciente:</strong> {{ $paciente->nome }}@if ($idade = $paciente->idadeTexto($ficha->assinada_em)) · {{ $idade }} @endif @if ($paciente->telefone) · {{ $paciente->telefone }} @endif</div>
 
 @if (! empty($ficha->alertas))
     <div class="alerta"><strong>Atenção:</strong> {{ implode(' · ', $ficha->alertas) }}</div>
@@ -152,9 +155,10 @@
                 @if ($m)
                     <div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, $un) !!}</div>
                 @else
-                    {{-- Em branco, para marcar no papel. --}}
-                    <div>{!! RostoAnatomico::svgFoto('f', [], $un) !!}</div>
-                    <div>{!! RostoAnatomico::svgFoto('m', [], $un) !!}</div>
+                    {{-- Em branco, para marcar no papel: o rosto do sexo informado, ou os dois. --}}
+                    @foreach ($paciente->sexo ? [$paciente->sexo] : ['f', 'm'] as $s)
+                        <div>{!! RostoAnatomico::svgFoto($s, [], $un) !!}</div>
+                    @endforeach
                 @endif
             </div>
             @include('pdf.partials.tabela-anatomica', ['mapa' => $m, 'unidade' => $un])
@@ -248,7 +252,7 @@
     <div class="assinatura">
         <div class="quadro">@if ($img = $imagem($ficha->assinatura_profissional_path))<img src="{{ $img }}" alt="Assinatura do profissional">@endif</div>
         <div>Profissional de saúde{{ $ficha->finalizada_em ? ': '.($ficha->profissional_nome ?? $ficha->profissional?->name) : '' }}<br>
-            Conselho e nº de inscrição: {{ $ficha->conselho ? $ficha->conselho.' '.$ficha->conselho_numero : '______________' }}
+            Conselho e nº de inscrição: {{ $ficha->documentoProfissional() ?? '______________' }}
             @if ($ficha->finalizada_em)<br>{{ $ficha->finalizada_em->format('d/m/Y H:i') }}@endif</div>
     </div>
 </div>
