@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Widgets;
 
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
+use App\Support\Fuso;
 use Filament\Actions\Action;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -27,14 +28,14 @@ class RetornosAVencer extends TableWidget
                     ->with(['paciente', 'procedimento'])
                     ->where('status', StatusAtendimento::Realizado->value)
                     ->whereNotNull('retorno_previsto_em')
-                    ->where('retorno_previsto_em', '<=', today()->addDays(30))
+                    ->where('retorno_previsto_em', '<=', Fuso::hoje()->addDays(30))
                     ->orderBy('retorno_previsto_em')
                     ->limit(8)
             )
             ->columns([
                 TextColumn::make('retorno_previsto_em')->label('Retorno')->date('d/m/Y')->weight('semibold')
-                    ->color(fn (Atendimento $r) => $r->retorno_previsto_em->isPast() ? 'danger' : null)
-                    ->description(fn (Atendimento $r) => $r->retorno_previsto_em->isPast() ? 'atrasado' : null),
+                    ->color(fn (Atendimento $r) => $r->retorno_previsto_em->lt(Fuso::agora()) ? 'danger' : null)
+                    ->description(fn (Atendimento $r) => $r->retorno_previsto_em->lt(Fuso::agora()) ? 'atrasado' : null),
                 TextColumn::make('paciente.nome')->label('Paciente')->description(fn (Atendimento $r) => $r->procedimento?->nome),
             ])
             ->recordActions([

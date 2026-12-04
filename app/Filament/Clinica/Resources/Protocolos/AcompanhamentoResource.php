@@ -11,6 +11,7 @@ use App\Filament\Clinica\Resources\Protocolos\Pages\ListAcompanhamentos;
 use App\Filament\Clinica\Resources\Protocolos\Pages\ViewAcompanhamento;
 use App\Filament\Clinica\Resources\Protocolos\RelationManagers\SessoesRelationManager;
 use App\Models\User;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
@@ -58,7 +59,7 @@ class AcompanhamentoResource extends Resource
                 ->helperText('A agenda de todas as etapas é criada ao salvar. Cadastre protocolos em Cadastros → Protocolos.'),
             DateTimePicker::make('iniciado_em')->label('Início (data e hora da 1ª etapa)')
                 ->seconds(false)->native(false)->displayFormat('d/m/Y H:i')
-                ->default(now()->addDay()->setTime(9, 0))->required(),
+                ->default(fn () => Fuso::agora()->addDay()->setTime(9, 0))->required(),
             Textarea::make('observacoes')->label('Observações')->rows(2),
         ]));
     }

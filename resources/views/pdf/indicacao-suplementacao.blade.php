@@ -68,6 +68,6 @@
     @if ($doc = $indicacao->profissional?->documento())<br>{{ $doc }}@endif
 </div>
 
-<footer>Documento gerado pelo E&amp;S · Estética e Saúde em {{ now()->format('d/m/Y H:i') }}.</footer>
+<footer>Documento gerado pelo E&amp;S · Estética e Saúde em {{ \App\Support\Fuso::agora()->format('d/m/Y H:i') }}.</footer>
 </body>
 </html>

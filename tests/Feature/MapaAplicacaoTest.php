@@ -9,6 +9,7 @@ use App\Domain\Fichas\StatusFicha;
 use App\Filament\Clinica\Pages\CalculadoraDiluicao;
 use App\Filament\Clinica\Resources\Aplicacao\MapaAplicacaoResource;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -18,7 +19,7 @@ require_once __DIR__.'/../FichaSupport.php';
 function novoMapa($conta, Paciente $p, array $extra = []): MapaAplicacao
 {
     return comoConta($conta, fn () => MapaAplicacao::create($extra + [
-        'paciente_id' => $p->id, 'aplicada_em' => today(),
+        'paciente_id' => $p->id, 'aplicada_em' => Fuso::hoje(),
         'pontos' => [['id' => 'a', 'x' => 40, 'y' => 30, 'u' => 4], ['id' => 'b', 'x' => 60, 'y' => 30, 'u' => 4.5]],
     ]));
 }
@@ -252,7 +253,7 @@ it('guarda quatro etiquetas, o plano por região e os dados da sessão', functio
 it('repetir ignora mapa de sessões e mapa de ficha', function () {
     $conta = criarConta();
     $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana']));
-    $toxina = novoMapa($conta, $p, ['aplicada_em' => today()->subMonth()]);
+    $toxina = novoMapa($conta, $p, ['aplicada_em' => Fuso::hoje()->subMonth()]);
     novoMapa($conta, $p, ['unidade' => 'frasco']);
 
     comoConta($conta, fn () => expect(MapaAplicacaoResource::ultimoDoPaciente($p->id)->id)->toBe($toxina->id));
@@ -265,7 +266,7 @@ it('mapa de ficha só grava com a ficha assinada', function () {
     $assinada = assinar($conta, fichaPronta($conta));
 
     comoConta($conta, function () use ($rascunho, $assinada) {
-        $dados = fn ($f) => ['paciente_id' => $f->paciente_id, 'ficha_id' => $f->id, 'aplicada_em' => today(), 'pontos' => []];
+        $dados = fn ($f) => ['paciente_id' => $f->paciente_id, 'ficha_id' => $f->id, 'aplicada_em' => Fuso::hoje(), 'pontos' => []];
 
         expect(fn () => MapaAplicacao::create($dados($rascunho)))->toThrow(FichaTravada::class);
 

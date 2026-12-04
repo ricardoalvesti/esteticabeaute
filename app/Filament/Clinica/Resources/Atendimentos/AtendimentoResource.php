@@ -6,6 +6,7 @@ use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\LimitesDoPlano;
+use App\Support\Fuso;
 use Filament\Support\Exceptions\Halt;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\CreateAtendimento;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
@@ -94,7 +95,7 @@ class AtendimentoResource extends Resource
                         ->seconds(false)
                         ->native(false)
                         ->displayFormat('d/m/Y H:i')
-                        ->default(now()->addHour()->startOfHour())
+                        ->default(fn () => Fuso::agora()->addHour()->startOfHour())
                         ->required(),
                     Select::make('status')
                         ->label('Situação')

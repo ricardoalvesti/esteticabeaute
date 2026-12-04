@@ -8,6 +8,7 @@ use App\Domain\Exames\Models\ResultadoExame;
 use App\Domain\Exames\Models\SolicitacaoExame;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Portal\Models\PortalAcesso;
+use App\Support\Fuso;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -104,7 +105,7 @@ it('não mostra dados de saúde nem de outros pacientes', function () {
     $p = pacientePortal($conta);
     comoConta($conta, function () {
         $outro = Paciente::create(['nome' => 'Outra Pessoa', 'aceite_lgpd_em' => now()]);
-        Atendimento::create(['paciente_id' => $outro->id, 'data_hora' => now()->addDay()]);
+        Atendimento::create(['paciente_id' => $outro->id, 'data_hora' => Fuso::agora()->addDay()]);
     });
 
     entrarNoPortal($this, linkDe($p));
@@ -118,9 +119,9 @@ it('confirma presença e pede novo horário só do próprio atendimento futuro',
     $outro = pacientePortal($conta, ['nome' => 'Outro Paciente']);
 
     [$meu, $alheio, $passado] = comoConta($conta, fn () => [
-        Atendimento::create(['paciente_id' => $p->id, 'data_hora' => now()->addDay()]),
-        Atendimento::create(['paciente_id' => $outro->id, 'data_hora' => now()->addDay()]),
-        Atendimento::create(['paciente_id' => $p->id, 'data_hora' => now()->subDay()]),
+        Atendimento::create(['paciente_id' => $p->id, 'data_hora' => Fuso::agora()->addDay()]),
+        Atendimento::create(['paciente_id' => $outro->id, 'data_hora' => Fuso::agora()->addDay()]),
+        Atendimento::create(['paciente_id' => $p->id, 'data_hora' => Fuso::agora()->subDay()]),
     ]);
 
     entrarNoPortal($this, linkDe($p));
@@ -145,7 +146,7 @@ it('recebe exame do paciente em área privada, marcado como do paciente e ligado
     $p = pacientePortal($conta);
     $exame = comoConta($conta, function () use ($p) {
         $e = Exame::create(['nome' => 'Vitamina D']);
-        SolicitacaoExame::create(['paciente_id' => $p->id, 'solicitada_em' => today()])->exames()->attach($e->id);
+        SolicitacaoExame::create(['paciente_id' => $p->id, 'solicitada_em' => Fuso::hoje()])->exames()->attach($e->id);
 
         return $e;
     });
@@ -188,7 +189,7 @@ it('rejeita arquivo perigoso, grande demais ou data futura', function (array $ca
     'php disfarçado' => fn () => [['arquivo' => UploadedFile::fake()->create('shell.php', 10, 'text/x-php')]],
     'grande' => fn () => [['arquivo' => UploadedFile::fake()->create('grande.pdf', 11000, 'application/pdf')]],
     'sem arquivo' => fn () => [[]],
-    'data futura' => fn () => [['arquivo' => UploadedFile::fake()->create('a.pdf', 10, 'application/pdf'), 'coletado_em' => now()->addDay()->toDateString()]],
+    'data futura' => fn () => [['arquivo' => UploadedFile::fake()->create('a.pdf', 10, 'application/pdf'), 'coletado_em' => Fuso::hoje()->addDay()->toDateString()]],
 ]);
 
 it('exige sessão do portal para agir e sair encerra o acesso', function () {
@@ -241,7 +242,7 @@ it('a tela de pacientes carrega com as ações do portal', function () {
 it('a agenda carrega com a coluna de confirmação do paciente', function () {
     $conta = criarConta();
     $p = pacientePortal($conta);
-    comoConta($conta, fn () => Atendimento::create(['paciente_id' => $p->id, 'data_hora' => now()->addDay(), 'confirmado_em' => now()]));
+    comoConta($conta, fn () => Atendimento::create(['paciente_id' => $p->id, 'data_hora' => Fuso::agora()->addDay(), 'confirmado_em' => now()]));
 
     $this->actingAs(criarUsuario($conta))->get('/atendimentos')->assertOk();
 });

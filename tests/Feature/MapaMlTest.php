@@ -33,7 +33,7 @@ it('cria um mapa avulso em mL, sem diluição de toxina', function () {
 });
 
 it('repetir o último mapa traz a unidade', function () {
-    MapaAplicacao::create(['paciente_id' => $this->paciente->id, 'aplicada_em' => today(), 'unidade' => 'mL', 'pontos' => []]);
+    MapaAplicacao::create(['paciente_id' => $this->paciente->id, 'aplicada_em' => \App\Support\Fuso::hoje(), 'unidade' => 'mL', 'pontos' => []]);
 
     expect(MapaAplicacaoResource::ultimoDoPaciente($this->paciente->id)?->unidade)->toBe('mL');
 

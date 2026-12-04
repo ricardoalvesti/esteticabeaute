@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\Pacientes\RelationManagers;
 use App\Domain\Exames\Models\ResultadoExame;
 use App\Filament\Clinica\Resources\Exames\ResultadoExameResource;
 use App\Filament\Clinica\Resources\Exames\SolicitacaoExameResource;
+use App\Support\Fuso;
 use Filament\Actions\Action;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Icons\Heroicon;
@@ -46,7 +47,7 @@ class ExamesRelationManager extends RelationManager
                 TextColumn::make('origem')->label('Enviado por')->badge()
                     ->formatStateUsing(fn (?string $state) => $state === 'paciente' ? 'Paciente' : 'Equipe')
                     ->color(fn (?string $state) => $state === 'paciente' ? 'accent' : 'gray'),
-                TextColumn::make('created_at')->label('Enviado em')->dateTime('d/m/Y H:i'),
+                TextColumn::make('created_at')->label('Enviado em')->dateTime('d/m/Y H:i')->timezone(Fuso::nome()),
             ])
             ->headerActions([
                 Action::make('enviar')->label('Anexar resultado')->icon(Heroicon::OutlinedPaperClip)->color('accent')

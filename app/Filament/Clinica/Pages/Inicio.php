@@ -6,6 +6,7 @@ use App\Filament\Clinica\Widgets\AtalhosRapidos;
 use App\Filament\Clinica\Widgets\ProximosAtendimentos;
 use App\Filament\Clinica\Widgets\ResumoClinica;
 use App\Filament\Clinica\Widgets\RetornosAVencer;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Pages\Dashboard;
 use Filament\Support\Icons\Heroicon;
@@ -32,7 +33,7 @@ class Inicio extends Dashboard
 
     public function getSubheading(): ?string
     {
-        return now()->translatedFormat('l, d \d\e F');
+        return Fuso::agora()->translatedFormat('l, d \d\e F');
     }
 
     public function getWidgets(): array

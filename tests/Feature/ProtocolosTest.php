@@ -8,6 +8,7 @@ use App\Domain\Protocolos\Models\Acompanhamento;
 use App\Domain\Protocolos\Models\Protocolo;
 use App\Domain\Protocolos\StatusAcompanhamento;
 use App\Filament\Clinica\Resources\Protocolos\Pages\CreateAcompanhamento;
+use App\Support\Fuso;
 use Illuminate\Support\Carbon;
 use Livewire\Livewire;
 
@@ -46,7 +47,7 @@ it('recusa iniciar protocolo sem etapas', function () {
     $conta = criarConta();
     [$vazio, $paciente] = comoConta($conta, fn () => [Protocolo::create(['nome' => 'Vazio']), Paciente::create(['nome' => 'X'])]);
 
-    comoConta($conta, fn () => Acompanhamento::iniciar($paciente, $vazio, now()));
+    comoConta($conta, fn () => Acompanhamento::iniciar($paciente, $vazio, Fuso::agora()));
 })->throws(InvalidArgumentException::class);
 
 it('só a última sessão gera retorno, pela recorrência do protocolo, e conclui o acompanhamento', function () {
@@ -77,7 +78,7 @@ it('não gera retorno quando o protocolo não repete', function () {
     [$protocolo, $paciente] = protocoloPronto($conta, null);
 
     comoConta($conta, function () use ($protocolo, $paciente) {
-        $ultima = Acompanhamento::iniciar($paciente, $protocolo, now())->atendimentos()->get()->last();
+        $ultima = Acompanhamento::iniciar($paciente, $protocolo, Fuso::agora())->atendimentos()->get()->last();
         $ultima->update(['status' => StatusAtendimento::Realizado]);
 
         expect($ultima->fresh()->retorno_previsto_em)->toBeNull();
@@ -89,7 +90,7 @@ it('cancelar mantém o realizado e cancela só o que estava agendado', function 
     [$protocolo, $paciente] = protocoloPronto($conta);
 
     comoConta($conta, function () use ($protocolo, $paciente) {
-        $acomp = Acompanhamento::iniciar($paciente, $protocolo, now()->addDay());
+        $acomp = Acompanhamento::iniciar($paciente, $protocolo, Fuso::agora()->addDay());
         $acomp->atendimentos()->first()->update(['status' => StatusAtendimento::Realizado]);
 
         $acomp->cancelar();
@@ -104,7 +105,7 @@ it('isola protocolos e acompanhamentos entre clínicas', function () {
     $a = criarConta('A');
     $b = criarConta('B');
     [$protocolo, $paciente] = protocoloPronto($a);
-    comoConta($a, fn () => Acompanhamento::iniciar($paciente, $protocolo, now()));
+    comoConta($a, fn () => Acompanhamento::iniciar($paciente, $protocolo, Fuso::agora()));
 
     expect(comoConta($b, fn () => Protocolo::count() + Acompanhamento::count() + Atendimento::count()))->toBe(0);
 });

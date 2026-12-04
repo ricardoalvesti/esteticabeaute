@@ -7,6 +7,7 @@ use App\Domain\Fichas\Exceptions\FichaInvalida;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
 use App\Filament\Clinica\Resources\Fichas\Pages\Aplicacao;
+use App\Support\Fuso;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -28,8 +29,8 @@ it('mantém um só mapa por ficha em unidades, com a tabela anatômica', functio
     $f = assinar($this->conta, fichaPronta($this->conta));
 
     comoConta($this->conta, function () use ($f) {
-        FichaFluxo::registrarAplicacao($f, ['aplicada_em' => today(), 'pontos' => pontos()], $this->user);
-        $m = FichaFluxo::registrarAplicacao($f, ['aplicada_em' => today(), 'pontos' => pontos(6), 'lote' => 'L2'], $this->user);
+        FichaFluxo::registrarAplicacao($f, ['aplicada_em' => Fuso::hoje(), 'pontos' => pontos()], $this->user);
+        $m = FichaFluxo::registrarAplicacao($f, ['aplicada_em' => Fuso::hoje(), 'pontos' => pontos(6), 'lote' => 'L2'], $this->user);
 
         expect($f->mapas()->count())->toBe(1)->and($m->unidade)->toBe('U')->and($m->conjunto_regioes)->toBe('foto')
             ->and($m->total_unidades)->toEqual(6)->and($m->lote)->toBe('L2')->and($m->paciente_id)->toBe($f->paciente_id);
@@ -40,7 +41,7 @@ it('guarda cada sessão do bioestimulador separada', function () {
     $f = assinar($this->conta, fichaPronta($this->conta, 'bioestimulador'));
 
     comoConta($this->conta, function () use ($f) {
-        $dados = fn ($n) => ['aplicada_em' => today(), 'pontos' => [], 'rastreio' => ['sessao' => ['regiao' => 'Malar', 'frascos' => $n]]];
+        $dados = fn ($n) => ['aplicada_em' => Fuso::hoje(), 'pontos' => [], 'rastreio' => ['sessao' => ['regiao' => 'Malar', 'frascos' => $n]]];
         FichaFluxo::registrarAplicacao($f, $dados(2), $this->user, 1);
         FichaFluxo::registrarAplicacao($f, $dados(1), $this->user, 2);
 
@@ -57,8 +58,8 @@ it('recusa rascunho e recepção', function () {
     $this->conta->update(['fichas_recepcao_preenche' => true]);
 
     comoConta($this->conta, function () use ($rascunho, $assinada, $recepcao) {
-        expect(fn () => FichaFluxo::registrarAplicacao($rascunho, ['aplicada_em' => today(), 'pontos' => []], $this->user))->toThrow(FichaTravada::class)
-            ->and(fn () => FichaFluxo::registrarAplicacao($assinada, ['aplicada_em' => today(), 'pontos' => []], $recepcao))->toThrow(FichaInvalida::class);
+        expect(fn () => FichaFluxo::registrarAplicacao($rascunho, ['aplicada_em' => Fuso::hoje(), 'pontos' => []], $this->user))->toThrow(FichaTravada::class)
+            ->and(fn () => FichaFluxo::registrarAplicacao($assinada, ['aplicada_em' => Fuso::hoje(), 'pontos' => []], $recepcao))->toThrow(FichaInvalida::class);
     });
 
     $this->actingAs($recepcao->fresh())->get("/fichas/{$assinada->id}/aplicacao")->assertForbidden();
@@ -93,7 +94,7 @@ it('guarda a foto da etiqueta reduzida e só a mostra à própria clínica', fun
     $bytes = (string) ob_get_clean();
 
     $m = comoConta($this->conta, function () use ($f, $bytes) {
-        $m = FichaFluxo::registrarAplicacao($f, ['aplicada_em' => today(), 'pontos' => []], $this->user);
+        $m = FichaFluxo::registrarAplicacao($f, ['aplicada_em' => Fuso::hoje(), 'pontos' => []], $this->user);
         FichaFluxo::guardarEtiqueta($m, 2, $bytes, $this->user);
 
         return $m->fresh();

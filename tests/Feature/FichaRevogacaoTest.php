@@ -6,6 +6,7 @@ use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\StatusFicha;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Storage;
 
 require_once __DIR__.'/../FichaSupport.php';
@@ -76,7 +77,7 @@ it('não cria nova versão de ficha com aplicação registrada', function () {
     $f = assinar($this->conta, fichaPronta($this->conta));
 
     comoConta($this->conta, function () use ($f) {
-        MapaAplicacao::create(['paciente_id' => $f->paciente_id, 'ficha_id' => $f->id, 'aplicada_em' => today(), 'pontos' => []]);
+        MapaAplicacao::create(['paciente_id' => $f->paciente_id, 'ficha_id' => $f->id, 'aplicada_em' => Fuso::hoje(), 'pontos' => []]);
 
         expect(fn () => FichaFluxo::novaVersao($f, $this->user))->toThrow(FichaInvalida::class);
     });
@@ -85,7 +86,7 @@ it('não cria nova versão de ficha com aplicação registrada', function () {
 it('o paciente revoga pela tela própria', function () {
     $f = assinar($this->conta, fichaPronta($this->conta));
 
-    $this->actingAs($this->user)->get("/fichas/{$f->id}/revogar")->assertOk()->assertSee('revogar o meu consentimento')->assertSee($f->assinada_em->format('d/m/Y'));
+    $this->actingAs($this->user)->get("/fichas/{$f->id}/revogar")->assertOk()->assertSee('revogar o meu consentimento')->assertSee(Fuso::local($f->assinada_em)->format('d/m/Y'));
     $this->actingAs($this->user)->post("/fichas/{$f->id}/revogar", ['assinatura' => assinaturaPng(), 'motivo' => 'x'])->assertRedirect("/fichas/{$f->id}/devolver");
 
     comoConta($this->conta, fn () => expect($f->fresh()->status)->toBe(StatusFicha::Revogada));

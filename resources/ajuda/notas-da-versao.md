@@ -1,5 +1,15 @@
 # Notas da versão
 
+## 0.16.1 — 03/12/2026
+
+Datas e horários no horário local.
+
+### Correções
+- **"Hoje" é o dia daqui.** Depois das 21h, os formulários (mapa de aplicação, pedido de exames, suplementação) já não abrem com a data de amanhã, e a agenda, as listas e os painéis mostram o dia certo.
+- **Horários nas telas e nos PDFs.** Assinatura, finalização e revogação de fichas, datas de envio de exames e o "gerado em" dos documentos deixam de sair 3 horas adiantados. Nada do que foi assinado muda: só a forma de mostrar o horário.
+- **Lembretes e portal do paciente** consideram a hora certa para saber se um atendimento ainda vai acontecer.
+- Datas que já foram salvas com o dia seguinte continuam como estão; se precisar, corrija à mão.
+
 ## 0.16.0 — 03/12/2026
 
 Cadastro de produtos e marcas, aplicação em U ou mL e rastreio do produto opcional.

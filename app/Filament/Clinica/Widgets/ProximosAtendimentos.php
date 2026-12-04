@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Widgets;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
 use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
+use App\Support\Fuso;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
@@ -27,7 +28,7 @@ class ProximosAtendimentos extends TableWidget
                 Atendimento::query()
                     ->with(['paciente', 'procedimento'])
                     ->where('status', StatusAtendimento::Agendado->value)
-                    ->where('data_hora', '>=', today())
+                    ->where('data_hora', '>=', Fuso::hoje())
                     ->orderBy('data_hora')
                     ->limit(8)
             )

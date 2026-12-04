@@ -4,6 +4,7 @@ use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Aplicacao\RostoAnatomico;
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
@@ -19,7 +20,7 @@ beforeEach(function () {
 function mapaFoto($teste, array $extra = []): MapaAplicacao
 {
     return comoConta($teste->conta, fn () => MapaAplicacao::create($extra + [
-        'paciente_id' => $teste->paciente->id, 'aplicada_em' => today(), 'produto' => 'Produto Geral',
+        'paciente_id' => $teste->paciente->id, 'aplicada_em' => Fuso::hoje(), 'produto' => 'Produto Geral',
         'pontos' => [['id' => 'a', 'v' => 'f', 'x' => 80, 'y' => 84, 'u' => 4], ['id' => 'b', 'v' => 'f', 'x' => 100, 'y' => 208, 'u' => 4.5]],
     ]));
 }

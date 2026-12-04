@@ -8,6 +8,7 @@ use App\Domain\Lembretes\Models\Lembrete;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Mail\LembreteMail;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Mail;
 
 require_once __DIR__.'/../Support.php';
@@ -30,7 +31,7 @@ function pacienteContatavel(array $extra = []): Paciente
 function sessaoEm($horas, Paciente $p, array $extra = []): Atendimento
 {
     return Atendimento::create($extra + [
-        'paciente_id' => $p->id, 'data_hora' => now()->addHours($horas), 'procedimento_id' => Procedimento::create(['nome' => 'Limpeza '.uniqid()])->id,
+        'paciente_id' => $p->id, 'data_hora' => Fuso::agora()->addHours($horas), 'procedimento_id' => Procedimento::create(['nome' => 'Limpeza '.uniqid()])->id,
     ]);
 }
 
@@ -128,7 +129,7 @@ it('lembra do retorno previsto, mas não de quem já voltou ou já tem horário'
 
         $realizado = fn (Paciente $p) => Atendimento::create([
             'paciente_id' => $p->id, 'procedimento_id' => $proc->id,
-            'data_hora' => now()->subMonths(4)->addDays(5), 'status' => StatusAtendimento::Realizado,
+            'data_hora' => Fuso::agora()->subMonths(4)->addDays(5), 'status' => StatusAtendimento::Realizado,
         ]);
 
         $precisa = pacienteContatavel(['nome' => 'Precisa Voltar']);
@@ -136,7 +137,7 @@ it('lembra do retorno previsto, mas não de quem já voltou ou já tem horário'
 
         $jaMarcou = pacienteContatavel(['nome' => 'Ja Marcou', 'email' => 'jm@exemplo.test']);
         $realizado($jaMarcou);
-        Atendimento::create(['paciente_id' => $jaMarcou->id, 'data_hora' => now()->addDays(3)]);
+        Atendimento::create(['paciente_id' => $jaMarcou->id, 'data_hora' => Fuso::agora()->addDays(3)]);
 
         (new GeradorDeLembretes)->gerar($conta);
 

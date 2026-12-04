@@ -10,6 +10,7 @@ use App\Domain\Planos\LimitesDoPlano;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
 use App\Models\User;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
@@ -66,7 +67,7 @@ class Agenda extends Page implements HasActions
 
     public function mount(): void
     {
-        $this->data = $this->dataValida($this->data) ?? today()->toDateString();
+        $this->data = $this->dataValida($this->data) ?? Fuso::hoje()->toDateString();
         $this->modo = in_array($this->modo, ['dia', 'semana'], true) ? $this->modo : 'dia';
         $this->mes = Carbon::parse($this->data)->startOfMonth()->toDateString();
     }
@@ -87,7 +88,7 @@ class Agenda extends Page implements HasActions
 
     public function hoje(): void
     {
-        $this->irPara(today()->toDateString());
+        $this->irPara(Fuso::hoje()->toDateString());
     }
 
     public function anterior(): void
@@ -168,7 +169,7 @@ class Agenda extends Page implements HasActions
             ->modalHeading('Novo atendimento')
             ->modalSubmitActionLabel('Salvar atendimento')
             ->fillForm(fn (array $arguments) => [
-                'data_hora' => $arguments['quando'] ?? Carbon::parse($this->data)->setTime(now()->addHour()->hour, 0)->format('Y-m-d H:i:s'),
+                'data_hora' => $arguments['quando'] ?? Carbon::parse($this->data)->setTime(Fuso::agora()->addHour()->hour, 0)->format('Y-m-d H:i:s'),
                 'profissional_id' => $this->profissional ?? auth()->id(),
             ])
             ->schema([
@@ -231,7 +232,7 @@ class Agenda extends Page implements HasActions
     {
         $conta = $this->conta();
         $primeiroDia = (int) $conta->agenda_inicio_semana === 1 ? 1 : 0;
-        $hoje = today();
+        $hoje = Fuso::hoje();
         $sel = Carbon::parse($this->data);
         $mes = Carbon::parse($this->mes);
 
@@ -313,7 +314,7 @@ class Agenda extends Page implements HasActions
             ];
         });
 
-        $agora = now();
+        $agora = Fuso::agora();
 
         return [
             'primeiroDia' => $primeiroDia,

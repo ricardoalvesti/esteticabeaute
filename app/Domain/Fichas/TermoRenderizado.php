@@ -3,6 +3,7 @@
 namespace App\Domain\Fichas;
 
 use App\Domain\Fichas\Models\Ficha;
+use App\Support\Fuso;
 
 /** Os textos da ficha com os marcadores preenchidos. Depois de assinada, vale a cópia aceita. */
 class TermoRenderizado
@@ -16,7 +17,7 @@ class TermoRenderizado
         $marcadores = [
             '{opcao_descricao}' => self::opcao($ficha),
             '{procedimento}' => mb_strtolower($ficha->nome()),
-            '{data_assinatura}' => $ficha->assinada_em?->format('d/m/Y') ?? '____/____/______',
+            '{data_assinatura}' => Fuso::local($ficha->assinada_em)?->format('d/m/Y') ?? '____/____/______',
         ];
 
         if ($aceito) {

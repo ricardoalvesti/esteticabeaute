@@ -16,6 +16,7 @@ use App\Filament\Clinica\Resources\Fichas\Pages\Aplicacao;
 use App\Filament\Clinica\Resources\Fichas\Pages\CreateFicha;
 use App\Filament\Clinica\Resources\Fichas\Pages\ListFichas;
 use App\Filament\Clinica\Resources\Fichas\Pages\VerFicha;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Hidden;
@@ -82,7 +83,7 @@ class FichaResource extends Resource
         return $table
             ->modifyQueryUsing(fn ($query) => $query->with('paciente'))
             ->columns([
-                TextColumn::make('created_at')->label('Data')->date('d/m/Y')->sortable(),
+                TextColumn::make('created_at')->label('Data')->date('d/m/Y')->timezone(Fuso::nome())->sortable(),
                 TextColumn::make('paciente.nome')->label('Paciente')->searchable()->sortable()->weight('semibold'),
                 TextColumn::make('nome')->label('Ficha')->state(fn (Ficha $r) => $r->nome()),
                 TextColumn::make('status')->label('Situação')->badge(),

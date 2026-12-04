@@ -14,6 +14,8 @@ O E&S funciona no navegador, sem instalar nada. No celular ou tablet, você pode
 
 > **Importante:** cada pessoa deve ter o seu próprio acesso. Não compartilhe sua senha: o sistema registra quem fez cada atendimento.
 
+As datas e os horários do sistema, na tela e nos documentos impressos, seguem o **horário de Fortaleza (o mesmo de Brasília)**, mesmo que o aparelho esteja em outro fuso.
+
 ## A tela Início
 
 A tela Início responde três perguntas:

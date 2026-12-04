@@ -7,6 +7,7 @@ use App\Domain\Contas\StatusConta;
 use App\Filament\Plataforma\Resources\Clinicas\Pages\CreateClinica;
 use App\Filament\Plataforma\Resources\Clinicas\Pages\EditClinica;
 use App\Filament\Plataforma\Resources\Clinicas\Pages\ListClinicas;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -62,7 +63,7 @@ class ClinicaResource extends Resource
                     Select::make('plano_id')->label('Plano')->relationship('plano', 'nome')->searchable()->preload(),
                     Select::make('status')->label('Situação')->options(StatusConta::class)->default(StatusConta::Teste)->required()->native(false),
                     DatePicker::make('teste_ate')->label('Teste até')->native(false)->displayFormat('d/m/Y')
-                        ->default(now()->addDays(14)),
+                        ->default(fn () => Fuso::hoje()->addDays(14)),
                     Textarea::make('observacoes')->label('Anotações internas')->rows(3)->columnSpanFull(),
                 ]),
             // Só na criação: o primeiro acesso da clínica (administrador).
@@ -90,7 +91,7 @@ class ClinicaResource extends Resource
                 TextColumn::make('status')->label('Situação')->badge(),
                 TextColumn::make('usuarios_count')->label('Usuários')->counts('usuarios'),
                 TextColumn::make('teste_ate')->label('Teste até')->date('d/m/Y')->placeholder('—')->toggleable(),
-                TextColumn::make('created_at')->label('Cliente desde')->date('d/m/Y')->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label('Cliente desde')->date('d/m/Y')->timezone(Fuso::nome())->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('status')->label('Situação')->options(StatusConta::class)->multiple(),

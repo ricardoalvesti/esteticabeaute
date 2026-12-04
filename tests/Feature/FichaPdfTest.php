@@ -3,6 +3,7 @@
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\Models\FichaModelo;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
@@ -45,7 +46,7 @@ it('o rascunho sai em branco para assinar no papel', function () {
 
 it('traz o plano de tratamento de cada tipo', function (string $chave, array $dados, ?int $sessao, array $esperado) {
     $f = assinar($this->conta, fichaPronta($this->conta, $chave));
-    comoConta($this->conta, fn () => FichaFluxo::registrarAplicacao($f, $dados + ['aplicada_em' => today(), 'lote' => 'LOTE-77'], $this->user, $sessao));
+    comoConta($this->conta, fn () => FichaFluxo::registrarAplicacao($f, $dados + ['aplicada_em' => Fuso::hoje(), 'lote' => 'LOTE-77'], $this->user, $sessao));
 
     $h = html($this->conta, $f);
 

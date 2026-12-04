@@ -9,6 +9,7 @@ use App\Domain\Pacientes\Models\Paciente;
 use App\Filament\Clinica\Resources\Exames\Pages\CreateResultadoExame;
 use App\Filament\Clinica\Resources\Exames\Pages\EditResultadoExame;
 use App\Filament\Clinica\Resources\Exames\Pages\ListResultadosExame;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -58,7 +59,7 @@ class ResultadoExameResource extends Resource
                 ->required()
                 ->helperText('Aceita PDF, JPG ou PNG, até 20 MB. Do celular, dá para tirar a foto na hora.')
                 ->columnSpanFull(),
-            DatePicker::make('coletado_em')->label('Data da coleta')->native(false)->displayFormat('d/m/Y')->maxDate(now()),
+            DatePicker::make('coletado_em')->label('Data da coleta')->native(false)->displayFormat('d/m/Y')->maxDate(fn () => Fuso::hoje()),
             Textarea::make('observacoes')->label('Observações')->rows(2)->columnSpanFull(),
         ];
     }
@@ -107,7 +108,7 @@ class ResultadoExameResource extends Resource
                 TextColumn::make('origem')->label('Origem')->badge()
                     ->color(fn ($state, ResultadoExame $r) => $state === 'paciente' && $r->revisado_em === null ? 'warning' : 'gray')
                     ->formatStateUsing(fn ($state, ResultadoExame $r) => $state === 'paciente' ? ($r->revisado_em === null ? 'Novo do paciente' : 'Paciente') : 'Clínica'),
-                TextColumn::make('created_at')->label('Recebido em')->dateTime('d/m/Y H:i')->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label('Recebido em')->dateTime('d/m/Y H:i')->timezone(Fuso::nome())->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('created_at', 'desc')
             ->recordUrl(fn (ResultadoExame $r) => static::getUrl('edit', ['record' => $r]))

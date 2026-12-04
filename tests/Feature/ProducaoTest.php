@@ -2,6 +2,7 @@
 
 use App\Domain\Lembretes\Models\Lembrete;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 
@@ -41,7 +42,7 @@ it('e-mail que falhou volta para a fila com Tentar de novo', function () {
     $usuario = criarUsuario($conta);
     $lembrete = comoConta($conta, function () {
         $p = Paciente::create(['nome' => 'Ana', 'email' => 'ana@exemplo.com']);
-        $a = \App\Domain\Atendimentos\Models\Atendimento::create(['paciente_id' => $p->id, 'data_hora' => now()->addDay()]);
+        $a = \App\Domain\Atendimentos\Models\Atendimento::create(['paciente_id' => $p->id, 'data_hora' => Fuso::agora()->addDay()]);
 
         return Lembrete::create([
             'paciente_id' => $p->id, 'atendimento_id' => $a->id, 'tipo' => Lembrete::TIPO_SESSAO, 'canal' => Lembrete::CANAL_EMAIL,

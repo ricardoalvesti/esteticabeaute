@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\Pacientes\RelationManagers;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
+use App\Support\Fuso;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -62,7 +63,7 @@ class AtendimentosRelationManager extends RelationManager
                         Select::make('procedimento_id')->label('Procedimento')
                             ->options(fn () => Procedimento::query()->where('ativo', true)->orderBy('nome')->pluck('nome', 'id'))->searchable(),
                         DateTimePicker::make('data_hora')->label('Data e hora')->seconds(false)->native(false)
-                            ->displayFormat('d/m/Y H:i')->default(now()->addHour()->startOfHour())->required(),
+                            ->displayFormat('d/m/Y H:i')->default(fn () => Fuso::agora()->addHour()->startOfHour())->required(),
                         Textarea::make('observacoes')->label('Observações')->rows(2),
                     ])
                     ->action(function (array $data): void {

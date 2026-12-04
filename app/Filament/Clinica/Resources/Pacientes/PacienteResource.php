@@ -9,6 +9,7 @@ use App\Filament\Clinica\Resources\Pacientes\Pages\CreatePaciente;
 use App\Filament\Clinica\Resources\Pacientes\Pages\EditPaciente;
 use App\Filament\Clinica\Resources\Pacientes\Pages\ListPacientes;
 use App\Filament\Clinica\Resources\Pacientes\Pages\ViewPaciente;
+use App\Support\Fuso;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Tables\Columns\ImageColumn;
 use App\Rules\CpfValido;
@@ -85,7 +86,7 @@ class PacienteResource extends Resource
                         ->helperText(fn (Get $get) => ($idade = (new Paciente(['data_nascimento' => $get('data_nascimento') ?: null]))->idadeTexto()) ? 'Idade: '.$idade : null)
                         ->native(false)
                         ->displayFormat('d/m/Y')
-                        ->maxDate(now()),
+                        ->maxDate(fn () => Fuso::hoje()),
                     ToggleButtons::make('sexo')
                         ->label('Sexo')
                         ->options(Paciente::SEXOS)
@@ -198,7 +199,7 @@ class PacienteResource extends Resource
                             ->seconds(false)
                             ->native(false)
                             ->displayFormat('d/m/Y H:i')
-                            ->default(now()->addHour()->startOfHour())
+                            ->default(fn () => Fuso::agora()->addHour()->startOfHour())
                             ->required(),
                         Textarea::make('observacoes')->label('Observações')->rows(2),
                     ])
@@ -347,9 +348,9 @@ class PacienteResource extends Resource
                 ]),
             ]),
             Section::make('Privacidade')->icon(Heroicon::OutlinedShieldCheck)->columns(['default' => 1, 'sm' => 3])->schema([
-                TextEntry::make('aceite_lgpd_em')->label('Autorizou o uso dos dados (LGPD)')->dateTime('d/m/Y')->placeholder('Ainda não')
+                TextEntry::make('aceite_lgpd_em')->label('Autorizou o uso dos dados (LGPD)')->dateTime('d/m/Y')->timezone(Fuso::nome())->placeholder('Ainda não')
                     ->badge()->color(fn ($state) => $state ? 'success' : 'warning'),
-                TextEntry::make('foto_autorizada_em')->label('Autorizou o uso da foto')->dateTime('d/m/Y')->placeholder('Sem foto')
+                TextEntry::make('foto_autorizada_em')->label('Autorizou o uso da foto')->dateTime('d/m/Y')->timezone(Fuso::nome())->placeholder('Sem foto')
                     ->badge()->color(fn ($state) => $state ? 'success' : 'gray'),
                 TextEntry::make('aceita_lembretes')->label('Aceita lembretes')->badge()
                     ->formatStateUsing(fn ($state) => $state ? 'Sim' : 'Não')->color(fn ($state) => $state ? 'success' : 'gray'),

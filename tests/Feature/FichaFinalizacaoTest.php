@@ -8,6 +8,7 @@ use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\StatusFicha;
 use App\Filament\Clinica\Resources\Fichas\Pages\VerFicha;
+use App\Support\Fuso;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -23,7 +24,7 @@ beforeEach(function () {
 function comAplicacao($teste): Ficha
 {
     $f = assinar($teste->conta, fichaPronta($teste->conta));
-    comoConta($teste->conta, fn () => FichaFluxo::registrarAplicacao($f, ['aplicada_em' => today(), 'pontos' => []], $teste->user));
+    comoConta($teste->conta, fn () => FichaFluxo::registrarAplicacao($f, ['aplicada_em' => Fuso::hoje(), 'pontos' => []], $teste->user));
 
     return $f;
 }

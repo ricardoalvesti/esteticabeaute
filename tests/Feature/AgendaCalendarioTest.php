@@ -5,6 +5,7 @@ use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Filament\Clinica\Pages\Agenda;
 use App\Filament\Clinica\Pages\ConfiguracaoAgenda;
+use App\Support\Fuso;
 use Livewire\Livewire;
 
 require_once __DIR__.'/../Support.php';
@@ -29,7 +30,7 @@ it('amplia a janela de horas para não esconder atendimento fora do expediente',
 it('abre a agenda com calendário', function () {
     $conta = criarConta();
     $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana Souza']));
-    comoConta($conta, fn () => Atendimento::create(['paciente_id' => $p->id, 'data_hora' => today()->setTime(10, 0)]));
+    comoConta($conta, fn () => Atendimento::create(['paciente_id' => $p->id, 'data_hora' => Fuso::hoje()->setTime(10, 0)]));
 
     $this->actingAs(criarUsuario($conta))->get('/agenda')->assertOk()->assertSee('Ana Souza')->assertSee('Semana');
 });
@@ -38,7 +39,7 @@ it('troca para a semana e marca atendimento como realizado', function () {
     $conta = criarConta();
     $user = criarUsuario($conta);
     $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana Souza']));
-    $a = comoConta($conta, fn () => Atendimento::create(['paciente_id' => $p->id, 'data_hora' => today()->setTime(10, 0)]));
+    $a = comoConta($conta, fn () => Atendimento::create(['paciente_id' => $p->id, 'data_hora' => Fuso::hoje()->setTime(10, 0)]));
 
     $this->actingAs($user);
     comoConta($conta, function () use ($a) {

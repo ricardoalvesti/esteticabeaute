@@ -7,6 +7,7 @@ use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
+use App\Support\Fuso;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -65,7 +66,7 @@ class Anamnese extends Page
     {
         $paciente = $this->ficha()->paciente;
 
-        return implode(' · ', array_filter([$paciente->nome, $paciente->idadeTexto(), $this->ficha()->created_at->format('d/m/Y'), 'salva a cada resposta']));
+        return implode(' · ', array_filter([$paciente->nome, $paciente->idadeTexto(), Fuso::local($this->ficha()->created_at)->format('d/m/Y'), 'salva a cada resposta']));
     }
 
     public function form(Schema $schema): Schema

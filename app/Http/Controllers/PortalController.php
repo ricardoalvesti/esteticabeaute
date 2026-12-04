@@ -7,6 +7,7 @@ use App\Domain\Atendimentos\StatusAtendimento;
 use App\Domain\Exames\Models\ResultadoExame;
 use App\Domain\Exames\Models\SolicitacaoExame;
 use App\Domain\Portal\Models\PortalAcesso;
+use App\Support\Fuso;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -45,7 +46,7 @@ class PortalController extends Controller
         $proximos = Atendimento::query()->with('procedimento')
             ->where('paciente_id', $paciente->id)
             ->where('status', StatusAtendimento::Agendado->value)
-            ->where('data_hora', '>=', now())
+            ->where('data_hora', '>=', Fuso::agora())
             ->orderBy('data_hora')->limit(5)->get();
 
         $solicitacoes = SolicitacaoExame::query()->with(['exames', 'resultados'])
@@ -101,7 +102,7 @@ class PortalController extends Controller
         $dados = $request->validate([
             'arquivo' => ['required', 'file', 'max:10240', 'mimes:pdf,jpg,jpeg,png', 'mimetypes:application/pdf,image/jpeg,image/png'],
             'exame_id' => ['nullable', 'integer'],
-            'coletado_em' => ['nullable', 'date', 'before_or_equal:today'],
+            'coletado_em' => ['nullable', 'date', 'before_or_equal:'.Fuso::hoje()->toDateString()],
         ], [
             'arquivo.required' => 'Escolha o arquivo do exame.',
             'arquivo.max' => 'O arquivo é grande demais (máximo 10 MB).',
@@ -159,7 +160,7 @@ class PortalController extends Controller
         return Atendimento::query()
             ->where('paciente_id', $request->attributes->get('paciente')->id)
             ->where('status', StatusAtendimento::Agendado->value)
-            ->where('data_hora', '>=', now())
+            ->where('data_hora', '>=', Fuso::agora())
             ->findOrFail($id);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Resources\Lembretes;
 
 use App\Domain\Lembretes\Models\Lembrete;
 use App\Filament\Clinica\Resources\Lembretes\Pages\ListLembretes;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Resources\Resource;
@@ -54,7 +55,7 @@ class LembreteResource extends Resource
         return $table
             ->modifyQueryUsing(fn ($query) => $query->with(['paciente', 'atendimento']))
             ->columns([
-                TextColumn::make('created_at')->label('Gerado em')->dateTime('d/m H:i')->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label('Gerado em')->dateTime('d/m H:i')->timezone(Fuso::nome())->sortable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('paciente.nome')->label('Paciente')->searchable()->weight('semibold')
                     ->description(fn (Lembrete $r) => $r->tipo === Lembrete::TIPO_SESSAO
                         ? 'Sessão em '.$r->atendimento?->data_hora?->format('d/m H:i')

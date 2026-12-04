@@ -4,6 +4,7 @@ namespace App\Filament\Plataforma\Widgets;
 
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Contas\StatusConta;
+use App\Support\Fuso;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -26,7 +27,7 @@ class PainelVendas extends StatsOverviewWidget
 
         $testesVencendo = Conta::query()
             ->where('status', StatusConta::Teste->value)
-            ->whereBetween('teste_ate', [today(), today()->addDays(7)])
+            ->whereBetween('teste_ate', [Fuso::hoje(), Fuso::hoje()->addDays(7)])
             ->count();
 
         return [

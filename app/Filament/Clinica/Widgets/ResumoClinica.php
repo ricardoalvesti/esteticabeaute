@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Widgets;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Support\Fuso;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -19,12 +20,12 @@ class ResumoClinica extends StatsOverviewWidget
 
     protected function getStats(): array
     {
-        $hoje = Atendimento::query()->whereDate('data_hora', today());
+        $hoje = Atendimento::query()->whereDate('data_hora', Fuso::hoje());
         $agendadosHoje = (clone $hoje)->where('status', StatusAtendimento::Agendado->value)->count();
         $realizadosHoje = (clone $hoje)->where('status', StatusAtendimento::Realizado->value)->count();
 
         $retornos = Atendimento::query()
-            ->whereBetween('retorno_previsto_em', [today(), today()->addDays(30)])
+            ->whereBetween('retorno_previsto_em', [Fuso::hoje(), Fuso::hoje()->addDays(30)])
             ->count();
 
         return [

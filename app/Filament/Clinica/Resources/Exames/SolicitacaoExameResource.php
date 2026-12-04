@@ -10,6 +10,7 @@ use App\Filament\Clinica\Resources\Exames\Pages\CreateSolicitacaoExame;
 use App\Filament\Clinica\Resources\Exames\Pages\EditSolicitacaoExame;
 use App\Filament\Clinica\Resources\Exames\Pages\ListSolicitacoesExame;
 use App\Models\User;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -57,7 +58,7 @@ class SolicitacaoExameResource extends Resource
                         ->options(fn () => Paciente::query()->orderBy('nome')->pluck('nome', 'id'))
                         ->searchable()->required()
                         ->default(fn () => request()->query('paciente')),
-                    DatePicker::make('solicitada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(now())->required(),
+                    DatePicker::make('solicitada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(fn () => Fuso::hoje())->required(),
                     CheckboxList::make('exames')
                         ->label('Exames a solicitar')
                         ->relationship('exames', 'nome', fn ($query) => $query->where('ativo', true)->orderBy('categoria')->orderBy('nome'))

@@ -1,7 +1,7 @@
 @php($ficha = $this->ficha())
 <x-filament-panels::page>
     @if ($ficha->trashed())
-        <div role="status" class="rounded-xl bg-gray-100 p-4 text-sm font-medium dark:bg-white/10">Ficha excluída em {{ $ficha->deleted_at->format('d/m/Y H:i') }}. Disponível só para consulta.</div>
+        <div role="status" class="rounded-xl bg-gray-100 p-4 text-sm font-medium dark:bg-white/10">Ficha excluída em {{ \App\Support\Fuso::local($ficha->deleted_at)->format('d/m/Y H:i') }}. Disponível só para consulta.</div>
     @endif
 
     @include('filament.fichas.alertas', ['ficha' => $ficha])
@@ -42,13 +42,13 @@
     @if ($ficha->aceites)
         <x-filament::section heading="Consentimento">
             <div class="space-y-1 text-sm">
-                <p>Assinado em {{ $ficha->assinada_em?->format('d/m/Y H:i') }}.</p>
+                <p>Assinado em {{ \App\Support\Fuso::local($ficha->assinada_em)?->format('d/m/Y H:i') }}.</p>
                 <p>Uso de imagem (opcional): <strong>{{ ($ficha->aceites['imagem'] ?? false) ? 'autorizado' : 'não autorizado' }}</strong>.</p>
                 @if ($ficha->revogada_em)
-                    <p class="text-danger-600">Revogado em {{ $ficha->revogada_em->format('d/m/Y H:i') }}{{ $ficha->revogacao_motivo ? ': '.$ficha->revogacao_motivo : '' }}.</p>
+                    <p class="text-danger-600">Revogado em {{ \App\Support\Fuso::local($ficha->revogada_em)->format('d/m/Y H:i') }}{{ $ficha->revogacao_motivo ? ': '.$ficha->revogacao_motivo : '' }}.</p>
                 @endif
                 @if ($ficha->finalizada_em)
-                    <p>Finalizada em {{ $ficha->finalizada_em->format('d/m/Y H:i') }} · {{ $ficha->documentoProfissional() }}.</p>
+                    <p>Finalizada em {{ \App\Support\Fuso::local($ficha->finalizada_em)->format('d/m/Y H:i') }} · {{ $ficha->documentoProfissional() }}.</p>
                 @endif
             </div>
         </x-filament::section>

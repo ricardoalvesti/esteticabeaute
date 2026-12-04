@@ -7,7 +7,7 @@
             {{ $paciente->idadeTexto() ?? 'Idade não informada' }}
             @if($paciente->sexo) · {{ $paciente::SEXOS[$paciente->sexo] ?? '' }} @endif
             @if($paciente->telefone) · {{ $paciente->telefone }} @endif
-            · Paciente desde {{ $paciente->created_at?->format('m/Y') }}
+            · Paciente desde {{ \App\Support\Fuso::local($paciente->created_at)?->format('m/Y') }}
         </div>
         <div class="mt-1.5 flex flex-wrap gap-1.5">
             @if(filled($paciente->alergias))

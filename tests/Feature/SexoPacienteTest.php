@@ -7,6 +7,7 @@ use App\Domain\Pacientes\Models\Paciente;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\CreateMapaAplicacao;
 use App\Filament\Clinica\Resources\Fichas\Pages\Aplicacao;
 use App\Filament\Clinica\Resources\Pacientes\Pages\CreatePaciente;
+use App\Support\Fuso;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -45,14 +46,14 @@ it('cadastra o sexo do paciente', function () {
 it('mapa novo usa o rosto do sexo do paciente; o salvo aceita correção', function () {
     comoConta($this->conta, function () {
         $p = Paciente::create(['nome' => 'Bruno', 'sexo' => 'm']);
-        $m = MapaAplicacao::create(['paciente_id' => $p->id, 'aplicada_em' => today(), 'pontos' => [], 'sexo' => 'f']);
+        $m = MapaAplicacao::create(['paciente_id' => $p->id, 'aplicada_em' => Fuso::hoje(), 'pontos' => [], 'sexo' => 'f']);
         expect($m->sexo)->toBe('m');
 
         $m->update(['sexo' => 'f']);
         expect($m->fresh()->sexo)->toBe('f');
 
         $semSexo = Paciente::create(['nome' => 'Sem']);
-        expect(MapaAplicacao::create(['paciente_id' => $semSexo->id, 'aplicada_em' => today(), 'pontos' => [], 'sexo' => 'm'])->sexo)->toBe('m');
+        expect(MapaAplicacao::create(['paciente_id' => $semSexo->id, 'aplicada_em' => Fuso::hoje(), 'pontos' => [], 'sexo' => 'm'])->sexo)->toBe('m');
     });
 });
 

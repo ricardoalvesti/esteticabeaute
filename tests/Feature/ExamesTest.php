@@ -4,6 +4,7 @@ use App\Domain\Exames\Models\Exame;
 use App\Domain\Exames\Models\ResultadoExame;
 use App\Domain\Exames\Models\SolicitacaoExame;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
@@ -38,7 +39,7 @@ function solicitacaoPronta($conta): SolicitacaoExame
 {
     return comoConta($conta, function () {
         $p = Paciente::create(['nome' => 'Marina Teste']);
-        $s = SolicitacaoExame::create(['paciente_id' => $p->id, 'solicitada_em' => today()]);
+        $s = SolicitacaoExame::create(['paciente_id' => $p->id, 'solicitada_em' => Fuso::hoje()]);
         $s->exames()->attach(Exame::create(['nome' => 'Vitamina D (25-OH)', 'categoria' => 'Vitaminas', 'preparo' => 'Sem preparo'])->id);
 
         return $s;

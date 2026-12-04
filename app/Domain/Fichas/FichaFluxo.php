@@ -10,6 +10,7 @@ use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Models\User;
+use App\Support\Fuso;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -294,7 +295,7 @@ class FichaFluxo
             $mapa->unidade = $tipo->unidade();
             $mapa->conjunto_regioes = $atual->copia_modelo['conjunto_regioes'] ?? 'padrao';
             $mapa->pontos ??= [];
-            $mapa->aplicada_em ??= today();
+            $mapa->aplicada_em ??= Fuso::hoje();
             $mapa->save();
 
             if ($atual->profissional_id === null) {

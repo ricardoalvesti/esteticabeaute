@@ -10,6 +10,7 @@ use App\Filament\Clinica\Resources\Aplicacao\Pages\EditMapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\ListMapasAplicacao;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Models\User;
+use App\Support\Fuso;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -99,7 +100,7 @@ class MapaAplicacaoResource extends Resource
                                 $set('sexo', $sexo);
                             }
                         }),
-                    DatePicker::make('aplicada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(now())->required(),
+                    DatePicker::make('aplicada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(fn () => Fuso::hoje())->required(),
                     Select::make('profissional_id')
                         ->label('Profissional')
                         ->options(fn () => User::query()->where('conta_id', auth()->user()->conta_id)->where('ativo', true)->orderBy('name')->pluck('name', 'id'))

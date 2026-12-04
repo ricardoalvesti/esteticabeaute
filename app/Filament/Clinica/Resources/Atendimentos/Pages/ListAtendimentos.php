@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Resources\Atendimentos\Pages;
 
 use App\Domain\Atendimentos\StatusAtendimento;
 use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
+use App\Support\Fuso;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -28,10 +29,10 @@ class ListAtendimentos extends ListRecords
         return [
             'hoje' => Tab::make('Hoje')
                 ->icon('heroicon-o-sun')
-                ->modifyQueryUsing(fn (Builder $query) => $query->whereDate('data_hora', today())),
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereDate('data_hora', Fuso::hoje())),
             'proximos' => Tab::make('Próximos')
                 ->icon('heroicon-o-clock')
-                ->modifyQueryUsing(fn (Builder $query) => $query->where('status', StatusAtendimento::Agendado->value)->where('data_hora', '>=', now())->reorder('data_hora')),
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('status', StatusAtendimento::Agendado->value)->where('data_hora', '>=', Fuso::agora())->reorder('data_hora')),
             'realizados' => Tab::make('Realizados')
                 ->icon('heroicon-o-check-circle')
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', StatusAtendimento::Realizado->value)),

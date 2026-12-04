@@ -7,6 +7,7 @@ use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Suplementacao\Models\IndicacaoSuplementacao;
 use App\Filament\Clinica\Resources\Equipe\Pages\EditEquipe;
+use App\Support\Fuso;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -62,9 +63,9 @@ it('mostra o documento sob o nome no mapa, nos exames e na suplementação', fun
     comoConta($this->conta, function () {
         $p = Paciente::create(['nome' => 'Ana']);
         $base = ['paciente_id' => $p->id, 'profissional_id' => $this->user->id];
-        $mapa = MapaAplicacao::create($base + ['aplicada_em' => today(), 'pontos' => []]);
-        $exames = SolicitacaoExame::create($base + ['solicitada_em' => today()]);
-        $sup = IndicacaoSuplementacao::create($base + ['indicada_em' => today()]);
+        $mapa = MapaAplicacao::create($base + ['aplicada_em' => Fuso::hoje(), 'pontos' => []]);
+        $exames = SolicitacaoExame::create($base + ['solicitada_em' => Fuso::hoje()]);
+        $sup = IndicacaoSuplementacao::create($base + ['indicada_em' => Fuso::hoje()]);
 
         expect(view('pdf.mapa-aplicacao', ['mapa' => $mapa, 'clinica' => $this->conta])->render())->toContain('CRBM 777')
             ->and(view('pdf.solicitacao-exames', ['solicitacao' => $exames, 'clinica' => $this->conta])->render())->toContain('CRBM 777')

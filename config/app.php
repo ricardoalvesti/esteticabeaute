@@ -68,6 +68,13 @@ return [
     'timezone' => 'UTC',
 
     /*
+    | Fuso em que a equipe e os pacientes leem datas e horas. O armazenamento continua em UTC (acima);
+    | veja App\Support\Fuso para saber quando converter.
+    */
+
+    'fuso' => env('APP_TIMEZONE', 'America/Fortaleza'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------

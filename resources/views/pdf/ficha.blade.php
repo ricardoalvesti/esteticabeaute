@@ -75,12 +75,12 @@
 <body>
 <header>
     <div class="clinica">{{ $ficha->conta->nome }}</div>
-    <div class="titulo">Ficha de anamnese · {{ $ficha->nome() }}<br><span style="font-weight:400">{{ $ficha->created_at->format('d/m/Y') }} · {{ $ficha->status->getLabel() }}</span></div>
+    <div class="titulo">Ficha de anamnese · {{ $ficha->nome() }}<br><span style="font-weight:400">{{ \App\Support\Fuso::local($ficha->created_at)->format('d/m/Y') }} · {{ $ficha->status->getLabel() }}</span></div>
 </header>
 
 @if ($faixa)<div class="faixa">{{ $faixa }}</div>@endif
 
-<div><strong>Paciente:</strong> {{ $paciente->nome }}@if ($idade = $paciente->idadeTexto($ficha->assinada_em)) · {{ $idade }} @endif @if ($paciente->telefone) · {{ $paciente->telefone }} @endif</div>
+<div><strong>Paciente:</strong> {{ $paciente->nome }}@if ($idade = $paciente->idadeTexto(\App\Support\Fuso::local($ficha->assinada_em))) · {{ $idade }} @endif @if ($paciente->telefone) · {{ $paciente->telefone }} @endif</div>
 
 @if (! empty($ficha->alertas))
     <div class="alerta"><strong>Atenção:</strong> {{ implode(' · ', $ficha->alertas) }}</div>
@@ -247,7 +247,7 @@
 <div class="assinaturas">
     <div class="assinatura">
         <div class="quadro">@if ($img = $imagem($ficha->assinatura_paciente_path))<img src="{{ $img }}" alt="Assinatura do paciente">@endif</div>
-        <div>Assinatura do paciente<br>{{ $paciente->nome }}@if ($assinada)<br>{{ $ficha->assinada_em->format('d/m/Y H:i') }}@endif</div>
+        <div>Assinatura do paciente<br>{{ $paciente->nome }}@if ($assinada)<br>{{ \App\Support\Fuso::local($ficha->assinada_em)->format('d/m/Y H:i') }}@endif</div>
     </div>
 </div>
 
@@ -258,7 +258,7 @@
         <div class="quadro">@if ($img = $imagem($ficha->assinatura_profissional_path))<img src="{{ $img }}" alt="Assinatura do profissional">@endif</div>
         <div>Profissional de saúde{{ $ficha->finalizada_em ? ': '.($ficha->profissional_nome ?? $ficha->profissional?->name) : '' }}<br>
             Conselho e nº de inscrição: {{ $ficha->documentoProfissional() ?? '______________' }}
-            @if ($ficha->finalizada_em)<br>{{ $ficha->finalizada_em->format('d/m/Y H:i') }}@endif</div>
+            @if ($ficha->finalizada_em)<br>{{ \App\Support\Fuso::local($ficha->finalizada_em)->format('d/m/Y H:i') }}@endif</div>
     </div>
 </div>
 
@@ -266,7 +266,7 @@
     <strong>Revogação do consentimento</strong>
     <div class="texto">{{ $textos['revogacao'] }}</div>
     @if ($ficha->revogada_em)
-        <p><strong>Revogado em {{ $ficha->revogada_em->format('d/m/Y H:i') }}.</strong> {{ $ficha->revogacao_motivo }}</p>
+        <p><strong>Revogado em {{ \App\Support\Fuso::local($ficha->revogada_em)->format('d/m/Y H:i') }}.</strong> {{ $ficha->revogacao_motivo }}</p>
         @if ($img = $imagem($ficha->revogacao_assinatura_path))<img src="{{ $img }}" alt="Assinatura da revogação" style="max-height:60px">@endif
     @else
         <p>Data: ___/___/_____ &nbsp;&nbsp; Assinatura do paciente: ________________________________</p>

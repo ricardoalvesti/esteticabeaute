@@ -84,7 +84,7 @@
         <div class="card">
             <ul class="lista">
                 @foreach($enviados as $r)
-                    <li>{{ $r->exame?->nome ?? $r->nome_original ?? 'Exame' }} <span class="meta">· {{ $r->created_at->format('d/m/Y') }}</span></li>
+                    <li>{{ $r->exame?->nome ?? $r->nome_original ?? 'Exame' }} <span class="meta">· {{ \App\Support\Fuso::local($r->created_at)->format('d/m/Y') }}</span></li>
                 @endforeach
             </ul>
         </div>

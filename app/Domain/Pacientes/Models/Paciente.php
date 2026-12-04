@@ -13,10 +13,12 @@ use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Pacientes\FotoPaciente;
 use App\Domain\Planos\LimitesDoPlano;
+use App\Support\Fuso;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 class Paciente extends Model
 {
@@ -98,7 +100,8 @@ class Paciente extends Model
     public function idade(?CarbonInterface $em = null): ?int
     {
         $nascimento = $this->data_nascimento?->copy()->startOfDay();
-        $em = ($em ?? today())->copy()->startOfDay();
+        // Compara dias de calendário: o fuso do objeto recebido não pode mudar a conta.
+        $em = Carbon::parse(($em ?? Fuso::hoje())->toDateString());
 
         return $nascimento && $nascimento->lte($em) ? (int) $nascimento->diff($em)->y : null;
     }

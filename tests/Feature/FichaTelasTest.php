@@ -10,6 +10,7 @@ use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Filament\Clinica\Resources\Fichas\Pages\Anamnese;
 use App\Filament\Clinica\Resources\Fichas\Pages\CreateFicha;
+use App\Support\Fuso;
 use Filament\Facades\Filament;
 use Livewire\Livewire;
 
@@ -68,7 +69,7 @@ it('já sugere o modelo do procedimento do atendimento', function () {
     entrar($this, $this->user);
     $modelo = FichaModelo::where('chave', 'acido_hialuronico')->first();
     $proc = Procedimento::create(['nome' => 'Preenchimento', 'ficha_modelo_id' => $modelo->id]);
-    $at = Atendimento::create(['paciente_id' => $this->paciente->id, 'procedimento_id' => $proc->id, 'data_hora' => now()]);
+    $at = Atendimento::create(['paciente_id' => $this->paciente->id, 'procedimento_id' => $proc->id, 'data_hora' => Fuso::agora()]);
 
     Livewire::withQueryParams(['atendimento' => $at->id])->test(CreateFicha::class)
         ->assertFormSet(['paciente_id' => $this->paciente->id, 'ficha_modelo_id' => $modelo->id])

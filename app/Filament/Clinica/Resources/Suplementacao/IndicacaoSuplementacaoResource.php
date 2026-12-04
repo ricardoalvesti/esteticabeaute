@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\Suplementacao;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Suplementacao\AlertaDeInteracoes;
 use App\Domain\Suplementacao\Models\IndicacaoSuplementacao;
+use App\Support\Fuso;
 use Filament\Schemas\Components\Callout;
 use App\Domain\Suplementacao\Models\Sintoma;
 use App\Domain\Suplementacao\Models\Suplemento;
@@ -64,7 +65,7 @@ class IndicacaoSuplementacaoResource extends Resource
                         ->options(fn () => Paciente::query()->orderBy('nome')->pluck('nome', 'id'))
                         ->searchable()->required()->live()
                         ->default(fn () => request()->query('paciente')),
-                    DatePicker::make('indicada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(now())->required(),
+                    DatePicker::make('indicada_em')->label('Data')->native(false)->displayFormat('d/m/Y')->default(fn () => Fuso::hoje())->required(),
                     CheckboxList::make('sintomas')
                         ->label('Sintomas e queixas')
                         ->relationship('sintomas', 'nome', fn ($query) => $query->where('ativo', true)->orderBy('categoria')->orderBy('nome'))

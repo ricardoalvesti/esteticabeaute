@@ -57,6 +57,6 @@
     @if ($doc = $solicitacao->profissional?->documento())<br>{{ $doc }}@endif
 </div>
 
-<footer>Documento gerado pelo E&amp;S · Estética e Saúde em {{ now()->format('d/m/Y H:i') }}. Leve este documento ao laboratório e, depois, traga ou envie o resultado para a clínica.</footer>
+<footer>Documento gerado pelo E&amp;S · Estética e Saúde em {{ \App\Support\Fuso::agora()->format('d/m/Y H:i') }}. Leve este documento ao laboratório e, depois, traga ou envie o resultado para a clínica.</footer>
 </body>
 </html>

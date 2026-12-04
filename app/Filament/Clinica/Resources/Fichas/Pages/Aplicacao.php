@@ -12,6 +12,7 @@ use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TipoPlano;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
+use App\Support\Fuso;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
@@ -105,7 +106,7 @@ class Aplicacao extends Page
         $informado = $this->ficha()->produto_informado ?? [];
 
         $this->form->fill([
-            'aplicada_em' => ($mapa?->aplicada_em ?? today())->format('Y-m-d'),
+            'aplicada_em' => ($mapa?->aplicada_em ?? Fuso::hoje())->format('Y-m-d'),
             'produto' => $mapa ? $mapa->produto : ($informado['nome'] ?? null),
             'lote' => $mapa ? $mapa->lote : ($informado['lote'] ?? null),
             'validade' => $mapa ? $mapa->validade?->format('Y-m-d') : self::data($informado['validade'] ?? null),
@@ -195,7 +196,7 @@ class Aplicacao extends Page
     {
         $paciente = $this->ficha()->paciente;
 
-        return implode(' · ', array_filter([$paciente->nome, $paciente->idadeTexto(), 'termo assinado em '.$this->ficha()->assinada_em?->format('d/m/Y H:i')]));
+        return implode(' · ', array_filter([$paciente->nome, $paciente->idadeTexto(), 'termo assinado em '.Fuso::local($this->ficha()->assinada_em)?->format('d/m/Y H:i')]));
     }
 
     protected function getHeaderActions(): array

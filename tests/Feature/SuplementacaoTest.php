@@ -5,6 +5,7 @@ use App\Domain\Suplementacao\Models\IndicacaoSuplementacao;
 use App\Domain\Suplementacao\Models\Sintoma;
 use App\Domain\Suplementacao\Models\Suplemento;
 use App\Filament\Clinica\Resources\Suplementacao\Pages\CreateIndicacaoSuplementacao;
+use App\Support\Fuso;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 
@@ -87,7 +88,7 @@ it('gera o PDF da indicação e isola entre clínicas', function () {
 
     $indicacao = comoConta($dona, function () {
         $p = Paciente::create(['nome' => 'Marina']);
-        $i = IndicacaoSuplementacao::create(['paciente_id' => $p->id, 'indicada_em' => today()]);
+        $i = IndicacaoSuplementacao::create(['paciente_id' => $p->id, 'indicada_em' => Fuso::hoje()]);
         $i->itens()->create(['suplemento_id' => Suplemento::create(['nome' => 'Zinco'])->id, 'posologia' => '1 ao dia']);
 
         return $i;

@@ -7,6 +7,7 @@ use App\Domain\Atendimentos\StatusAtendimento;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Lembretes\Models\Lembrete;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Support\Fuso;
 
 /**
  * Cria a fila de lembretes da clínica ativa (rode dentro de `ContaAtual::comoConta`).
@@ -30,12 +31,12 @@ class GeradorDeLembretes
 
     private function sessoes(Conta $conta): int
     {
-        $limite = now()->addHours($conta->lembrete_sessao_horas);
+        $limite = Fuso::agora()->addHours($conta->lembrete_sessao_horas);
 
         $atendimentos = Atendimento::query()
             ->with(['paciente', 'procedimento'])
             ->where('status', StatusAtendimento::Agendado->value)
-            ->where('data_hora', '>', now())
+            ->where('data_hora', '>', Fuso::agora())
             ->where('data_hora', '<=', $limite)
             ->get();
 
@@ -54,8 +55,8 @@ class GeradorDeLembretes
             ->with(['paciente', 'procedimento', 'acompanhamento.protocolo'])
             ->where('status', StatusAtendimento::Realizado->value)
             ->whereNotNull('retorno_previsto_em')
-            ->where('retorno_previsto_em', '<=', today()->addDays($conta->lembrete_retorno_dias))
-            ->where('retorno_previsto_em', '>=', today()->subDays(self::RETORNO_ATRASO_MAXIMO_DIAS))
+            ->where('retorno_previsto_em', '<=', Fuso::hoje()->addDays($conta->lembrete_retorno_dias))
+            ->where('retorno_previsto_em', '>=', Fuso::hoje()->subDays(self::RETORNO_ATRASO_MAXIMO_DIAS))
             // Já voltou ou já tem horário marcado depois do atendimento: nada a lembrar.
             ->whereNotExists(function ($q) {
                 $q->selectRaw('1')->from('atendimentos as depois')

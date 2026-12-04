@@ -12,6 +12,7 @@ use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\Models\Plano;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Models\User;
+use App\Support\Fuso;
 use Illuminate\Database\Seeder;
 
 /** Clínica fictícia para conhecer o sistema. Pacientes e dados inventados; nada aqui é clínico real. */
@@ -68,13 +69,13 @@ class DemoClinicaSeeder extends Seeder
             $p = Paciente::query()->orderBy('id')->get();
 
             // Hoje e próximos dias (agendados).
-            Atendimento::create(['paciente_id' => $p[0]->id, 'procedimento_id' => $limpeza->id, 'profissional_id' => $admin->id, 'data_hora' => today()->setTime(14, 0)]);
-            Atendimento::create(['paciente_id' => $p[1]->id, 'procedimento_id' => $toxina->id, 'profissional_id' => $admin->id, 'data_hora' => today()->setTime(16, 30)]);
-            Atendimento::create(['paciente_id' => $p[2]->id, 'procedimento_id' => $avaliacao->id, 'profissional_id' => $admin->id, 'data_hora' => today()->addDay()->setTime(9, 0)]);
+            Atendimento::create(['paciente_id' => $p[0]->id, 'procedimento_id' => $limpeza->id, 'profissional_id' => $admin->id, 'data_hora' => Fuso::hoje()->setTime(14, 0)]);
+            Atendimento::create(['paciente_id' => $p[1]->id, 'procedimento_id' => $toxina->id, 'profissional_id' => $admin->id, 'data_hora' => Fuso::hoje()->setTime(16, 30)]);
+            Atendimento::create(['paciente_id' => $p[2]->id, 'procedimento_id' => $avaliacao->id, 'profissional_id' => $admin->id, 'data_hora' => Fuso::hoje()->addDay()->setTime(9, 0)]);
 
             // Já realizados, com retorno previsto (um atrasado, outro chegando).
-            Atendimento::create(['paciente_id' => $p[3]->id, 'procedimento_id' => $toxina->id, 'profissional_id' => $admin->id, 'data_hora' => today()->subMonths(4)->subDays(10)->setTime(10, 0), 'status' => StatusAtendimento::Realizado]);
-            Atendimento::create(['paciente_id' => $p[4]->id, 'procedimento_id' => $limpeza->id, 'profissional_id' => $admin->id, 'data_hora' => today()->subDays(20)->setTime(15, 0), 'status' => StatusAtendimento::Realizado]);
+            Atendimento::create(['paciente_id' => $p[3]->id, 'procedimento_id' => $toxina->id, 'profissional_id' => $admin->id, 'data_hora' => Fuso::hoje()->subMonths(4)->subDays(10)->setTime(10, 0), 'status' => StatusAtendimento::Realizado]);
+            Atendimento::create(['paciente_id' => $p[4]->id, 'procedimento_id' => $limpeza->id, 'profissional_id' => $admin->id, 'data_hora' => Fuso::hoje()->subDays(20)->setTime(15, 0), 'status' => StatusAtendimento::Realizado]);
         });
     }
 }

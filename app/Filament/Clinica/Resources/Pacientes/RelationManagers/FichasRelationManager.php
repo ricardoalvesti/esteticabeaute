@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\Pacientes\RelationManagers;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\PermissoesFicha;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
+use App\Support\Fuso;
 use Filament\Actions\Action;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Icons\Heroicon;
@@ -44,7 +45,7 @@ class FichasRelationManager extends RelationManager
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('created_at')->label('Data')->date('d/m/Y')->weight('semibold'),
+                TextColumn::make('created_at')->label('Data')->date('d/m/Y')->timezone(Fuso::nome())->weight('semibold'),
                 TextColumn::make('nome')->label('Ficha')->state(fn (Ficha $r) => $r->nome()),
                 TextColumn::make('status')->label('Situação')->badge(),
                 TextColumn::make('qtd_alertas')->label('Alertas')->badge()->color('danger')
