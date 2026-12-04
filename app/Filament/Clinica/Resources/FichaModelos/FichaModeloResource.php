@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\FichaModelos;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\TipoPlano;
 use App\Domain\Procedimentos\Models\Procedimento;
+use App\Domain\Produtos\Models\Produto;
 use App\Filament\Clinica\Resources\FichaModelos\Pages\CreateFichaModelo;
 use App\Filament\Clinica\Resources\FichaModelos\Pages\EditFichaModelo;
 use App\Filament\Clinica\Resources\FichaModelos\Pages\ListFichaModelos;
@@ -15,10 +16,10 @@ use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
@@ -30,6 +31,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Arr;
 use UnitEnum;
 
 /** Modelos de ficha: o administrador ajusta perguntas, plano e textos. Não se exclui, só se desativa. */
@@ -51,6 +53,8 @@ class FichaModeloResource extends Resource
 
     protected static ?string $navigationLabel = 'Modelos de ficha';
 
+    public const FORMAS = ['regiao' => 'Por região', 'sessoes' => 'Sessões', 'nenhum' => 'Sem plano'];
+
     public static function canAccess(): bool
     {
         return (bool) auth()->user()?->ehAdmin();
@@ -59,6 +63,7 @@ class FichaModeloResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
+            Hidden::make('produtos_salvos')->default([]),
             Section::make('Modelo')->columnSpanFull()->columns(['default' => 1, 'md' => 2])->schema([
                 TextInput::make('nome')->label('Nome')->required()->maxLength(120),
                 Toggle::make('ativo')->label('Ativo (aparece em "Nova ficha")')->default(true)->inline(false),
@@ -76,9 +81,17 @@ class FichaModeloResource extends Resource
                         ]),
                 ]),
                 Tab::make('Plano de tratamento')->schema([
-                    Select::make('tipo_plano')->label('Como registrar a aplicação')->options(TipoPlano::class)->default(TipoPlano::Nenhum)->required()->native(false)->live(),
-                    TextInput::make('sessoes_padrao')->label('Quantidade de sessões')->numeric()->minValue(1)->maxValue(20)->default(3)->required(),
-                    TagsInput::make('produtos')->label('Produtos usados')->placeholder('Digite e tecle Enter'),
+                    ToggleButtons::make('forma')->label('Como registrar a aplicação')->options(self::FORMAS)->inline()->default('nenhum')->required()->live(),
+                    ToggleButtons::make('unidade_aplicacao')->label('Unidade de aplicação')->options(Produto::UNIDADES)->inline()->default('U')->required()->live()
+                        ->visible(fn (Get $get) => $get('forma') === 'regiao'),
+                    TextInput::make('sessoes_padrao')->label('Quantidade de sessões')->numeric()->minValue(1)->maxValue(20)->default(3)->required()
+                        ->visible(fn (Get $get) => $get('forma') === 'sessoes')->dehydratedWhenHidden(),
+                    Select::make('produtos')->label('Produtos usados')->multiple()->searchable()
+                        ->options(fn (Get $get) => self::opcoesDeProdutos($get))
+                        ->helperText('Vêm do cadastro de Produtos. Sem escolher, a ficha sugere todos os produtos da unidade.'),
+                    Toggle::make('usa_rastreio')->label('Pedir rastreio do produto (etiquetas)')->default(true)
+                        ->helperText('Em cada ficha ainda dá para ligar ou desligar.')
+                        ->visible(fn (Get $get) => $get('forma') === 'regiao')->dehydratedWhenHidden(),
                     Repeater::make('opcoes')->label('Substâncias para escolher no termo (opcional)')->addActionLabel('Adicionar substância')->defaultItems(0)
                         ->schema([
                             TextInput::make('nome')->label('Nome')->required()->maxLength(120),
@@ -127,6 +140,42 @@ class FichaModeloResource extends Resource
                         Notification::make()->title('Modelo copiado')->success()->send();
                     }),
             ]);
+    }
+
+    /** Produtos ativos da unidade escolhida, mais o que o modelo já usa (mesmo que tenha saído do cadastro). */
+    private static function opcoesDeProdutos(Get $get): array
+    {
+        $unidade = $get('forma') === 'regiao' ? $get('unidade_aplicacao') : null;
+        $nomes = array_merge(Produto::sugestoes($unidade), $get('produtos_salvos') ?? []);
+
+        return array_combine($nomes, $nomes);
+    }
+
+    /** O banco guarda um `tipo_plano` só; a tela separa em forma de registrar e unidade. */
+    public static function paraFormulario(array $data): array
+    {
+        $tipo = $data['tipo_plano'] instanceof TipoPlano ? $data['tipo_plano'] : TipoPlano::from($data['tipo_plano']);
+
+        $data['forma'] = match ($tipo) {
+            TipoPlano::Unidades, TipoPlano::Volume => 'regiao',
+            TipoPlano::Sessoes => 'sessoes',
+            TipoPlano::Nenhum => 'nenhum',
+        };
+        $data['unidade_aplicacao'] = $tipo === TipoPlano::Volume ? 'mL' : 'U';
+        $data['produtos_salvos'] = $data['produtos'] ?? [];
+
+        return $data;
+    }
+
+    public static function doFormulario(array $data): array
+    {
+        $data['tipo_plano'] = match ($data['forma']) {
+            'regiao' => ($data['unidade_aplicacao'] ?? 'U') === 'mL' ? TipoPlano::Volume : TipoPlano::Unidades,
+            'sessoes' => TipoPlano::Sessoes,
+            default => TipoPlano::Nenhum,
+        };
+
+        return Arr::except($data, ['forma', 'unidade_aplicacao', 'produtos_salvos', 'procedimentos_ids']);
     }
 
     /** Liga ao modelo exatamente os procedimentos marcados (sempre dentro da clínica ativa). */

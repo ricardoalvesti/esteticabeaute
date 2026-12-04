@@ -115,6 +115,16 @@ Em **Cadastros → Procedimentos** a clínica mantém a lista do que oferece.
 
 > **Importante:** os intervalos são definidos pela clínica e pelo responsável técnico. O sistema só faz a conta.
 
+## Produtos e marcas
+
+Em **Cadastros → Produtos** (administrador e profissional) ficam os produtos que a clínica aplica.
+
+1. Toque em **Novo produto**.
+2. Informe a **descrição**, a **unidade** (**U** ou **mL**) e, se quiser, a **marca**. O **+** ao lado da marca cadastra uma nova sem sair da tela. As marcas também ficam em **Cadastros → Marcas**.
+3. Produtos e marcas não são excluídos: desmarque **Ativo** para tirar das sugestões.
+
+Os nomes que já estavam nos modelos de ficha foram para este cadastro, sem marca. Confira a unidade de cada um. Nas fichas e nos mapas, o campo **Produto** sugere o cadastro e continua aceitando qualquer texto.
+
 ## Fichas de anamnese e termo de consentimento
 
 A ficha reúne a **anamnese**, o **termo de consentimento** assinado pelo paciente e o **plano de tratamento**. O sistema já vem com três modelos: **Toxina botulínica**, **Ácido hialurônico** e **Bioestimulador**.
@@ -149,7 +159,8 @@ Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. 
 ### Registrar a aplicação (profissional ou administrador)
 
 - **Toxina botulínica:** escolha a cor das unidades e toque no rosto; informe data, lote, validade, unidades no frasco e volume de reconstituição. A tabela por região anatômica soma tudo no final.
-- **Ácido hialurônico:** marque os volumes em mL, o **plano de aplicação** e agulha ou cânula; anote até quatro etiquetas e, depois de salvar, use **Fotografar etiqueta**.
+- **Ácido hialurônico:** marque os volumes em mL, o **plano de aplicação** e agulha ou cânula.
+- **Rastreio do produto:** em **Informar rastreio do produto (etiquetas)**, anote até quatro etiquetas (produto, lote e validade) e, depois de salvar, use **Fotografar etiqueta**. Vale para fichas em U e em mL. Desmarcando, o grupo sai da tela e do PDF; o que foi digitado fica guardado.
 - **Bioestimulador:** há um cartão para cada **sessão**, com região, número de frascos ou seringas, lote e validade. Dá para adicionar sessões.
 
 ### Finalizar e imprimir
@@ -158,7 +169,8 @@ Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de 
 
 ### Modelos de ficha e quem pode preencher (administrador)
 
-- Em **Cadastros → Modelos de ficha**, ajuste perguntas, produtos, substâncias e textos, ligue o modelo aos procedimentos ou **copie** um modelo para criar outro. Fichas já criadas guardam o texto da época.
+- Em **Cadastros → Modelos de ficha**, na aba **Plano de tratamento**, escolha **Como registrar a aplicação** (**Por região**, **Sessões** ou **Sem plano**). Por região, defina a **unidade de aplicação** (**U** ou **mL**) e se o modelo deve **Pedir rastreio do produto** (já vem ligado; em cada ficha dá para mudar). Em **Produtos usados**, escolha os do cadastro; sem escolher, a ficha sugere todos os da unidade.
+- No mesmo lugar, ajuste perguntas, substâncias e textos, ligue o modelo aos procedimentos ou **copie** um modelo para criar outro. Fichas já criadas guardam o texto da época.
 - Em **Administração → Configurar fichas**, ligue a opção para a **recepção** preencher a anamnese e colher a assinatura. Desligada, a recepção não vê as fichas.
 
 ## Exames
@@ -310,21 +322,21 @@ Nada é gravado: é só uma conta rápida.
 
 ### Fazer o mapa de aplicação
 1. Em **Pacientes**, toque no **⋯** e em **Novo mapa de aplicação** (ou **Atendimento → Mapa de aplicação → Novo mapa**).
-2. Preencha **produto**, **lote**, **validade** e, se quiser, a diluição (**unidades no frasco** e **diluente**).
+2. Preencha **produto**, **lote**, **validade** e, em mapas em U, se quiser, a diluição (**unidades no frasco** e **diluente**).
 3. O rosto segue o **sexo** do cadastro do paciente. Sem sexo informado, escolha o **desenho** (**Feminino** ou **Masculino**). Num mapa já salvo, a troca continua disponível.
-4. **Toque no rosto** para marcar cada ponto, em qualquer das três vistas: **lado direito**, **frente** e **lado esquerdo**. A quantidade padrão fica em **Unidades ao tocar**. A **região** (os números do desenho) é escolhida sozinha.
-5. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5), trocar a **região**, **Espelhar do outro lado** ou **Remover**.
-6. A **tabela por região** soma as unidades da **direita (D)** e da **esquerda (E)**. Ao lado, marque **A** (agulha) ou **C** (cânula) em cada região.
-7. Em **Rastreio do produto**, anote até 3 etiquetas: produto, lote e validade (mês/ano).
+4. Escolha a **unidade** (**U** ou **mL**) e **toque no rosto** para marcar cada ponto. A quantidade padrão fica em **Unidades ao tocar** (ou **mL ao tocar**). A **região** é escolhida sozinha. Trocar a unidade com o mapa já preenchido pede confirmação: os pontos ficam no lugar e as quantidades voltam a zero.
+5. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5 U ou 0,1 mL), trocar a **região**, **Espelhar do outro lado** ou **Remover**.
+6. A **tabela por região** soma as quantidades da **direita (D)** e da **esquerda (E)**. Ao lado, marque **A** (agulha) ou **C** (cânula) em cada região.
+7. Em **Informar rastreio do produto (etiquetas)**, anote até quatro etiquetas: produto, lote e validade (mês/ano). Se não for usar, desmarque.
 8. O **total** aparece na hora. Com a diluição informada, mostra também o **volume total** e as marcas na seringa.
-9. Toque em **Salvar mapa**. Na lista, **PDF** abre o registro, com as três vistas e a tabela, para imprimir.
+9. Toque em **Salvar mapa**. Na lista, **PDF** abre o registro, com o rosto e a tabela, para imprimir.
 
 O lado **D** é o **direito do paciente** (na vista de frente, fica à esquerda da figura). O desenho é esquemático.
 
 Mapas feitos antes da versão 0.10.0 continuam abrindo: os pontos passam para a vista de frente.
 
 ### Repetir a aplicação anterior
-Em **Pacientes → ⋯ → Repetir último mapa** (ou **⋯ → Repetir este mapa** na lista). Entram os pontos, o produto e a diluição do último mapa. **Lote e validade não são copiados**: informe os do frasco de hoje.
+Em **Pacientes → ⋯ → Repetir último mapa** (ou **⋯ → Repetir este mapa** na lista). Entram os pontos, a unidade, o produto e a diluição do último mapa. **Lote e validade não são copiados**: informe os do frasco de hoje.
 
 > **Importante:** o E&S **não sugere doses, pontos nem diluições**. Ele só registra e calcula o que o profissional informar. Confira sempre a bula, o diluente e a seringa usados. O mapa é um registro de apoio e não substitui o prontuário da clínica.
 

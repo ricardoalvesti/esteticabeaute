@@ -57,6 +57,12 @@ class MapaAplicacao extends Model
             $mapa->garantirFichaAberta();
             $mapa->unidade = in_array($mapa->unidade, self::UNIDADES, true) ? $mapa->unidade : 'U';
             $mapa->desenho = $mapa->desenho === 'vetor' ? 'vetor' : 'foto';
+
+            // Frasco e diluição são da toxina: não acompanham um mapa em mL.
+            if ($mapa->unidade === 'mL') {
+                $mapa->frasco_unidades = null;
+                $mapa->diluente_ml = null;
+            }
             // A foto tem sempre a mesma tabela; o desenho antigo guarda o conjunto com que foi marcado.
             $mapa->conjunto_regioes = match (true) {
                 $mapa->desenho === 'foto' => 'foto',
@@ -141,6 +147,11 @@ class MapaAplicacao extends Model
 
         $saida = ['etiquetas' => $etiquetas, 'instr' => $instr];
 
+        // Só existe quando a tela mandou: sem isso vale o que o modelo da ficha pede.
+        if (($r['mostrar'] ?? null) !== null) {
+            $saida['mostrar'] = (bool) $r['mostrar'];
+        }
+
         $plano = collect(is_array($r['plano'] ?? null) ? $r['plano'] : [])
             ->filter(fn ($v, $k) => isset(RostoAnatomico::regioes($conjunto)[(int) $k]) && is_string($v) && trim($v) !== '')
             ->mapWithKeys(fn ($v, $k) => [(int) $k => $texto($v, 60)])->all();
@@ -192,6 +203,14 @@ class MapaAplicacao extends Model
                 throw new FichaTravada('A aplicação só pode ser registrada em ficha assinada e ainda não finalizada.');
             }
         }
+    }
+
+    /** O grupo de rastreio (etiquetas) vale para este mapa? Desligar esconde, sem apagar o que foi digitado. */
+    public function usaRastreio(?array $copia = null): bool
+    {
+        $copia ??= $this->ficha_id ? $this->ficha()->withTrashed()->first()?->copia_modelo : null;
+
+        return (bool) ($this->rastreio['mostrar'] ?? $copia['usa_rastreio'] ?? true);
     }
 
     public function totalFormatado(): string

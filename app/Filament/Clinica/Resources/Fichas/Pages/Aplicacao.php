@@ -7,6 +7,7 @@ use App\Domain\Fichas\Exceptions\FichaInvalida;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
+use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TipoPlano;
@@ -145,7 +146,7 @@ class Aplicacao extends Page
                 ->columns(['default' => 1, 'md' => 4])
                 ->schema(array_values(array_filter([
                     DatePicker::make('aplicada_em')->label('Data de aplicação')->native(false)->displayFormat('d/m/Y')->required(),
-                    TextInput::make('produto')->label('Produto')->maxLength(120)->datalist($copia['produtos'] ?? []),
+                    TextInput::make('produto')->label('Produto')->maxLength(120)->datalist(FichaModelo::produtosSugeridos($copia)),
                     TextInput::make('lote')->label('Nº do lote')->maxLength(60),
                     DatePicker::make('validade')->label('Validade')->native(false)->displayFormat('d/m/Y'),
                     $tipo === TipoPlano::Unidades ? TextInput::make('frasco_unidades')->label('Unidades no frasco')->numeric()->minValue(1)->maxValue(10000)->columnSpan(['md' => 2]) : null,
@@ -157,7 +158,7 @@ class Aplicacao extends Page
                 Hidden::make('sexo'),
                 Hidden::make('rastreio'),
                 ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
-                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo)]),
+                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo), 'rastreioPadrao' => (bool) ($copia['usa_rastreio'] ?? true)]),
                 Textarea::make('observacoes')->label('Observações')->rows(2),
             ]),
         ]);
@@ -201,7 +202,7 @@ class Aplicacao extends Page
     {
         return [
             Action::make('etiqueta')->label('Fotografar etiqueta')->icon(Heroicon::OutlinedCamera)->color('gray')
-                ->visible(fn () => $this->ficha()->tipoPlano() === TipoPlano::Volume && $this->mapa() !== null)
+                ->visible(fn () => ! $this->porSessoes() && (bool) $this->mapa()?->usaRastreio($this->ficha()->copia_modelo))
                 ->schema([
                     Select::make('n')->label('Etiqueta')->options([1 => 'Etiqueta 1', 2 => 'Etiqueta 2', 3 => 'Etiqueta 3', 4 => 'Etiqueta 4'])->default(1)->required()->native(false),
                     FileUpload::make('foto')->label('Foto')->image()->maxSize(8192)->storeFiles(false)->required(),

@@ -15,7 +15,7 @@
             <x-filament::button type="submit" size="lg">{{ $this->porSessoes() ? 'Salvar sessão' : 'Salvar aplicação' }}</x-filament::button>
         </form>
 
-        @if (($mapa = $this->mapa()) && ! empty($mapa->fotos_etiquetas))
+        @if (($mapa = $this->mapa()) && ! empty($mapa->fotos_etiquetas) && $mapa->usaRastreio($ficha->copia_modelo))
             <x-filament::section heading="Fotos das etiquetas">
                 <div class="flex flex-wrap gap-3">
                     @foreach ($mapa->fotos_etiquetas as $n => $caminho)

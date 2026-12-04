@@ -1,5 +1,18 @@
 # Notas da versão
 
+## 0.16.0 — 03/12/2026
+
+Cadastro de produtos e marcas, aplicação em U ou mL e rastreio do produto opcional.
+
+### Novidades
+- **Produtos e marcas** em *Cadastros*. Cada produto tem descrição, marca (opcional) e unidade. Os campos de produto passam a sugerir esse cadastro.
+- **Modelo de ficha mais claro:** escolha *Por região*, *Sessões* ou *Sem plano* e, por região, a unidade (*U* ou *mL*) e os produtos usados.
+- **Rastreio do produto opcional:** dá para desligar no modelo ou em cada ficha e mapa.
+- **Mapa de aplicação em mL:** escolha *U* ou *mL* no próprio mapa.
+
+### Correções
+- As **etiquetas** passam a sair no PDF e podem ser fotografadas também nas fichas em U.
+
 ## 0.15.0 — 03/12/2026
 
 Cadastro mais completo de pacientes e profissionais, exclusão de fichas e câmera no iPhone e iPad.

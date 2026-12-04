@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\Fichas\Pages;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
 use App\Domain\Fichas\Models\Ficha;
+use App\Domain\Fichas\Models\FichaModelo;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
@@ -99,7 +100,7 @@ class Anamnese extends Page
                 ->collapsed(fn () => $this->ficha()->produto_informado === null)
                 ->columns(['default' => 1, 'md' => 3])
                 ->schema([
-                    TextInput::make('produto.nome')->label('Produto')->maxLength(120)->live(onBlur: true)->datalist($copia['produtos'] ?? []),
+                    TextInput::make('produto.nome')->label('Produto')->maxLength(120)->live(onBlur: true)->datalist(FichaModelo::produtosSugeridos($copia)),
                     TextInput::make('produto.lote')->label('Lote')->maxLength(60)->live(onBlur: true),
                     TextInput::make('produto.validade')->label('Validade')->placeholder('mm/aaaa')->maxLength(10)->live(onBlur: true),
                 ]),

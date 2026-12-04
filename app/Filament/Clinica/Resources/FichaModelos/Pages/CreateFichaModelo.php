@@ -5,7 +5,6 @@ namespace App\Filament\Clinica\Resources\FichaModelos\Pages;
 use App\Domain\Fichas\ModelosPadrao;
 use App\Filament\Clinica\Resources\FichaModelos\FichaModeloResource;
 use Filament\Resources\Pages\CreateRecord;
-use Illuminate\Support\Arr;
 
 class CreateFichaModelo extends CreateRecord
 {
@@ -29,7 +28,7 @@ class CreateFichaModelo extends CreateRecord
     {
         $this->procedimentos = $data['procedimentos_ids'] ?? [];
 
-        return Arr::except($data, 'procedimentos_ids') + ['opcoes' => [], 'produtos' => [], 'perguntas' => []];
+        return FichaModeloResource::doFormulario($data) + ['opcoes' => [], 'produtos' => [], 'perguntas' => []];
     }
 
     protected function afterCreate(): void

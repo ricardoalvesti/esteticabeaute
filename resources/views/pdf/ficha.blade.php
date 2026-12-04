@@ -195,7 +195,12 @@
                 @endforeach
             </div>
         @endif
-        @if ($tipo === TipoPlano::Volume)
+        @php
+            // Fichas anteriores à opção continuam como antes: quadros em branco só em mL.
+            $temEtiqueta = $m && (! empty($m->fotos_etiquetas) || collect($m->rastreio['etiquetas'] ?? [])->contains(fn ($e) => ($e['produto'] ?? '') !== '' || ($e['lote'] ?? '') !== ''));
+            $pedeRastreio = $m ? $m->usaRastreio($copia) : (bool) ($copia['usa_rastreio'] ?? true);
+        @endphp
+        @if ($pedeRastreio && ($tipo === TipoPlano::Volume || $temEtiqueta || ($m?->rastreio['mostrar'] ?? $copia['usa_rastreio'] ?? false)))
             <div class="etiquetas">
                 @foreach (range(1, 4) as $n)
                     @php $e = $m?->rastreio['etiquetas'][$n - 1] ?? null; @endphp

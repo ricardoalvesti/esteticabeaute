@@ -5,6 +5,7 @@ namespace App\Domain\Fichas\Models;
 use App\Domain\Contas\Concerns\PertenceAConta;
 use App\Domain\Fichas\TipoPlano;
 use App\Domain\Procedimentos\Models\Procedimento;
+use App\Domain\Produtos\Models\Produto;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -15,7 +16,7 @@ class FichaModelo extends Model
 
     /** Campos que formam o conteúdo da ficha: são copiados para cada ficha criada. */
     public const CONTEUDO = [
-        'nome', 'tipo_plano', 'conjunto_regioes', 'sessoes_padrao', 'perguntas', 'opcoes', 'produtos',
+        'nome', 'tipo_plano', 'conjunto_regioes', 'sessoes_padrao', 'perguntas', 'opcoes', 'produtos', 'usa_rastreio',
         'termo_paciente', 'termo_produto', 'termo_imagem', 'termo_profissional', 'termo_revogacao',
     ];
 
@@ -28,6 +29,7 @@ class FichaModelo extends Model
         'sessoes_padrao' => 3,
         'versao' => 1,
         'ativo' => true,
+        'usa_rastreio' => true,
     ];
 
     protected static function booted(): void
@@ -81,6 +83,7 @@ class FichaModelo extends Model
             'sessoes_padrao' => 'integer',
             'versao' => 'integer',
             'ativo' => 'boolean',
+            'usa_rastreio' => 'boolean',
         ];
     }
 
@@ -94,6 +97,20 @@ class FichaModelo extends Model
         }
 
         return $copia + ['versao' => $this->versao];
+    }
+
+    /** Produtos sugeridos numa ficha: os escolhidos no modelo ou, sem eles, o cadastro da mesma unidade. */
+    public static function produtosSugeridos(array $copia): array
+    {
+        if (filled($copia['produtos'] ?? null)) {
+            return $copia['produtos'];
+        }
+
+        return match (TipoPlano::tryFrom((string) ($copia['tipo_plano'] ?? ''))) {
+            TipoPlano::Unidades => Produto::sugestoes('U'),
+            TipoPlano::Volume => Produto::sugestoes('mL'),
+            default => Produto::sugestoes(),
+        };
     }
 
     public function procedimentos(): HasMany

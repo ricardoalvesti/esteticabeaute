@@ -249,11 +249,11 @@ it('guarda quatro etiquetas, o plano por região e os dados da sessão', functio
         ->and($m->totalFormatado())->toBe('8,5 mL');
 });
 
-it('repetir ignora mapa em mL e mapa de ficha', function () {
+it('repetir ignora mapa de sessões e mapa de ficha', function () {
     $conta = criarConta();
     $p = comoConta($conta, fn () => Paciente::create(['nome' => 'Ana']));
     $toxina = novoMapa($conta, $p, ['aplicada_em' => today()->subMonth()]);
-    novoMapa($conta, $p, ['unidade' => 'mL']);
+    novoMapa($conta, $p, ['unidade' => 'frasco']);
 
     comoConta($conta, fn () => expect(MapaAplicacaoResource::ultimoDoPaciente($p->id)->id)->toBe($toxina->id));
 });

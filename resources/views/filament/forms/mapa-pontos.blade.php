@@ -9,6 +9,8 @@
     $unidade = $unidade ?? 'U';
     $emMl = $unidade === 'mL';
     $soMarcas = $unidade === 'frasco';
+    $rastreioPadrao = $rastreioPadrao ?? true;
+    $trocarUnidade = $trocarUnidade ?? false;
     $vistas = $foto ? ['f' => 'Frente'] : R::VISTAS;
     $zonas = collect(['f', 'm'])->mapWithKeys(fn ($s) => [$s => collect(array_keys($vistas))->mapWithKeys(fn ($v) => [$v => R::zonas($v, $conjunto, $s)])->all()])->all();
     // Em mL a tabela tem mais colunas: ocupa a largura toda. Em sessões não há tabela.
@@ -19,6 +21,7 @@
 
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div
+        wire:key="mapa-{{ $caminho }}-{{ $unidade }}"
         x-data="{
             pontos: $wire.$entangle('{{ $caminho }}'),
             sexo: $wire.$entangle('{{ $base }}sexo'),
@@ -50,6 +53,17 @@
             setEtiqueta(i, campo, valor) {
                 const e = this.etiquetas(); e[i] = { ...e[i], [campo]: valor };
                 this.rastreio = { ...(this.rastreio || {}), etiquetas: e };
+            },
+            mostraRastreio() { return (this.rastreio && this.rastreio.mostrar) ?? {{ $rastreioPadrao ? 'true' : 'false' }}; },
+            ligarRastreio(sim) { this.rastreio = { ...(this.rastreio || {}), mostrar: sim }; },
+            trocarUnidade(nova) {
+                if (nova === this.unidade) return;
+                const preenchido = this.lista().length || this.extras().some(e => this.numero(e.qtd) > 0);
+                if (preenchido && !confirm('Trocar para ' + nova + '? Os pontos ficam no lugar e as quantidades voltam a zero.')) return;
+                this.pontos = this.lista().map(p => ({ ...p, u: 0 }));
+                if (this.rastreio && this.rastreio.extras) this.rastreio = { ...this.rastreio, extras: this.extras().map(e => ({ ...e, qtd: '' })) };
+                this.sel = null;
+                $wire.$set('{{ $base }}unidade', nova);
             },
             regiaoPerto(v, x, y) {
                 let melhor = 1, menor = Infinity;
@@ -110,6 +124,17 @@
     >
         {{-- Desenho, unidades e números --}}
         <div class="flex flex-wrap items-end gap-4">
+            @if ($trocarUnidade)
+            <div>
+                <div class="mb-1 text-xs font-medium text-gray-500">Unidade</div>
+                <div class="inline-flex overflow-hidden rounded-lg border border-gray-300 dark:border-white/20" role="group" aria-label="Unidade">
+                    @foreach (['U', 'mL'] as $opcao)
+                        <button type="button" class="{{ $botao }} {{ $unidade === $opcao ? 'bg-primary-600 text-white' : '' }}" aria-pressed="{{ $unidade === $opcao ? 'true' : 'false' }}" @click="trocarUnidade('{{ $opcao }}')">{{ $opcao }}</button>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+
             @if ($escolherSexo ?? true)
             <div>
                 <div class="mb-1 text-xs font-medium text-gray-500">Desenho</div>
@@ -299,8 +324,11 @@
         @unless ($soMarcas)
             {{-- Rastreio do produto --}}
             <div>
-                <div class="mb-1 text-sm font-medium">Rastreio do produto (etiquetas)</div>
-                <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+                <label class="mb-1 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+                    <input type="checkbox" :checked="mostraRastreio()" @change="ligarRastreio($event.target.checked)" class="rounded border-gray-300 text-primary-600" style="width: 22px; height: 22px">
+                    Informar rastreio do produto (etiquetas)
+                </label>
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-3" x-show="mostraRastreio()">
                     <template x-for="i in [0, 1, 2, 3]" :key="i">
                         <div class="space-y-2 rounded-xl border border-dashed border-gray-300 p-3 dark:border-white/20">
                             <div class="text-xs font-semibold text-gray-500" x-text="'Produto ' + (i + 1)"></div>

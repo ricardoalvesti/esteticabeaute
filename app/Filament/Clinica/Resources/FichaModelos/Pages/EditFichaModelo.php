@@ -4,7 +4,6 @@ namespace App\Filament\Clinica\Resources\FichaModelos\Pages;
 
 use App\Filament\Clinica\Resources\FichaModelos\FichaModeloResource;
 use Filament\Resources\Pages\EditRecord;
-use Illuminate\Support\Arr;
 
 class EditFichaModelo extends EditRecord
 {
@@ -21,14 +20,14 @@ class EditFichaModelo extends EditRecord
     {
         $data['procedimentos_ids'] = $this->getRecord()->procedimentos()->pluck('id')->all();
 
-        return $data;
+        return FichaModeloResource::paraFormulario($data);
     }
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $this->procedimentos = $data['procedimentos_ids'] ?? [];
 
-        return Arr::except($data, 'procedimentos_ids');
+        return FichaModeloResource::doFormulario($data);
     }
 
     protected function afterSave(): void

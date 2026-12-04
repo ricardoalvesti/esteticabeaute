@@ -15,10 +15,10 @@ enum TipoPlano: string implements HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Unidades => 'Unidades por região',
-            self::Volume => 'Volume (mL) por região',
+            self::Unidades => 'Por região · U',
+            self::Volume => 'Por região · mL',
             self::Sessoes => 'Sessões',
-            self::Nenhum => 'Sem plano de tratamento',
+            self::Nenhum => 'Sem plano',
         };
     }
 

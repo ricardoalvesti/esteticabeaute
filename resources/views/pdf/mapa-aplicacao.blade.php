@@ -104,7 +104,7 @@
 @endif
 
 @php($etiquetas = collect($mapa->rastreio['etiquetas'] ?? [])->filter(fn ($e) => ($e['produto'] ?? '') !== '' || ($e['lote'] ?? '') !== ''))
-@if($etiquetas->isNotEmpty())
+@if($etiquetas->isNotEmpty() && $mapa->usaRastreio())
     <h2>Rastreio do produto</h2>
     <div class="etiquetas">
         @foreach($etiquetas as $e)

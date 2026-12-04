@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Resources\Aplicacao;
 
 use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Domain\Produtos\Models\Produto;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\CreateMapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\EditMapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\ListMapasAplicacao;
@@ -51,8 +52,8 @@ class MapaAplicacaoResource extends Resource
     /** Último mapa do paciente, base para "repetir". */
     public static function ultimoDoPaciente(?int $pacienteId): ?MapaAplicacao
     {
-        // Só mapas avulsos em unidades: volume e frascos de fichas não se repetem aqui.
-        return $pacienteId ? MapaAplicacao::where('paciente_id', $pacienteId)->where('unidade', 'U')->whereNull('ficha_id')->latest('aplicada_em')->latest('id')->first() : null;
+        // Só mapas avulsos: os de fichas não se repetem aqui.
+        return $pacienteId ? MapaAplicacao::where('paciente_id', $pacienteId)->whereIn('unidade', ['U', 'mL'])->whereNull('ficha_id')->latest('aplicada_em')->latest('id')->first() : null;
     }
 
     private static function repetir(): ?MapaAplicacao
@@ -63,6 +64,21 @@ class MapaAplicacaoResource extends Resource
     private static function sexoDe(mixed $pacienteId): ?string
     {
         return $pacienteId ? Paciente::find((int) $pacienteId)?->sexo : null;
+    }
+
+    /** Rastreio copiado de um mapa anterior: lote e validade são do frasco novo, então voltam vazios. */
+    private static function rastreioRepetido(): ?array
+    {
+        $r = static::repetir()?->rastreio;
+
+        if (! $r) {
+            return null;
+        }
+
+        $r['etiquetas'] = array_map(fn ($e) => ['produto' => $e['produto'] ?? '', 'lote' => '', 'validade' => ''], $r['etiquetas'] ?? []);
+        unset($r['sessao']);
+
+        return $r;
     }
 
     public static function form(Schema $schema): Schema
@@ -92,32 +108,38 @@ class MapaAplicacaoResource extends Resource
                 ]),
             Section::make('Produto e diluição')
                 ->icon(Heroicon::OutlinedBeaker)->columnSpanFull()
-                ->description('Informe como o frasco foi preparado. O sistema calcula a concentração e o volume.')
+                ->description(fn (Get $get) => $get('unidade') === 'mL' ? null : 'Informe como o frasco foi preparado. O sistema calcula a concentração e o volume.')
                 ->columns(['default' => 2, 'md' => 5])
                 ->schema([
                     TextInput::make('produto')->label('Produto')->maxLength(120)->columnSpan(['default' => 2, 'md' => 2])
+                        ->datalist(fn (Get $get) => Produto::sugestoes($get('unidade') ?: 'U'))
                         ->default(fn () => static::repetir()?->produto),
                     TextInput::make('lote')->label('Lote')->maxLength(60)->columnSpan(['default' => 1, 'md' => 1]),
                     DatePicker::make('validade')->label('Validade')->native(false)->displayFormat('d/m/Y')->columnSpan(['default' => 1, 'md' => 1]),
                     TextInput::make('frasco_unidades')->label('Unidades no frasco')->numeric()->minValue(1)->maxValue(10000)
                         ->live(onBlur: true)->columnSpan(['default' => 1, 'md' => 2])
+                        ->visible(fn (Get $get) => $get('unidade') !== 'mL')
                         ->default(fn () => static::repetir()?->frasco_unidades),
                     TextInput::make('diluente_ml')->label('Diluente (mL)')->numeric()->minValue(0.1)->maxValue(100)
                         ->live(onBlur: true)->columnSpan(['default' => 1, 'md' => 2])
+                        ->visible(fn (Get $get) => $get('unidade') !== 'mL')
                         ->default(fn () => static::repetir()?->diluente_ml),
                 ]),
             Section::make('Mapa')
                 ->icon(Heroicon::OutlinedMapPin)->columnSpanFull()
                 ->schema([
                     Hidden::make('sexo')->default(fn () => static::sexoDe(request()->query('paciente')) ?? static::repetir()?->sexo ?? 'f'),
+                    Hidden::make('unidade')->default(fn () => static::repetir()?->unidade ?? 'U'),
                     // Repetir um mapa antigo mantém o desenho antigo, para os pontos caírem no mesmo lugar.
                     Hidden::make('desenho')->default(fn () => static::repetir()?->desenho ?? 'foto'),
-                    Hidden::make('rastreio')->default(fn () => static::repetir()?->rastreio ? ['etiquetas' => array_map(fn ($e) => ['produto' => $e['produto'] ?? '', 'lote' => '', 'validade' => ''], static::repetir()->rastreio['etiquetas'] ?? []), 'instr' => static::repetir()->rastreio['instr'] ?? [], 'produtos' => static::repetir()->rastreio['produtos'] ?? [], 'plano' => static::repetir()->rastreio['plano'] ?? [], 'extras' => static::repetir()->rastreio['extras'] ?? []] : null),
+                    Hidden::make('rastreio')->default(fn () => static::rastreioRepetido()),
                     ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
                         ->viewData(fn (?MapaAplicacao $record, Get $get) => [
                             'escolherSexo' => $record !== null || blank(static::sexoDe($get('paciente_id'))),
                             'desenho' => $record?->desenho ?? static::repetir()?->desenho ?? 'foto',
                             'conjunto' => $record?->conjunto_regioes ?? 'padrao',
+                            'unidade' => $get('unidade') === 'mL' ? 'mL' : 'U',
+                            'trocarUnidade' => true,
                         ])
                         ->default(fn () => static::repetir()?->pontos ?? []),
                     Textarea::make('observacoes')->label('Observações')->rows(2),
