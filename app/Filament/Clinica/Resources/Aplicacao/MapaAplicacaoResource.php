@@ -3,6 +3,7 @@
 namespace App\Filament\Clinica\Resources\Aplicacao;
 
 use App\Domain\Aplicacao\Models\MapaAplicacao;
+use App\Domain\Aplicacao\ProdutoDaFicha;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Produtos\Models\Produto;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\CreateMapaAplicacao;
@@ -21,11 +22,14 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ViewField;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Size;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -82,6 +86,39 @@ class MapaAplicacaoResource extends Resource
         return $r;
     }
 
+    /** O que a ficha tem e o formulário ainda não: é isso que o botão preenche. */
+    private static function daFicha(Get $get): array
+    {
+        $ficha = FichaResource::canAccess() ? ProdutoDaFicha::ultimo((int) $get('paciente_id'), $get('unidade') === 'mL' ? 'mL' : 'U') : null;
+
+        if (! $ficha) {
+            return [null, []];
+        }
+
+        $faltam = collect(['produto', 'lote', 'validade'])
+            ->filter(fn ($campo) => blank($get($campo)) && filled($ficha[$campo]))
+            ->mapWithKeys(fn ($campo) => [$campo => $ficha[$campo]])->all();
+
+        return [$ficha['data'], $faltam];
+    }
+
+    private static function botaoDaFicha(): Actions
+    {
+        return Actions::make([
+            Action::make('trazerDaFicha')
+                ->label(fn (Get $get) => trim('Trazer da ficha de '.static::daFicha($get)[0]?->format('d/m/Y')))
+                ->icon(Heroicon::OutlinedClipboardDocumentCheck)->color('gray')->size(Size::Large)
+                ->visible(fn (Get $get) => static::daFicha($get)[1] !== [])
+                ->action(function (Get $get, Set $set): void {
+                    foreach (static::daFicha($get)[1] as $campo => $valor) {
+                        $set($campo, $valor);
+                    }
+
+                    Notification::make()->title('Dados trazidos da ficha')->body('Confira com o frasco usado e salve o mapa.')->success()->send();
+                }),
+        ])->key('da-ficha')->columnSpanFull();
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
@@ -112,6 +149,7 @@ class MapaAplicacaoResource extends Resource
                 ->description(fn (Get $get) => $get('unidade') === 'mL' ? null : 'Informe como o frasco foi preparado. O sistema calcula a concentração e o volume.')
                 ->columns(['default' => 2, 'md' => 5])
                 ->schema([
+                    static::botaoDaFicha(),
                     TextInput::make('produto')->label('Produto')->maxLength(120)->columnSpan(['default' => 2, 'md' => 2])
                         ->datalist(fn (Get $get) => Produto::sugestoes($get('unidade') ?: 'U'))
                         ->default(fn () => static::repetir()?->produto),

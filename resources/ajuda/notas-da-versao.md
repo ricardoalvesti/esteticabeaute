@@ -1,5 +1,12 @@
 # Notas da versão
 
+## 0.16.2 — 04/12/2026
+
+O mapa de aplicação agora aproveita o produto registrado na ficha.
+
+### Novidades
+- **Trazer da ficha.** No mapa de aplicação, novo ou já salvo, o botão *Trazer da ficha de dd/mm/aaaa* preenche **produto**, **lote** e **validade** com os dados da última ficha assinada ou finalizada do paciente, na mesma unidade (U ou mL). Só os campos vazios são preenchidos: confira com o frasco usado e salve.
+
 ## 0.16.1 — 03/12/2026
 
 Datas e horários no horário local.

@@ -325,6 +325,7 @@ Nada é gravado: é só uma conta rápida.
 ### Fazer o mapa de aplicação
 1. Em **Pacientes**, toque no **⋯** e em **Novo mapa de aplicação** (ou **Atendimento → Mapa de aplicação → Novo mapa**).
 2. Preencha **produto**, **lote**, **validade** e, em mapas em U, se quiser, a diluição (**unidades no frasco** e **diluente**).
+   - Se o produto já está na ficha do paciente, toque em **Trazer da ficha de dd/mm/aaaa**. Entram **produto**, **lote** e **validade** nos campos vazios, vindos da última ficha **assinada ou finalizada** na mesma unidade (o que foi anotado na aplicação vale mais que o da anamnese). Confira com o frasco usado e salve. O botão não aparece para ficha em rascunho ou revogada.
 3. O rosto segue o **sexo** do cadastro do paciente. Sem sexo informado, escolha o **desenho** (**Feminino** ou **Masculino**). Num mapa já salvo, a troca continua disponível.
 4. Escolha a **unidade** (**U** ou **mL**) e **toque no rosto** para marcar cada ponto. A quantidade padrão fica em **Unidades ao tocar** (ou **mL ao tocar**). A **região** é escolhida sozinha. Trocar a unidade com o mapa já preenchido pede confirmação: os pontos ficam no lugar e as quantidades voltam a zero.
 5. Toque num ponto para ajustar: botões **−** e **+** (de 0,5 em 0,5 U ou 0,1 mL), trocar a **região**, **Espelhar do outro lado** ou **Remover**.

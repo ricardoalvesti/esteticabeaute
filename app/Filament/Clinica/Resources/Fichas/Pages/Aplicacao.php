@@ -3,6 +3,7 @@
 namespace App\Filament\Clinica\Resources\Fichas\Pages;
 
 use App\Domain\Aplicacao\Models\MapaAplicacao;
+use App\Domain\Aplicacao\ProdutoDaFicha;
 use App\Domain\Fichas\Exceptions\FichaInvalida;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
@@ -28,7 +29,6 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
-use Illuminate\Support\Carbon;
 use InvalidArgumentException;
 use Livewire\Attributes\Locked;
 
@@ -109,7 +109,7 @@ class Aplicacao extends Page
             'aplicada_em' => ($mapa?->aplicada_em ?? Fuso::hoje())->format('Y-m-d'),
             'produto' => $mapa ? $mapa->produto : ($informado['nome'] ?? null),
             'lote' => $mapa ? $mapa->lote : ($informado['lote'] ?? null),
-            'validade' => $mapa ? $mapa->validade?->format('Y-m-d') : self::data($informado['validade'] ?? null),
+            'validade' => $mapa ? $mapa->validade?->format('Y-m-d') : ProdutoDaFicha::validade($informado['validade'] ?? null),
             'frasco_unidades' => $mapa?->frasco_unidades,
             'diluente_ml' => $mapa?->diluente_ml,
             'pontos' => $mapa?->pontos ?? [],
@@ -119,20 +119,6 @@ class Aplicacao extends Page
             'sessao_frascos' => $mapa?->rastreio['sessao']['frascos'] ?? null,
             'observacoes' => $mapa?->observacoes,
         ]);
-    }
-
-    /** "08/2027" vira o último dia do mês; "31/08/2027" é a própria data. */
-    private static function data(?string $texto): ?string
-    {
-        if (preg_match('#^(\d{2})/(\d{4})$#', (string) $texto, $m) && checkdate((int) $m[1], 1, (int) $m[2])) {
-            return Carbon::create((int) $m[2], (int) $m[1], 1)->endOfMonth()->format('Y-m-d');
-        }
-
-        if (preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', (string) $texto, $m) && checkdate((int) $m[2], (int) $m[1], (int) $m[3])) {
-            return "{$m[3]}-{$m[2]}-{$m[1]}";
-        }
-
-        return null;
     }
 
     public function form(Schema $schema): Schema
