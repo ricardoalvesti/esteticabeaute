@@ -1,5 +1,13 @@
 # Notas da versão
 
+## 0.17.0 — 17/12/2026
+
+A clínica escolhe os rostos do mapa de aplicação.
+
+### Novidades
+- **Configurar mapa.** Em *Administração → Configurar mapa*, o administrador escolhe entre os **rostos originais** e os **rostos novos**, ilustrados e com mais definição. A escolha vale para os próximos mapas e para as fichas em branco.
+- Nada muda sozinho: a clínica continua com os rostos originais até escolher. Os mapas já salvos ficam com o rosto em que foram marcados, na tela e no PDF.
+
 ## 0.16.3 — 16/12/2026
 
 Atualização de segurança.

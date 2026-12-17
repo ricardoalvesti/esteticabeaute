@@ -29,3 +29,6 @@ A transcrição foi feita a partir das imagens: **conferir contra o PDF antes de
 
 ## Fotos dos rostos (v0.12.0)
 `public/img/mapa/rosto-f.jpg` e `rosto-m.jpg` foram recortadas da página 2 do PDF acima (impresso do fabricante), a pedido do responsável pelo produto, por terem melhor qualidade que as de `imagens/`. **O direito de uso das fotografias (fabricante e pessoas retratadas) ainda não foi confirmado.** Para trocar, basta substituir os dois arquivos (400 × 524, rosto de frente).
+
+## Rostos novos (v0.17.0)
+`public/img/mapa/rosto-ilustrado-f.jpg` e `rosto-ilustrado-m.jpg` (800 × 1048) foram criados por programa para este sistema: não vêm de fotografia nem retratam pessoa real. Olhos, nariz, boca e queixo ficam nas mesmas posições das fotos originais, então as zonas de `RostoAnatomico` valem para os dois. Os arquivos em alta (1600 × 2096) estão em `docs/modelos/imagens/`.

@@ -130,7 +130,7 @@
         @foreach ($mapas->filter(fn ($m) => ! empty($m->pontos)) as $m)
             <p><strong>{{ $m->sessao }}ª sessão</strong></p>
             @if ($m->desenho !== 'vetor')
-                <div class="rostos-foto"><div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, 'frasco') !!}</div></div>
+                <div class="rostos-foto"><div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, 'frasco', $m->rosto) !!}</div></div>
             @else
                 <div class="faces">
                     @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
@@ -153,11 +153,11 @@
         @if ($foto)
             <div class="rostos-foto">
                 @if ($m)
-                    <div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, $un) !!}</div>
+                    <div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, $un, $m->rosto) !!}</div>
                 @else
                     {{-- Em branco, para marcar no papel: o rosto do sexo informado, ou os dois. --}}
                     @foreach ($paciente->sexo ? [$paciente->sexo] : ['f', 'm'] as $s)
-                        <div>{!! RostoAnatomico::svgFoto($s, [], $un) !!}</div>
+                        <div>{!! RostoAnatomico::svgFoto($s, [], $un, RostoAnatomico::rostoDaClinica()) !!}</div>
                     @endforeach
                 @endif
             </div>

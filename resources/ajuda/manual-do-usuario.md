@@ -338,6 +338,13 @@ O lado **D** é o **direito do paciente** (na vista de frente, fica à esquerda 
 
 Mapas feitos antes da versão 0.10.0 continuam abrindo: os pontos passam para a vista de frente.
 
+### Escolher os rostos do mapa (administrador)
+1. Vá em **Administração → Configurar mapa**.
+2. Toque em **Rostos originais** ou **Rostos novos**. Cada opção mostra o rosto feminino e o masculino.
+3. Toque em **Salvar configuração**.
+
+A escolha vale para toda a clínica, nos **próximos mapas** e nas **fichas em branco**. Os mapas já salvos continuam com o rosto em que foram marcados. **Repetir** um mapa feito sobre um desses rostos cria um mapa novo, com o rosto escolhido agora; os pontos ficam nas mesmas posições.
+
 ### Repetir a aplicação anterior
 Em **Pacientes → ⋯ → Repetir último mapa** (ou **⋯ → Repetir este mapa** na lista). Entram os pontos, a unidade, o produto e a diluição do último mapa. **Lote e validade não são copiados**: informe os do frasco de hoje.
 

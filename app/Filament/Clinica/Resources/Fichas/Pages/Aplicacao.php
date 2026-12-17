@@ -145,7 +145,7 @@ class Aplicacao extends Page
                 Hidden::make('sexo'),
                 Hidden::make('rastreio'),
                 ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
-                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo), 'rastreioPadrao' => (bool) ($copia['usa_rastreio'] ?? true)]),
+                    ->viewData(['desenho' => $desenho, 'rosto' => $mapa?->rosto, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo), 'rastreioPadrao' => (bool) ($copia['usa_rastreio'] ?? true)]),
                 Textarea::make('observacoes')->label('Observações')->rows(2),
             ]),
         ]);

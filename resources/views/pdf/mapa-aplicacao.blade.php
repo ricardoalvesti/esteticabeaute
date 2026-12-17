@@ -75,7 +75,7 @@
 </div>
 
 @if ($foto)
-    <div class="rosto-foto">{!! RostoAnatomico::svgFoto($mapa->sexo ?? 'f', $mapa->pontos, $mapa->unidade) !!}</div>
+    <div class="rosto-foto">{!! RostoAnatomico::svgFoto($mapa->sexo ?? 'f', $mapa->pontos, $mapa->unidade, $mapa->rosto) !!}</div>
     @if ($mapa->unidade !== 'frasco')
         @include('pdf.partials.tabela-anatomica', ['mapa' => $mapa, 'unidade' => $un])
     @endif

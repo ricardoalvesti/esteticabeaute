@@ -176,6 +176,7 @@ class MapaAplicacaoResource extends Resource
                         ->viewData(fn (?MapaAplicacao $record, Get $get) => [
                             'escolherSexo' => $record !== null || blank(static::sexoDe($get('paciente_id'))),
                             'desenho' => $record?->desenho ?? static::repetir()?->desenho ?? 'foto',
+                            'rosto' => $record?->rosto,
                             'conjunto' => $record?->conjunto_regioes ?? 'padrao',
                             'unidade' => $get('unidade') === 'mL' ? 'mL' : 'U',
                             'trocarUnidade' => true,

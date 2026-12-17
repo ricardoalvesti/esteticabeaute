@@ -2,6 +2,9 @@
 
 namespace App\Domain\Aplicacao;
 
+use App\Domain\Contas\ContaAtual;
+use App\Domain\Contas\Models\Conta;
+
 /**
  * Desenho vetorial próprio do rosto para o mapa de aplicação: três vistas (lado direito, frente, lado esquerdo),
  * feminino e masculino, camada de pele ou de músculos. Espaço de coordenadas: 200 x 262.
@@ -27,6 +30,9 @@ class RostoAnatomico
     ];
 
     public const CONJUNTOS = ['padrao' => 'Regiões da face', 'toxina' => 'Músculos (toxina)', 'foto' => 'Tabela anatômica'];
+
+    /** Rostos que a clínica pode escolher. Todos têm olhos, nariz, boca e queixo no mesmo lugar: as zonas valem para os dois. */
+    public const ROSTOS = ['foto' => 'Rostos originais', 'ilustrado' => 'Rostos novos'];
 
     /** Regiões e ordem da tabela usada nos mapas sobre a foto (todas as fichas). */
     public const REGIOES_FOTO = [
@@ -66,9 +72,22 @@ class RostoAnatomico
         return self::CORES_UNIDADES;
     }
 
-    public static function caminhoFoto(string $sexo): string
+    public static function caminhoFoto(string $sexo, ?string $rosto = null): string
     {
-        return 'img/mapa/rosto-'.($sexo === 'm' ? 'm' : 'f').'.jpg';
+        return 'img/mapa/rosto-'.(self::rostoValido($rosto) === 'ilustrado' ? 'ilustrado-' : '').($sexo === 'm' ? 'm' : 'f').'.jpg';
+    }
+
+    public static function rostoValido(?string $rosto): string
+    {
+        return isset(self::ROSTOS[$rosto ?? '']) ? $rosto : 'foto';
+    }
+
+    /** Rosto configurado pela clínica em uso, para mapas novos e fichas em branco. */
+    public static function rostoDaClinica(): string
+    {
+        $id = app(ContaAtual::class)->id();
+
+        return self::rostoValido($id ? Conta::whereKey($id)->value('mapa_rosto') : null);
     }
 
     /** No rosto masculino olhos, nariz e boca ficam um pouco mais altos. */
@@ -93,9 +112,9 @@ class RostoAnatomico
     }
 
     /** Rosto de frente em foto, com os pontos como bolinhas coloridas (para os PDFs). */
-    public static function svgFoto(string $sexo, array $pontos, string $unidade = 'U'): string
+    public static function svgFoto(string $sexo, array $pontos, string $unidade = 'U', ?string $rosto = null): string
     {
-        $foto = 'data:image/jpeg;base64,'.base64_encode((string) file_get_contents(public_path(self::caminhoFoto($sexo))));
+        $foto = 'data:image/jpeg;base64,'.base64_encode((string) file_get_contents(public_path(self::caminhoFoto($sexo, $rosto))));
         $s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '.self::LARGURA.' '.self::ALTURA.'" class="face"><image href="'.$foto.'" width="'.self::LARGURA.'" height="'.self::ALTURA.'"/>';
 
         foreach ($pontos as $p) {
