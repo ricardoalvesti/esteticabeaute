@@ -1,5 +1,12 @@
 # Notas da versão
 
+## 0.16.3 — 16/12/2026
+
+Atualização de segurança.
+
+### Correções
+- **Componentes atualizados.** As bibliotecas usadas pelo sistema receberam as correções de segurança publicadas pelos fabricantes. Nada muda na forma de usar.
+
 ## 0.16.2 — 04/12/2026
 
 O mapa de aplicação agora aproveita o produto registrado na ficha.
