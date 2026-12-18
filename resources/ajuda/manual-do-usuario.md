@@ -171,7 +171,7 @@ Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. 
 
 ### Finalizar e imprimir
 
-Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de inscrição** (ficam guardados para a próxima) e assine. Esses dados, e o **CPF** cadastrado em *Equipe*, aparecem sob o nome na assinatura. O botão **PDF** gera o documento completo; antes da assinatura, ele sai com espaços para assinar no papel.
+Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de inscrição** (ficam guardados para a próxima) e assine. Esses dados, e o **CPF** cadastrado em *Equipe*, aparecem sob o nome na assinatura. O botão **PDF** gera o documento completo; antes da assinatura, ele sai com espaços para assinar no papel. No PDF, o **Plano de tratamento**, o **Termo de consentimento** e a **Declaração do profissional de saúde** começam cada um em uma página nova, e a **Revogação** (quando existe) fica no fim da última página.
 
 ### Modelos de ficha e quem pode preencher (administrador)
 

@@ -2,6 +2,13 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.18.3 — 18/12/2026
+
+O PDF da ficha de anamnese ficou mais organizado.
+
+- **Páginas separadas.** O **Plano de tratamento**, o **Termo de consentimento** e a **Declaração do profissional de saúde** começam cada um em uma página nova.
+- **Revogação no fim.** Quando existe, a revogação do consentimento fica no fim da última página.
+
 ## 0.18.2 — 18/12/2026
 
 O mapa de aplicação passa a usar fotografias nos rostos.

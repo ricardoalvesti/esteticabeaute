@@ -43,6 +43,10 @@
         header { border-bottom: 3px solid #2a7c71; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
         .clinica { font-size: 20px; font-weight: 700; color: #2a7c71; }
         .titulo { font-size: 14px; font-weight: 700; text-align: right; }
+        .nova-pagina { break-before: page; page-break-before: always; }
+        /* Declaração, fotos e revogação ficam na última página; a revogação vai para o pé dela (A4 útil = ~1008px). */
+        .ultima { break-before: page; display: flex; flex-direction: column; min-height: 985px; }
+        .ultima .revogacao { margin-top: auto; }
         h2 { font-size: 13px; margin: 16px 0 6px; color: #2a7c71; text-transform: uppercase; letter-spacing: .05em; }
         table { border-collapse: collapse; width: 100%; }
         th, td { border: 1px solid #d5dad3; padding: 4px 8px; text-align: left; vertical-align: top; }
@@ -108,7 +112,7 @@
 </table>
 
 @if ($tipo !== TipoPlano::Nenhum)
-    <h2>Plano de tratamento</h2>
+    <h2 class="nova-pagina">Plano de tratamento</h2>
 
     @if ($tipo === TipoPlano::Sessoes)
         @if ($ficha->opcao)<p><strong>Substância:</strong> {{ $ficha->opcao }}</p>@endif
@@ -223,7 +227,7 @@
     @endforeach
 @endif
 
-<h2>Termo de consentimento</h2>
+<h2 class="nova-pagina">Termo de consentimento</h2>
 <div class="texto">{{ $textos['paciente'] }}</div>
 @if ($textos['produto'])
     <p>{{ $textos['produto'] }}<br><strong>Produto:</strong> {{ $produto['nome'] ?? '—' }} · <strong>Lote:</strong> {{ $produto['lote'] ?? '—' }} · <strong>Validade:</strong> {{ $produto['validade'] ?? '—' }}</p>
@@ -251,7 +255,8 @@
     </div>
 </div>
 
-<h2>Declaração do profissional de saúde</h2>
+<div class="ultima">
+<h2 style="margin-top:0">Declaração do profissional de saúde</h2>
 <div class="texto">{{ $textos['profissional'] }}</div>
 <div class="assinaturas">
     <div class="assinatura">
@@ -265,7 +270,7 @@
 @include('pdf.partials.fotos-procedimento', ['mapas' => $mapas])
 
 @if ($ficha->temRevogacao())
-<div class="caixa">
+<div class="caixa revogacao">
     <strong>Revogação do consentimento</strong>
     <div class="texto">{{ $textos['revogacao'] }}</div>
     @if ($ficha->revogada_em)
@@ -285,5 +290,6 @@
     @endif
     <br>Gerado pelo E&amp;S — Estética e Saúde.
 </footer>
+</div>
 </body>
 </html>
