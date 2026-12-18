@@ -157,7 +157,7 @@
                 @else
                     {{-- Em branco, para marcar no papel: o rosto do sexo informado, ou os dois. --}}
                     @foreach ($paciente->sexo ? [$paciente->sexo] : ['f', 'm'] as $s)
-                        <div>{!! RostoAnatomico::svgFoto($s, [], $un, RostoAnatomico::rostoDaClinica()) !!}</div>
+                        <div>{!! RostoAnatomico::svgFoto($s, [], $un) !!}</div>
                     @endforeach
                 @endif
             </div>

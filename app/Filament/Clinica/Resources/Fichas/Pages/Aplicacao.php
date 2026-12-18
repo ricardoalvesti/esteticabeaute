@@ -162,7 +162,7 @@ class Aplicacao extends Page
                 Hidden::make('tracos'),
                 Hidden::make('fotos'),
                 ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
-                    ->viewData(['desenho' => $desenho, 'rosto' => $mapa?->rosto, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo), 'rastreioPadrao' => (bool) ($copia['usa_rastreio'] ?? true), 'fotosLote' => ! $this->porSessoes(), 'instrumento' => $copia['instrumento'] ?? 'ambos',
+                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo), 'rastreioPadrao' => (bool) ($copia['usa_rastreio'] ?? true), 'fotosLote' => ! $this->porSessoes(), 'instrumento' => $copia['instrumento'] ?? 'ambos',
                         'pedeFundo' => $desenho === 'foto' && ($copia['mapa_fundo'] ?? null) === 'paciente', 'fundoUrl' => $this->urlImagem($this->data['foto_fundo_path'] ?? null),
                         'permiteDesenho' => $desenho === 'foto' && ! empty($copia['permite_desenho']), 'permiteFotos' => ! empty($copia['permite_fotos']),
                         'fotosSalvasMapa' => collect($this->data['fotos'] ?? [])->map(fn ($f) => ['url' => $this->urlImagem($f['p'] ?? null), 'rotulo' => $f['rotulo'] ?? 'outra'])->all(), 'fotosSalvas' => $this->fotosSalvas()]),

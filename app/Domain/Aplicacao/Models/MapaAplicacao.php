@@ -80,10 +80,8 @@ class MapaAplicacao extends Model
             // Mapa novo usa o rosto do sexo do paciente; num mapa já salvo a escolha feita nele é respeitada.
             if (! $mapa->exists) {
                 $mapa->sexo = Paciente::withTrashed()->find($mapa->paciente_id)?->sexo ?? $mapa->sexo;
-                $mapa->rosto = RostoAnatomico::rostoDaClinica();
             }
 
-            $mapa->rosto = RostoAnatomico::rostoValido($mapa->rosto);
             $mapa->sexo = $mapa->sexo === 'm' ? 'm' : 'f';
             $mapa->pontos = self::sanear($mapa->pontos ?? [], $mapa->conjunto_regioes, $mapa->sexo);
             $mapa->rastreio = self::sanearRastreio($mapa->rastreio, $mapa->conjunto_regioes);

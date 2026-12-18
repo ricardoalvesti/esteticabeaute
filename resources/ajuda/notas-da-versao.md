@@ -1,5 +1,15 @@
 # Notas da versão
 
+## 0.18.2 — 18/12/2026
+
+O mapa de aplicação passa a usar fotografias nos rostos.
+
+### Novidades
+- **Rostos novos.** O mapa de aplicação e as fichas em branco usam duas fotografias, uma feminina e uma masculina, com pele uniforme e luz suave. As imagens foram criadas por computador e não mostram pessoas reais. Os pontos e as regiões continuam nos mesmos lugares, e os mapas já salvos aparecem sobre os rostos novos.
+
+### Mudanças
+- A tela **Configurar mapa**, da versão 0.17.0, saiu: o sistema tem um só rosto, sem escolha.
+
 ## 0.18.0 — 18/12/2026
 
 Fichas e mapa de aplicação mais flexíveis, e mensagens prontas para o WhatsApp.

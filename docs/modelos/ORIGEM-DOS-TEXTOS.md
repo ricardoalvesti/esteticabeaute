@@ -27,8 +27,7 @@
 
 A transcrição foi feita a partir das imagens: **conferir contra o PDF antes de liberar a clientes**.
 
-## Fotos dos rostos (v0.12.0)
-`public/img/mapa/rosto-f.jpg` e `rosto-m.jpg` foram recortadas da página 2 do PDF acima (impresso do fabricante), a pedido do responsável pelo produto, por terem melhor qualidade que as de `imagens/`. **O direito de uso das fotografias (fabricante e pessoas retratadas) ainda não foi confirmado.** Para trocar, basta substituir os dois arquivos (400 × 524, rosto de frente).
+## Rostos do mapa (v0.18.2)
+`public/img/mapa/rosto-f.jpg` e `rosto-m.jpg` (880 × 1152) são imagens criadas por computador para este sistema, em duas etapas: uma ilustração 3D feita por programa próprio e, sobre ela, uma transformação em fotografia com o modelo **RealVisXL V5.0** (licença OpenRAIL++, que permite uso comercial), rodando no próprio computador com o ComfyUI. Não partem de fotografia nem retratam pessoa real. Olhos, nariz, boca e queixo ficam onde as zonas de `RostoAnatomico` esperam, e as 16 regiões foram conferidas sobre as duas imagens. As matrizes em alta resolução estão em `docs/modelos/imagens/rosto-foto-feminino.png` e `rosto-foto-masculino.png`.
 
-## Rostos novos (v0.17.0)
-`public/img/mapa/rosto-ilustrado-f.jpg` e `rosto-ilustrado-m.jpg` (800 × 1048) foram criados por programa para este sistema: não vêm de fotografia nem retratam pessoa real. Olhos, nariz, boca e queixo ficam nas mesmas posições das fotos originais, então as zonas de `RostoAnatomico` valem para os dois. Os arquivos em alta (1600 × 2096) estão em `docs/modelos/imagens/`.
+Elas substituem as fotos recortadas do impresso do fabricante (v0.12.0), cujo direito de uso nunca foi confirmado e que continuam no histórico do Git. Para trocar, basta substituir os dois arquivos mantendo a proporção 200 × 262.

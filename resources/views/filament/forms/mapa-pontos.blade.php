@@ -5,8 +5,6 @@
     $base = preg_replace('/pontos$/', '', $caminho);
     $desenho = $desenho ?? 'foto';
     $foto = $desenho !== 'vetor';
-    // Mapa salvo mantém o rosto em que foi marcado; mapa novo usa o que a clínica escolheu.
-    $rosto = $rosto ?? R::rostoDaClinica();
     $conjunto = $foto ? 'foto' : ($conjunto ?? 'padrao');
     $unidade = $unidade ?? 'U';
     $emMl = $unidade === 'mL';
@@ -246,7 +244,7 @@
                                     @foreach (['f', 'm'] as $s)
                                         <g x-show="s() === '{{ $s }}'">
                                             @if ($foto)
-                                                <image href="{{ $fundoUrl ?: asset(R::caminhoFoto($s, $rosto)) }}" width="{{ R::LARGURA }}" height="{{ R::ALTURA }}" preserveAspectRatio="xMidYMid slice" />
+                                                <image href="{{ $fundoUrl ?: asset(R::caminhoFoto($s)) }}" width="{{ R::LARGURA }}" height="{{ R::ALTURA }}" preserveAspectRatio="xMidYMid slice" />
                                             @else
                                                 {!! R::desenho($v, $s, false) !!}
                                             @endif
