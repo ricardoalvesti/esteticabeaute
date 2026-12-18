@@ -30,6 +30,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Arr;
 use UnitEnum;
@@ -89,6 +90,9 @@ class FichaModeloResource extends Resource
                     Select::make('produtos')->label('Produtos usados')->multiple()->searchable()
                         ->options(fn (Get $get) => self::opcoesDeProdutos($get))
                         ->helperText('Vêm do cadastro de Produtos. Sem escolher, a ficha sugere todos os produtos da unidade.'),
+                    ToggleButtons::make('instrumento')->label('Aplicação com')->options(FichaModelo::INSTRUMENTOS)->inline()->default('ambos')->required()
+                        ->helperText('Agulha ou cânula já vem marcada em todas as regiões do mapa. "Ambos" deixa escolher por região.')
+                        ->visible(fn (Get $get) => $get('forma') !== 'nenhum')->dehydratedWhenHidden(),
                     Toggle::make('usa_rastreio')->label('Pedir rastreio do produto (etiquetas)')->default(true)
                         ->helperText('Em cada ficha ainda dá para ligar ou desligar.')
                         ->visible(fn (Get $get) => $get('forma') === 'regiao')->dehydratedWhenHidden(),
@@ -98,6 +102,12 @@ class FichaModeloResource extends Resource
                             Textarea::make('descricao')->label('Frase que entra no termo')->rows(2)->maxLength(500),
                         ]),
                 ]),
+                Tab::make('Mapa de aplicação')->visible(fn (Get $get) => $get('forma') !== 'nenhum')->schema([
+                    ToggleButtons::make('mapa_fundo')->label('Onde marcar os pontos')->options(FichaModelo::FUNDOS)->inline()->default('clinica')->required()
+                        ->helperText('Com "Foto do paciente", o profissional tira a foto do rosto na hora e marca os pontos sobre ela.'),
+                    Toggle::make('permite_desenho')->label('Permitir desenhar a área de aplicação à mão')->default(false),
+                    Toggle::make('permite_fotos')->label('Permitir tirar fotos do procedimento (antes / depois)')->default(false),
+                ]),
                 Tab::make('Termos')->schema([
                     Textarea::make('termo_paciente')->label('Termo do paciente')->rows(14)->required()
                         ->helperText('Use {opcao_descricao} onde deve entrar a frase da substância escolhida.'),
@@ -106,7 +116,10 @@ class FichaModeloResource extends Resource
                     Textarea::make('termo_imagem')->label('Autorização de imagem (aceite opcional)')->rows(3),
                     Textarea::make('termo_profissional')->label('Declaração do profissional')->rows(4)->required()
                         ->helperText('{procedimento} vira o nome do modelo.'),
-                    Textarea::make('termo_revogacao')->label('Revogação')->rows(4)->required()
+                    Toggle::make('usa_revogacao')->label('Usar termo de revogação')->default(true)->live()
+                        ->helperText('Desligado, a ficha não oferece "Revogar consentimento".'),
+                    Textarea::make('termo_revogacao')->label('Revogação')->rows(4)
+                        ->required(fn (Get $get) => (bool) $get('usa_revogacao'))->visible(fn (Get $get) => (bool) $get('usa_revogacao'))
                         ->helperText('{data_assinatura} vira o dia em que o paciente assinou.'),
                 ]),
                 Tab::make('Procedimentos ligados')->schema([
@@ -127,6 +140,9 @@ class FichaModeloResource extends Resource
                 IconColumn::make('ativo')->label('Ativo')->boolean(),
             ])
             ->defaultSort('nome')
+            ->filters([
+                TernaryFilter::make('ativo')->label('Situação')->placeholder('Todos')->trueLabel('Ativos')->falseLabel('Inativos'),
+            ])
             ->recordUrl(fn (FichaModelo $r) => static::getUrl('edit', ['record' => $r]))
             ->recordActions([
                 EditAction::make()->label('Editar'),
@@ -163,6 +179,7 @@ class FichaModeloResource extends Resource
         };
         $data['unidade_aplicacao'] = $tipo === TipoPlano::Volume ? 'mL' : 'U';
         $data['produtos_salvos'] = $data['produtos'] ?? [];
+        $data['usa_revogacao'] = filled($data['termo_revogacao'] ?? null);
 
         return $data;
     }
@@ -175,7 +192,11 @@ class FichaModeloResource extends Resource
             default => TipoPlano::Nenhum,
         };
 
-        return Arr::except($data, ['forma', 'unidade_aplicacao', 'produtos_salvos', 'procedimentos_ids']);
+        if (array_key_exists('usa_revogacao', $data) && ! $data['usa_revogacao']) {
+            $data['termo_revogacao'] = null;
+        }
+
+        return Arr::except($data, ['forma', 'unidade_aplicacao', 'produtos_salvos', 'procedimentos_ids', 'usa_revogacao']);
     }
 
     /** Liga ao modelo exatamente os procedimentos marcados (sempre dentro da clínica ativa). */

@@ -12,6 +12,8 @@
     $emMl = $unidade === 'mL';
     $soMarcas = $unidade === 'frasco';
     $rastreioPadrao = $rastreioPadrao ?? true;
+    // Instrumento fixo do modelo ('A' agulha, 'C' cânula) ou vazio quando a escolha é por região.
+    $instrFixo = match ($instrumento ?? 'ambos') { 'agulha' => 'A', 'canula' => 'C', default => '' };
     $trocarUnidade = $trocarUnidade ?? false;
     $vistas = $foto ? ['f' => 'Frente'] : R::VISTAS;
     $zonas = collect(['f', 'm'])->mapWithKeys(fn ($s) => [$s => collect(array_keys($vistas))->mapWithKeys(fn ($v) => [$v => R::zonas($v, $conjunto, $s)])->all()])->all();
@@ -19,6 +21,11 @@
     $colunas = ($emMl || $soMarcas) ? 1 : 2;
     $campo = 'min-h-11 w-full rounded-lg border border-gray-300 bg-white px-2 text-sm dark:border-white/20 dark:bg-white/5';
     $botao = 'min-h-11 px-4 text-sm font-medium';
+    $pedeFundo = $pedeFundo ?? false;
+    $fundoUrl = $fundoUrl ?? null;
+    $permiteDesenho = ($permiteDesenho ?? false) && $foto;
+    $permiteFotos = $permiteFotos ?? false;
+    $fotosSalvasMapa = $fotosSalvasMapa ?? [];
 @endphp
 
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
@@ -27,8 +34,13 @@
         x-data="{
             pontos: $wire.$entangle('{{ $caminho }}'),
             sexo: $wire.$entangle('{{ $base }}sexo'),
+            @if ($permiteDesenho) tracos: $wire.$entangle('{{ $base }}tracos'), @else tracos: [], @endif
+            modo: 'pontos',
+            riscando: null,
+            fundoPaciente: @js($pedeFundo),
             rastreio: $wire.$entangle('{{ $base }}rastreio'),
             numeros: false,
+            ampliar: false,
             sel: null,
             padrao: {{ $emMl ? 0.1 : ($soMarcas ? 0 : 1) }},
             outro: false,
@@ -43,8 +55,10 @@
             lista() { return Array.isArray(this.pontos) ? this.pontos : []; },
             mapa(chave) { return (this.rastreio && this.rastreio[chave]) || {}; },
             definir(chave, r, valor) { this.rastreio = { ...(this.rastreio || {}), [chave]: { ...this.mapa(chave), [r]: valor } }; },
-            instr(r) { return this.mapa('instr')[r] || ''; },
+            instrFixo: @js($instrFixo),
+            instr(r) { if (this.instrFixo) return this.linhas().find(l => String(l.r) === String(r))?.tem ? this.instrFixo : ''; return this.mapa('instr')[r] || ''; },
             setInstr(r, valor) {
+                if (this.instrFixo) return;
                 const m = { ...this.mapa('instr') };
                 if (m[r] === valor) delete m[r]; else m[r] = valor;
                 this.rastreio = { ...(this.rastreio || {}), instr: m };
@@ -57,7 +71,7 @@
                 this.rastreio = { ...(this.rastreio || {}), etiquetas: e };
             },
             mostraRastreio() { return (this.rastreio && this.rastreio.mostrar) ?? {{ $rastreioPadrao ? 'true' : 'false' }}; },
-            ligarRastreio(sim) { this.rastreio = { ...(this.rastreio || {}), mostrar: sim }; },
+            ligarRastreio(sim) { this.rastreio = { ...(this.rastreio || {}), mostrar: sim };{{ $emMl ? ' $wire.$refresh();' : '' }} },
             trocarUnidade(nova) {
                 if (nova === this.unidade) return;
                 const preenchido = this.lista().length || this.extras().some(e => this.numero(e.qtd) > 0);
@@ -73,7 +87,21 @@
                 return melhor;
             },
             numero(v) { return parseFloat(String(v ?? '').replace(',', '.')) || 0; },
+            ponto(e) {
+                const svg = e.currentTarget;
+                const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+                const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+                return [Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10];
+            },
+            listaTracos() { return Array.isArray(this.tracos) ? this.tracos : []; },
+            comecarTraco(e) { if (this.modo !== 'desenho') return; e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); this.riscando = [this.ponto(e)]; },
+            moverTraco(e) { if (this.modo !== 'desenho' || !this.riscando) return; const p = this.ponto(e); const u = this.riscando[this.riscando.length - 1]; if ((p[0] - u[0]) ** 2 + (p[1] - u[1]) ** 2 >= 1.2) this.riscando.push(p); },
+            terminarTraco() { if (!this.riscando) return; if (this.riscando.length > 1 && this.listaTracos().length < 40) this.tracos = [...this.listaTracos(), this.riscando]; this.riscando = null; },
+            desfazerTraco() { this.tracos = this.listaTracos().slice(0, -1); },
+            limparTracos() { if (confirm('Apagar o desenho?')) this.tracos = []; },
+            caminho() { return [...this.listaTracos(), ...(this.riscando ? [this.riscando] : [])].filter(t => t.length > 1).map(t => 'M' + t.map(p => p[0] + ' ' + p[1]).join(' L')).join(' '); },
             tocar(e, v) {
+                if (this.modo === 'desenho') return;
                 if (this.lista().length >= 60) return;
                 const svg = e.currentTarget;
                 const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
@@ -82,7 +110,8 @@
                 const r = this.regiaoPerto(v, x, y);
                 const p = { id: String(Date.now()) + Math.floor(Math.random() * 1000), v, x, y, r, u: this.numero(this.padrao), nome: this.regioes[r] };
                 this.pontos = [...this.lista(), p];
-                this.sel = null;
+                // Na foto do paciente a região automática é aproximada: já abre o ponto para conferir a região.
+                this.sel = this.fundoPaciente ? p.id : null;
             },
             atual() { return this.lista().find(p => p.id === this.sel) || null; },
             mudar(campo, valor) {
@@ -175,22 +204,49 @@
                 <input type="checkbox" x-model="numeros" class="rounded border-gray-300 text-primary-600" style="width: 22px; height: 22px">
                 Mostrar números das regiões
             </label>
+
+            <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+                <input type="checkbox" x-model="ampliar" class="rounded border-gray-300 text-primary-600" style="width: 22px; height: 22px">
+                Ampliar rosto
+            </label>
+
+            @if ($permiteDesenho)
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Modo">
+                    <button type="button" class="{{ $botao }} rounded-lg border" :class="modo === 'pontos' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="modo = 'pontos'" :aria-pressed="modo === 'pontos'">Marcar pontos</button>
+                    <button type="button" class="{{ $botao }} rounded-lg border" :class="modo === 'desenho' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="modo = 'desenho'; sel = null" :aria-pressed="modo === 'desenho'">Desenhar área</button>
+                    <button type="button" class="{{ $botao }} rounded-lg border border-gray-300 dark:border-white/20" x-show="listaTracos().length" @click="desfazerTraco()">Desfazer traço</button>
+                    <button type="button" class="{{ $botao }} text-gray-500 underline" x-show="listaTracos().length" @click="limparTracos()">Apagar desenho</button>
+                </div>
+            @endif
         </div>
 
-        <p class="text-sm text-gray-500 dark:text-gray-400">Toque no rosto para marcar um ponto (a região é escolhida sozinha). Toque num ponto para ajustar ou remover.</p>
+        @if ($pedeFundo)
+            {{-- Foto do rosto do paciente como fundo do mapa. --}}
+            <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-primary-300 p-3">
+                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-white">
+                    <x-filament::icon icon="heroicon-o-camera" class="h-5 w-5" />
+                    <span>{{ $fundoUrl ? 'Trocar foto do rosto' : 'Tirar foto do rosto do paciente' }}</span>
+                    <input type="file" accept="image/*" capture="user" class="sr-only" wire:model="fotoRosto">
+                </label>
+                <span wire:loading wire:target="fotoRosto" class="text-sm text-gray-500">Enviando…</span>
+                <span class="text-sm text-gray-500">{{ $fundoUrl ? 'Os pontos ficam sobre a foto. Confira a região de cada ponto.' : 'Foto de frente, com o rosto centralizado. Até lá, o rosto padrão aparece.' }}</span>
+            </div>
+        @endif
+
+        <p class="text-sm text-gray-500 dark:text-gray-400">Toque no rosto para marcar um ponto (a região é escolhida sozinha). Toque no centro de um ponto para ajustar ou remover. Para pontos bem próximos, use "Ampliar rosto".</p>
 
         <div @class(['grid grid-cols-1 gap-4', '2xl:grid-cols-2' => $foto && $colunas === 2]) data-mapa-colunas="{{ $colunas }}">
             <div class="space-y-4">
                 {{-- Rosto --}}
                 <div @class(['grid grid-cols-1 gap-3', 'sm:grid-cols-3' => ! $foto])>
                     @foreach ($vistas as $v => $rotulo)
-                        <figure class="rounded-2xl bg-gray-50 p-2 text-center dark:bg-white/5">
-                            <div class="relative mx-auto w-full" style="container-type: inline-size; max-width: {{ $foto ? '30rem' : '20rem' }}">
-                                <svg viewBox="0 0 {{ R::LARGURA }} {{ R::ALTURA }}" class="block w-full cursor-crosshair touch-manipulation select-none rounded-xl" role="img" aria-label="{{ $foto ? 'Rosto de frente' : $rotulo }}" @click="tocar($event, '{{ $v }}')">
+                        <figure class="overflow-x-auto rounded-2xl bg-gray-50 p-2 text-center dark:bg-white/5">
+                            <div class="relative mx-auto" :style="ampliar ? 'container-type: inline-size; width: {{ $foto ? '60rem' : '40rem' }}; max-width: none' : 'container-type: inline-size; width: 100%; max-width: {{ $foto ? '30rem' : '20rem' }}'">
+                                <svg viewBox="0 0 {{ R::LARGURA }} {{ R::ALTURA }}" class="block w-full cursor-crosshair select-none rounded-xl" :style="modo === 'desenho' ? 'touch-action: none' : 'touch-action: manipulation'" role="img" aria-label="{{ $foto ? 'Rosto de frente' : $rotulo }}" @click="tocar($event, '{{ $v }}')" @pointerdown="comecarTraco($event)" @pointermove="moverTraco($event)" @pointerup="terminarTraco()" @pointerleave="terminarTraco()">
                                     @foreach (['f', 'm'] as $s)
                                         <g x-show="s() === '{{ $s }}'">
                                             @if ($foto)
-                                                <image href="{{ asset(R::caminhoFoto($s, $rosto)) }}" width="{{ R::LARGURA }}" height="{{ R::ALTURA }}" />
+                                                <image href="{{ $fundoUrl ?: asset(R::caminhoFoto($s, $rosto)) }}" width="{{ R::LARGURA }}" height="{{ R::ALTURA }}" preserveAspectRatio="xMidYMid slice" />
                                             @else
                                                 {!! R::desenho($v, $s, false) !!}
                                             @endif
@@ -202,18 +258,21 @@
                                             </g>
                                         </g>
                                     @endforeach
+                                    @if ($permiteDesenho)
+                                        <path :d="caminho()" fill="none" stroke="#7a52a3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85" pointer-events="none" />
+                                    @endif
                                 </svg>
                                 <template x-for="p in lista().filter(p => p.v === '{{ $v }}')" :key="p.id">
                                     @if ($foto)
                                         {{-- Área de toque maior que a bolinha. --}}
                                         <button type="button" @click.stop="sel = p.id" class="absolute flex items-center justify-center rounded-full"
-                                            :style="`left:${p.x / {{ R::LARGURA }} * 100}%;top:${p.y / {{ R::ALTURA }} * 100}%;width:7%;aspect-ratio:1;transform:translate(-50%,-50%)`"
+                                            :style="`left:${p.x / {{ R::LARGURA }} * 100}%;top:${p.y / {{ R::ALTURA }} * 100}%;width:3.6%;aspect-ratio:1;transform:translate(-50%,-50%)`"
                                             :aria-label="'Ponto de ' + fmt(p.u) + ' ' + unidade + ': ' + regioes[p.r]" :title="fmt(p.u) + ' ' + (unidade === 'frasco' ? '' : unidade) + ' · ' + regioes[p.r]">
-                                            <span class="block rounded-full shadow" :style="`width:58%;aspect-ratio:1;background:${cor(p.u)};border:2px solid #fff;box-shadow:${sel === p.id ? '0 0 0 3px #111, 0 0 0 5px #fff' : '0 0 2px rgba(0,0,0,.5)'}`"></span>
+                                            <span class="block rounded-full shadow" :style="`width:80%;aspect-ratio:1;background:${cor(p.u)};border:1.5px solid #fff;box-shadow:${sel === p.id ? '0 0 0 3px #111, 0 0 0 5px #fff' : '0 0 2px rgba(0,0,0,.5)'}`"></span>
                                         </button>
                                     @else
                                         <button type="button" @click.stop="sel = p.id" class="absolute flex items-center justify-center rounded-full font-bold text-white shadow"
-                                            :style="`left:${p.x / {{ R::LARGURA }} * 100}%;top:${p.y / {{ R::ALTURA }} * 100}%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);font-size:min(3.2cqw, 12px);background:${sel === p.id ? '#8a1f3c' : '#c13d5c'};border:2px solid ${sel === p.id ? '#f59e0b' : 'white'}`"
+                                            :style="`left:${p.x / {{ R::LARGURA }} * 100}%;top:${p.y / {{ R::ALTURA }} * 100}%;width:6.5%;aspect-ratio:1;transform:translate(-50%,-50%);font-size:min(2.4cqw, 10px);background:${sel === p.id ? '#8a1f3c' : '#c13d5c'};border:2px solid ${sel === p.id ? '#f59e0b' : 'white'}`"
                                             :aria-label="'Ponto de ' + p.u + ' ' + unidade" x-text="unidade === 'frasco' ? p.r : fmt(p.u, 2)"></button>
                                     @endif
                                 </template>
@@ -330,19 +389,61 @@
                     <input type="checkbox" :checked="mostraRastreio()" @change="ligarRastreio($event.target.checked)" class="rounded border-gray-300 text-primary-600" style="width: 22px; height: 22px">
                     Informar rastreio do produto (etiquetas)
                 </label>
-                <div class="grid grid-cols-1 gap-3 md:grid-cols-3" x-show="mostraRastreio()">
-                    <template x-for="i in [0, 1, 2, 3]" :key="i">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4" x-show="mostraRastreio()">
+                    @foreach (range(0, 3) as $i)
+                        @php $n = $i + 1; @endphp
                         <div class="space-y-2 rounded-xl border border-dashed border-gray-300 p-3 dark:border-white/20">
-                            <div class="text-xs font-semibold text-gray-500" x-text="'Produto ' + (i + 1)"></div>
-                            <input type="text" maxlength="80" placeholder="Produto" class="{{ $campo }}" :value="etiquetas()[i].produto" @input="setEtiqueta(i, 'produto', $event.target.value)" aria-label="Produto" />
+                            <div class="text-xs font-semibold text-gray-500">Produto {{ $n }}</div>
+                            <input type="text" maxlength="80" placeholder="Produto" class="{{ $campo }}" :value="etiquetas()[{{ $i }}].produto" @input="setEtiqueta({{ $i }}, 'produto', $event.target.value)" aria-label="Produto {{ $n }}" />
                             <div class="grid grid-cols-2 gap-2">
-                                <input type="text" maxlength="40" placeholder="Lote" class="{{ $campo }}" :value="etiquetas()[i].lote" @input="setEtiqueta(i, 'lote', $event.target.value)" aria-label="Lote" />
-                                <input type="text" maxlength="7" placeholder="Val. mm/aaaa" class="{{ $campo }}" :value="etiquetas()[i].validade" @input="setEtiqueta(i, 'validade', $event.target.value)" aria-label="Validade" />
+                                <input type="text" maxlength="40" placeholder="Lote" class="{{ $campo }}" :value="etiquetas()[{{ $i }}].lote" @input="setEtiqueta({{ $i }}, 'lote', $event.target.value)" aria-label="Lote {{ $n }}" />
+                                <input type="text" maxlength="7" placeholder="Val. mm/aaaa" class="{{ $campo }}" :value="etiquetas()[{{ $i }}].validade" @input="setEtiqueta({{ $i }}, 'validade', $event.target.value)" aria-label="Validade {{ $n }}" />
                             </div>
+                            @if ($fotosLote ?? false)
+                                {{-- Foto da etiqueta deste lote: vai junto ao salvar a aplicação. --}}
+                                @if ($url = ($fotosSalvas[$n] ?? null))
+                                    <a href="{{ $url }}" target="_blank"><img src="{{ $url }}" alt="Foto do lote {{ $n }}" class="rounded-lg border border-gray-200" style="height: 5rem; width: auto"></a>
+                                @endif
+                                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-3 text-sm dark:border-white/20">
+                                    <x-filament::icon icon="heroicon-o-camera" class="h-5 w-5" />
+                                    <span>{{ isset($fotosSalvas[$n]) ? 'Trocar foto do lote' : 'Foto do lote' }}</span>
+                                    <input type="file" accept="image/*" capture="environment" class="sr-only" wire:model="fotosLote.{{ $n }}">
+                                </label>
+                                <div wire:loading wire:target="fotosLote.{{ $n }}" class="text-xs text-gray-500">Enviando…</div>
+                                <div class="text-xs text-success-600" x-show="$wire.fotosLote && $wire.fotosLote[{{ $n }}]">Foto pronta: será guardada ao salvar.</div>
+                            @endif
                         </div>
-                    </template>
+                    @endforeach
                 </div>
             </div>
         @endunless
+
+        @if ($permiteFotos)
+            {{-- Fotos do procedimento (antes / depois). --}}
+            <div class="space-y-2">
+                <div class="text-sm font-medium">Fotos do procedimento</div>
+                <div class="flex flex-wrap gap-3">
+                    @foreach ($fotosSalvasMapa as $i => ['url' => $url, 'rotulo' => $rotuloAtual])
+                        <div class="space-y-1 rounded-xl border border-gray-200 p-2 dark:border-white/10">
+                            <a href="{{ $url }}" target="_blank"><img src="{{ $url }}" alt="Foto {{ $i + 1 }}" class="rounded-lg" style="height: 7rem; width: auto"></a>
+                            <div class="flex items-center gap-1">
+                                <select class="min-h-11 rounded-lg border border-gray-300 bg-white px-2 text-sm dark:border-white/20 dark:bg-white/5" aria-label="Quando foi a foto {{ $i + 1 }}" wire:change="rotularFoto({{ $i }}, $event.target.value)">
+                                    @foreach (\App\Domain\Aplicacao\Models\MapaAplicacao::ROTULOS_FOTO as $k => $rot)
+                                        <option value="{{ $k }}" @selected($rotuloAtual === $k)>{{ $rot }}</option>
+                                    @endforeach
+                                </select>
+                                <button type="button" class="min-h-11 px-2 text-sm text-danger-600" wire:click="removerFoto({{ $i }})" aria-label="Remover foto {{ $i + 1 }}">Remover</button>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-4 text-sm font-medium dark:border-white/20">
+                    <x-filament::icon icon="heroicon-o-camera" class="h-5 w-5" />
+                    <span>Tirar / enviar foto</span>
+                    <input type="file" accept="image/*" capture="environment" multiple class="sr-only" wire:model="fotosNovas">
+                </label>
+                <span wire:loading wire:target="fotosNovas" class="text-sm text-gray-500">Enviando…</span>
+            </div>
+        @endif
     </div>
 </x-dynamic-component>

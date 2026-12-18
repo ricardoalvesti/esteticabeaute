@@ -89,6 +89,12 @@ class Ficha extends Model
     }
 
     /** Documento de quem finalizou, como estava naquele dia. */
+    /** O modelo desta ficha tinha termo de revogação? (Fichas antigas sempre tinham.) */
+    public function temRevogacao(): bool
+    {
+        return filled($this->copia_modelo['termo_revogacao'] ?? null) || $this->revogada_em !== null;
+    }
+
     public function documentoProfissional(): ?string
     {
         return DocumentoProfissional::montar($this->conselho, $this->conselho_numero, $this->profissional_cpf);

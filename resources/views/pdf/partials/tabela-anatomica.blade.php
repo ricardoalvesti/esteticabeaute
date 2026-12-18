@@ -7,6 +7,12 @@
     $rastreio = $mapa?->rastreio ?? [];
     $linhas = RostoAnatomico::tabela($mapa?->pontos ?? [], $rastreio['instr'] ?? [], 'foto');
     $livres = $rastreio['extras'] ?? [[], []];
+    // Com mapa preenchido, só entram as regiões onde houve aplicação; sem mapa, a folha sai completa para o papel.
+    if ($mapa) {
+        $linhas = array_filter($linhas, fn ($l) => RostoAnatomico::quantidade($l) !== '');
+        $livres = array_values(array_filter($livres, fn ($e) => filled($e['nome'] ?? null) || ($e['qtd'] ?? 0) > 0));
+    }
+    $indicesLivres = $mapa ? array_keys($livres) : [0, 1];
 @endphp
 <table class="anatomica">
     <tr>
@@ -26,7 +32,7 @@
             <td style="text-align:center">{{ $l['instr'] }}</td>
         </tr>
     @endforeach
-    @foreach (range(0, 1) as $i)
+    @foreach ($indicesLivres as $i)
         @php $e = $livres[$i] ?? []; @endphp
         <tr style="height:20px">
             <td>{{ $e['nome'] ?? '' }}</td>

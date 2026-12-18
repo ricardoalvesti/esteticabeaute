@@ -4,6 +4,7 @@ namespace App\Domain\Fichas;
 
 use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Atendimentos\Models\Atendimento;
+use App\Domain\Atendimentos\StatusAtendimento;
 use App\Domain\Fichas\Exceptions\FichaInvalida;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\Models\Ficha;
@@ -20,7 +21,16 @@ class FichaFluxo
 {
     public const MAX_TEXTO = 1000;
 
-    public static function criar(Paciente $paciente, FichaModelo $modelo, ?Atendimento $atendimento, User $por): Ficha
+    /** Última ficha assinada (ou finalizada) do paciente com este modelo: base para reaproveitar a anamnese. */
+    public static function ultimaAnamnese(Paciente $paciente, FichaModelo $modelo): ?Ficha
+    {
+        return Ficha::query()->where('paciente_id', $paciente->id)->where('ficha_modelo_id', $modelo->id)
+            ->whereIn('status', [StatusFicha::Assinada, StatusFicha::Finalizada, StatusFicha::Substituida])
+            ->latest('assinada_em')->latest('id')->first();
+    }
+
+    /** Com $base, a ficha nova já vem com as respostas dela (só das perguntas que o modelo ainda tem); o paciente revisa e assina de novo. */
+    public static function criar(Paciente $paciente, FichaModelo $modelo, ?Atendimento $atendimento, User $por, ?Ficha $base = null): Ficha
     {
         $copia = $modelo->copia();
         $respostas = [];
@@ -37,7 +47,7 @@ class FichaFluxo
             }
         }
 
-        return Ficha::create([
+        $ficha = Ficha::create([
             'paciente_id' => $paciente->id,
             'atendimento_id' => $atendimento?->id,
             'ficha_modelo_id' => $modelo->id,
@@ -47,6 +57,13 @@ class FichaFluxo
             'respostas' => $respostas,
             'alertas' => Alertas::calcular($copia['perguntas'], $respostas, $paciente),
         ]);
+
+        if ($base && (int) $base->paciente_id === (int) $paciente->id) {
+            self::salvarRespostas($ficha, ($base->respostas ?? []) + $respostas, $base->opcao, null);
+            self::registrar($ficha, $por, 'anamnese reaproveitada da ficha '.$base->id);
+        }
+
+        return $ficha;
     }
 
     /** Salva o rascunho: descarta o que não pertence ao modelo e recalcula os alertas. */
@@ -195,6 +212,10 @@ class FichaFluxo
                 throw new FichaTravada('Só dá para revogar uma ficha assinada e ainda não finalizada.');
             }
 
+            if (! $atual->temRevogacao()) {
+                throw new FichaInvalida('Este modelo de ficha não tem termo de revogação.');
+            }
+
             $atual->update([
                 'status' => StatusFicha::Revogada,
                 'revogada_em' => now(),
@@ -291,10 +312,25 @@ class FichaFluxo
                 'sessao' => $sessao,
             ]);
 
-            $mapa->fill(Arr::only($dados, ['aplicada_em', 'produto', 'lote', 'validade', 'frasco_unidades', 'diluente_ml', 'pontos', 'sexo', 'rastreio', 'observacoes']));
+            if (! $mapa->exists) {
+                $mapa->desenho = ($atual->copia_modelo['mapa_fundo'] ?? 'clinica') === 'vetor' ? 'vetor' : 'foto';
+            }
+
+            $copia = $atual->copia_modelo;
+            $campos = ['aplicada_em', 'produto', 'lote', 'validade', 'frasco_unidades', 'diluente_ml', 'pontos', 'sexo', 'rastreio', 'observacoes'];
+            $campos = array_merge($campos, array_keys(array_filter([
+                'foto_fundo_path' => ($copia['mapa_fundo'] ?? null) === 'paciente',
+                'tracos' => ! empty($copia['permite_desenho']),
+                'fotos' => ! empty($copia['permite_fotos']),
+            ])));
+
+            $mapa->fill(Arr::only($dados, $campos));
             $mapa->unidade = $tipo->unidade();
             $mapa->conjunto_regioes = $atual->copia_modelo['conjunto_regioes'] ?? 'padrao';
             $mapa->pontos ??= [];
+            // Região de cada ponto já resolvida, para marcar o instrumento fixo do modelo.
+            $pontos = MapaAplicacao::sanear($mapa->pontos, $mapa->desenho === 'vetor' ? ($mapa->conjunto_regioes === 'toxina' ? 'toxina' : 'padrao') : 'foto', $mapa->sexo === 'm' ? 'm' : 'f');
+            $mapa->rastreio = self::instrumentoDoModelo($atual->copia_modelo, $pontos, (array) ($mapa->rastreio ?? []));
             $mapa->aplicada_em ??= Fuso::hoje();
             $mapa->save();
 
@@ -304,6 +340,35 @@ class FichaFluxo
 
             return $mapa;
         });
+    }
+
+    /** Guarda uma imagem do mapa (foto do rosto ou do procedimento) na pasta da ficha e devolve o caminho. */
+    public static function guardarImagemMapa(Ficha $ficha, string $bytes, User $por): string
+    {
+        self::exigirQuemAplica($por);
+
+        if ($ficha->status !== StatusFicha::Assinada) {
+            throw new FichaTravada('A aplicação só pode ser registrada em ficha assinada e ainda não finalizada.');
+        }
+
+        $caminho = 'mapas/'.$ficha->conta_id.'/'.$ficha->id.'/'.str()->random(40).'.jpg';
+        Storage::disk('docs')->put($caminho, EtiquetaImagem::preparar($bytes));
+
+        return $caminho;
+    }
+
+    /** Modelo com agulha ou cânula fixa: toda região com ponto recebe esse instrumento. */
+    public static function instrumentoDoModelo(array $copia, array $pontos, array $rastreio): array
+    {
+        $letra = match ($copia['instrumento'] ?? 'ambos') { 'agulha' => 'A', 'canula' => 'C', default => null };
+
+        if ($letra === null) {
+            return $rastreio;
+        }
+
+        $rastreio['instr'] = collect($pontos)->pluck('r')->filter()->unique()->mapWithKeys(fn ($r) => [(int) $r => $letra])->all();
+
+        return $rastreio;
     }
 
     public static function guardarEtiqueta(MapaAplicacao $mapa, int $n, string $bytes, User $por): void
@@ -371,6 +436,13 @@ class FichaFluxo
             ]);
 
             $por->forceFill(['conselho' => $conselho, 'conselho_numero' => $numero])->save();
+
+            // Ficha aberta pelo agendamento: o atendimento passa a realizado.
+            $atendimento = $atual->atendimento;
+
+            if ($atendimento && in_array($atendimento->status, [StatusAtendimento::Agendado], true)) {
+                $atendimento->update(['status' => StatusAtendimento::Realizado]);
+            }
 
             self::registrar($atual, $por, 'finalizada');
 

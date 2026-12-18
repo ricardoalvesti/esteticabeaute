@@ -151,9 +151,9 @@ class AtendimentoResource extends Resource
                             ->send();
                     }),
                 ActionGroup::make([
-                    Action::make('ficha')->label('Ficha de anamnese')->icon(Heroicon::OutlinedClipboardDocumentCheck)
+                    Action::make('ficha')->label(fn (Atendimento $r) => FichaResource::fichaDoAtendimento($r->id) ? 'Continuar ficha de anamnese' : 'Iniciar ficha de anamnese')->icon(Heroicon::OutlinedClipboardDocumentCheck)
                         ->visible(fn () => FichaResource::canAccess())
-                        ->url(fn (Atendimento $r) => FichaResource::getUrl('create', ['atendimento' => $r->id])),
+                        ->url(fn (Atendimento $r) => FichaResource::urlDoAtendimento($r->id)),
                     Action::make('faltou')->label('Paciente faltou')->icon(Heroicon::OutlinedExclamationCircle)->color('warning')
                         ->visible(fn (Atendimento $r) => $r->status === StatusAtendimento::Agendado)
                         ->action(fn (Atendimento $r) => $r->update(['status' => StatusAtendimento::Faltou])),

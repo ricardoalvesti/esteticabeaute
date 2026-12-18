@@ -130,7 +130,7 @@
         @foreach ($mapas->filter(fn ($m) => ! empty($m->pontos)) as $m)
             <p><strong>{{ $m->sessao }}ª sessão</strong></p>
             @if ($m->desenho !== 'vetor')
-                <div class="rostos-foto"><div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, 'frasco', $m->rosto) !!}</div></div>
+                <div class="rostos-foto"><div>{!! RostoAnatomico::svgDoMapa($m, 'frasco') !!}</div></div>
             @else
                 <div class="faces">
                     @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
@@ -146,14 +146,14 @@
             $foto = ! $m || $m->desenho !== 'vetor';
             $conjunto = $m?->conjunto_regioes ?? $conjunto;
             $linhas = RostoAnatomico::tabela($m?->pontos ?? [], $m?->rastreio['instr'] ?? [], $conjunto);
-            if ($tipo === TipoPlano::Volume && $m) {
+            if ($m) {
                 $linhas = array_filter($linhas, fn ($l) => $l['d'] + $l['e'] > 0);
             }
         @endphp
         @if ($foto)
             <div class="rostos-foto">
                 @if ($m)
-                    <div>{!! RostoAnatomico::svgFoto($m->sexo ?? 'f', $m->pontos, $un, $m->rosto) !!}</div>
+                    <div>{!! RostoAnatomico::svgDoMapa($m, $un) !!}</div>
                 @else
                     {{-- Em branco, para marcar no papel: o rosto do sexo informado, ou os dois. --}}
                     @foreach ($paciente->sexo ? [$paciente->sexo] : ['f', 'm'] as $s)
@@ -262,6 +262,9 @@
     </div>
 </div>
 
+@include('pdf.partials.fotos-procedimento', ['mapas' => $mapas])
+
+@if ($ficha->temRevogacao())
 <div class="caixa">
     <strong>Revogação do consentimento</strong>
     <div class="texto">{{ $textos['revogacao'] }}</div>
@@ -272,6 +275,7 @@
         <p>Data: ___/___/_____ &nbsp;&nbsp; Assinatura do paciente: ________________________________</p>
     @endif
 </div>
+@endif
 
 <footer>
     @if ($assinada)

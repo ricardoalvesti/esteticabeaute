@@ -8,6 +8,7 @@ use App\Domain\Procedimentos\Models\Procedimento;
 use App\Domain\Produtos\Models\Produto;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Schema;
 
 /** Modelo de ficha: perguntas, plano de tratamento e textos que a clínica pode ajustar. */
 class FichaModelo extends Model
@@ -17,6 +18,7 @@ class FichaModelo extends Model
     /** Campos que formam o conteúdo da ficha: são copiados para cada ficha criada. */
     public const CONTEUDO = [
         'nome', 'tipo_plano', 'conjunto_regioes', 'sessoes_padrao', 'perguntas', 'opcoes', 'produtos', 'usa_rastreio',
+        'instrumento', 'mapa_fundo', 'permite_desenho', 'permite_fotos',
         'termo_paciente', 'termo_produto', 'termo_imagem', 'termo_profissional', 'termo_revogacao',
     ];
 
@@ -30,7 +32,15 @@ class FichaModelo extends Model
         'versao' => 1,
         'ativo' => true,
         'usa_rastreio' => true,
+        'instrumento' => 'ambos',
+        'mapa_fundo' => 'clinica',
+        'permite_desenho' => false,
+        'permite_fotos' => false,
     ];
+
+    public const INSTRUMENTOS = ['agulha' => 'Agulha', 'canula' => 'Cânula', 'ambos' => 'Ambos'];
+
+    public const FUNDOS = ['clinica' => 'Rosto padrão da clínica', 'vetor' => 'Desenho', 'paciente' => 'Foto do paciente'];
 
     protected static function booted(): void
     {
@@ -38,7 +48,14 @@ class FichaModelo extends Model
             $modelo->perguntas = self::sanearPerguntas($modelo->perguntas ?? []);
             $modelo->opcoes = collect($modelo->opcoes ?? [])->filter(fn ($o) => is_array($o) && filled($o['nome'] ?? null))
                 ->map(fn ($o) => ['nome' => trim((string) $o['nome']), 'descricao' => trim((string) ($o['descricao'] ?? ''))])->values()->all();
+            $modelo->instrumento = array_key_exists($modelo->instrumento, self::INSTRUMENTOS) ? $modelo->instrumento : 'ambos';
+            $modelo->mapa_fundo = array_key_exists($modelo->mapa_fundo, self::FUNDOS) ? $modelo->mapa_fundo : 'clinica';
+            $modelo->termo_revogacao = filled($modelo->termo_revogacao) ? $modelo->termo_revogacao : null;
             $modelo->produtos = array_values(array_filter(array_map(fn ($p) => trim((string) $p), $modelo->produtos ?? [])));
+
+            // Migrações antigas criam os modelos padrão antes das colunas novas existirem: grava só o que a tabela tem.
+            $colunas = array_flip(Schema::getColumnListing($modelo->getTable()));
+            $modelo->setRawAttributes(array_intersect_key($modelo->getAttributes(), $colunas));
 
             // A versão sobe só quando o conteúdo da ficha muda.
             if ($modelo->exists && $modelo->isDirty(self::CONTEUDO)) {
@@ -84,6 +101,8 @@ class FichaModelo extends Model
             'versao' => 'integer',
             'ativo' => 'boolean',
             'usa_rastreio' => 'boolean',
+            'permite_desenho' => 'boolean',
+            'permite_fotos' => 'boolean',
         ];
     }
 

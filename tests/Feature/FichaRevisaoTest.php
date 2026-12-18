@@ -114,7 +114,7 @@ it('o PDF do mapa não arredonda o volume em mL', function () {
 
 it('o quadro do profissional e as fotos de etiqueta não dependem do CSS recompilado', function () {
     expect(file_get_contents(resource_path('views/filament/forms/assinatura.blade.php')))->toContain('border: 2px dashed')
-        ->and(file_get_contents(resource_path('views/filament/fichas/aplicacao.blade.php')))->toContain('height: 8rem');
+        ->and(file_get_contents(resource_path('views/filament/forms/mapa-pontos.blade.php')))->toContain('height: 5rem');
 });
 
 it('no plano em mL a tabela ocupa a largura toda, para a coluna agulha/cânula caber no tablet', function () {

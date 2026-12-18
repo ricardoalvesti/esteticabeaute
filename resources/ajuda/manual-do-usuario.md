@@ -133,8 +133,8 @@ A ficha reúne a **anamnese**, o **termo de consentimento** assinado pelo pacien
 
 ### Criar a ficha e preencher a anamnese
 
-1. Na ficha do paciente, abra a aba **Fichas** e toque em **Nova ficha** (ou, na lista de atendimentos, nos três pontinhos, **Ficha de anamnese**).
-2. Escolha o **modelo**. Vindo de um atendimento, o modelo do procedimento já vem marcado.
+1. Na ficha do paciente, abra a aba **Fichas** e toque em **Nova ficha**. Pela **Agenda**, toque no atendimento e em **Iniciar ficha de anamnese** (na lista de atendimentos, nos três pontinhos). Se a ficha desse atendimento já existe, o botão vira **Continuar ficha**.
+2. Escolha o **modelo**. Vindo de um atendimento, o modelo do procedimento já vem marcado. Se o paciente já tem uma ficha desse modelo, deixe ligado **Partir da última anamnese** para trazer as respostas; confira tudo com ele, que assina de novo.
 3. Responda as perguntas com **Sim**, **Não** ou **Não sei**. Cada resposta é salva sozinha.
 4. Alergias e medicamentos já vêm do cadastro. Confira com o paciente.
 5. Se quiser que o termo registre que o paciente viu a embalagem, preencha antes **lote e validade** em *Produto que será usado*.
@@ -162,7 +162,11 @@ Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. 
 
 - **Toxina botulínica:** escolha a cor das unidades e toque no rosto; informe data, lote, validade, unidades no frasco e volume de reconstituição. A tabela por região anatômica soma tudo no final.
 - **Ácido hialurônico:** marque os volumes em mL, o **plano de aplicação** e agulha ou cânula.
-- **Rastreio do produto:** em **Informar rastreio do produto (etiquetas)**, anote até quatro etiquetas (produto, lote e validade) e, depois de salvar, use **Fotografar etiqueta**. Vale para fichas em U e em mL. Desmarcando, o grupo sai da tela e do PDF; o que foi digitado fica guardado.
+- **Pontos próximos:** marque **Ampliar rosto** para tocar com precisão. Toque no centro de um ponto para ajustar ou remover.
+- **Foto do paciente:** se o modelo usa a foto do paciente, toque em **Tirar foto do rosto do paciente** (de frente, rosto centralizado). Os pontos ficam sobre ela; cada ponto novo abre para você conferir a **região**.
+- **Desenhar área:** quando o modelo permite, toque em **Desenhar área** e risque com o dedo. **Desfazer traço** apaga o último; **Marcar pontos** volta aos pontos.
+- **Fotos do procedimento:** quando o modelo permite, use **Tirar / enviar foto** e marque cada uma como **Antes** ou **Depois**.
+- **Rastreio do produto:** em **Informar rastreio do produto (etiquetas)**, anote até quatro lotes (produto, lote e validade) e use **Foto do lote** em cada um; a foto é guardada ao salvar. Vale para fichas em U e em mL. No ácido hialurônico, com o rastreio ligado, produto e lote ficam só aqui. Desmarcando, o grupo sai da tela e do PDF; o que foi digitado fica guardado.
 - **Bioestimulador:** há um cartão para cada **sessão**, com região, número de frascos ou seringas, lote e validade. Dá para adicionar sessões.
 
 ### Finalizar e imprimir
@@ -172,6 +176,9 @@ Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de 
 ### Modelos de ficha e quem pode preencher (administrador)
 
 - Em **Cadastros → Modelos de ficha**, na aba **Plano de tratamento**, escolha **Como registrar a aplicação** (**Por região**, **Sessões** ou **Sem plano**). Por região, defina a **unidade de aplicação** (**U** ou **mL**) e se o modelo deve **Pedir rastreio do produto** (já vem ligado; em cada ficha dá para mudar). Em **Produtos usados**, escolha os do cadastro; sem escolher, a ficha sugere todos os da unidade.
+- Ainda em **Plano de tratamento**, escolha **Aplicação com**: **Agulha**, **Cânula** ou **Ambos** (escolha por região).
+- Na aba **Mapa de aplicação**, escolha **Onde marcar os pontos** (rosto padrão, desenho ou **foto do paciente**) e se a ficha permite **desenhar a área à mão** e **tirar fotos do procedimento**.
+- Na aba **Termos**, **Usar termo de revogação** pode ser desligado; a ficha então não oferece **Revogar consentimento**.
 - No mesmo lugar, ajuste perguntas, substâncias e textos, ligue o modelo aos procedimentos ou **copie** um modelo para criar outro. Fichas já criadas guardam o texto da época.
 - Em **Administração → Configurar fichas**, ligue a opção para a **recepção** preencher a anamnese e colher a assinatura. Desligada, a recepção não vê as fichas.
 
@@ -264,6 +271,16 @@ Se o protocolo tem **Repetir a cada (meses)**, ao realizar a **última etapa** o
 No ícone vermelho de cancelar, o protocolo é encerrado e as sessões **ainda agendadas** são canceladas. O que já foi realizado continua no histórico.
 
 > **Atenção:** quem deve recomeçar aparece em **Retornos para combinar** e, com os lembretes ligados, também recebe o aviso (veja *Lembretes automáticos*). Se uma sessão for remarcada, as seguintes **não** mudam de data automaticamente: ajuste cada uma na Agenda.
+
+## Mensagens prontas de WhatsApp
+
+Textos que a equipe envia sempre (confirmação de atendimento, cuidados pós-procedimento, convite de retorno) ficam prontos para mandar com um toque.
+
+1. Vá em **Cadastros → Mensagens de WhatsApp** e toque em **Nova mensagem**.
+2. Dê um **nome**, escolha o **tipo** e escreva o **texto**. Use as palavras entre chaves para o sistema completar: **{paciente}** (primeiro nome), **{data}**, **{hora}**, **{procedimento}**, **{profissional}** e **{clinica}**.
+3. Para enviar: na ficha do paciente, toque em **WhatsApp** e escolha a mensagem; ou, na **Agenda**, toque no atendimento e escolha a mensagem. O WhatsApp abre com o texto pronto; confira e envie.
+
+> **Dica:** uma mensagem do tipo **Confirmação de atendimento** ou **Retorno** passa a ser o texto dos *lembretes automáticos*.
 
 ## Lembretes automáticos
 

@@ -76,14 +76,15 @@ it('ficha antiga em U, sem a configuração e sem etiquetas, não ganha quadros 
     expect(pdfDaFicha($this, $f))->toContain('Rastreado X');
 });
 
-it('fotografar etiqueta vale em U e some com o rastreio desligado', function () {
+it('a foto do lote fica em cada etiqueta e some com o rastreio desligado', function () {
     $f = fichaComRastreio($this, true);
     aplicar($this, $f);
     $this->actingAs($this->user);
     app(ContaAtual::class)->definirId($this->conta->id);
 
-    Livewire::test(Aplicacao::class, ['record' => $f->id])->assertActionVisible('etiqueta')->assertSee('Informar rastreio do produto');
+    Livewire::test(Aplicacao::class, ['record' => $f->id])->assertSee('Foto do lote')->assertSee('Informar rastreio do produto');
 
     aplicar($this, $f, ['mostrar' => false]);
-    Livewire::test(Aplicacao::class, ['record' => $f->id])->assertActionHidden('etiqueta');
+    // Desligado, o grupo fica escondido na tela (x-show) e fora do PDF.
+    expect($f->mapas()->first()->usaRastreio())->toBeFalse();
 });

@@ -22,9 +22,11 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -67,15 +69,48 @@ class FichaResource extends Resource
                     Select::make('paciente_id')
                         ->label('Paciente')
                         ->options(fn () => Paciente::query()->orderBy('nome')->pluck('nome', 'id'))
-                        ->searchable()->required(),
+                        ->searchable()->required()->live(),
                     Radio::make('ficha_modelo_id')
                         ->label('Modelo da ficha')
                         ->options(fn () => FichaModelo::query()->where('ativo', true)->orderBy('nome')->pluck('nome', 'id'))
                         ->descriptions(fn () => FichaModelo::query()->where('ativo', true)->get()
                             ->mapWithKeys(fn (FichaModelo $m) => [$m->id => $m->tipo_plano->getLabel()])->all())
-                        ->required(),
+                        ->required()->live(),
+                    Toggle::make('reaproveitar')
+                        ->label(fn (Get $get) => 'Partir da última anamnese ('.Fuso::local(self::ultimaAnamnese($get)?->assinada_em)?->format('d/m/Y').')')
+                        ->helperText('As respostas vêm preenchidas. O paciente revisa e assina de novo.')
+                        ->default(true)
+                        ->visible(fn (Get $get) => self::ultimaAnamnese($get) !== null),
                 ]),
         ]);
+    }
+
+    /** Ficha ligada ao atendimento (a mais recente que vale), se já existe. */
+    public static function fichaDoAtendimento(int $atendimentoId): ?Ficha
+    {
+        return Ficha::query()->where('atendimento_id', $atendimentoId)
+            ->whereNotIn('status', [StatusFicha::Substituida, StatusFicha::Revogada])->latest('id')->first();
+    }
+
+    /** A partir do agendamento: continua a ficha que já existe ou começa uma nova ligada a ele. */
+    public static function urlDoAtendimento(int $atendimentoId): string
+    {
+        $ficha = self::fichaDoAtendimento($atendimentoId);
+
+        return match (true) {
+            $ficha === null => self::getUrl('create', ['atendimento' => $atendimentoId]),
+            $ficha->rascunho() => self::getUrl('anamnese', ['record' => $ficha]),
+            default => self::getUrl('view', ['record' => $ficha]),
+        };
+    }
+
+    /** Última ficha do paciente com o modelo escolhido, para oferecer reaproveitar. */
+    public static function ultimaAnamnese(Get $get): ?Ficha
+    {
+        $paciente = Paciente::find((int) $get('paciente_id'));
+        $modelo = FichaModelo::find((int) $get('ficha_modelo_id'));
+
+        return $paciente && $modelo ? FichaFluxo::ultimaAnamnese($paciente, $modelo) : null;
     }
 
     public static function table(Table $table): Table

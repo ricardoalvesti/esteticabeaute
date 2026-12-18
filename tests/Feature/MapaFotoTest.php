@@ -95,7 +95,7 @@ it('os arquivos das fotos existem', function (string $s) {
     expect(getimagesize(public_path("img/mapa/rosto-{$s}.jpg"))[0])->toBeGreaterThanOrEqual(400);
 })->with(['f', 'm']);
 
-it('o PDF do mapa traz a foto, a tabela completa e o total', function () {
+it('o PDF do mapa traz a foto, só as regiões aplicadas e o total', function () {
     Http::fake(['*' => Http::response('%PDF-1.4 fake', 200)]);
     $m = mapaFoto($this, ['rastreio' => ['extras' => [['nome' => 'Platisma', 'qtd' => 3]]]]);
 
@@ -104,13 +104,13 @@ it('o PDF do mapa traz a foto, a tabela completa e o total', function () {
     Http::assertSent(function ($r) {
         $h = $r->body();
 
-        foreach (['data:image/jpeg;base64,', 'Região anatômica', 'Zigomático', 'Mandíbula (corpo)', 'Platisma', 'Produto Geral', 'Total de unidades', '11,5 U', '#fb8c00', '4,5 centro'] as $t) {
+        foreach (['data:image/jpeg;base64,', 'Região anatômica', 'Platisma', 'Produto Geral', 'Total de unidades', '11,5 U', '#fb8c00', '4,5 centro'] as $t) {
             if (! str_contains($h, $t)) {
                 return false;
             }
         }
 
-        return ! str_contains($h, 'Lado direito');
+        return ! str_contains($h, 'Lado direito') && ! str_contains($h, 'Mandíbula (corpo)');
     });
 });
 

@@ -35,7 +35,10 @@ class CreateFicha extends CreateRecord
         $paciente = Paciente::findOrFail($data['paciente_id']);
         $atendimento = Atendimento::where('paciente_id', $paciente->id)->find($data['atendimento_id'] ?? null);
 
-        return FichaFluxo::criar($paciente, FichaModelo::findOrFail($data['ficha_modelo_id']), $atendimento, auth()->user());
+        $modelo = FichaModelo::findOrFail($data['ficha_modelo_id']);
+        $base = ! empty($data['reaproveitar']) ? FichaFluxo::ultimaAnamnese($paciente, $modelo) : null;
+
+        return FichaFluxo::criar($paciente, $modelo, $atendimento, auth()->user(), $base);
     }
 
     protected function getCreateFormAction(): Action

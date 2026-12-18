@@ -131,7 +131,11 @@
                                     <b>{{ $a->data_hora->format('H:i') }} {{ $a->paciente?->nome }}</b>
                                     <span>{{ $a->procedimento?->nome }}</span>
                                     <div x-show="menu" x-cloak x-on:click.stop style="position:absolute; left:0; top:100%; z-index:10; min-width:11rem; background:#fff; color:#222; border:1px solid rgb(0 0 0 / .15); border-radius:.6rem; box-shadow:0 8px 24px rgb(0 0 0 / .18); padding:.25rem">
-                                        <a href="{{ \App\Filament\Clinica\Resources\Pacientes\PacienteResource::getUrl('view', ['record' => $a->paciente_id]) }}" class="ag-btn" style="display:flex; border:0; justify-content:flex-start; width:100%">Abrir ficha</a>
+                                        <a href="{{ \App\Filament\Clinica\Resources\Pacientes\PacienteResource::getUrl('view', ['record' => $a->paciente_id]) }}" class="ag-btn" style="display:flex; border:0; justify-content:flex-start; width:100%">Abrir paciente</a>
+                                        @if (\App\Filament\Clinica\Resources\Fichas\FichaResource::canAccess() && in_array($a->status, [\App\Domain\Atendimentos\StatusAtendimento::Agendado, \App\Domain\Atendimentos\StatusAtendimento::Realizado], true))
+                                            <a href="{{ \App\Filament\Clinica\Resources\Fichas\FichaResource::urlDoAtendimento($a->id) }}" class="ag-btn" style="display:flex; border:0; justify-content:flex-start; width:100%">{{ \App\Filament\Clinica\Resources\Fichas\FichaResource::fichaDoAtendimento($a->id) ? 'Continuar ficha de anamnese' : 'Iniciar ficha de anamnese' }}</a>
+                                        @endif
+                                        @include('filament.whatsapp.botao-agenda', ['atendimento' => $a])
                                         @if ($a->status === \App\Domain\Atendimentos\StatusAtendimento::Agendado)
                                             <button type="button" class="ag-btn" style="display:flex; border:0; justify-content:flex-start; width:100%" wire:click="marcar({{ $a->id }}, 'realizado')">✔ Realizado</button>
                                             <button type="button" class="ag-btn" style="display:flex; border:0; justify-content:flex-start; width:100%" wire:click="marcar({{ $a->id }}, 'faltou')">✖ Faltou</button>

@@ -24,6 +24,12 @@ class MapaAplicacao extends Model
 
     public const MAX_ETIQUETAS = 4;
 
+    public const MAX_TRACOS = 40;
+
+    public const MAX_FOTOS = 8;
+
+    public const ROTULOS_FOTO = ['antes' => 'Antes', 'depois' => 'Depois', 'outra' => 'Outra'];
+
     public const UNIDADES = ['U', 'mL', 'frasco'];
 
     protected $table = 'mapas_aplicacao';
@@ -47,6 +53,8 @@ class MapaAplicacao extends Model
             'diluente_ml' => 'float',
             'total_unidades' => 'float',
             'fotos_etiquetas' => 'array',
+            'tracos' => 'array',
+            'fotos' => 'array',
             'sessao' => 'integer',
         ];
     }
@@ -79,6 +87,9 @@ class MapaAplicacao extends Model
             $mapa->sexo = $mapa->sexo === 'm' ? 'm' : 'f';
             $mapa->pontos = self::sanear($mapa->pontos ?? [], $mapa->conjunto_regioes, $mapa->sexo);
             $mapa->rastreio = self::sanearRastreio($mapa->rastreio, $mapa->conjunto_regioes);
+            $mapa->tracos = self::sanearTracos($mapa->tracos);
+            $mapa->fotos = self::sanearFotos($mapa->fotos, $mapa->ficha_id);
+            $mapa->foto_fundo_path = self::caminhoDaFicha($mapa->foto_fundo_path, $mapa->ficha_id);
             // Em sessões o que se conta são os frascos; os pontos só mostram onde foi.
             $mapa->total_unidades = $mapa->unidade === 'frasco'
                 ? (float) ($mapa->rastreio['sessao']['frascos'] ?? 0)
@@ -129,6 +140,43 @@ class MapaAplicacao extends Model
                 'nome' => mb_substr(trim((string) ($p['nome'] ?? '')), 0, 40),
             ];
         })->filter()->values()->all();
+    }
+
+    /** Desenho à mão: lista de traços, cada um com pontos [x, y] dentro do rosto. */
+    public static function sanearTracos(mixed $tracos): ?array
+    {
+        if (! is_array($tracos)) {
+            return null;
+        }
+
+        $limpos = collect($tracos)->take(self::MAX_TRACOS)->map(fn ($t) => collect(is_array($t) ? $t : [])->take(400)
+            ->filter(fn ($p) => is_array($p) && is_numeric($p[0] ?? null) && is_numeric($p[1] ?? null))
+            ->map(fn ($p) => [round(max(0, min(RostoAnatomico::LARGURA, (float) $p[0])), 1), round(max(0, min(RostoAnatomico::ALTURA, (float) $p[1])), 1)])
+            ->values()->all())
+            ->filter(fn (array $t) => count($t) > 1)->values()->all();
+
+        return $limpos ?: null;
+    }
+
+    /** Fotos do procedimento: só caminhos guardados para esta ficha, com rótulo antes/depois. */
+    public static function sanearFotos(mixed $fotos, ?int $fichaId): ?array
+    {
+        $limpas = collect(is_array($fotos) ? $fotos : [])->take(self::MAX_FOTOS)
+            ->map(fn ($f) => is_array($f) && ($p = self::caminhoDaFicha($f['p'] ?? null, $fichaId))
+                ? ['p' => $p, 'rotulo' => array_key_exists($f['rotulo'] ?? '', self::ROTULOS_FOTO) ? $f['rotulo'] : 'outra']
+                : null)
+            ->filter()->values()->all();
+
+        return $limpas ?: null;
+    }
+
+    /** Caminho de imagem aceito só se estiver na pasta desta ficha (impede apontar para arquivo de outro paciente). */
+    public static function caminhoDaFicha(mixed $caminho, ?int $fichaId): ?string
+    {
+        $c = is_string($caminho) ? $caminho : '';
+        $conta = app(\App\Domain\Contas\ContaAtual::class)->id();
+
+        return $fichaId && $conta && preg_match('#^mapas/'.$conta.'/'.$fichaId.'/[A-Za-z0-9]{40}\.jpg$#', $c) ? $c : null;
     }
 
     /** Etiquetas (até 4 produtos com lote e validade), agulha/cânula e plano por região, e dados da sessão. */

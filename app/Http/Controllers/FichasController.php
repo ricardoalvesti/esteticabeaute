@@ -74,7 +74,7 @@ class FichasController extends Controller
     {
         $ficha = $this->ficha($request, $id);
 
-        if ($ficha->status !== StatusFicha::Assinada) {
+        if ($ficha->status !== StatusFicha::Assinada || ! $ficha->temRevogacao()) {
             return redirect(FichaResource::getUrl('view', ['record' => $ficha], panel: 'clinica'));
         }
 
@@ -132,6 +132,21 @@ class FichasController extends Controller
         $caminho = $this->ficha($request, $id)->mapas()->findOrFail($mapa)->fotos_etiquetas[$n] ?? null;
 
         abort_unless($caminho && Storage::disk('docs')->exists($caminho), 404);
+
+        return Storage::disk('docs')->response($caminho, null, [
+            'Content-Type' => 'image/jpeg',
+            'Cache-Control' => 'private, max-age=3600',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /** Foto do rosto ou do procedimento guardada na pasta da ficha. */
+    public function imagem(Request $request, int $id): Response
+    {
+        $ficha = $this->ficha($request, $id);
+        $caminho = (string) $request->query('p');
+
+        abort_unless(preg_match('#^mapas/'.$ficha->conta_id.'/'.$ficha->id.'/[A-Za-z0-9]{40}\.jpg$#', $caminho) && Storage::disk('docs')->exists($caminho), 404);
 
         return Storage::disk('docs')->response($caminho, null, [
             'Content-Type' => 'image/jpeg',

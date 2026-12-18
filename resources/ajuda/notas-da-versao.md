@@ -1,5 +1,24 @@
 # Notas da versão
 
+## 0.18.0 — 18/12/2026
+
+Fichas e mapa de aplicação mais flexíveis, e mensagens prontas para o WhatsApp.
+
+### Novidades
+- **Agulha, cânula ou ambos.** No modelo de ficha, escolha com o que é feita a aplicação. Com agulha ou cânula, todas as regiões do mapa já saem marcadas.
+- **Foto do paciente no mapa.** Em *Modelos de ficha → Mapa de aplicação*, escolha **Foto do paciente**: na aplicação, tire a foto do rosto e marque os pontos sobre ela. Cada ponto abre para conferir a região.
+- **Desenhar a área e fotos do procedimento.** No mesmo lugar, ligue **Permitir desenhar a área** (traço à mão sobre o rosto) e **Permitir tirar fotos** (antes / depois). Tudo sai no PDF.
+- **Reaproveitar a anamnese.** Ao criar uma ficha, se o paciente já tem uma do mesmo modelo, a opção **Partir da última anamnese** traz as respostas preenchidas. O paciente revisa e assina de novo.
+- **Ficha pela agenda.** No atendimento da Agenda (e da lista de atendimentos), **Iniciar ficha de anamnese** cria a ficha já ligada ao agendamento; se ela existe, aparece **Continuar ficha**. Ao finalizar a ficha, o atendimento passa a realizado.
+- **Foto por lote.** No rastreio do produto, cada lote tem o botão **Foto do lote**. No ácido hialurônico com rastreio ligado, produto e lote ficam só nas etiquetas.
+- **Mensagens de WhatsApp.** Em *Cadastros → Mensagens de WhatsApp*, cadastre textos prontos (ex.: confirmação de atendimento) com {paciente}, {data}, {hora}, {procedimento}, {profissional} e {clinica}. Eles aparecem no botão WhatsApp do paciente e no atendimento da Agenda. Mensagens do tipo confirmação e retorno passam a ser usadas nos lembretes.
+- **Revogação opcional.** No modelo, desligue **Usar termo de revogação** para fichas que não precisam dele.
+
+### Melhorias
+- Pontos do mapa menores, para marcar bem próximos, e a opção **Ampliar rosto**.
+- No PDF, a tabela de aplicação mostra só as regiões onde houve aplicação.
+- Modelos de ficha: ao salvar, a lista volta atualizada (ex.: modelo inativado) e ganhou o filtro **Situação**.
+
 ## 0.17.0 — 17/12/2026
 
 A clínica escolhe os rostos do mapa de aplicação.

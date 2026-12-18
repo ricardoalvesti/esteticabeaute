@@ -6,7 +6,8 @@
     $foto = $mapa->desenho !== 'vetor';
     $conjunto = $mapa->conjunto_regioes ?: 'padrao';
     $un = $mapa->unidade === 'mL' ? 'mL' : 'U';
-    $tabela = RostoAnatomico::tabela($mapa->pontos, $mapa->rastreio['instr'] ?? [], $conjunto);
+    // Só as regiões onde houve aplicação.
+    $tabela = array_filter(RostoAnatomico::tabela($mapa->pontos, $mapa->rastreio['instr'] ?? [], $conjunto), fn ($l) => $l['d'] + $l['e'] + $l['c'] > 0);
 @endphp
 <!doctype html>
 <html lang="pt-BR">
@@ -75,7 +76,7 @@
 </div>
 
 @if ($foto)
-    <div class="rosto-foto">{!! RostoAnatomico::svgFoto($mapa->sexo ?? 'f', $mapa->pontos, $mapa->unidade, $mapa->rosto) !!}</div>
+    <div class="rosto-foto">{!! RostoAnatomico::svgDoMapa($mapa, $mapa->unidade) !!}</div>
     @if ($mapa->unidade !== 'frasco')
         @include('pdf.partials.tabela-anatomica', ['mapa' => $mapa, 'unidade' => $un])
     @endif
@@ -123,7 +124,7 @@
     <div>{{ $mapa->profissional?->name ?? 'Profissional responsável' }}</div>
     @if ($doc = $mapa->profissional?->documento())<div>{{ $doc }}</div>@endif
 </div>
-
+@include('pdf.partials.fotos-procedimento', ['mapas' => [$mapa]])
 <footer>Registro de apoio. Lado D = direito do paciente, E = esquerdo. Imagem ilustrativa, sem escala. Gerado pelo E&amp;S — Estética e Saúde.</footer>
 </body>
 </html>

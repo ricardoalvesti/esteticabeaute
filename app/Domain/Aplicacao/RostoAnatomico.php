@@ -112,16 +112,38 @@ class RostoAnatomico
     }
 
     /** Rosto de frente em foto, com os pontos como bolinhas coloridas (para os PDFs). */
-    public static function svgFoto(string $sexo, array $pontos, string $unidade = 'U', ?string $rosto = null): string
+    public static function svgFoto(string $sexo, array $pontos, string $unidade = 'U', ?string $rosto = null, ?string $fundoJpeg = null, array $tracos = []): string
     {
-        $foto = 'data:image/jpeg;base64,'.base64_encode((string) file_get_contents(public_path(self::caminhoFoto($sexo, $rosto))));
-        $s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '.self::LARGURA.' '.self::ALTURA.'" class="face"><image href="'.$foto.'" width="'.self::LARGURA.'" height="'.self::ALTURA.'"/>';
+        // Fundo: a foto do próprio paciente (bytes do disco) ou o rosto padrão da clínica.
+        $foto = 'data:image/jpeg;base64,'.base64_encode($fundoJpeg ?? (string) file_get_contents(public_path(self::caminhoFoto($sexo, $rosto))));
+        $s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '.self::LARGURA.' '.self::ALTURA.'" class="face"><image href="'.$foto.'" width="'.self::LARGURA.'" height="'.self::ALTURA.'" preserveAspectRatio="xMidYMid slice"/>';
+
+        if ($d = self::caminhoTracos($tracos)) {
+            $s .= '<path d="'.$d.'" fill="none" stroke="#7a52a3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85"/>';
+        }
 
         foreach ($pontos as $p) {
-            $s .= '<circle cx="'.(float) $p['x'].'" cy="'.(float) $p['y'].'" r="3.6" fill="'.self::cor((float) $p['u'], $unidade).'" stroke="#fff" stroke-width="1"/>';
+            $s .= '<circle cx="'.(float) $p['x'].'" cy="'.(float) $p['y'].'" r="2.4" fill="'.self::cor((float) $p['u'], $unidade).'" stroke="#fff" stroke-width=".6"/>';
         }
 
         return $s.'</svg>';
+    }
+
+    /** Rosto de um mapa salvo (com a foto do paciente e o desenho à mão, se houver). */
+    public static function svgDoMapa(\App\Domain\Aplicacao\Models\MapaAplicacao $mapa, string $unidade): string
+    {
+        $disco = \Illuminate\Support\Facades\Storage::disk('docs');
+        $fundo = $mapa->foto_fundo_path && $disco->exists($mapa->foto_fundo_path) ? $disco->get($mapa->foto_fundo_path) : null;
+
+        return self::svgFoto($mapa->sexo ?? 'f', $mapa->pontos ?? [], $unidade, $mapa->rosto, $fundo, $mapa->tracos ?? []);
+    }
+
+    /** Traços livres [[ [x, y], ... ], ...] num único caminho SVG. */
+    public static function caminhoTracos(array $tracos): string
+    {
+        return collect($tracos)->filter(fn ($t) => is_array($t) && count($t) > 1)
+            ->map(fn (array $t) => 'M'.collect($t)->map(fn ($p) => round((float) $p[0], 1).' '.round((float) $p[1], 1))->implode(' L'))
+            ->implode(' ');
     }
 
     /** Texto da coluna "Quantidade (dir. / esq.)". */

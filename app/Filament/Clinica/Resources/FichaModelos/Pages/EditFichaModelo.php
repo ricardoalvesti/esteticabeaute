@@ -34,4 +34,10 @@ class EditFichaModelo extends EditRecord
     {
         FichaModeloResource::ligarProcedimentos($this->getRecord(), $this->procedimentos);
     }
+
+    /** Volta à lista, que recarrega com o estado novo (ex.: modelo inativado). */
+    protected function getRedirectUrl(): string
+    {
+        return FichaModeloResource::getUrl('index');
+    }
 }

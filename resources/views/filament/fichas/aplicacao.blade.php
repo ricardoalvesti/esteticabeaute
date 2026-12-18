@@ -15,17 +15,6 @@
             <x-filament::button type="submit" size="lg">{{ $this->porSessoes() ? 'Salvar sessão' : 'Salvar aplicação' }}</x-filament::button>
         </form>
 
-        @if (($mapa = $this->mapa()) && ! empty($mapa->fotos_etiquetas) && $mapa->usaRastreio($ficha->copia_modelo))
-            <x-filament::section heading="Fotos das etiquetas">
-                <div class="flex flex-wrap gap-3">
-                    @foreach ($mapa->fotos_etiquetas as $n => $caminho)
-                        <a href="{{ route('fichas.etiqueta', [$ficha->id, $mapa->id, $n]) }}" target="_blank">
-                            <img src="{{ route('fichas.etiqueta', [$ficha->id, $mapa->id, $n]) }}?v={{ $mapa->updated_at->timestamp }}" alt="Etiqueta {{ $n }}" class="rounded-lg border border-gray-200" style="height: 8rem; width: auto">
-                        </a>
-                    @endforeach
-                </div>
-            </x-filament::section>
-        @endif
     @else
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
             @foreach ($this->sessoes() as $n => $mapa)

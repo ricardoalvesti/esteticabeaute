@@ -119,7 +119,7 @@ class VerFicha extends Page
                     $this->redirect(FichaResource::getUrl('anamnese', ['record' => $nova]));
                 }),
             Action::make('revogar')->label('Revogar consentimento')->icon(Heroicon::OutlinedNoSymbol)->color('danger')
-                ->visible(fn () => $this->aberta() && $this->ficha()->status === StatusFicha::Assinada)
+                ->visible(fn () => $this->aberta() && $this->ficha()->status === StatusFicha::Assinada && $this->ficha()->temRevogacao())
                 ->url(fn () => route('fichas.revogacao', $this->record->getKey())),
             FichaResource::acaoExcluir()->record(fn () => $this->ficha())
                 ->after(function (): void {
