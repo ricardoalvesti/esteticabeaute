@@ -75,7 +75,7 @@ class Manual
                 };
             }
 
-            return '<div class="ajuda-caixa ajuda-caixa-'.$tipo.'">'.$m[1].'</div>';
+            return '<div class="ajuda-caixa ajuda-caixa-'.$tipo.'"><div class="ajuda-caixa-corpo">'.$m[1].'</div></div>';
         }, $html);
     }
 

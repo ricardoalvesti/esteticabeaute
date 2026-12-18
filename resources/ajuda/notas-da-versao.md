@@ -1,5 +1,7 @@
 # Notas da versão
 
+Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
+
 ## 0.18.2 — 18/12/2026
 
 O mapa de aplicação passa a usar fotografias nos rostos.
@@ -9,6 +11,14 @@ O mapa de aplicação passa a usar fotografias nos rostos.
 
 ### Mudanças
 - A tela **Configurar mapa**, da versão 0.17.0, saiu: o sistema tem um só rosto, sem escolha.
+
+## 0.18.1 — 18/12/2026
+
+A Ajuda e as Notas da versão ficaram mais fáceis de percorrer.
+
+- **Notas da versão em lista.** As versões aparecem agrupadas por mês, ao lado, com busca. Toque em uma para ler e use **← Versão** e **Versão →** para ir e voltar.
+- **Ajuda mais clara.** Os passos numerados, as dicas e os avisos ganharam ícones e a lista de assuntos acompanha a rolagem.
+- **Menu lateral.** **Ajuda** e **Versão** ficam marcadas quando você está nelas.
 
 ## 0.18.0 — 18/12/2026
 

@@ -210,16 +210,34 @@
     }
 }
 
+/* Coluna da esquerda (busca + assuntos): acompanha a rolagem no computador. */
+.ajuda-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+@media (min-width: 1024px) {
+    .ajuda-lateral {
+        position: sticky;
+        top: 5rem;
+        max-height: calc(100vh - 6rem);
+    }
+}
+
 .ajuda-indice {
     display: flex;
     flex-direction: column;
     gap: .2rem;
-    margin-top: .75rem;
+    overflow-y: auto;
 }
 
 .ajuda-item {
+    display: block;
+    width: 100%;
     text-align: left;
     padding: .6rem .85rem;
+    min-height: 44px;
     border-radius: .8rem;
     font-weight: 600;
     font-size: .9rem;
@@ -265,11 +283,6 @@
     padding-left: 1.3rem;
 }
 
-.ajuda-conteudo ol {
-    list-style: decimal;
-    padding-left: 1.3rem;
-}
-
 .ajuda-conteudo table {
     width: 100%;
     border-collapse: collapse;
@@ -295,7 +308,10 @@
     font-size: .9em;
 }
 
+/* Caixas de destaque (citações do manual): nota, dica, atenção e importante, cada uma com seu ícone. */
 .ajuda-caixa {
+    display: flex;
+    gap: .7rem;
     margin: 1rem 0;
     padding: .85rem 1rem;
     border-radius: 1rem;
@@ -303,8 +319,38 @@
     background: var(--es-sage-soft);
 }
 
+.ajuda-caixa::before {
+    content: 'i';
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 999px;
+    background: var(--es-sage);
+    color: #fff;
+    font-weight: 800;
+    font-size: .8rem;
+}
+
+.ajuda-caixa-corpo {
+    min-width: 0;
+}
+
+.ajuda-caixa-corpo > :first-child {
+    margin-top: 0;
+}
+
+.ajuda-caixa-corpo > :last-child {
+    margin-bottom: 0;
+}
+
 .ajuda-caixa p {
     margin: .2rem 0;
+}
+
+.ajuda-caixa-dica::before {
+    content: '✓';
 }
 
 .ajuda-caixa-atencao {
@@ -312,9 +358,49 @@
     background: rgb(217 154 28 / 12%);
 }
 
+.ajuda-caixa-atencao::before {
+    content: '!';
+    background: #d99a1c;
+}
+
 .ajuda-caixa-importante {
     border-left-color: var(--es-rose);
     background: var(--es-rose-soft);
+}
+
+.ajuda-caixa-importante::before {
+    content: '!';
+    background: var(--es-rose);
+}
+
+/* Passos numerados: o número vai num círculo. */
+.ajuda-conteudo ol {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: passo;
+}
+
+.ajuda-conteudo ol > li {
+    counter-increment: passo;
+    position: relative;
+    padding-left: 2.2rem;
+    margin: .5rem 0;
+}
+
+.ajuda-conteudo ol > li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: .15rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--es-sage);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 700;
 }
 
 .ajuda-vazio {
@@ -370,6 +456,37 @@
 .notas-versao ul {
     list-style: disc;
     padding-left: 1.3rem;
+}
+
+.nv-grupo {
+    font-size: .75rem;
+    font-weight: 700;
+    opacity: .65;
+    margin: .7rem .85rem .15rem;
+}
+
+.nv-data {
+    display: block;
+    font-size: .75rem;
+    font-weight: 400;
+    opacity: .65;
+}
+
+.ajuda-item-ativo .nv-data {
+    opacity: .9;
+}
+
+.nv-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(128 128 128 / 28%);
+}
+
+.nv-intro {
+    margin-bottom: .5rem;
 }
 
 .notas-selo {

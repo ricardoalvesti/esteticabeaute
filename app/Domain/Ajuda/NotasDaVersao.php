@@ -17,6 +17,11 @@ class NotasDaVersao
 
     private static int $mtime = 0;
 
+    /** @var array<string, string> html já renderizado, por número da versão */
+    private array $html = [];
+
+    private string $intro = '';
+
     public function __construct(private readonly string $markdown) {}
 
     public static function padrao(): self
@@ -64,11 +69,30 @@ class NotasDaVersao
         return $this->versoes;
     }
 
+    /** Texto de apresentação que vem antes da primeira versão (sem o título do arquivo). */
+    public function introducao(): string
+    {
+        $this->carregar();
+
+        return $this->intro;
+    }
+
+    /** HTML de uma versão, renderizado só quando pedido. */
+    public function html(string $numero): string
+    {
+        if (! isset($this->html[$numero])) {
+            $md = collect($this->indice())->firstWhere('numero', $numero)['md'] ?? '';
+            $this->html[$numero] = Str::markdown($md);
+        }
+
+        return $this->html[$numero];
+    }
+
     /** @return list<array{numero: string, data: string, html: string}> */
     public function versoes(): array
     {
         return array_map(
-            fn (array $v) => ['numero' => $v['numero'], 'data' => $v['data'], 'html' => Str::markdown($v['md'])],
+            fn (array $v) => ['numero' => $v['numero'], 'data' => $v['data'], 'html' => $this->html($v['numero'])],
             $this->indice(),
         );
     }
@@ -80,6 +104,7 @@ class NotasDaVersao
         }
 
         $this->versoes = [];
+        $this->intro = '';
         $atual = null;
         $corpo = [];
 
@@ -100,6 +125,8 @@ class NotasDaVersao
 
             if ($atual !== null) {
                 $corpo[] = $linha;
+            } else {
+                $this->intro .= preg_replace('/^# .*/u', '', $linha)."\n";
             }
         }
 

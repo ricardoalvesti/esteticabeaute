@@ -510,4 +510,4 @@ Sim. Abra o endereço no navegador e, se quiser, adicione à tela inicial.
 O acesso da clínica foi suspenso pela equipe E&S. Entre em contato com o suporte para regularizar. Nenhum dado é apagado.
 
 **Onde vejo o que mudou no sistema?**
-No rodapé do menu lateral, toque em **Versão** para abrir as Notas da versão.
+No rodapé do menu lateral, toque em **Versão** para abrir as Notas da versão. As versões ficam em uma lista, agrupadas por mês: toque em uma para ler, use a busca para achar um assunto e os botões **← Versão** e **Versão →** para navegar entre elas.
