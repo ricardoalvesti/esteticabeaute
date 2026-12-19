@@ -2,6 +2,21 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.19.0 — 18/12/2026
+
+A tela Início foi redesenhada para mostrar o dia de relance.
+
+### Novidades
+- **Resumo do dia.** Uma frase abaixo do cumprimento diz quantos atendimentos há hoje, quantos já foram resolvidos e a hora do próximo.
+- **Agenda de hoje.** O próximo paciente aparece em destaque, com os botões **Realizado**, **Faltou** e **WhatsApp**. Os atendimentos de amanhã vêm logo abaixo, com o botão **Lembrar**.
+- **Retornos em grupos.** Os retornos atrasados aparecem primeiro, em rosa, depois os desta semana e os das próximas semanas. O botão **Chamar** usa a mensagem pronta de retorno.
+- **Pendências.** Um aviso mostra as fichas que esperam assinatura ou finalização, com o botão **Resolver**.
+- **Números do mês.** Atendimentos realizados, pacientes novos e faltas do mês.
+- **Busca no Início.** Digite o nome, o CPF ou o telefone e tecle *Enter* para abrir a lista de pacientes já filtrada.
+
+### Mudanças
+- O número de "pacientes ativos" saiu do Início. Os cartões de atalho continuam como antes.
+
 ## 0.18.4 — 18/12/2026
 
 Datas e telefones ficaram mais fáceis de preencher.

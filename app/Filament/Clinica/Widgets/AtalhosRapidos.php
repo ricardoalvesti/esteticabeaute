@@ -14,7 +14,9 @@ class AtalhosRapidos extends Widget
 
     protected int|string|array $columnSpan = 'full';
 
-    protected static ?int $sort = 1;
+    protected static bool $isLazy = false;
+
+    protected static ?int $sort = 2;
 
     /** @return list<array{titulo: string, desc: string, icone: string, url: string, rose?: bool}> */
     public function getAtalhos(): array

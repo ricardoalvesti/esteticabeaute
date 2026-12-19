@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — novo Início (v0.19)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--salvia:#2a7c71;--salvia-cl:#e6f1ef;--rose:#c13d5c;--rose-cl:#fbe9ed;--areia:#6b7068;--areia-cl:#f4f3ef;--borda:#e5e3dc;--texto:#1f2421;--ok:#16a34a;--ok-cl:#e8f6ec;--alerta:#b45309;--alerta-cl:#fdf3e2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--texto);background:#ecebe6;padding:32px}
+  h1.doc{font-size:1.6rem;margin:0 0 4px} .sub{color:var(--areia);margin:0 0 24px}
+  .explica{background:#fff;border-radius:1.4rem;padding:24px 28px;margin-bottom:32px;max-width:1240px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .explica h2{margin:0 0 12px;font-size:1.15rem}
+  .explica table{border-collapse:collapse;width:100%;font-size:.92rem}
+  .explica td,.explica th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--borda);vertical-align:top}
+  .explica th{color:var(--areia);font-weight:600}
+  .rotulo{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--areia);font-weight:700;margin:0 0 10px}
+  .telas{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+  /* ---------- Desktop ---------- */
+  .desk{width:1240px;background:var(--areia-cl);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex}
+  .menu{width:220px;background:#fff;border-right:1px solid var(--borda);padding:20px 14px}
+  .logo{font-weight:700;color:var(--salvia);font-size:1.2rem;margin:0 8px 20px}
+  .menu a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:var(--texto);text-decoration:none;font-size:.95rem;min-height:44px}
+  .menu a.ativo{background:var(--salvia-cl);color:var(--salvia);font-weight:600}
+  .conteudo{flex:1;padding:28px 32px}
+  .topo{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+  .topo h2{margin:0;font-size:1.7rem} .topo p{margin:4px 0 0;color:var(--areia)}
+  .resumo-dia{margin-top:8px!important;color:var(--texto)!important;font-weight:500}
+  .busca{flex:0 0 360px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:0 14px;min-height:48px;color:var(--areia)}
+  .busca kbd{margin-left:auto;font-family:inherit;font-size:.75rem;border:1px solid var(--borda);border-radius:6px;padding:2px 6px}
+  .acoes{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--borda);background:#fff;color:var(--texto);cursor:pointer;text-decoration:none}
+  .btn.rose{background:var(--rose);border-color:var(--rose);color:#fff}
+  .btn.salvia{background:var(--salvia);border-color:var(--salvia);color:#fff}
+  .btn.zap{background:var(--ok-cl);border-color:#bfe5cb;color:#15803d}
+  .btn.peq{min-height:44px;padding:0 12px;font-size:.88rem}
+  .grade{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+  .card{background:#fff;border-radius:1.4rem;padding:20px 22px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .card h3{margin:0;font-size:1.08rem;display:flex;align-items:center;gap:8px}
+  .card .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .card .cab a{color:var(--salvia);font-weight:600;font-size:.9rem;text-decoration:none}
+  .selo{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px}
+  .s-ag{background:var(--salvia-cl);color:var(--salvia)} .s-ok{background:var(--ok-cl);color:#15803d}
+  .s-falta{background:#f3f4f6;color:#6b7280} .s-atr{background:var(--rose-cl);color:var(--rose)} .s-hoje{background:var(--alerta-cl);color:var(--alerta)}
+  /* linha do tempo */
+  .agora{border:2px solid var(--salvia);background:linear-gradient(0deg,#fff,#f5faf9);border-radius:1.1rem;padding:16px 18px;margin-bottom:14px;display:flex;gap:16px;align-items:center}
+  .agora .hora{font-size:1.5rem;font-weight:700;color:var(--salvia);min-width:72px}
+  .agora .quem{flex:1} .agora .quem strong{font-size:1.1rem}
+  .agora small,.linha small{display:block;color:var(--areia);font-size:.85rem;margin-top:2px}
+  .tag-agora{font-size:.72rem;font-weight:700;color:var(--salvia);text-transform:uppercase;letter-spacing:.06em}
+  .linha{display:flex;align-items:center;gap:14px;padding:10px 4px;border-top:1px solid var(--borda);min-height:60px}
+  .linha .hora{font-weight:700;min-width:56px}
+  .linha .quem{flex:1}
+  .linha.feito{opacity:.6}
+  .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+  .av1{background:#fde2e8;color:var(--rose)} .av2{background:var(--salvia-cl);color:var(--salvia)} .av3{background:#efe9dd;color:#7a6a46} .av4{background:#e7ecfb;color:#3f5bb5}
+  .divisor{font-size:.8rem;font-weight:700;color:var(--areia);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 4px}
+  .ret{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--borda)}
+  .ret .quem{flex:1} .ret small{display:block;color:var(--areia);font-size:.84rem}
+  .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .num{background:var(--areia-cl);border-radius:1rem;padding:12px 14px}
+  .num b{font-size:1.4rem;display:block} .num span{font-size:.82rem;color:var(--areia)}
+  .aviso{display:flex;gap:10px;align-items:center;background:var(--alerta-cl);color:#7c3d06;border-radius:1rem;padding:12px 14px;font-size:.9rem;margin-top:14px}
+  .aviso a{margin-left:auto;color:#7c3d06;font-weight:700}
+  /* ---------- Celular ---------- */
+  .cel{width:390px;height:844px;background:var(--areia-cl);border-radius:44px;border:10px solid #1f2421;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .cel .rola{height:100%;overflow-y:auto;padding:22px 16px 110px}
+  .cel h2{margin:0;font-size:1.45rem} .cel .data{color:var(--areia);margin:2px 0 0;font-size:.92rem}
+  .cel .resumo-dia{font-size:.95rem;margin:10px 0 14px!important}
+  .cel .busca{flex:none;width:100%;margin-bottom:14px}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+  .chips .btn{white-space:nowrap;flex:none}
+  .cel .card{padding:16px}
+  .cel .agora{flex-wrap:wrap;gap:10px}
+  .cel .agora .botoes{display:flex;gap:8px;width:100%}
+  .cel .agora .botoes .btn{flex:1;justify-content:center}
+  .barra{position:absolute;bottom:0;left:0;right:0;height:84px;background:#fff;border-top:1px solid var(--borda);display:flex;justify-content:space-around;align-items:center;padding-bottom:14px}
+  .barra a{display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:var(--areia);text-decoration:none;min-width:56px;min-height:44px;justify-content:center;gap:2px}
+  .barra a.ativo{color:var(--salvia);font-weight:700}
+  .barra .mais{width:58px;height:58px;border-radius:50%;background:var(--rose);color:#fff;font-size:2rem;margin-top:-26px;box-shadow:0 6px 14px rgba(193,61,92,.35)}
+  .nota{font-size:.82rem;color:var(--areia);max-width:390px;margin-top:10px}
+  .bolinha{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rose);color:#fff;font-size:.72rem;font-weight:700}
+</style>
+</head>
+<body>
+
+<h1 class="doc">Mockup — novo Início</h1>
+<p class="sub">Proposta para validação (base: v0.18.4). Dados fictícios. Nada foi implementado.</p>
+
+<section class="explica">
+  <h2>O que muda e por quê</h2>
+  <table>
+    <tr><th style="width:22%">Hoje</th><th style="width:30%">Proposta</th><th>Por quê</th></tr>
+    <tr><td>5 cartões de atalho grandes no topo</td><td>Uma linha de botões: <b>+ Novo atendimento</b> (rosé), Novo paciente, Agenda. Busca vira campo fixo no cabeçalho</td><td>Os atalhos ocupavam a primeira dobra inteira; o que importa de manhã é "quem vem agora". Busca digitada é mais rápida que tocar em um cartão e depois digitar.</td></tr>
+    <tr><td>3 números (hoje, pacientes ativos, retornos 30 dias)</td><td>Uma frase-resumo sob o cumprimento: "Hoje: 6 atendimentos · 2 já realizados · próximo às 10:30". Números menores no rodapé do cartão de retornos</td><td>Linguagem simples, lida de relance. "Pacientes ativos" quase não muda no dia e não pede ação.</td></tr>
+    <tr><td>Tabela "Próximos atendimentos" (8 linhas, data + nome)</td><td><b>Agenda de hoje</b> em linha do tempo: o próximo paciente em destaque com <b>Realizado</b>, <b>Faltou</b> e WhatsApp; os seguintes abaixo; os já feitos esmaecidos. "Amanhã" em bloco separado</td><td>Mostra o dia como ele acontece. As ações da recepção ficam a um toque, com texto (não só ícone). "Faltou" hoje exige abrir o atendimento.</td></tr>
+    <tr><td>Tabela "Retornos para combinar"</td><td>Lista agrupada: <b>Atrasados</b> (rosé) primeiro, depois <b>Esta semana</b> e <b>Próximas semanas</b>, cada um com botão "Chamar" (WhatsApp, mensagem pronta)</td><td>Retorno atrasado é receita perdida: precisa saltar aos olhos. Botão com texto é mais claro e atinge 44px.</td></tr>
+    <tr><td>—</td><td>Aviso discreto quando há pendência (ex.: ficha sem assinatura)</td><td>Só aparece se houver algo a fazer; some quando resolvido.</td></tr>
+    <tr><td>Celular: mesmos widgets empilhados</td><td>Ordem: resumo → busca → botões em faixa rolável → agora → resto do dia → retornos. Barra inferior com <b>+</b> continua</td><td>No celular, a primeira tela já responde "quem é o próximo e o que faço".</td></tr>
+  </table>
+  <p style="margin:14px 0 0;color:var(--areia);font-size:.9rem">Tudo usa dados que já existem (atendimentos, status, retorno previsto, WhatsApp do paciente). Itens novos, aprovados para entrar: aviso de pendências e números do mês (atendimentos, pacientes novos, faltas).</p>
+</section>
+
+<div class="telas">
+<div>
+<p class="rotulo">Desktop</p>
+<div class="desk">
+  <nav class="menu">
+    <div class="logo">E&amp;S</div>
+    <a class="ativo" href="#">🏠 Início</a><a href="#">📅 Agenda</a><a href="#">👤 Pacientes</a><a href="#">💆 Atendimentos</a><a href="#">📋 Fichas</a><a href="#">⚙️ Configurações</a><a href="#">❔ Ajuda</a>
+  </nav>
+  <main class="conteudo">
+    <div class="topo">
+      <div>
+        <h2>Olá, Helena!</h2>
+        <p>sexta-feira, 18 de dezembro</p>
+        <p class="resumo-dia">Hoje: <b>6 atendimentos</b> · 2 já realizados · próximo às <b>10:30</b></p>
+      </div>
+      <div class="busca">🔍 Buscar paciente por nome, CPF ou telefone <kbd>Ctrl K</kbd></div>
+    </div>
+    <div class="acoes">
+      <a class="btn rose" href="#">＋ Novo atendimento</a>
+      <a class="btn" href="#">👤 Novo paciente</a>
+      <a class="btn" href="#">📅 Abrir agenda</a>
+    </div>
+
+    <div class="grade">
+      <section class="card">
+        <div class="cab"><h3>Agenda de hoje</h3><a href="#">Ver agenda completa →</a></div>
+        <div class="agora">
+          <div class="hora">10:30</div>
+          <div class="avatar av1">MC</div>
+          <div class="quem"><span class="tag-agora">Próximo · em 15 min</span><br><strong>Mariana Costa</strong><small>Toxina botulínica · retorno de 15 dias</small></div>
+          <a class="btn salvia peq" href="#">✓ Realizado</a>
+          <a class="btn peq" href="#">Faltou</a>
+          <a class="btn zap peq" href="#" title="Chamar no WhatsApp">💬</a>
+        </div>
+        <div class="linha"><div class="hora">11:30</div><div class="avatar av2">JR</div><div class="quem">Juliana Rocha<small>Limpeza de pele</small></div><span class="selo s-ag">Agendado</span><a class="btn peq" href="#">✓</a></div>
+        <div class="linha"><div class="hora">14:00</div><div class="avatar av3">PA</div><div class="quem">Paula Andrade<small>Preenchimento labial · ficha a assinar</small></div><span class="selo s-ag">Agendado</span><a class="btn peq" href="#">✓</a></div>
+        <div class="linha"><div class="hora">16:00</div><div class="avatar av4">RS</div><div class="quem">Renata Souza<small>Bioestimulador</small></div><span class="selo s-ag">Agendado</span><a class="btn peq" href="#">✓</a></div>
+        <div class="linha feito"><div class="hora">09:00</div><div class="avatar av2">CL</div><div class="quem">Camila Lima<small>Peeling químico</small></div><span class="selo s-ok">Realizado</span></div>
+        <div class="linha feito"><div class="hora">08:00</div><div class="avatar av3">BF</div><div class="quem">Beatriz Faria<small>Avaliação</small></div><span class="selo s-ok">Realizado</span></div>
+        <div class="divisor">Amanhã · 3 atendimentos</div>
+        <div class="linha"><div class="hora">09:00</div><div class="avatar av1">LM</div><div class="quem">Larissa Mendes<small>Toxina botulínica</small></div><a class="btn zap peq" href="#">💬 Lembrar</a></div>
+      </section>
+
+      <section class="card">
+        <div class="cab"><h3>Retornos para combinar <span class="bolinha">7</span></h3><a href="#">Ver todos →</a></div>
+        <div class="divisor" style="color:var(--rose);margin-top:0">Atrasados · 2</div>
+        <div class="ret"><div class="avatar av1">AV</div><div class="quem"><b>Ana Vieira</b><small>Toxina botulínica · venceu há 12 dias</small></div><a class="btn zap peq" href="#">💬 Chamar</a></div>
+        <div class="ret"><div class="avatar av4">FN</div><div class="quem"><b>Fernanda Nunes</b><small>Bioestimulador · venceu há 3 dias</small></div><a class="btn zap peq" href="#">💬 Chamar</a></div>
+        <div class="divisor">Esta semana · 2</div>
+        <div class="ret"><div class="avatar av2">GT</div><div class="quem">Gabriela Torres<small>Preenchimento · vence segunda, 21/12</small></div><a class="btn zap peq" href="#">💬 Chamar</a></div>
+        <div class="ret"><div class="avatar av3">IP</div><div class="quem">Isabela Prado<small>Toxina · vence quarta, 23/12</small></div><a class="btn zap peq" href="#">💬 Chamar</a></div>
+        <div class="divisor">Próximas semanas · 3</div>
+        <div class="ret"><div class="avatar av2">+3</div><div class="quem">Carla, Débora e Tânia<small>até 17/01</small></div><a class="btn peq" href="#">Ver</a></div>
+        <div class="aviso">⚠️ 1 ficha de hoje ainda sem assinatura <a href="#">Resolver</a></div>
+        <div class="numeros">
+          <div class="num"><b>38</b><span>atendimentos no mês</span></div>
+          <div class="num"><b>5</b><span>pacientes novos no mês</span></div>
+          <div class="num"><b>1</b><span>falta no mês</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</div>
+
+<div>
+<p class="rotulo">Celular</p>
+<div class="cel">
+  <div class="rola">
+    <h2>Olá, Helena!</h2>
+    <p class="data">sexta-feira, 18 de dezembro</p>
+    <p class="resumo-dia">Hoje: <b>6 atendimentos</b> · 2 realizados · próximo às <b>10:30</b></p>
+    <div class="busca">🔍 Buscar paciente</div>
+    <div class="chips">
+      <a class="btn" href="#">👤 Novo paciente</a><a class="btn" href="#">📅 Agenda</a><a class="btn" href="#">🔁 Retornos <span class="bolinha">7</span></a>
+    </div>
+    <section class="card" style="margin-bottom:14px">
+      <div class="agora" style="margin-bottom:6px">
+        <div class="hora">10:30</div>
+        <div class="quem"><span class="tag-agora">Próximo · em 15 min</span><br><strong>Mariana Costa</strong><small>Toxina botulínica</small></div>
+        <div class="botoes"><a class="btn salvia" href="#">✓ Realizado</a><a class="btn" href="#">Faltou</a><a class="btn zap" href="#">💬</a></div>
+      </div>
+      <div class="linha"><div class="hora">11:30</div><div class="quem">Juliana Rocha<small>Limpeza de pele</small></div><a class="btn peq" href="#">✓</a></div>
+      <div class="linha"><div class="hora">14:00</div><div class="quem">Paula Andrade<small>Preenchimento · ficha a assinar</small></div><a class="btn peq" href="#">✓</a></div>
+      <div class="linha"><div class="hora">16:00</div><div class="quem">Renata Souza<small>Bioestimulador</small></div><a class="btn peq" href="#">✓</a></div>
+      <div class="divisor">2 já realizados ▾</div>
+    </section>
+    <section class="card">
+      <div class="cab"><h3>Retornos atrasados</h3><a href="#">Todos (7)</a></div>
+      <div class="ret"><div class="quem"><b>Ana Vieira</b><small>Toxina · venceu há 12 dias</small></div><a class="btn zap peq" href="#">💬 Chamar</a></div>
+      <div class="ret"><div class="quem"><b>Fernanda Nunes</b><small>Bioestimulador · há 3 dias</small></div><a class="btn zap peq" href="#">💬 Chamar</a></div>
+    </section>
+  </div>
+  <nav class="barra">
+    <a class="ativo" href="#">🏠<span>Início</span></a><a href="#">👤<span>Pacientes</span></a>
+    <a class="mais" href="#">＋</a>
+    <a href="#">📅<span>Agenda</span></a><a href="#">❔<span>Ajuda</span></a>
+  </nav>
+</div>
+<p class="nota">No celular, "Novo atendimento" fica só no <b>+</b> da barra inferior (já existente), para não repetir. Os já realizados ficam recolhidos.</p>
+</div>
+</div>
+</body>
+</html>

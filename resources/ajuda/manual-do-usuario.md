@@ -18,11 +18,15 @@ As datas e os horários do sistema, na tela e nos documentos impressos, seguem o
 
 ## A tela Início
 
-A tela Início responde três perguntas:
+A tela Início mostra o seu dia logo na primeira olhada:
 
-- **O que eu faço agora?** Os cartões de atalho levam direto para *Novo atendimento*, *Novo paciente*, *Agenda de hoje*, *Buscar paciente* e *Ajuda*.
-- **Como está o dia?** Os números mostram quantos atendimentos estão agendados hoje, quantos pacientes ativos a clínica tem e quantos retornos vencem nos próximos 30 dias.
-- **Quem precisa de atenção?** As duas listas mostram os **próximos atendimentos** e os **retornos para combinar**. Em cada linha há um botão de ação rápida (marcar como realizado ou chamar no WhatsApp).
+- **Resumo do dia.** Abaixo do "Olá", uma frase diz quantos atendimentos há hoje, quantos já foram resolvidos e a hora do próximo.
+- **Buscar paciente.** Digite nome, CPF ou telefone no campo de busca e tecle *Enter*: a lista de pacientes abre já filtrada.
+- **Atalhos.** Os cartões levam direto para *Novo atendimento*, *Novo paciente*, *Agenda de hoje*, *Buscar paciente* e *Ajuda*.
+- **Agenda de hoje.** O **próximo** paciente aparece em destaque, com quanto tempo falta, e os botões **Realizado**, **Faltou** e **WhatsApp**. Os seguintes vêm logo abaixo, cada um com o botão ✓ para marcar como realizado. Os já resolvidos ficam no fim, mais claros, e os atendimentos de **amanhã** aparecem com o botão **Lembrar**, que abre o WhatsApp com a mensagem pronta de confirmação (quando a clínica tem uma). Toque no nome para abrir o atendimento.
+- **Retornos para combinar.** Separados em **Atrasados** (em rosa, primeiro), **Esta semana** e **Próximas semanas**. O botão **Chamar** abre o WhatsApp com a mensagem pronta de retorno (quando existe).
+- **Pendências.** Quando há fichas esperando a assinatura do paciente ou esperando ser finalizadas, aparece um aviso amarelo com o botão **Resolver**. Sem pendências, o aviso não aparece.
+- **Números do mês.** Atendimentos realizados, pacientes novos e faltas do mês atual.
 
 ## Cadastrar um paciente
 

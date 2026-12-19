@@ -2,16 +2,16 @@
 
 namespace App\Filament\Clinica\Pages;
 
+use App\Filament\Clinica\Widgets\AgendaDeHoje;
 use App\Filament\Clinica\Widgets\AtalhosRapidos;
-use App\Filament\Clinica\Widgets\ProximosAtendimentos;
-use App\Filament\Clinica\Widgets\ResumoClinica;
-use App\Filament\Clinica\Widgets\RetornosAVencer;
+use App\Filament\Clinica\Widgets\CabecalhoInicio;
+use App\Filament\Clinica\Widgets\RetornosParaCombinar;
 use App\Support\Fuso;
 use BackedEnum;
 use Filament\Pages\Dashboard;
 use Filament\Support\Icons\Heroicon;
 
-/** Tela inicial: o que fazer agora (atalhos), como está o dia (números) e quem precisa de atenção (agenda e retornos). */
+/** Tela inicial: como está o dia (resumo), quem é o próximo (agenda de hoje) e quem precisa de atenção (retornos e pendências). */
 class Inicio extends Dashboard
 {
     protected static string $routePath = '/';
@@ -38,11 +38,11 @@ class Inicio extends Dashboard
 
     public function getWidgets(): array
     {
-        return [AtalhosRapidos::class, ResumoClinica::class, ProximosAtendimentos::class, RetornosAVencer::class];
+        return [CabecalhoInicio::class, AtalhosRapidos::class, AgendaDeHoje::class, RetornosParaCombinar::class];
     }
 
     public function getColumns(): int|array
     {
-        return ['default' => 1, 'lg' => 2];
+        return ['default' => 1, 'xl' => 5];
     }
 }
