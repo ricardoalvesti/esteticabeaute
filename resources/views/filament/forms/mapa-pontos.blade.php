@@ -395,7 +395,7 @@
                             <input type="text" maxlength="80" placeholder="Produto" class="{{ $campo }}" :value="etiquetas()[{{ $i }}].produto" @input="setEtiqueta({{ $i }}, 'produto', $event.target.value)" aria-label="Produto {{ $n }}" />
                             <div class="grid grid-cols-2 gap-2">
                                 <input type="text" maxlength="40" placeholder="Lote" class="{{ $campo }}" :value="etiquetas()[{{ $i }}].lote" @input="setEtiqueta({{ $i }}, 'lote', $event.target.value)" aria-label="Lote {{ $n }}" />
-                                <input type="text" maxlength="7" placeholder="Val. mm/aaaa" class="{{ $campo }}" :value="etiquetas()[{{ $i }}].validade" @input="setEtiqueta({{ $i }}, 'validade', $event.target.value)" aria-label="Validade {{ $n }}" />
+                                <input type="text" inputmode="numeric" x-mask="99/9999" maxlength="7" placeholder="Val. mm/aaaa" class="{{ $campo }}" :value="etiquetas()[{{ $i }}].validade" @input="setEtiqueta({{ $i }}, 'validade', $event.target.value)" aria-label="Validade {{ $n }}" />
                             </div>
                             @if ($fotosLote ?? false)
                                 {{-- Foto da etiqueta deste lote: vai junto ao salvar a aplicação. --}}

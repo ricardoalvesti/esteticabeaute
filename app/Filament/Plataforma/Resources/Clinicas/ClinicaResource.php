@@ -52,8 +52,8 @@ class ClinicaResource extends Resource
                 ->columns(['default' => 1, 'md' => 2])
                 ->schema([
                     TextInput::make('nome')->label('Nome da clínica')->required()->maxLength(150)->autofocus()->columnSpanFull(),
-                    TextInput::make('documento')->label('CNPJ ou CPF')->maxLength(18),
-                    TextInput::make('telefone')->label('Telefone / WhatsApp')->tel()->mask('(99) 99999-9999'),
+                    TextInput::make('documento')->label('CNPJ ou CPF')->mask(\App\Support\Mascaras::documento())->placeholder('000.000.000-00')->maxLength(18),
+                    TextInput::make('telefone')->label('Telefone / WhatsApp')->tel()->mask(\App\Support\Mascaras::telefone()),
                     TextInput::make('email')->label('E-mail de contato')->email()->columnSpanFull(),
                 ]),
             Section::make('Contrato')

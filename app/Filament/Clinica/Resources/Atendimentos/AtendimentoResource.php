@@ -66,7 +66,7 @@ class AtendimentoResource extends Resource
                         ->autofocus()
                         ->createOptionForm([
                             TextInput::make('nome')->label('Nome completo')->required()->maxLength(150),
-                            TextInput::make('telefone')->label('WhatsApp')->tel()->mask('(99) 99999-9999'),
+                            TextInput::make('telefone')->label('WhatsApp')->tel()->mask(\App\Support\Mascaras::telefone()),
                         ])
                         ->createOptionUsing(function (array $data) {
                             $conta = auth()->user()->conta->loadMissing('plano');

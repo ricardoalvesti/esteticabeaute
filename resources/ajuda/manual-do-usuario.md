@@ -33,6 +33,8 @@ A tela Início responde três perguntas:
 5. Na seção **Privacidade**, marque que o paciente autorizou o uso dos dados (veja *Privacidade e LGPD*).
 6. Toque em **Criar**.
 
+> **Dica — datas:** em qualquer campo de data você pode **digitar** só os números (`15031990` vira `15/03/1990`; com hora, `181220261430` vira `18/12/2026 14:30`) ou tocar para escolher no calendário. O telefone aceita fixo (10 dígitos) e celular (11 dígitos).
+
 > **Dica:** você também pode cadastrar um paciente novo sem sair da tela de atendimento: no campo *Paciente*, toque no **+** e preencha nome e WhatsApp.
 
 O CPF é conferido automaticamente. Se aparecer *"Esse CPF não parece correto"*, confira os números. Um mesmo CPF não pode ser cadastrado duas vezes na clínica.

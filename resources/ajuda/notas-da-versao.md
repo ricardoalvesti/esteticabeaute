@@ -2,6 +2,15 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.18.4 — 18/12/2026
+
+Datas e telefones ficaram mais fáceis de preencher.
+
+- **Digite a data.** Em todo campo de data (e de data e hora) você pode **digitar** — por exemplo `15031990` vira `15/03/1990` — ou escolher no calendário. A barra e os dois pontos aparecem sozinhos; se a data não existir, o campo fica com contorno vermelho.
+- **Telefone fixo ou celular.** O telefone aceita 10 dígitos (fixo) e 11 (celular), com a máscara certa enquanto você digita.
+- **CNPJ ou CPF.** No cadastro da clínica, o campo ganhou máscara de CPF ou CNPJ.
+- **Validade do lote.** No mapa de aplicação, a validade (mês/ano) ganhou máscara `mm/aaaa`.
+
 ## 0.18.3 — 18/12/2026
 
 O PDF da ficha de anamnese ficou mais organizado.

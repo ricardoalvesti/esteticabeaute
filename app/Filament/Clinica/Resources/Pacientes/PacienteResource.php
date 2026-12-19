@@ -77,7 +77,7 @@ class PacienteResource extends Resource
                     TextInput::make('telefone')
                         ->label('WhatsApp / telefone')
                         ->tel()
-                        ->mask('(99) 99999-9999')
+                        ->mask(\App\Support\Mascaras::telefone())
                         ->placeholder('(85) 99999-9999')
                         ->helperText('Usado para lembretes e envio de orientações.'),
                     DatePicker::make('data_nascimento')
