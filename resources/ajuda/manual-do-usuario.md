@@ -283,7 +283,7 @@ No ícone vermelho de cancelar, o protocolo é encerrado e as sessões **ainda a
 Textos que a equipe envia sempre (confirmação de atendimento, cuidados pós-procedimento, convite de retorno) ficam prontos para mandar com um toque.
 
 1. Vá em **Cadastros → Mensagens de WhatsApp** e toque em **Nova mensagem**.
-2. Dê um **nome**, escolha o **tipo** e escreva o **texto**. Use as palavras entre chaves para o sistema completar: **{paciente}** (primeiro nome), **{data}**, **{hora}**, **{procedimento}**, **{profissional}** e **{clinica}**.
+2. Dê um **nome**, escolha o **tipo** e escreva o **texto**. Para o sistema completar dados sozinho, toque nos botões das chaves abaixo do texto — **{paciente}** (primeiro nome), **{data}**, **{hora}**, **{procedimento}**, **{profissional}** e **{clinica}** — e a chave entra onde o cursor estiver. Uma prévia mostra como a mensagem vai ficar.
 3. Para enviar: na ficha do paciente, toque em **WhatsApp** e escolha a mensagem; ou, na **Agenda**, toque no atendimento e escolha a mensagem. O WhatsApp abre com o texto pronto; confira e envie.
 
 > **Dica:** uma mensagem do tipo **Confirmação de atendimento** ou **Retorno** passa a ser o texto dos *lembretes automáticos*.

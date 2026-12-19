@@ -2,6 +2,13 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.19.1 — 18/12/2026
+
+Montar mensagens de WhatsApp ficou mais fácil.
+
+- **Chaves com um toque.** Ao criar ou editar uma mensagem, toque em **{paciente}**, **{data}**, **{hora}**, **{procedimento}**, **{profissional}** ou **{clinica}** para colocar a chave no texto, onde o cursor estiver. Cada botão explica o que ela vira.
+- **Prévia.** Embaixo do texto aparece como a mensagem vai ficar, com dados de exemplo.
+
 ## 0.19.0 — 18/12/2026
 
 A tela Início foi redesenhada para mostrar o dia de relance.

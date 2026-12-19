@@ -27,8 +27,15 @@ class MensagemPronta extends Model
         'livre' => 'Outra',
     ];
 
-    /** Variáveis aceitas no texto. */
-    public const VARIAVEIS = ['{paciente}', '{data}', '{hora}', '{procedimento}', '{profissional}', '{clinica}'];
+    /** Variáveis aceitas no texto, com o que significam e um exemplo (usado na prévia do formulário). */
+    public const VARIAVEIS = [
+        '{paciente}' => ['Primeiro nome do paciente', 'Maria'],
+        '{data}' => ['Dia do atendimento (dd/mm)', '18/12'],
+        '{hora}' => ['Hora do atendimento', '14:30'],
+        '{procedimento}' => ['Nome do procedimento', 'Limpeza de pele'],
+        '{profissional}' => ['Nome de quem atende', 'Dra. Helena Duarte'],
+        '{clinica}' => ['Nome da clínica', 'Clínica Aurora'],
+    ];
 
     protected function casts(): array
     {

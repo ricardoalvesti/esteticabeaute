@@ -15,6 +15,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -51,7 +52,8 @@ class MensagemProntaResource extends Resource
                     ->helperText('Confirmação e retorno também são usadas nos lembretes.'),
                 Toggle::make('ativo')->label('Ativa')->default(true)->inline(false),
                 Textarea::make('texto')->label('Texto')->rows(6)->required()->maxLength(1500)->columnSpanFull()
-                    ->helperText('Pode usar: '.implode(' ', MensagemPronta::VARIAVEIS).'. Ex.: "Olá, {paciente}! Confirma seu horário em {data} às {hora}?"'),
+                    ->placeholder('Ex.: Olá, {paciente}! Confirma seu horário em {data} às {hora}?'),
+                View::make('filament.forms.chaves-mensagem')->columnSpanFull(),
             ]),
         ]);
     }
