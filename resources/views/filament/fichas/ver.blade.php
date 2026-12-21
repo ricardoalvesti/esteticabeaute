@@ -26,13 +26,35 @@
         </dl>
     </x-filament::section>
 
+    @if ($this->podeMexerNoMapa())
+        <x-filament::section>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm"><strong>Mapa de aplicação</strong> · {{ $ficha->usaMapa() ? 'incluído' : 'não incluído' }} nesta ficha</p>
+                <div class="flex flex-wrap items-center gap-3">
+                    @if (! $ficha->usaMapa())
+                        {{ $this->adicionarMapaAction }}
+                    @else
+                        @if ($ficha->status === \App\Domain\Fichas\StatusFicha::Assinada)
+                            <x-filament::button tag="a" color="gray" :href="\App\Filament\Clinica\Resources\Fichas\FichaResource::getUrl('aplicacao', ['record' => $ficha])">Abrir mapa</x-filament::button>
+                        @endif
+                        {{ $this->removerMapaAction }}
+                    @endif
+                </div>
+            </div>
+        </x-filament::section>
+    @endif
+
     @if (($mapas = $ficha->mapas()->orderBy('sessao')->orderBy('id')->get())->isNotEmpty())
         <x-filament::section heading="Aplicação">
             <ul class="divide-y divide-gray-100 text-sm dark:divide-white/10">
                 @foreach ($mapas as $m)
                     <li class="flex flex-wrap justify-between gap-2 py-2">
                         <span class="font-medium">{{ $m->sessao ? $m->sessao.'ª sessão · ' : '' }}{{ $m->aplicada_em->format('d/m/Y') }}{{ $m->produto ? ' · '.$m->produto : '' }}</span>
-                        <span>{{ $m->totalFormatado() }} · <a class="underline" target="_blank" href="{{ route('mapas-aplicacao.pdf', $m->id) }}">Mapa em PDF</a></span>
+                        @if ($ficha->usaMapa())
+                            <span>{{ $m->totalFormatado() }} · <a class="underline" target="_blank" href="{{ route('mapas-aplicacao.pdf', $m->id) }}">Mapa em PDF</a></span>
+                        @elseif ($m->sessao)
+                            <span>{{ $m->totalFormatado() }}</span>
+                        @endif
                     </li>
                 @endforeach
             </ul>

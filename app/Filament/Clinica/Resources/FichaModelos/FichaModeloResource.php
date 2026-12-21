@@ -103,9 +103,13 @@ class FichaModeloResource extends Resource
                         ]),
                 ]),
                 Tab::make('Mapa de aplicação')->visible(fn (Get $get) => $get('forma') !== 'nenhum')->schema([
+                    Toggle::make('usa_mapa')->label('Incluir mapa de aplicação na ficha')->default(true)->live()
+                        ->helperText(fn (Get $get) => $get('usa_mapa') ? 'As fichas deste modelo já vêm com o mapa.' : 'As fichas deste modelo vêm sem mapa. Em cada ficha ainda dá para adicionar.'),
                     ToggleButtons::make('mapa_fundo')->label('Onde marcar os pontos')->options(FichaModelo::FUNDOS)->inline()->default('clinica')->required()
-                        ->helperText('Com "Foto do paciente", o profissional tira a foto do rosto na hora e marca os pontos sobre ela.'),
-                    Toggle::make('permite_desenho')->label('Permitir desenhar a área de aplicação à mão')->default(false),
+                        ->helperText('Com "Foto do paciente", o profissional tira a foto do rosto na hora e marca os pontos sobre ela.')
+                        ->visible(fn (Get $get) => (bool) $get('usa_mapa'))->dehydratedWhenHidden(),
+                    Toggle::make('permite_desenho')->label('Permitir desenhar a área de aplicação à mão')->default(false)
+                        ->visible(fn (Get $get) => (bool) $get('usa_mapa'))->dehydratedWhenHidden(),
                     Toggle::make('permite_fotos')->label('Permitir tirar fotos do procedimento (antes / depois)')->default(false),
                 ]),
                 Tab::make('Termos')->schema([

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Clinica\Resources\Fichas\Pages;
 
+use App\Filament\Clinica\Resources\Fichas\Concerns\GerenciaMapa;
 use App\Domain\Fichas\Exceptions\FichaInvalida;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\FichaFluxo;
@@ -24,6 +25,7 @@ use Illuminate\Database\Eloquent\Model;
 /** Resumo da ficha e os próximos passos. */
 class VerFicha extends Page
 {
+    use GerenciaMapa;
     use InteractsWithRecord;
 
     protected static string $resource = FichaResource::class;

@@ -249,7 +249,7 @@ class FichaFluxo
 
             $nova = self::criar($antiga->paciente, $antiga->modelo, $antiga->atendimento, $por);
             self::salvarRespostas($nova, $antiga->respostas ?? [], $antiga->opcao, $antiga->produto_informado);
-            $nova->update(['versao_anterior_id' => $antiga->id]);
+            $nova->update(['versao_anterior_id' => $antiga->id, 'usa_mapa' => $antiga->usa_mapa, 'mapa_unidade' => $antiga->mapa_unidade]);
 
             if ($antiga->status === StatusFicha::Assinada) {
                 $antiga->update(['status' => StatusFicha::Substituida]);
@@ -324,6 +324,11 @@ class FichaFluxo
                 'fotos' => ! empty($copia['permite_fotos']),
             ])));
 
+            // Sem mapa na ficha, nada do rosto é gravado.
+            if (! $atual->usaMapa()) {
+                $campos = array_diff($campos, ['pontos', 'tracos', 'foto_fundo_path']);
+            }
+
             $mapa->fill(Arr::only($dados, $campos));
             $mapa->unidade = $tipo->unidade();
             $mapa->conjunto_regioes = $atual->copia_modelo['conjunto_regioes'] ?? 'padrao';
@@ -339,6 +344,56 @@ class FichaFluxo
             }
 
             return $mapa;
+        });
+    }
+
+    /** Liga o mapa só nesta ficha; o modelo e o que o paciente assinou não mudam. */
+    public static function adicionarMapa(Ficha $ficha, User $por, ?string $unidade = null): Ficha
+    {
+        return self::ajustarMapa($ficha, $por, 'mapa adicionado', function (Ficha $atual) use ($unidade) {
+            $semPlano = $atual->tipoPlanoDoModelo() === TipoPlano::Nenhum;
+
+            if ($semPlano && ! in_array($unidade, ['U', 'mL'], true)) {
+                throw new FichaInvalida('Escolha a unidade do mapa: U ou mL.');
+            }
+
+            return ['usa_mapa' => true, 'mapa_unidade' => $semPlano ? $unidade : null];
+        });
+    }
+
+    /** Desliga o mapa enquanto não há nada marcado, para não perder registro. */
+    public static function removerMapa(Ficha $ficha, User $por): Ficha
+    {
+        return self::ajustarMapa($ficha, $por, 'mapa removido', function (Ficha $atual) {
+            $mapas = $atual->mapas()->get();
+
+            if ($mapas->contains(fn (MapaAplicacao $m) => ! empty($m->pontos) || ! empty($m->tracos))) {
+                throw new FichaInvalida('Para remover o mapa, apague antes os pontos e o desenho.');
+            }
+
+            if ($atual->tipoPlanoDoModelo() === TipoPlano::Nenhum && $mapas->isNotEmpty()) {
+                throw new FichaInvalida('Esta ficha já tem aplicação salva, então o mapa fica.');
+            }
+
+            return ['usa_mapa' => false, 'mapa_unidade' => null];
+        });
+    }
+
+    private static function ajustarMapa(Ficha $ficha, User $por, string $o_que, callable $campos): Ficha
+    {
+        self::exigirQuemAplica($por);
+
+        return DB::transaction(function () use ($ficha, $por, $o_que, $campos) {
+            $atual = Ficha::query()->lockForUpdate()->findOrFail($ficha->id);
+
+            if (! in_array($atual->status, [StatusFicha::Rascunho, StatusFicha::Assinada], true)) {
+                throw new FichaTravada('Só dá para mudar o mapa antes de finalizar a ficha.');
+            }
+
+            $atual->update($campos($atual));
+            self::registrar($atual, $por, $o_que);
+
+            return $atual;
         });
     }
 

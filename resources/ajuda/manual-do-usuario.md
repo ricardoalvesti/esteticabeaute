@@ -164,6 +164,14 @@ Para corrigir algo, use **Corrigir (nova versão)**: o paciente assina de novo. 
 - A ficha sai das listas, mas **continua guardada**, com assinaturas e aplicações. Em **Fichas de anamnese**, use o filtro **Excluídas** para abrir (só consulta) e gerar o PDF.
 - Excluir o rascunho criado por **Corrigir (nova versão)** não faz a ficha anterior voltar a valer.
 
+### Ficha com ou sem mapa de aplicação
+
+Cada modelo diz se a ficha vem com o mapa. Numa ficha **ainda não finalizada**, o profissional ou o administrador pode mudar isso só nela:
+
+- **Adicionar:** na tela da ficha (ou em **Registrar aplicação**), toque em **Adicionar mapa de aplicação**. Se o modelo for **Sem plano**, escolha **U** ou **mL**; a ficha passa a pedir o registro da aplicação.
+- **Remover:** toque em **Remover mapa desta ficha**. Só funciona sem pontos nem desenho marcados (em modelo **Sem plano**, só antes de salvar a aplicação).
+- **Sem mapa**, você registra data, produto, lote, validade, etiquetas, observações e fotos. O PDF sai sem o rosto e sem a tabela por região, e por isso não há total de U ou mL.
+
 ### Registrar a aplicação (profissional ou administrador)
 
 - **Toxina botulínica:** escolha a cor das unidades e toque no rosto; informe data, lote, validade, unidades no frasco e volume de reconstituição. A tabela por região anatômica soma tudo no final.
@@ -183,7 +191,7 @@ Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de 
 
 - Em **Cadastros → Modelos de ficha**, na aba **Plano de tratamento**, escolha **Como registrar a aplicação** (**Por região**, **Sessões** ou **Sem plano**). Por região, defina a **unidade de aplicação** (**U** ou **mL**) e se o modelo deve **Pedir rastreio do produto** (já vem ligado; em cada ficha dá para mudar). Em **Produtos usados**, escolha os do cadastro; sem escolher, a ficha sugere todos os da unidade.
 - Ainda em **Plano de tratamento**, escolha **Aplicação com**: **Agulha**, **Cânula** ou **Ambos** (escolha por região).
-- Na aba **Mapa de aplicação**, escolha **Onde marcar os pontos** (rosto padrão, desenho ou **foto do paciente**) e se a ficha permite **desenhar a área à mão** e **tirar fotos do procedimento**.
+- Na aba **Mapa de aplicação**, ligue ou desligue **Incluir mapa de aplicação na ficha**, escolha **Onde marcar os pontos** (rosto padrão, desenho ou **foto do paciente**) e se a ficha permite **desenhar a área à mão** e **tirar fotos do procedimento**.
 - Na aba **Termos**, **Usar termo de revogação** pode ser desligado; a ficha então não oferece **Revogar consentimento**.
 - No mesmo lugar, ajuste perguntas, substâncias e textos, ligue o modelo aos procedimentos ou **copie** um modelo para criar outro. Fichas já criadas guardam o texto da época.
 - Em **Administração → Configurar fichas**, ligue a opção para a **recepção** preencher a anamnese e colher a assinatura. Desligada, a recepção não vê as fichas.

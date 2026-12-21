@@ -2,6 +2,14 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.20.0 — 21/12/2026
+
+O mapa de aplicação agora é opcional na ficha.
+
+- **Ficha com ou sem mapa.** Em **Cadastros → Modelos de ficha**, aba **Mapa de aplicação**, use **Incluir mapa de aplicação na ficha**. Ela vem ligada: seus modelos continuam como estavam.
+- **Adicionar durante o atendimento.** Numa ficha sem mapa, o profissional ou o administrador toca em **Adicionar mapa de aplicação**. Vale só para aquela ficha.
+- **Sem mapa**, a aplicação guarda data, produto, lote, validade, etiquetas, observações e fotos, e o PDF sai sem o rosto e sem a tabela por região.
+
 ## 0.19.1 — 18/12/2026
 
 Montar mensagens de WhatsApp ficou mais fácil.

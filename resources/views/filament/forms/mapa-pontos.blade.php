@@ -23,12 +23,13 @@
     $fundoUrl = $fundoUrl ?? null;
     $permiteDesenho = ($permiteDesenho ?? false) && $foto;
     $permiteFotos = $permiteFotos ?? false;
+    $semMapa = $semMapa ?? false;
     $fotosSalvasMapa = $fotosSalvasMapa ?? [];
 @endphp
 
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div
-        wire:key="mapa-{{ $caminho }}-{{ $unidade }}"
+        wire:key="mapa-{{ $caminho }}-{{ $unidade }}-{{ $semMapa ? 'sem' : 'com' }}"
         x-data="{
             pontos: $wire.$entangle('{{ $caminho }}'),
             sexo: $wire.$entangle('{{ $base }}sexo'),
@@ -151,6 +152,13 @@
         }"
         class="space-y-4"
     >
+        @if ($semMapa)
+            <div class="space-y-2 rounded-xl border-2 border-dashed border-gray-300 p-6 text-center dark:border-white/20">
+                <p class="font-semibold">Esta ficha está sem mapa de aplicação.</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Adicione para marcar os pontos no rosto.</p>
+                <div class="flex justify-center">{{ $this->adicionarMapaAction }}</div>
+            </div>
+        @else
         {{-- Desenho, unidades e números --}}
         <div class="flex flex-wrap items-end gap-4">
             @if ($trocarUnidade)
@@ -379,6 +387,12 @@
                 </div>
             @endunless
         </div>
+
+        {{-- O mapa do cadastro de mapas (sem ficha) não tem esta ação. --}}
+        @if (method_exists($this, 'removerMapaAction'))
+            <div>{{ $this->removerMapaAction }}</div>
+        @endif
+        @endif
 
         @unless ($soMarcas)
             {{-- Rastreio do produto --}}

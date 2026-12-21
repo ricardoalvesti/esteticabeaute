@@ -70,6 +70,7 @@ class Ficha extends Model
             'assinada_em' => 'datetime',
             'finalizada_em' => 'datetime',
             'revogada_em' => 'datetime',
+            'usa_mapa' => 'boolean',
         ];
     }
 
@@ -85,7 +86,25 @@ class Ficha extends Model
 
     public function tipoPlano(): TipoPlano
     {
+        $tipo = $this->tipoPlanoDoModelo();
+
+        // Modelo "Sem plano" que ganhou o mapa passa a registrar na unidade escolhida.
+        if ($tipo === TipoPlano::Nenhum && $this->usa_mapa && $this->mapa_unidade !== null) {
+            return $this->mapa_unidade === 'mL' ? TipoPlano::Volume : TipoPlano::Unidades;
+        }
+
+        return $tipo;
+    }
+
+    public function tipoPlanoDoModelo(): TipoPlano
+    {
         return TipoPlano::tryFrom((string) ($this->copia_modelo['tipo_plano'] ?? '')) ?? TipoPlano::Nenhum;
+    }
+
+    /** Vale o ajuste da ficha; sem ele, o do modelo (fichas antigas sempre tinham mapa). */
+    public function usaMapa(): bool
+    {
+        return $this->tipoPlano() !== TipoPlano::Nenhum && (bool) ($this->usa_mapa ?? $this->copia_modelo['usa_mapa'] ?? true);
     }
 
     /** Documento de quem finalizou, como estava naquele dia. */

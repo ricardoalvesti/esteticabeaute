@@ -18,7 +18,7 @@ class FichaModelo extends Model
     /** Campos que formam o conteúdo da ficha: são copiados para cada ficha criada. */
     public const CONTEUDO = [
         'nome', 'tipo_plano', 'conjunto_regioes', 'sessoes_padrao', 'perguntas', 'opcoes', 'produtos', 'usa_rastreio',
-        'instrumento', 'mapa_fundo', 'permite_desenho', 'permite_fotos',
+        'instrumento', 'mapa_fundo', 'permite_desenho', 'permite_fotos', 'usa_mapa',
         'termo_paciente', 'termo_produto', 'termo_imagem', 'termo_profissional', 'termo_revogacao',
     ];
 
@@ -36,6 +36,7 @@ class FichaModelo extends Model
         'mapa_fundo' => 'clinica',
         'permite_desenho' => false,
         'permite_fotos' => false,
+        'usa_mapa' => true,
     ];
 
     public const INSTRUMENTOS = ['agulha' => 'Agulha', 'canula' => 'Cânula', 'ambos' => 'Ambos'];
@@ -103,6 +104,7 @@ class FichaModelo extends Model
             'usa_rastreio' => 'boolean',
             'permite_desenho' => 'boolean',
             'permite_fotos' => 'boolean',
+            'usa_mapa' => 'boolean',
         ];
     }
 

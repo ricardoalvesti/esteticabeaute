@@ -12,6 +12,7 @@ use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TipoPlano;
+use App\Filament\Clinica\Resources\Fichas\Concerns\GerenciaMapa;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Support\Fuso;
 use Filament\Actions\Action;
@@ -35,6 +36,7 @@ use Livewire\WithFileUploads;
 /** Plano de tratamento: o que foi aplicado, onde e com qual produto. Só profissional e administrador. */
 class Aplicacao extends Page
 {
+    use GerenciaMapa;
     use InteractsWithRecord;
     use WithFileUploads;
 
@@ -155,14 +157,14 @@ class Aplicacao extends Page
                     $tipo === TipoPlano::Sessoes ? TextInput::make('sessao_regiao')->label('Região tratada')->maxLength(120)->required()->columnSpan(['md' => 3]) : null,
                     $tipo === TipoPlano::Sessoes ? TextInput::make('sessao_frascos')->label('Nº de frascos / seringas')->numeric()->minValue(0)->maxValue(50)->required() : null,
                 ]))),
-            Section::make($tipo === TipoPlano::Sessoes ? 'Rosto (opcional)' : 'Plano de tratamento')->icon(Heroicon::OutlinedMapPin)->schema([
+            Section::make($tipo === TipoPlano::Sessoes && $this->ficha()->usaMapa() ? 'Rosto (opcional)' : 'Plano de tratamento')->icon(Heroicon::OutlinedMapPin)->schema([
                 Hidden::make('sexo'),
                 Hidden::make('rastreio'),
                 Hidden::make('foto_fundo_path'),
                 Hidden::make('tracos'),
                 Hidden::make('fotos'),
                 ViewField::make('pontos')->view('filament.forms.mapa-pontos')->hiddenLabel()
-                    ->viewData(['desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo), 'rastreioPadrao' => (bool) ($copia['usa_rastreio'] ?? true), 'fotosLote' => ! $this->porSessoes(), 'instrumento' => $copia['instrumento'] ?? 'ambos',
+                    ->viewData(fn (): array => ['semMapa' => ! $this->ficha()->usaMapa(), 'desenho' => $desenho, 'conjunto' => $mapa?->conjunto_regioes, 'unidade' => $tipo->unidade(), 'escolherSexo' => $mapa !== null || blank($this->ficha()->paciente->sexo), 'rastreioPadrao' => (bool) ($copia['usa_rastreio'] ?? true), 'fotosLote' => ! $this->porSessoes(), 'instrumento' => $copia['instrumento'] ?? 'ambos',
                         'pedeFundo' => $desenho === 'foto' && ($copia['mapa_fundo'] ?? null) === 'paciente', 'fundoUrl' => $this->urlImagem($this->data['foto_fundo_path'] ?? null),
                         'permiteDesenho' => $desenho === 'foto' && ! empty($copia['permite_desenho']), 'permiteFotos' => ! empty($copia['permite_fotos']),
                         'fotosSalvasMapa' => collect($this->data['fotos'] ?? [])->map(fn ($f) => ['url' => $this->urlImagem($f['p'] ?? null), 'rotulo' => $f['rotulo'] ?? 'outra'])->all(), 'fotosSalvas' => $this->fotosSalvas()]),

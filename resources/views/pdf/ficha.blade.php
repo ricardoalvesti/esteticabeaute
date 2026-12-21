@@ -131,7 +131,7 @@
                 </tr>
             @endforeach
         </table>
-        @foreach ($mapas->filter(fn ($m) => ! empty($m->pontos)) as $m)
+        @foreach ($mapas->filter(fn ($m) => $ficha->usaMapa() && ! empty($m->pontos)) as $m)
             <p><strong>{{ $m->sessao }}ª sessão</strong></p>
             @if ($m->desenho !== 'vetor')
                 <div class="rostos-foto"><div>{!! RostoAnatomico::svgDoMapa($m, 'frasco') !!}</div></div>
@@ -154,7 +154,9 @@
                 $linhas = array_filter($linhas, fn ($l) => $l['d'] + $l['e'] > 0);
             }
         @endphp
-        @if ($foto)
+        @if (! $ficha->usaMapa())
+            {{-- Sem mapa: nem rosto nem tabela por região. --}}
+        @elseif ($foto)
             <div class="rostos-foto">
                 @if ($m)
                     <div>{!! RostoAnatomico::svgDoMapa($m, $un) !!}</div>
@@ -192,7 +194,7 @@
             <strong>Nº do lote:</strong> {{ $m?->lote ?: '____________' }}
             @if ($tipo === TipoPlano::Unidades) · <strong>Volume de reconstituição:</strong> {{ $m?->diluente_ml ? $f($m->diluente_ml).' mL' : '________' }} @endif
         </p>
-        @if (! $foto && $m && ! empty($m->pontos))
+        @if ($ficha->usaMapa() && ! $foto && $m && ! empty($m->pontos))
             <div class="faces">
                 @foreach (RostoAnatomico::VISTAS as $v => $rotulo)
                     <div class="face-cx">{!! RostoAnatomico::svgCompleto($v, $m->sexo ?? 'f', false, $m->pontos, true, $conjunto) !!}<div>{{ $rotulo }}</div></div>
