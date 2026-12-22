@@ -9,6 +9,7 @@ use App\Domain\Produtos\Models\Produto;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\CreateMapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\EditMapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\Pages\ListMapasAplicacao;
+use App\Filament\Clinica\Resources\Estoque\Acoes\EstoqueAviso;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Models\User;
 use App\Support\Fuso;
@@ -152,6 +153,7 @@ class MapaAplicacaoResource extends Resource
                     static::botaoDaFicha(),
                     TextInput::make('produto')->label('Produto')->maxLength(120)->columnSpan(['default' => 2, 'md' => 2])
                         ->datalist(fn (Get $get) => Produto::sugestoes($get('unidade') ?: 'U'))
+                        ->live(onBlur: true)->afterStateUpdated(EstoqueAviso::sugerirLote(fn (Get $get) => $get('unidade') ?: 'U'))
                         ->default(fn () => static::repetir()?->produto),
                     TextInput::make('lote')->label('Lote')->maxLength(60)->columnSpan(['default' => 1, 'md' => 1]),
                     DatePicker::make('validade')->label('Validade')->native(false)->displayFormat('d/m/Y')->columnSpan(['default' => 1, 'md' => 1]),

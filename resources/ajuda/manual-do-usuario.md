@@ -27,6 +27,7 @@ A tela Início mostra o seu dia logo na primeira olhada:
 - **Agenda de hoje.** A lista do dia mostra o próximo e os seguintes, cada um com o botão ✓ para marcar como realizado. Os já resolvidos ficam no fim, mais claros, e os atendimentos de **amanhã** aparecem com o botão **Lembrar**, que abre o WhatsApp com a mensagem pronta de confirmação (quando a clínica tem uma). Toque no nome para abrir o atendimento.
 - **Retornos para combinar.** Separados em **Atrasados** (em cobre, primeiro), **Esta semana** e **Próximas semanas**. O botão **Chamar** abre o WhatsApp com a mensagem pronta de retorno (quando existe).
 - **Pendências.** Quando há fichas esperando a assinatura do paciente ou esperando ser finalizadas, aparece um aviso amarelo com o botão **Resolver**. Sem pendências, o aviso não aparece.
+- **Estoque.** Se a clínica controla o estoque, aparecem os lotes vencidos, os que vencem em até 60 dias e os produtos com estoque baixo.
 - **Números do mês.** Atendimentos realizados, pacientes novos e faltas do mês atual.
 
 ## Cadastrar um paciente
@@ -130,7 +131,8 @@ Em **Cadastros → Produtos** (administrador e profissional) ficam os produtos q
 
 1. Toque em **Novo produto**.
 2. Informe a **descrição**, a **unidade** (**U** ou **mL** para o que se aplica, **un** para itens de venda) e, se quiser, a **marca**. O **+** ao lado da marca cadastra uma nova sem sair da tela. As marcas também ficam em **Cadastros → Marcas**.
-3. Produtos e marcas não são excluídos: desmarque **Ativo** para tirar das sugestões.
+3. Informe também **quanto vem em cada frasco ou seringa** (por exemplo, 100 U). Só faz diferença se a clínica controla o estoque, e aí você também pode pedir um aviso de **estoque baixo**.
+4. Produtos e marcas não são excluídos: desmarque **Ativo** para tirar das sugestões.
 
 Os nomes que já estavam nos modelos de ficha foram para este cadastro, sem marca. Confira a unidade de cada um. Nas fichas e nos mapas, o campo **Produto** sugere o cadastro e continua aceitando qualquer texto.
 
@@ -325,6 +327,54 @@ Um **pacote** é um conjunto de sessões vendido de uma vez, como 10 limpezas de
 
 **Pacote vendido antes de usar o E&S.** Registre a venda com o **desconto** igual ao total, para não contar como dinheiro novo. Depois toque em **Dar baixa** e informe quantas sessões o paciente já usou.
 
+### Compras e fornecedores (administrador)
+
+1. Em **Financeiro → Compras**, toque em **Nova compra**.
+2. Escolha o **fornecedor**. O **+** ao lado cadastra um novo sem sair da tela. A lista completa fica em **Cadastros → Fornecedores**.
+3. Em cada produto, informe a **quantidade** de frascos, seringas ou itens, o **custo de cada um** e, se quiser, o **lote** e a **validade**.
+4. Toque em **Salvar compra**.
+
+O **custo** no cadastro do produto passa a ser o da compra mais recente. As vendas já feitas não mudam.
+
+Errou? Abra a compra, toque em **Cancelar compra** e lance de novo. O que entrou no estoque sai, e o custo volta ao anterior.
+
+### Estoque (opcional)
+
+O controle de estoque começa **desligado**. Para usar:
+
+1. O administrador abre **Financeiro → Estoque** e toca em **Configurar**.
+2. Liga **Controlar o estoque**, marca os produtos e salva. A contagem vale a partir desse dia.
+3. Toque em **Contar** em cada produto e informe o que já há na prateleira, com lote e validade. Se o cadastro ainda não diz **quanto vem em cada frasco ou seringa** (por exemplo, 100 U), a tela pergunta.
+
+Daí em diante o saldo anda sozinho:
+
+| O que acontece | O estoque |
+|---|---|
+| Compra lançada | Soma |
+| Mapa ou ficha salvos com o produto | Desconta o que foi marcado |
+| Mapa alterado ou excluído | Acerta ou devolve |
+| Produto vendido | Desconta |
+| Venda ou compra cancelada | Desfaz |
+
+- **Qual lote sai.** O que você informar no mapa. Sem lote, sai primeiro o que **vence antes**. Lote vencido só sai se você o informar.
+- **O nome precisa bater com o cadastro.** Escolha o produto na sugestão do campo. Se o texto não estiver no cadastro, o aviso ao salvar diz que ele não saiu do estoque.
+- **Faltou saldo?** O atendimento é salvo do mesmo jeito, e o saldo fica **negativo**. Quando você lançar a compra que faltava, ele se acerta.
+- **Sobra do frasco.** O sistema desconta só o que foi aplicado. O que foi para o lixo entra em **Descartar**, com o motivo.
+- **Saldo diferente da prateleira?** Toque em **Contar** e informe a quantidade certa.
+- **Compra antiga.** Compra com data anterior ao início do controle guarda o custo, mas não entra no estoque. O sistema avisa.
+- **Desligou e ligou de novo?** O que aconteceu no intervalo não entra. Toque em **Contar** em cada produto para recomeçar com o número certo.
+- **Movimentos** mostra tudo o que entrou e saiu, com data e quem registrou.
+
+Administrador e profissional contam e descartam. A recepção só consulta. O valor em estoque só o administrador vê.
+
+### Margem (administrador)
+
+Ao abrir uma venda, a **Margem** mostra quanto sobra depois do custo e da taxa da maquininha, já com desconto e parcelas dispensadas. Se um item não tem custo, o sistema diz qual falta.
+
+Num atendimento cobrado, se a ficha dele descontou material do estoque, vale o custo **do que foi usado**, no lugar do custo estimado do procedimento. Isso só acontece se todo o material do mapa está no controle; senão, fica a estimativa. Se esse custo inclui outras coisas, como aluguel de sala, elas não entram na conta.
+
+A lista de **Produtos** mostra a margem de cada um, só com preço e custo.
+
 ### Formas de pagamento e taxas (administrador)
 
 Em **Administração → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.
@@ -429,6 +479,7 @@ Nada é gravado: é só uma conta rápida.
 ### Fazer o mapa de aplicação
 1. Em **Pacientes**, toque no **⋯** e em **Novo mapa de aplicação** (ou **Atendimento → Mapa de aplicação → Novo mapa**).
 2. Preencha **produto**, **lote**, **validade** e, em mapas em U, se quiser, a diluição (**unidades no frasco** e **diluente**).
+   - Se a clínica controla o estoque, escolher o **produto** já traz o lote que vence antes. Confira com o frasco.
    - Se o produto já está na ficha do paciente, toque em **Trazer da ficha de dd/mm/aaaa**. Entram **produto**, **lote** e **validade** nos campos vazios, vindos da última ficha **assinada ou finalizada** na mesma unidade (o que foi anotado na aplicação vale mais que o da anamnese). Confira com o frasco usado e salve. O botão não aparece para ficha em rascunho ou revogada.
 3. O rosto segue o **sexo** do cadastro do paciente. Sem sexo informado, escolha o **desenho** (**Feminino** ou **Masculino**). Num mapa já salvo, a troca continua disponível.
 4. Escolha a **unidade** (**U** ou **mL**) e **toque no rosto** para marcar cada ponto. A quantidade padrão fica em **Unidades ao tocar** (ou **mL ao tocar**). A **região** é escolhida sozinha. Trocar a unidade com o mapa já preenchido pede confirmação: os pontos ficam no lugar e as quantidades voltam a zero.

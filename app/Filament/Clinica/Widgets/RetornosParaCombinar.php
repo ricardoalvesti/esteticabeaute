@@ -6,6 +6,7 @@ use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Inicio\PainelInicio;
 use App\Domain\Mensagens\Models\MensagemPronta;
 use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
+use App\Filament\Clinica\Resources\Estoque\EstoqueResource;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use Filament\Widgets\Widget;
 use Livewire\Attributes\On;
@@ -34,9 +35,11 @@ class RetornosParaCombinar extends Widget
             'grupos' => $grupos,
             'total' => $grupos->sum(fn ($g) => $g->count()),
             'pendencias' => $painel->pendencias(),
+            'estoque' => EstoqueResource::canAccess() ? $painel->estoque() : [],
             'mes' => $painel->numerosDoMes(),
             'whatsapp' => fn (Atendimento $a) => $a->paciente ? ($mensagem?->link($a->paciente, $a) ?? $a->paciente->linkWhatsapp()) : null,
             'texto' => fn (Atendimento $a) => PainelInicio::textoRetorno($a),
+            'urlEstoque' => EstoqueResource::getUrl('index'),
             'urlFichas' => FichaResource::getUrl('index'),
             'urlTodos' => AtendimentoResource::getUrl('index'),
         ];

@@ -27,6 +27,7 @@ class Conta extends Model
     {
         return [
             'status' => StatusConta::class,
+            'controla_estoque' => 'boolean',
             'teste_ate' => 'date',
             'contratada_em' => 'datetime',
             'suspensa_em' => 'datetime',

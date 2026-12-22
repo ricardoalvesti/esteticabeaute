@@ -5,6 +5,8 @@ namespace App\Domain\Financeiro;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
+use App\Domain\Estoque\EstoqueFluxo;
+use App\Domain\Estoque\Models\CompraItem;
 use App\Domain\Financeiro\Exceptions\VendaInvalida;
 use App\Domain\Financeiro\Models\FormaPagamento;
 use App\Domain\Financeiro\Models\PacientePacote;
@@ -92,6 +94,8 @@ class VendaFluxo
             if ($venda->atendimento_id) {
                 PacoteFluxo::conferir($venda->atendimento);
             }
+
+            EstoqueFluxo::conferirVenda($venda, $autor);
 
             return $venda->load(['itens', 'parcelas.venda', 'recebimentos']);
         });
@@ -198,6 +202,8 @@ class VendaFluxo
             if ($atendimento) {
                 PacoteFluxo::conferir($atendimento);
             }
+
+            EstoqueFluxo::devolverVenda($atual, $autor); // produtos: a última trava
         });
     }
 
@@ -226,6 +232,7 @@ class VendaFluxo
                 'quantidade' => $item['quantidade'],
                 'preco_unitario' => Dinheiro::paraBanco($item['preco']),
                 'custo_unitario' => $cadastro->custo,
+                'compra_item_id' => $tipo === TipoItem::Produto ? CompraItem::ultimoDe($cadastro->getKey())?->id : null,
                 'total' => Dinheiro::paraBanco($total),
             ]];
         }, array_values($itens));

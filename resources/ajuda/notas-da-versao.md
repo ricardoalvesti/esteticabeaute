@@ -2,6 +2,20 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.25.0 — 22/12/2026
+
+Chegaram as **compras**, o **estoque opcional** e a **margem** de cada venda.
+
+### Novidades
+- **Fornecedores e compras.** O administrador lança a compra em **Financeiro → Compras**. O custo do produto se atualiza sozinho, e a venda mostra de qual fornecedor ele veio.
+- **Estoque, se você quiser.** Em **Financeiro → Estoque**, ligue o controle e escolha os produtos. Compras somam; mapas, fichas e vendas descontam sozinhos, por lote, começando pelo que vence antes.
+- **Avisos de validade.** A tela Início mostra lotes vencidos, os que vencem em até 60 dias e produtos com estoque baixo.
+- **Margem.** Na venda e na lista de produtos, o administrador vê quanto sobra depois do custo, do desconto e da taxa da maquininha.
+
+### Bom saber
+- O controle começa desligado, e nada muda para quem não ligar.
+- Falta de saldo nunca impede um atendimento: o sistema avisa e segue.
+
 ## 0.24.0 — 22/12/2026
 
 Chegaram os **pacotes de sessões**: venda 10, use 1 e veja que restam 9.

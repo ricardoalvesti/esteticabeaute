@@ -20,6 +20,12 @@ class PermissoesFinanceiro
         return (bool) $u?->ehAdmin() && self::contratado($u);
     }
 
+    /** Ver o saldo dos produtos, se a clínica controla estoque. */
+    public static function consultaEstoque(?User $u): bool
+    {
+        return $u !== null && (bool) $u->conta?->controla_estoque && self::contratado($u);
+    }
+
     private static function contratado(User $u): bool
     {
         return (bool) ($u->conta?->plano?->modulo_financeiro ?? true);

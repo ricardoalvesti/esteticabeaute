@@ -4,9 +4,12 @@ namespace App\Domain\Inicio;
 
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
+use App\Domain\Estoque\EstoqueFluxo;
+use App\Domain\Estoque\Models\EstoqueLote;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\StatusFicha;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Domain\Produtos\Models\Produto;
 use App\Support\Fuso;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -103,6 +106,26 @@ class PainelInicio
         return array_values(array_filter([
             $rascunhos ? ($rascunhos === 1 ? '1 ficha ainda sem assinatura do paciente' : $rascunhos.' fichas ainda sem assinatura do paciente') : null,
             $assinadas ? ($assinadas === 1 ? '1 ficha assinada esperando ser finalizada' : $assinadas.' fichas assinadas esperando ser finalizadas') : null,
+        ]));
+    }
+
+    /** @return list<string> lotes vencidos, a vencer e produtos no mínimo. Vazia: nada a fazer ou estoque desligado. */
+    public function estoque(): array
+    {
+        if (! EstoqueFluxo::ligado()) {
+            return [];
+        }
+
+        $hoje = Fuso::hoje()->toDateString();
+        $lotes = EstoqueLote::aVencer()->whereHas('produto', fn ($query) => $query->whereNotNull('controla_estoque_desde'))->pluck('validade');
+        $vencidos = $lotes->filter(fn (Carbon $v) => $v->toDateString() < $hoje)->count();
+        $vencendo = $lotes->count() - $vencidos;
+        $baixos = Produto::comEstoqueBaixo()->count();
+
+        return array_values(array_filter([
+            $vencidos ? ($vencidos === 1 ? '1 lote vencido no estoque' : $vencidos.' lotes vencidos no estoque') : null,
+            $vencendo ? ($vencendo === 1 ? '1 lote vence' : $vencendo.' lotes vencem').' em até '.EstoqueLote::DIAS_DE_AVISO.' dias' : null,
+            $baixos ? ($baixos === 1 ? '1 produto com estoque baixo' : $baixos.' produtos com estoque baixo') : null,
         ]));
     }
 

@@ -12,6 +12,7 @@ use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Fichas\StatusFicha;
 use App\Domain\Fichas\TipoPlano;
+use App\Filament\Clinica\Resources\Estoque\Acoes\EstoqueAviso;
 use App\Filament\Clinica\Resources\Fichas\Concerns\GerenciaMapa;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Support\Fuso;
@@ -149,7 +150,8 @@ class Aplicacao extends Page
                 ->schema(array_values(array_filter([
                     DatePicker::make('aplicada_em')->label('Data de aplicação')->native(false)->displayFormat('d/m/Y')->required(),
                     // Em mL com rastreio ligado, produto e lote vêm das etiquetas de baixo (um por lote).
-                    TextInput::make('produto')->label('Produto')->maxLength(120)->datalist(FichaModelo::produtosSugeridos($copia))->hidden(fn () => $this->produtoPelasEtiquetas()),
+                    TextInput::make('produto')->label('Produto')->maxLength(120)->datalist(FichaModelo::produtosSugeridos($copia))
+                        ->live(onBlur: true)->afterStateUpdated(EstoqueAviso::sugerirLote($tipo->unidade()))->hidden(fn () => $this->produtoPelasEtiquetas()),
                     TextInput::make('lote')->label('Nº do lote')->maxLength(60)->hidden(fn () => $this->produtoPelasEtiquetas()),
                     DatePicker::make('validade')->label('Validade')->native(false)->displayFormat('d/m/Y')->hidden(fn () => $this->produtoPelasEtiquetas()),
                     $tipo === TipoPlano::Unidades ? TextInput::make('frasco_unidades')->label('Unidades no frasco')->numeric()->minValue(1)->maxValue(10000)->columnSpan(['md' => 2]) : null,
@@ -282,7 +284,7 @@ class Aplicacao extends Page
             return;
         }
 
-        Notification::make()->title('Aplicação salva')->success()->send();
+        EstoqueAviso::doMapa(Notification::make()->title('Aplicação salva')->success(), $mapa)->send();
 
         // Sessões voltam aos cartões; nos outros planos o próximo passo (finalizar) está na tela da ficha.
         $this->redirect(FichaResource::getUrl($this->porSessoes() ? 'aplicacao' : 'view', ['record' => $this->record]));

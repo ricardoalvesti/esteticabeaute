@@ -6,6 +6,8 @@ use App\Domain\Aplicacao\Diluicao;
 use App\Domain\Aplicacao\RostoAnatomico;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Contas\Concerns\PertenceAConta;
+use App\Domain\Contas\ContaAtual;
+use App\Domain\Estoque\EstoqueFluxo;
 use App\Domain\Fichas\Exceptions\FichaTravada;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\StatusFicha;
@@ -14,6 +16,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 /** Mapa de aplicação: pontos marcados no rosto com as unidades de cada um, mais produto, lote e diluição. */
 class MapaAplicacao extends Model
@@ -59,6 +62,17 @@ class MapaAplicacao extends Model
         ];
     }
 
+    /** O mapa e a baixa no estoque gravam juntos, ou nenhum dos dois. */
+    public function save(array $options = []): bool
+    {
+        return DB::transaction(fn () => parent::save($options));
+    }
+
+    public function delete(): ?bool
+    {
+        return DB::transaction(fn () => parent::delete());
+    }
+
     protected static function booted(): void
     {
         static::saving(function (self $mapa) {
@@ -95,6 +109,14 @@ class MapaAplicacao extends Model
         });
 
         static::deleting(fn (self $mapa) => $mapa->garantirFichaAberta());
+
+        // Anotação, foto ou assinatura não mexem no estoque.
+        static::saved(function (self $mapa): void {
+            if ($mapa->wasRecentlyCreated || $mapa->wasChanged(['pontos', 'rastreio', 'produto', 'lote', 'unidade', 'aplicada_em', 'total_unidades', 'deleted_at'])) {
+                EstoqueFluxo::conferirMapa($mapa);
+            }
+        });
+        static::deleted(fn (self $mapa) => EstoqueFluxo::devolverMapa($mapa));
     }
 
     /** Aceita só pontos bem formados dentro do desenho, com unidades razoáveis. */
@@ -172,7 +194,7 @@ class MapaAplicacao extends Model
     public static function caminhoDaFicha(mixed $caminho, ?int $fichaId): ?string
     {
         $c = is_string($caminho) ? $caminho : '';
-        $conta = app(\App\Domain\Contas\ContaAtual::class)->id();
+        $conta = app(ContaAtual::class)->id();
 
         return $fichaId && $conta && preg_match('#^mapas/'.$conta.'/'.$fichaId.'/[A-Za-z0-9]{40}\.jpg$#', $c) ? $c : null;
     }

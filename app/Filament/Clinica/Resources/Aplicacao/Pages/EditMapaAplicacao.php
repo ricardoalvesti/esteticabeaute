@@ -2,8 +2,12 @@
 
 namespace App\Filament\Clinica\Resources\Aplicacao\Pages;
 
+use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Filament\Clinica\Resources\Aplicacao\MapaAplicacaoResource;
+use App\Filament\Clinica\Resources\Estoque\Acoes\EstoqueAviso;
+use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditMapaAplicacao extends EditRecord
@@ -17,6 +21,14 @@ class EditMapaAplicacao extends EditRecord
         return [DeleteAction::make()->label('Excluir')];
     }
 
+    protected function getSavedNotification(): ?Notification
+    {
+        /** @var MapaAplicacao $mapa */
+        $mapa = $this->getRecord();
+
+        return ($aviso = parent::getSavedNotification()) ? EstoqueAviso::doMapa($aviso, $mapa) : null;
+    }
+
     protected function getRedirectUrl(): string
     {
         return MapaAplicacaoResource::getUrl('index');
@@ -28,7 +40,7 @@ class EditMapaAplicacao extends EditRecord
         parent::mount($record);
 
         if ($ficha = $this->getRecord()->ficha_id) {
-            $this->redirect(\App\Filament\Clinica\Resources\Fichas\FichaResource::getUrl('view', ['record' => $ficha]));
+            $this->redirect(FichaResource::getUrl('view', ['record' => $ficha]));
         }
     }
 }

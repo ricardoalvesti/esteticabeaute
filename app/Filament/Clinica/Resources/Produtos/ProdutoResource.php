@@ -3,12 +3,15 @@
 namespace App\Filament\Clinica\Resources\Produtos;
 
 use App\Domain\Fichas\PermissoesFicha;
+use App\Domain\Financeiro\Margem;
+use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Produtos\Models\Marca;
 use App\Domain\Produtos\Models\Produto;
 use App\Filament\Clinica\Componentes\CampoDinheiro;
 use App\Filament\Clinica\Resources\Produtos\Pages\CreateProduto;
 use App\Filament\Clinica\Resources\Produtos\Pages\EditProduto;
 use App\Filament\Clinica\Resources\Produtos\Pages\ListProdutos;
+use App\Support\Dinheiro;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -17,6 +20,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -48,6 +52,13 @@ class ProdutoResource extends Resource
         return PermissoesFicha::aplica(auth()->user());
     }
 
+    public static function campoConteudo(): TextInput
+    {
+        return TextInput::make('conteudo')->label('Quanto vem em cada frasco ou seringa')->numeric()->step('any')->minValue(0.01)->maxValue(9999999)
+            ->suffix(fn (Get $get) => $get('unidade'))->placeholder('Ex.: 100')
+            ->visible(fn (Get $get) => $get('unidade') !== 'un');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
@@ -58,9 +69,13 @@ class ProdutoResource extends Resource
                     ->searchable()
                     ->createOptionForm([MarcaResource::campoNome()])
                     ->createOptionUsing(fn (array $data) => Marca::create($data)->getKey()),
-                ToggleButtons::make('unidade')->label('Unidade')->options(Produto::UNIDADES_CADASTRO)->inline()->default('U')->required()
+                ToggleButtons::make('unidade')->label('Unidade')->options(Produto::UNIDADES_CADASTRO)->inline()->default('U')->required()->live()
                     ->helperText('Use "un" para itens vendidos ao paciente, como um creme. Eles não aparecem nas fichas.'),
+                self::campoConteudo(),
                 ...CampoDinheiro::precoECusto(),
+                TextInput::make('estoque_minimo')->label('Avisar quando o estoque chegar a')->numeric()->step('any')->minValue(0)->maxValue(9999999)
+                    ->suffix(fn (Get $get) => $get('unidade'))
+                    ->visible(fn () => PermissoesFinanceiro::consultaEstoque(auth()->user())),
                 Toggle::make('ativo')->label('Ativo (aparece nas sugestões)')->default(true)->inline(false),
             ]),
         ]);
@@ -75,6 +90,9 @@ class ProdutoResource extends Resource
                 TextColumn::make('marca.nome')->label('Marca')->searchable()->placeholder('—'),
                 TextColumn::make('unidade')->label('Unidade')->badge(),
                 TextColumn::make('preco')->label('Preço')->money('BRL')->placeholder('—')->sortable(),
+                TextColumn::make('margem')->label('Margem')->placeholder('—')
+                    ->state(fn (Produto $record) => $record->preco === null || $record->custo === null ? null : Margem::texto(Margem::entre(Dinheiro::doBanco($record->preco), Dinheiro::doBanco($record->custo))))
+                    ->visible(fn () => PermissoesFinanceiro::administra(auth()->user())),
                 IconColumn::make('ativo')->label('Ativo')->boolean(),
             ])
             ->filters([SelectFilter::make('unidade')->label('Unidade')->options(Produto::UNIDADES_CADASTRO)])

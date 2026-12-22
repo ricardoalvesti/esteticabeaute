@@ -3,17 +3,22 @@
 namespace Database\Seeders;
 
 use App\Domain\Acesso\PapelUsuario;
+use App\Domain\Aplicacao\Models\MapaAplicacao;
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
 use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Contas\StatusConta;
+use App\Domain\Estoque\CompraFluxo;
+use App\Domain\Estoque\Models\Fornecedor;
+use App\Domain\Fichas\ModelosPadrao;
 use App\Domain\Financeiro\Models\FormaPagamento;
 use App\Domain\Financeiro\Models\Pacote;
 use App\Domain\Financeiro\VendaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\Models\Plano;
 use App\Domain\Procedimentos\Models\Procedimento;
+use App\Domain\Produtos\Models\Produto;
 use App\Models\User;
 use App\Support\Fuso;
 use Illuminate\Database\Seeder;
@@ -56,7 +61,7 @@ class DemoClinicaSeeder extends Seeder
             Procedimento::create(['nome' => 'Ácido hialurônico', 'duracao_minutos' => 60, 'intervalo_manutencao_meses' => 12]);
             Procedimento::create(['nome' => 'Bioestimulador', 'duracao_minutos' => 60, 'intervalo_manutencao_meses' => 12]);
             // Liga cada procedimento ao seu modelo de ficha.
-            \App\Domain\Fichas\ModelosPadrao::criarPara($conta);
+            ModelosPadrao::criarPara($conta);
 
             $pacientes = [
                 ['nome' => 'Marina Alves', 'telefone' => '(85) 98811-2233', 'data_nascimento' => '1988-04-12'],
@@ -105,6 +110,21 @@ class DemoClinicaSeeder extends Seeder
             foreach ([14, 7] as $dias) {
                 Atendimento::create(['paciente_id' => $p[1]->id, 'procedimento_id' => $limpeza->id, 'profissional_id' => $admin->id, 'data_hora' => Fuso::hoje()->subDays($dias)->setTime(11, 0), 'status' => StatusAtendimento::Realizado]);
             }
+
+            // Estoque ligado: dois frascos comprados e um mapa que usou 40 U.
+            $conta->update(['controla_estoque' => true]);
+            $frasco = Produto::create(['descricao' => 'Toxina exemplo 100 U', 'unidade' => 'U', 'conteudo' => '100.00', 'estoque_minimo' => '100.00', 'controla_estoque_desde' => Fuso::hoje()->subDays(30)->toDateString()]);
+            CompraFluxo::registrar([
+                'chave' => (string) Str::uuid(),
+                'fornecedor_id' => Fornecedor::create(['nome' => 'Distribuidora Fictícia', 'telefone' => '(85) 3000-0000'])->id,
+                'data' => Fuso::hoje()->subDays(20),
+                'nota_numero' => '1001',
+                'itens' => [['produto_id' => $frasco->id, 'quantidade' => 2, 'custo' => 80000, 'lote' => 'EX2026', 'validade' => Fuso::hoje()->addDays(45)]],
+            ], $admin);
+            MapaAplicacao::create([
+                'paciente_id' => $p[1]->id, 'profissional_id' => $admin->id, 'aplicada_em' => Fuso::hoje()->subDays(7), 'produto' => $frasco->descricao, 'lote' => 'EX2026',
+                'pontos' => [['id' => '1', 'x' => 90, 'y' => 60, 'r' => 1, 'u' => 20], ['id' => '2', 'x' => 110, 'y' => 60, 'r' => 1, 'u' => 20]],
+            ]);
         });
     }
 }

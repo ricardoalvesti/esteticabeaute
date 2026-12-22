@@ -8,6 +8,7 @@ use App\Domain\Financeiro\Models\Venda;
 use App\Domain\Financeiro\TipoItem;
 use App\Domain\Financeiro\VendaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
+use App\Filament\Clinica\Resources\Estoque\Acoes\EstoqueAviso;
 use App\Filament\Clinica\Resources\Financeiro\VendaResource;
 use App\Support\Dinheiro;
 use BackedEnum;
@@ -120,6 +121,14 @@ class CreateVenda extends CreateRecord
         $venda = $this->getRecord();
 
         return $venda->quitada() ? 'Venda registrada e paga' : 'Venda registrada';
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        /** @var Venda $venda */
+        $venda = $this->getRecord();
+
+        return ($aviso = parent::getCreatedNotification()) ? EstoqueAviso::daVenda($aviso, $venda) : null;
     }
 
     protected function getRedirectUrl(): string

@@ -40,6 +40,14 @@
             </div>
         @endforeach
 
+        @foreach ($estoque as $e)
+            <div class="es-aviso">
+                <x-filament::icon icon="heroicon-o-archive-box" class="h-5 w-5" />
+                <span>{{ $e }}</span>
+                <a href="{{ $urlEstoque }}" wire:navigate>Ver estoque</a>
+            </div>
+        @endforeach
+
     </section>
 
     <section class="es-cartao">

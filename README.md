@@ -50,7 +50,7 @@ Cobrem isolamento entre clínicas, cálculo de retorno, CPF, leitura da ajuda e 
 ## Arquitetura
 
 - **Multi-clínica (tenant = `Conta`).** `ContaAtual` (scoped, seguro no Octane) + `ContaScope` (filtra por clínica; sem clínica ativa não devolve nada) + trait `PertenceAConta` (preenche `conta_id` e recusa gravar em outra clínica). Middleware `DefinirContaAtual` define a clínica e bloqueia contas suspensas ou canceladas.
-- **Domínio** em `app/Domain/*` (Contas, Planos, Acesso, Pacientes, Procedimentos, Atendimentos, Financeiro, Plataforma, Ajuda); telas em `app/Filament/{Clinica,Plataforma}`.
+- **Domínio** em `app/Domain/*` (Contas, Planos, Acesso, Pacientes, Procedimentos, Atendimentos, Financeiro, Estoque, Plataforma, Ajuda); telas em `app/Filament/{Clinica,Plataforma}`.
 - **Ajuda** em `resources/ajuda/` (manual e notas da versão em Markdown, lidos pelas páginas *Ajuda* e *Notas da versão*). A primeira versão listada nas notas é a versão do sistema, exibida no fim da página (computador), no rodapé do menu ☰ (celular) e no login.
 - **Visual** em [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md); backoffice em [docs/MANUAL-PLATAFORMA.md](docs/MANUAL-PLATAFORMA.md).
 
@@ -71,6 +71,8 @@ v0.11.0: fichas de anamnese (`App\Domain\Fichas`). `FichaModelo` é editável pe
 O alerta de interações (v0.7.0) é por palavras de atenção cadastradas pela clínica em cada suplemento, cruzadas com alergias e medicamentos da ficha (`App\Domain\Suplementacao\AlertaDeInteracoes`); não há base clínica embutida e o alerta nunca bloqueia.
 
 O portal do paciente (v0.6.0) é por **link pessoal sem senha** (`/p/{token}`; só o hash sha256 fica no banco, validade 7–60 dias, um link ativo por paciente, exige aceite LGPD). Expõe presença, remarcação (pedido) e envio de exames; nenhum dado de saúde.
+
+v0.25.0: financeiro, fase 3 (`App\Domain\Estoque`): fornecedores, compras, estoque opcional por lote e margem (`Financeiro\Margem`). Só `CompraFluxo` e `EstoqueFluxo` gravam; quantidades em centésimos inteiros; saldo é a soma dos movimentos ativos e pode ficar negativo. A baixa parte de `MapaAplicacao::saved` (`conferirMapa`, que pode rodar quantas vezes for) e de `VendaFluxo`; o mapa guarda o produto como texto, casado com o cadastro em `ConsumoDoMapa`. O produto é sempre a última trava.
 
 v0.24.0: financeiro, fase 2: pacotes de sessões e dispensa de parcela. Só `PacoteFluxo` grava saldo (`pacientes_pacotes`) e baixas (`sessoes_consumidas`); a baixa automática parte dos eventos de `Atendimento` (`PacoteFluxo::conferir`, que pode rodar quantas vezes for). Ordem das travas: atendimento, depois saldos por id.
 

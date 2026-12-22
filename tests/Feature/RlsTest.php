@@ -8,8 +8,10 @@ use App\Domain\Suplementacao\Models\Sintoma;
 use App\Domain\Suplementacao\Models\Suplemento;
 use App\Support\Fuso;
 use App\Support\Rls;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
+require_once __DIR__.'/../EstoqueSupport.php';
 require_once __DIR__.'/../FinanceiroSupport.php';
 
 /**
@@ -69,7 +71,7 @@ it('o banco recusa gravar linha de outra clínica', function () {
         try {
             // Savepoint: a transação do teste segue utilizável depois do erro.
             DB::transaction(fn () => DB::table('pacientes')->insert(['conta_id' => $this->b->id, 'nome' => 'Intruso', 'created_at' => now(), 'updated_at' => now()]));
-        } catch (\Illuminate\Database\QueryException $e) {
+        } catch (QueryException $e) {
             return $e->getMessage();
         }
 
@@ -211,4 +213,22 @@ it('pacotes, saldos e sessões de outra clínica não aparecem, nem sem o escopo
     });
 
     expect($contar($this->a))->toBe([0, 0, 0, 0])->and($contar($this->b))->toBe([1, 1, 1, 1]);
+});
+
+it('compras e estoque de outra clínica não aparecem, nem sem o escopo da aplicação', function () {
+    $tabelas = ['fornecedores', 'compras', 'compra_itens', 'estoque_lotes', 'estoque_movimentos'];
+    $b = criarUsuario($this->b);
+
+    comoPapelDaAplicacao(fn () => comoConta($this->b, function () use ($b) {
+        ligarEstoque();
+        comprar($b, produtoControlado());
+    }));
+
+    $contar = fn ($conta) => comoPapelDaAplicacao(function () use ($conta, $tabelas) {
+        app(ContaAtual::class)->definirId($conta->id);
+
+        return array_map(fn ($t) => DB::table($t)->count(), $tabelas);
+    });
+
+    expect($contar($this->a))->toBe([0, 0, 0, 0, 0])->and($contar($this->b))->toBe([1, 1, 1, 1, 1]);
 });

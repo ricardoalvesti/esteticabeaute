@@ -4,7 +4,9 @@ namespace App\Filament\Clinica\Resources\Financeiro;
 
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Financeiro\CondicaoPagamento;
+use App\Domain\Financeiro\Margem;
 use App\Domain\Financeiro\Models\Venda;
+use App\Domain\Financeiro\Models\VendaItem;
 use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Financeiro\TipoItem;
 use App\Domain\Financeiro\VendaFluxo;
@@ -178,6 +180,17 @@ class VendaResource extends Resource
                 TextEntry::make('data')->label('Data')->date('d/m/Y'),
                 TextEntry::make('total')->label('Total')->money('BRL')->weight(FontWeight::Bold),
                 TextEntry::make('situacao')->label('Situação')->badge()->state(fn (Venda $record) => $record->situacao()[0])->color(fn (Venda $record) => $record->situacao()[1]),
+                TextEntry::make('margem')->label('Margem')->visible(fn (Venda $record) => $admin() && $record->cancelada_em === null)
+                    ->state(function (Venda $record) {
+                        $m = Margem::da($record);
+
+                        return $m['margem'] === null ? 'Falta o custo de '.implode(', ', $m['faltam']) : Margem::texto($m);
+                    })
+                    ->helperText(function (Venda $record) {
+                        $m = Margem::da($record);
+
+                        return $m['custo'] === null ? null : 'Custo '.Dinheiro::formatar($m['custo']).($m['taxas'] ? ' · taxas '.Dinheiro::formatar($m['taxas']) : '');
+                    }),
                 TextEntry::make('desconto')->label('Desconto')->money('BRL')->visible(fn (Venda $record) => Dinheiro::doBanco($record->desconto) > 0),
                 TextEntry::make('autor.name')->label('Registrada por')->placeholder('—'),
                 TextEntry::make('observacoes')->label('Observações')->visible(fn (Venda $record) => filled($record->observacoes))->columnSpanFull(),
@@ -191,6 +204,8 @@ class VendaResource extends Resource
                 TextEntry::make('total')->label('Total')->money('BRL'),
                 TextEntry::make('custo_unitario')->label('Custo')->money('BRL')->placeholder('—')->visible($admin),
                 TextEntry::make('profissional.name')->label('Profissional')->placeholder('—'),
+                TextEntry::make('fornecedor')->label('Fornecedor')->state(fn (VendaItem $record) => $record->fornecedores())
+                    ->visible(fn (VendaItem $record) => $admin() && $record->tipo === TipoItem::Produto && $record->fornecedores() !== ''),
             ]),
         ]);
     }

@@ -2,8 +2,12 @@
 
 use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
+use App\Domain\Estoque\EstoqueFluxo;
+use App\Domain\Estoque\Models\Compra;
 use App\Domain\Financeiro\Models\PacientePacote;
 use App\Domain\Financeiro\Models\Venda;
+use App\Domain\Inicio\PainelInicio;
+use App\Domain\Produtos\Models\Produto;
 use Database\Seeders\DemoClinicaSeeder;
 use Database\Seeders\PlanoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -20,4 +24,9 @@ it('a clínica de exemplo nasce completa, com vendas, e rodar de novo não dupli
 
     $saldo = app(ContaAtual::class)->comoConta(Conta::where('email', 'contato@aurora.demo')->sole(), fn () => PacientePacote::sole()->restantes());
     expect($saldo)->toBe(8);
+
+    $estoque = app(ContaAtual::class)->comoConta(Conta::where('email', 'contato@aurora.demo')->sole(), fn () => [
+        Compra::count(), EstoqueFluxo::saldo(Produto::whereNotNull('controla_estoque_desde')->sole()), app(PainelInicio::class)->estoque(),
+    ]);
+    expect($estoque)->toBe([1, 16000, ['1 lote vence em até 60 dias']]);
 });
