@@ -4,11 +4,13 @@ namespace App\Domain\Atendimentos\Models;
 
 use App\Domain\Atendimentos\StatusAtendimento;
 use App\Domain\Contas\Concerns\PertenceAConta;
+use App\Domain\Financeiro\Models\Venda;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 class Atendimento extends Model
@@ -67,6 +69,12 @@ class Atendimento extends Model
     public function paciente(): BelongsTo
     {
         return $this->belongsTo(Paciente::class)->withTrashed();
+    }
+
+    /** A cobrança deste atendimento, se houver (as canceladas não contam). */
+    public function vendaAtiva(): HasOne
+    {
+        return $this->hasOne(Venda::class)->whereNull('cancelada_em');
     }
 
     public function acompanhamento(): BelongsTo

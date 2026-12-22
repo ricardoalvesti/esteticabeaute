@@ -17,6 +17,7 @@ class Plano extends Model
         return [
             'preco_mensal' => 'decimal:2',
             'ativo' => 'boolean',
+            'modulo_financeiro' => 'boolean',
         ];
     }
 

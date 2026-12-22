@@ -17,6 +17,8 @@ Mostra clínicas **ativas**, em **teste**, **suspensas** e a **receita mensal re
 ## Planos
 **Comercial → Planos:** nome, preço mensal e limites de usuários e pacientes (vazio = ilimitado). Os planos iniciais (Essencial, Profissional, Clínica) têm valores ilustrativos; ajuste ao seu comercial.
 
+**Inclui o financeiro** (desde a v0.21.0) liga ou desliga vendas e contas a receber para as clínicas do plano. Vem ligado; clínica sem plano tem acesso. Desligar esconde as telas, sem apagar dados.
+
 Os limites **valem de verdade** (desde a v0.9.0):
 
 - **Usuários:** conta só os usuários **ativos** da clínica. Ao chegar no limite, não dá para criar nem reativar usuário.

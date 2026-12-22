@@ -4,12 +4,15 @@ namespace App\Filament\Clinica\Resources\Atendimentos;
 
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
+use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\LimitesDoPlano;
 use App\Support\Fuso;
 use Filament\Support\Exceptions\Halt;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\CreateAtendimento;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
+use App\Filament\Clinica\Resources\Financeiro\Acoes\CobrarNotificacao;
+use App\Filament\Clinica\Resources\Financeiro\VendaResource;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\EditAtendimento;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\ListAtendimentos;
 use App\Models\User;
@@ -111,6 +114,7 @@ class AtendimentoResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with('vendaAtiva'))
             ->columns([
                 TextColumn::make('data_hora')->label('Quando')->dateTime('d/m/Y H:i')->sortable()->weight('semibold'),
                 TextColumn::make('paciente.nome')->label('Paciente')->searchable()->sortable(),
@@ -144,12 +148,19 @@ class AtendimentoResource extends Resource
                     ->action(function (Atendimento $record): void {
                         $record->update(['status' => StatusAtendimento::Realizado]);
 
-                        Notification::make()
+                        $aviso = Notification::make()
                             ->title('Atendimento realizado')
                             ->body($record->retorno_previsto_em ? 'Retorno previsto para '.$record->retorno_previsto_em->format('d/m/Y').'.' : null)
-                            ->success()
-                            ->send();
+                            ->success();
+
+                        CobrarNotificacao::em($aviso, $record)->send();
                     }),
+                Action::make('cobrar')->label('Cobrar')->icon(Heroicon::OutlinedBanknotes)->color('success')
+                    ->visible(fn (Atendimento $r) => $r->status === StatusAtendimento::Realizado && ! $r->vendaAtiva && PermissoesFinanceiro::vende(auth()->user()))
+                    ->url(fn (Atendimento $r) => VendaResource::urlCobrar($r)),
+                Action::make('cobrado')->label('Cobrado')->icon(Heroicon::OutlinedCheckBadge)->color('gray')
+                    ->visible(fn (Atendimento $r) => $r->vendaAtiva !== null && PermissoesFinanceiro::vende(auth()->user()))
+                    ->url(fn (Atendimento $r) => $r->vendaAtiva ? VendaResource::getUrl('view', ['record' => $r->vendaAtiva]) : null),
                 ActionGroup::make([
                     Action::make('ficha')->label(fn (Atendimento $r) => FichaResource::fichaDoAtendimento($r->id) ? 'Continuar ficha de anamnese' : 'Iniciar ficha de anamnese')->icon(Heroicon::OutlinedClipboardDocumentCheck)
                         ->visible(fn () => FichaResource::canAccess())

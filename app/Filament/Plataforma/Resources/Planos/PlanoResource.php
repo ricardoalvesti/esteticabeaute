@@ -46,6 +46,8 @@ class PlanoResource extends Resource
                     TextInput::make('preco_mensal')->label('Preço mensal')->numeric()->prefix('R$')->minValue(0)->required()->default(0),
                     TextInput::make('limite_usuarios')->label('Limite de usuários')->numeric()->minValue(1)->helperText('Vazio = sem limite.'),
                     TextInput::make('limite_pacientes')->label('Limite de pacientes')->numeric()->minValue(1)->helperText('Vazio = sem limite.'),
+                    Toggle::make('modulo_financeiro')->label('Inclui o financeiro')->default(true)
+                        ->helperText('Desligado, as clínicas deste plano não veem vendas nem contas a receber.'),
                     Toggle::make('ativo')->label('Disponível para venda')->default(true),
                 ]),
         ]);
@@ -60,6 +62,7 @@ class PlanoResource extends Resource
                 TextColumn::make('limite_usuarios')->label('Usuários')->placeholder('Ilimitado'),
                 TextColumn::make('limite_pacientes')->label('Pacientes')->placeholder('Ilimitado'),
                 TextColumn::make('contas_count')->label('Clínicas')->counts('contas'),
+                IconColumn::make('modulo_financeiro')->label('Financeiro')->boolean(),
                 IconColumn::make('ativo')->label('À venda')->boolean(),
             ])
             ->defaultSort('preco_mensal')

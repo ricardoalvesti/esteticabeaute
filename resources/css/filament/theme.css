@@ -177,7 +177,7 @@
 .es-tag-agora { display: block; font-size: .72rem; font-weight: 700; color: var(--es-sage); text-transform: uppercase; letter-spacing: .05em; }
 .es-linha { display: flex; align-items: center; gap: .8rem; padding: .55rem .2rem; border-top: 1px solid rgb(0 0 0 / 7%); min-height: 3.6rem; }
 .dark .es-linha { border-color: rgb(255 255 255 / 8%); }
-.es-linha-feita { opacity: .6; }
+.es-linha-feita > :not(.es-botao) { opacity: .6; }
 .es-hora { font-weight: 700; min-width: 3.3rem; font-variant-numeric: tabular-nums; }
 .es-avatar { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; flex: none; }
 .es-quem { flex: 1; min-width: 0; color: inherit; }

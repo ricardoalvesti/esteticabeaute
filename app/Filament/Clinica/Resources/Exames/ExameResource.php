@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Resources\Exames;
 
 use App\Domain\Contas\ContaAtual;
 use App\Domain\Exames\Models\Exame;
+use App\Filament\Clinica\Componentes\CampoDinheiro;
 use App\Filament\Clinica\Resources\Exames\Pages\CreateExame;
 use App\Filament\Clinica\Resources\Exames\Pages\EditExame;
 use App\Filament\Clinica\Resources\Exames\Pages\ListExames;
@@ -58,6 +59,7 @@ class ExameResource extends Resource
                         ),
                     TextInput::make('categoria')->label('Categoria')->maxLength(60)->placeholder('Ex.: Sangue, Vitaminas, Hormônios'),
                     Toggle::make('ativo')->label('Ativo')->default(true),
+                    ...CampoDinheiro::precoECusto(),
                     Textarea::make('preparo')->label('Preparo do paciente')->rows(2)->columnSpanFull()
                         ->helperText('Aparece na solicitação impressa. Ex.: jejum de 8 horas.'),
                 ]),
@@ -71,6 +73,7 @@ class ExameResource extends Resource
                 TextColumn::make('nome')->label('Exame')->searchable()->sortable()->weight('semibold'),
                 TextColumn::make('categoria')->label('Categoria')->badge()->color('gray')->placeholder('—')->sortable(),
                 TextColumn::make('preparo')->label('Preparo')->limit(50)->placeholder('—')->toggleable(),
+                TextColumn::make('preco')->label('Preço')->money('BRL')->placeholder('—')->sortable(),
                 IconColumn::make('ativo')->label('Ativo')->boolean(),
             ])
             ->defaultSort('nome')

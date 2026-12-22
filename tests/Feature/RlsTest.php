@@ -8,7 +8,7 @@ use App\Domain\Suplementacao\Models\Suplemento;
 use App\Support\Rls;
 use Illuminate\Support\Facades\DB;
 
-require_once __DIR__.'/../Support.php';
+require_once __DIR__.'/../FinanceiroSupport.php';
 
 /**
  * Os testes rodam com o dono do banco (ignora o RLS). Aqui assumimos o papel da aplicação, `es_app`, que obedece.
@@ -172,4 +172,25 @@ it('o papel da aplicação não ignora o RLS, e o dono sim', function () {
 
 it('toda tabela com conta_id (exceto users) tem RLS ligado', function () {
     expect(Rls::tabelasDescobertas())->toBe([]);
+});
+
+it('vendas, itens, parcelas e recebimentos de outra clínica não aparecem, nem sem o escopo da aplicação', function () {
+    $tabelas = ['vendas', 'venda_itens', 'parcelas', 'recebimentos'];
+    comoConta($this->b, fn () => vender(criarUsuario($this->b)));
+
+    $contar = fn ($conta) => comoPapelDaAplicacao(function () use ($conta, $tabelas) {
+        app(ContaAtual::class)->definirId($conta->id);
+
+        return array_map(fn ($t) => DB::table($t)->count(), $tabelas);
+    });
+
+    expect($contar($this->a))->toBe([0, 0, 0, 0])->and($contar($this->b))->toBe([1, 1, 1, 1]);
+});
+
+it('o papel da aplicação consegue vender e receber', function () {
+    $user = criarUsuario($this->a);
+
+    $quitada = comoPapelDaAplicacao(fn () => comoConta($this->a, fn () => vender($user)->quitada()));
+
+    expect($quitada)->toBeTrue();
 });

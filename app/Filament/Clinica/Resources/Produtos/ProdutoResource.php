@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\Produtos;
 use App\Domain\Fichas\PermissoesFicha;
 use App\Domain\Produtos\Models\Marca;
 use App\Domain\Produtos\Models\Produto;
+use App\Filament\Clinica\Componentes\CampoDinheiro;
 use App\Filament\Clinica\Resources\Produtos\Pages\CreateProduto;
 use App\Filament\Clinica\Resources\Produtos\Pages\EditProduto;
 use App\Filament\Clinica\Resources\Produtos\Pages\ListProdutos;
@@ -57,7 +58,9 @@ class ProdutoResource extends Resource
                     ->searchable()
                     ->createOptionForm([MarcaResource::campoNome()])
                     ->createOptionUsing(fn (array $data) => Marca::create($data)->getKey()),
-                ToggleButtons::make('unidade')->label('Unidade')->options(Produto::UNIDADES)->inline()->default('U')->required(),
+                ToggleButtons::make('unidade')->label('Unidade')->options(Produto::UNIDADES_CADASTRO)->inline()->default('U')->required()
+                    ->helperText('Use "un" para itens vendidos ao paciente, como um creme. Eles não aparecem nas fichas.'),
+                ...CampoDinheiro::precoECusto(),
                 Toggle::make('ativo')->label('Ativo (aparece nas sugestões)')->default(true)->inline(false),
             ]),
         ]);
@@ -71,9 +74,10 @@ class ProdutoResource extends Resource
                 TextColumn::make('descricao')->label('Produto')->searchable()->sortable()->weight('semibold'),
                 TextColumn::make('marca.nome')->label('Marca')->searchable()->placeholder('—'),
                 TextColumn::make('unidade')->label('Unidade')->badge(),
+                TextColumn::make('preco')->label('Preço')->money('BRL')->placeholder('—')->sortable(),
                 IconColumn::make('ativo')->label('Ativo')->boolean(),
             ])
-            ->filters([SelectFilter::make('unidade')->label('Unidade')->options(Produto::UNIDADES)])
+            ->filters([SelectFilter::make('unidade')->label('Unidade')->options(Produto::UNIDADES_CADASTRO)])
             ->defaultSort('descricao')
             ->recordUrl(fn (Produto $record) => static::getUrl('edit', ['record' => $record]))
             ->recordActions([EditAction::make()->label('Editar')->iconButton()])

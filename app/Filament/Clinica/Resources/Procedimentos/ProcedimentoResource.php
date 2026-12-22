@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Resources\Procedimentos;
 
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Procedimentos\Models\Procedimento;
+use App\Filament\Clinica\Componentes\CampoDinheiro;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\CreateProcedimento;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\EditProcedimento;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\ListProcedimentos;
@@ -68,6 +69,7 @@ class ProcedimentoResource extends Resource
                         ->options(fn () => FichaModelo::query()->where('ativo', true)->orderBy('nome')->pluck('nome', 'id'))
                         ->native(false)
                         ->helperText('Sugerida ao criar a ficha a partir do atendimento.'),
+                    ...CampoDinheiro::precoECusto(),
                     Toggle::make('ativo')->label('Ativo')->default(true),
                 ]),
         ]);
@@ -81,6 +83,7 @@ class ProcedimentoResource extends Resource
                 TextColumn::make('duracao_minutos')->label('Duração')->suffix(' min'),
                 TextColumn::make('intervalo_manutencao_meses')->label('Manutenção')
                     ->formatStateUsing(fn ($state) => $state ? "a cada {$state} ".($state == 1 ? 'mês' : 'meses') : '—'),
+                TextColumn::make('preco')->label('Preço')->money('BRL')->placeholder('—')->sortable(),
                 IconColumn::make('ativo')->label('Ativo')->boolean(),
             ])
             ->defaultSort('nome')

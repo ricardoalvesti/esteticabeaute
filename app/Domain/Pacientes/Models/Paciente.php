@@ -72,6 +72,11 @@ class Paciente extends Model
         return $this->hasMany(MapaAplicacao::class);
     }
 
+    public function vendas(): HasMany
+    {
+        return $this->hasMany(\App\Domain\Financeiro\Models\Venda::class);
+    }
+
     public function fichas(): HasMany
     {
         return $this->hasMany(Ficha::class);

@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Domain\Financeiro\Models;
+
+use App\Domain\Atendimentos\Models\Atendimento;
+use App\Domain\Contas\Concerns\PertenceAConta;
+use App\Domain\Pacientes\Models\Paciente;
+use App\Models\User;
+use App\Support\Dinheiro;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+
+/** O que foi cobrado do paciente. Grava-se só por VendaFluxo; não se edita nem se exclui, só se cancela. */
+class Venda extends Model
+{
+    use PertenceAConta;
+
+    protected $table = 'vendas';
+
+    protected $guarded = ['id', 'conta_id'];
+
+    protected function casts(): array
+    {
+        return [
+            'data' => 'date',
+            'subtotal' => 'decimal:2',
+            'desconto' => 'decimal:2',
+            'total' => 'decimal:2',
+            'cancelada_em' => 'datetime',
+        ];
+    }
+
+    /** A pessoa vendeu, atendeu, cancelou, recebeu ou estornou algo? */
+    public static function temRegistroDe(User $u): bool
+    {
+        return static::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('cancelada_por', $u->id))->exists()
+            || VendaItem::where('profissional_id', $u->id)->exists()
+            || Recebimento::where(fn ($query) => $query->where('recebido_por', $u->id)->orWhere('estornado_por', $u->id))->exists();
+    }
+
+    public function scopeAtivas(Builder $query): Builder
+    {
+        return $query->whereNull('cancelada_em');
+    }
+
+    /** Ativas com alguma parcela a receber. */
+    public function scopeEmAberto(Builder $query): Builder
+    {
+        return $query->whereNull('cancelada_em')->whereHas('parcelas', fn ($query) => $query->whereColumn('valor_recebido', '<', 'valor'));
+    }
+
+    /** Centavos que o paciente ainda deve nesta venda. */
+    public function saldo(): int
+    {
+        return $this->cancelada_em ? 0 : (int) $this->parcelas->sum(fn (Parcela $p) => $p->saldo());
+    }
+
+    public function quitada(): bool
+    {
+        return ! $this->cancelada_em && $this->saldo() === 0;
+    }
+
+    /** @return array{string, string} texto e cor da situação */
+    public function situacao(): array
+    {
+        return match (true) {
+            $this->cancelada_em !== null => ['Cancelada', 'gray'],
+            $this->saldo() === 0 => ['Paga', 'success'],
+            default => ['Falta '.Dinheiro::formatar($this->saldo()), 'warning'],
+        };
+    }
+
+    public function itens(): HasMany
+    {
+        return $this->hasMany(VendaItem::class)->orderBy('id');
+    }
+
+    public function parcelas(): HasMany
+    {
+        return $this->hasMany(Parcela::class)->orderBy('numero');
+    }
+
+    public function recebimentos(): HasManyThrough
+    {
+        return $this->hasManyThrough(Recebimento::class, Parcela::class)->orderBy('recebimentos.id');
+    }
+
+    public function paciente(): BelongsTo
+    {
+        return $this->belongsTo(Paciente::class)->withTrashed();
+    }
+
+    public function atendimento(): BelongsTo
+    {
+        return $this->belongsTo(Atendimento::class);
+    }
+
+    public function autor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'criada_por');
+    }
+
+    public function canceladaPor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cancelada_por');
+    }
+}

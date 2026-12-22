@@ -325,6 +325,7 @@ class PacienteResource extends Resource
             RelationManagers\ProtocolosRelationManager::class,
             RelationManagers\MapasRelationManager::class,
             RelationManagers\SuplementacaoRelationManager::class,
+            RelationManagers\VendasRelationManager::class,
         ];
     }
 

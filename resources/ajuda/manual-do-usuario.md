@@ -128,7 +128,7 @@ Em **Cadastros → Procedimentos** a clínica mantém a lista do que oferece.
 Em **Cadastros → Produtos** (administrador e profissional) ficam os produtos que a clínica aplica.
 
 1. Toque em **Novo produto**.
-2. Informe a **descrição**, a **unidade** (**U** ou **mL**) e, se quiser, a **marca**. O **+** ao lado da marca cadastra uma nova sem sair da tela. As marcas também ficam em **Cadastros → Marcas**.
+2. Informe a **descrição**, a **unidade** (**U** ou **mL** para o que se aplica, **un** para itens de venda) e, se quiser, a **marca**. O **+** ao lado da marca cadastra uma nova sem sair da tela. As marcas também ficam em **Cadastros → Marcas**.
 3. Produtos e marcas não são excluídos: desmarque **Ativo** para tirar das sugestões.
 
 Os nomes que já estavam nos modelos de ficha foram para este cadastro, sem marca. Confira a unidade de cada um. Nas fichas e nos mapas, o campo **Produto** sugere o cadastro e continua aceitando qualquer texto.
@@ -255,6 +255,49 @@ Para o sistema avisar, a clínica diz **quais palavras merecem atenção** em ca
 Ao indicar, se alguma dessas palavras aparecer em **Alergias** ou **Medicamentos em uso** do paciente, surge o quadro amarelo **Atenção: possível interação**, na hora, com o suplemento, o motivo e o recado. Maiúsculas e acentos não importam.
 
 > **Importante:** o sistema **não traz lista pronta de interações** (a clínica e o responsável técnico definem as palavras) e só **avisa**: não bloqueia nem calcula doses. O alerta depende de alergias e medicamentos estarem preenchidos na ficha do paciente. Sem alerta **não** significa sem risco: confira sempre o cadastro de saúde antes de indicar.
+
+## Financeiro
+
+O **Financeiro** registra o que a clínica cobra e o que recebe. Quem usa é o **administrador** e a **recepção**. Se o menu não aparece para você, seu perfil ou o plano da clínica não inclui essa parte.
+
+### Definir preços (administrador)
+
+Em **Cadastros**, abra um **procedimento**, **exame** ou **produto** e preencha o **Preço para o paciente**. O **Custo para a clínica** é opcional, e só o administrador vê. A recepção vê o preço, mas não altera.
+
+Para vender um item de prateleira, como um creme, cadastre o produto com a unidade **un (item de venda)**. Ele não aparece nas fichas.
+
+### Cobrar um atendimento
+
+1. Marque o atendimento como **Realizado**. No aviso que aparece, toque em **Cobrar**. O botão também fica na lista de atendimentos e nos já resolvidos da tela Início.
+2. A venda abre com o paciente, o procedimento e o preço. Se quiser, mude o preço, dê um **desconto** ou toque em **Adicionar item**.
+3. Escolha a **forma de pagamento** e toque em **Salvar venda**.
+
+Um atendimento já cobrado mostra **Cobrado**, que abre a venda. Para vender sem atendimento, use **Financeiro → Vendas → Nova venda** ou a aba **Financeiro** do paciente.
+
+### Recebido agora, sinal ou depois
+
+| Escolha | Quando usar |
+|---|---|
+| **Recebido agora** | O paciente pagou tudo. |
+| **Sinal agora** | Pagou uma parte. Informe o valor do sinal e em quantas vezes fica o restante. |
+| **Receber depois** | Não pagou nada ainda. Informe as vezes e o primeiro vencimento. |
+
+> **Importante:** cartão em 3 vezes é **Recebido agora**, com a forma *Crédito parcelado*. O paciente já pagou; quem espera é a clínica, pela maquininha. *Parcelas* são só o que o paciente ainda deve.
+
+### Receber o que falta
+
+Em **Financeiro → A receber** ficam as parcelas **Atrasadas**, dos **Próximos 7 dias** e todas **Em aberto**, com o total no fim da lista. Toque em **Receber**: o valor, a forma e a data já vêm preenchidos. Você pode receber só uma parte. O botão **WhatsApp** abre a conversa com o paciente.
+
+### Corrigir um engano (administrador)
+
+Nada se apaga no Financeiro. Abra a venda e:
+
+- em **Recebimentos**, toque em **Estornar** e escreva o motivo. A parcela volta a ficar em aberto. O sistema não devolve o dinheiro: faça a devolução por fora;
+- depois, se for o caso, toque em **Cancelar venda**. O atendimento pode ser cobrado de novo.
+
+### Formas de pagamento e taxas (administrador)
+
+Em **Administração → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.
 
 ## Protocolos e recorrência
 
@@ -413,9 +456,9 @@ Só o **administrador** vê o menu **Administração → Equipe**.
 |---|---|
 | **Administrador** | Gestão da clínica, inclusive a equipe. |
 | **Profissional** | Quem atende. Aparece como responsável nos atendimentos. |
-| **Recepção** | Agenda e cadastros. |
+| **Recepção** | Agenda, cadastros, vendas e recebimentos. |
 
-Para impedir que alguém entre, edite o usuário e desmarque **Pode entrar no sistema**. Ninguém consegue excluir o próprio usuário.
+Para impedir que alguém entre, edite o usuário e desmarque **Pode entrar no sistema**. Ninguém consegue excluir o próprio usuário. Quem já tem registros no **Financeiro** também não pode ser excluído, só desativado, para o histórico manter o nome.
 
 ### Plano e limites
 O seu plano define quantos **usuários ativos** e quantos **pacientes** a clínica pode ter. Em **Equipe** e **Pacientes**, abaixo do título, aparece o uso (ex.: *Você usa 12 de 300 pacientes do plano Essencial*). Plano sem limite não mostra essa linha.

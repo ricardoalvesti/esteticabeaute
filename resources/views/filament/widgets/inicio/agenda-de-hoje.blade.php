@@ -53,6 +53,11 @@
                         <span class="es-hora">{{ $a->data_hora->format('H:i') }}</span>
                         <img src="{{ $a->paciente?->avatarUrl() }}" alt="" class="es-avatar">
                         <a href="{{ $url($a) }}" wire:navigate class="es-quem">{{ $a->paciente?->nome }}<small>{{ $a->procedimento?->nome }}</small></a>
+                        @if ($vende && $a->vendaAtiva)
+                            <a href="{{ $urlVenda($a) }}" wire:navigate class="es-botao">Cobrado</a>
+                        @elseif ($vende && $a->status === \App\Domain\Atendimentos\StatusAtendimento::Realizado)
+                            <a href="{{ $urlCobrar($a) }}" wire:navigate class="es-botao es-botao-salvia">Cobrar</a>
+                        @endif
                         <x-filament::badge :color="$a->status->getColor()">{{ $a->status->getLabel() }}</x-filament::badge>
                     </div>
                 @endforeach

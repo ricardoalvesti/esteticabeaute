@@ -2,6 +2,23 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.21.0 — 21/12/2026
+
+Chegou o **Financeiro**: cobre o atendimento e acompanhe o que falta receber.
+
+### Novidades
+- **Cobrar com poucos toques.** Ao marcar um atendimento como **Realizado**, o aviso traz o botão **Cobrar**. A venda já vem com paciente, procedimento e preço: escolha a forma de pagamento e salve.
+- **Preços e custos.** Procedimentos, exames e produtos têm preço. O custo só o administrador vê.
+- **Sinal e parcelas.** Receba tudo na hora, um sinal ou deixe para depois, em até 24 vezes.
+- **A receber.** Uma lista com as parcelas atrasadas, as dos próximos 7 dias e todas em aberto, com o botão **Receber**.
+- **Financeiro do paciente.** A ficha do paciente ganhou uma aba com as compras e o que ele ainda deve.
+- **Formas de pagamento.** O administrador informa a taxa e o prazo de cada uma, e o sistema calcula quanto entra na conta.
+- **Itens de venda.** Produtos têm a unidade **un**, para o que o paciente leva para casa.
+
+### Bom saber
+- Usam o Financeiro o **administrador** e a **recepção**. Só o administrador muda preços, estorna e cancela, sempre com motivo. Nada é apagado.
+- Despesas, estoque, comissões, pacotes e nota fiscal virão nas próximas versões.
+
 ## 0.20.0 — 21/12/2026
 
 O mapa de aplicação agora é opcional na ficha.

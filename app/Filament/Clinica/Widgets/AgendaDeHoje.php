@@ -4,10 +4,13 @@ namespace App\Filament\Clinica\Widgets;
 
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
+use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Inicio\PainelInicio;
 use App\Domain\Mensagens\Models\MensagemPronta;
 use App\Filament\Clinica\Pages\Agenda;
 use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
+use App\Filament\Clinica\Resources\Financeiro\Acoes\CobrarNotificacao;
+use App\Filament\Clinica\Resources\Financeiro\VendaResource;
 use Filament\Notifications\Notification;
 use Filament\Widgets\Widget;
 
@@ -33,10 +36,11 @@ class AgendaDeHoje extends Widget
 
         $atendimento->update(['status' => $novo]);
 
-        Notification::make()
+        $aviso = Notification::make()
             ->title($novo === StatusAtendimento::Realizado ? 'Atendimento realizado' : 'Falta registrada')
-            ->success()
-            ->send();
+            ->success();
+
+        CobrarNotificacao::em($aviso, $atendimento)->send();
 
         $this->dispatch('es-inicio-atualizar');
     }
@@ -54,6 +58,9 @@ class AgendaDeHoje extends Widget
             'amanha' => $painel->amanha(),
             'whatsapp' => fn (Atendimento $a) => $a->paciente ? ($confirmacao?->link($a->paciente, $a) ?? $a->paciente->linkWhatsapp()) : null,
             'url' => fn (Atendimento $a) => AtendimentoResource::getUrl('edit', ['record' => $a]),
+            'vende' => PermissoesFinanceiro::vende(auth()->user()),
+            'urlCobrar' => fn (Atendimento $a) => VendaResource::urlCobrar($a),
+            'urlVenda' => fn (Atendimento $a) => VendaResource::getUrl('view', ['record' => $a->vendaAtiva]),
             'urlAgenda' => Agenda::getUrl(),
             'urlNovo' => AtendimentoResource::getUrl('create'),
         ];

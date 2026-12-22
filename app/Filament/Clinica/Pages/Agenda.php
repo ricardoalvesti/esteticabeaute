@@ -138,14 +138,16 @@ class Agenda extends Page implements HasActions
 
         $atendimento->update(['status' => $novo]);
 
-        Notification::make()
+        $aviso = Notification::make()
             ->title(match ($novo) {
                 StatusAtendimento::Realizado => 'Atendimento realizado',
                 StatusAtendimento::Faltou => 'Falta registrada',
                 default => 'Atendimento cancelado',
             })
             ->body($novo === StatusAtendimento::Realizado && $atendimento->retorno_previsto_em ? 'Retorno previsto para '.$atendimento->retorno_previsto_em->format('d/m/Y').'.' : null)
-            ->success()->send();
+            ->success();
+
+        \App\Filament\Clinica\Resources\Financeiro\Acoes\CobrarNotificacao::em($aviso, $atendimento)->send();
     }
 
     /** Toque num horário vazio: abre o formulário já com a data e a hora. */

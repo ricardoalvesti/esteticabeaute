@@ -54,6 +54,7 @@ class ClinicaPanelProvider extends PanelProvider
             ->globalSearchKeyBindings(['ctrl+k', 'command+k'])
             ->navigationGroups([
                 NavigationGroup::make('Atendimento'),
+                NavigationGroup::make('Financeiro'),
                 NavigationGroup::make('Cadastros'),
                 NavigationGroup::make('Administração')->collapsed(),
             ])

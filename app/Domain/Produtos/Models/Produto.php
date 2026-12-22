@@ -13,6 +13,9 @@ class Produto extends Model
 
     public const UNIDADES = ['U' => 'U (unidades)', 'mL' => 'mL'];
 
+    /** No cadastro existe também o item de prateleira, que se vende mas não se aplica. */
+    public const UNIDADES_CADASTRO = self::UNIDADES + ['un' => 'un (item de venda)'];
+
     protected $table = 'produtos';
 
     protected $guarded = ['id', 'conta_id'];
@@ -34,10 +37,11 @@ class Produto extends Model
         return $this->marca ? $this->descricao.' · '.$this->marca->nome : $this->descricao;
     }
 
-    /** @return list<string> nomes dos produtos ativos, para sugerir nos campos de produto */
+    /** @return list<string> nomes dos produtos ativos que se aplicam (sem os itens de venda), para sugerir nos campos de produto */
     public static function sugestoes(?string $unidade = null): array
     {
         return static::query()->with('marca')->where('ativo', true)
+            ->whereIn('unidade', array_keys(self::UNIDADES))
             ->when($unidade, fn ($query) => $query->where('unidade', $unidade))
             ->orderBy('descricao')->get()->map(fn (self $p) => $p->rotulo())->values()->all();
     }

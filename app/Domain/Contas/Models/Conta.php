@@ -4,6 +4,7 @@ namespace App\Domain\Contas\Models;
 
 use App\Domain\Contas\StatusConta;
 use App\Domain\Fichas\ModelosPadrao;
+use App\Domain\Financeiro\FormasPadrao;
 use App\Domain\Planos\Models\Plano;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,8 +35,11 @@ class Conta extends Model
 
     protected static function booted(): void
     {
-        // Toda clínica nova já começa com os modelos de ficha de anamnese.
-        static::created(fn (self $conta) => ModelosPadrao::criarPara($conta));
+        // Toda clínica nova já começa com os modelos de ficha de anamnese e as formas de pagamento.
+        static::created(function (self $conta) {
+            ModelosPadrao::criarPara($conta);
+            FormasPadrao::criarPara($conta);
+        });
     }
 
     public function plano(): BelongsTo
