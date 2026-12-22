@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Entrar;
 use App\Support\Paleta;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -28,7 +29,7 @@ class PlataformaPanelProvider extends PanelProvider
             ->id('plataforma')
             ->path('plataforma')
             ->authGuard('plataforma')
-            ->login()
+            ->login(Entrar::class)
             ->profile()
             ->brandName('E&S · Plataforma')
             ->brandLogo(fn () => view('filament.hooks.marca', ['nome' => 'Plataforma']))

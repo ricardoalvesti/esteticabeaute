@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Filament\Auth;
+
+use Filament\Auth\Pages\Login;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\HtmlString;
+use Illuminate\Validation\ValidationException;
+
+/** Tela de entrada dos dois painéis. O "Esqueci minha senha" só aparece no painel que tem a recuperação ligada. */
+class Entrar extends Login
+{
+    public function getTitle(): string|Htmlable
+    {
+        return 'Entrar';
+    }
+
+    public function getHeading(): string|Htmlable|null
+    {
+        if (filled($this->userUndertakingMultiFactorAuthentication)) {
+            return parent::getHeading();
+        }
+
+        return filament()->getCurrentPanel()?->getId() === 'plataforma' ? 'Gestão da plataforma' : 'Que bom ter você aqui';
+    }
+
+    protected function getPasswordFormComponent(): Component
+    {
+        /** @var TextInput $campo */
+        $campo = parent::getPasswordFormComponent();
+
+        // O link fica ao lado do "Manter conectado", depois do campo, na ordem natural do teclado.
+        return $campo->hint(null);
+    }
+
+    protected function getRememberFormComponent(): Component
+    {
+        /** @var Checkbox $campo */
+        $campo = parent::getRememberFormComponent();
+
+        return $campo
+            ->label('Manter conectado')
+            ->extraFieldWrapperAttributes(['class' => 'es-manter'])
+            ->hint(filament()->hasPasswordReset()
+                ? new HtmlString('<a class="es-esqueci" href="'.e(filament()->getRequestPasswordResetUrl()).'">Esqueci minha senha</a>')
+                : null);
+    }
+
+    protected function getAuthenticateFormAction(): \Filament\Actions\Action
+    {
+        return parent::getAuthenticateFormAction()->label('Entrar');
+    }
+
+    protected function throwFailureValidationException(): never
+    {
+        throw ValidationException::withMessages(['data.email' => 'E-mail ou senha não conferem. Confira e tente de novo.']);
+    }
+}

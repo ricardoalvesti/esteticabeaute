@@ -2,6 +2,18 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.23.0 — 21/12/2026
+
+A **tela de entrada** ficou mais bonita e mais simples, e agora você recupera a senha sozinha(o).
+
+### Novidades
+- **Nova tela de entrada.** A flor do E&S em destaque e só o necessário para entrar, no computador e no celular.
+- **Esqueci minha senha.** Informe seu e-mail e receba um link para criar uma nova senha. O link vale por 60 minutos.
+
+### Bom saber
+- Ao trocar a senha pelo link, os outros aparelhos em que você estava saem do sistema.
+- Use **Manter conectado** só em aparelhos seus.
+
 ## 0.22.0 — 21/12/2026
 
 O E&S está de **cara nova**: mais leve, com cartões translúcidos sobre um fundo de luz e cores **rosé gold** (grafite com cobre rosado).

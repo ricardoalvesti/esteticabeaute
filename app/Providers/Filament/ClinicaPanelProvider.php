@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Entrar;
+use App\Filament\Auth\PedirNovaSenha;
 use App\Http\Middleware\DefinirContaAtual;
 use App\Http\Middleware\TravaTelaDoPaciente;
 use App\Support\Paleta;
@@ -30,7 +32,8 @@ class ClinicaPanelProvider extends PanelProvider
             ->default()
             ->id('clinica')
             ->path('')
-            ->login()
+            ->login(Entrar::class)
+            ->passwordReset(PedirNovaSenha::class)
             ->profile()
             ->brandName('E&S - Estética e Saúde')
             ->brandLogo(fn () => view('filament.hooks.marca'))

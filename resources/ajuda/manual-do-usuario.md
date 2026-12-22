@@ -7,7 +7,7 @@ Bem-vinda(o) ao **E&S**. Este manual mostra, passo a passo e sem termos técnico
 ## Primeiros passos
 
 1. Abra o endereço do sistema no navegador do computador, tablet ou celular.
-2. Digite o **e-mail** e a **senha** que a clínica recebeu e toque em **Entrar**.
+2. Digite o **e-mail** e a **senha** que a clínica recebeu e toque em **Entrar**. Marque **Manter conectado** só em aparelhos seus.
 3. Você chega na tela **Início**.
 
 O E&S funciona no navegador, sem instalar nada. No celular ou tablet, você pode **adicionar à tela inicial** (menu do navegador → "Adicionar à tela inicial") e abrir como se fosse um aplicativo.
@@ -518,7 +518,11 @@ Cada novidade chega primeiro nas **Notas da versão** (link no fim da página ou
 ## Perguntas frequentes
 
 **Esqueci minha senha. O que faço?**
-Peça ao administrador da clínica para definir uma nova senha em Administração → Equipe. Se for o administrador, fale com o suporte E&S.
+1. Na tela de entrada, toque em **Esqueci minha senha**.
+2. Informe seu e-mail e toque em **Enviar link**.
+3. Abra o e-mail, toque em **Criar nova senha** e escolha uma senha com pelo menos 8 caracteres.
+
+O link vale por 60 minutos. Se o e-mail não chegar, veja o spam ou peça ao administrador da clínica para definir uma nova senha em Administração → Equipe.
 
 **Cadastrei um paciente duas vezes. Como corrigir?**
 Se o CPF foi informado, o sistema não deixa duplicar. Sem CPF, abra um dos cadastros, confira os atendimentos e exclua o repetido. Ele pode ser restaurado depois, se necessário.

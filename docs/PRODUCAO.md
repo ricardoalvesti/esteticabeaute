@@ -12,7 +12,7 @@ Ela falha (código de saída 1) se algo **crítico** estiver errado.
 
 - Servidor Linux com Docker (Compose 2.24+), 2 vCPU / 4 GB de RAM como ponto de partida.
 - Um **domínio** apontando (registro A/AAAA) para o IP do servidor. As portas 80 e 443 precisam estar liberadas (o Caddy emite e renova o certificado sozinho).
-- Um servidor de e-mail (SMTP) para os lembretes: o do provedor do domínio, Amazon SES, Brevo, Mailgun, etc.
+- Um servidor de e-mail (SMTP) para os lembretes e para o "Esqueci minha senha": o do provedor do domínio, Amazon SES, Brevo, Mailgun, etc.
 
 ## 2. Preparar a configuração
 
@@ -74,6 +74,8 @@ Configure `MAIL_*` e envie um teste:
 ```
 docker compose exec app php artisan es:email:testar voce@email.com
 ```
+
+O "Esqueci minha senha" da clínica sai pela fila (serviço `worker`) e monta o link com `APP_URL`: confira os dois. O backoffice não tem recuperação por e-mail.
 
 Use remetente de um domínio seu com SPF/DKIM configurados no provedor, ou os lembretes caem no spam. E-mails que falham aparecem em *Lembretes* como **Falhou**, com o botão **Tentar de novo**.
 

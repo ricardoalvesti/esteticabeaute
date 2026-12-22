@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Domain\Contas\ContaAtual;
+use App\Notifications\RedefinirSenha;
 use App\Support\Rls;
+use Filament\Auth\Notifications\ResetPassword;
 use Illuminate\Queue\Events\JobExceptionOccurred;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
@@ -17,6 +19,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // `scoped`: o Octane cria uma instância nova por requisição, então a clínica não vaza entre requisições.
         $this->app->scoped(ContaAtual::class);
+
+        // E-mail do "Esqueci minha senha" com o texto e o visual do E&S.
+        $this->app->bind(ResetPassword::class, RedefinirSenha::class);
     }
 
     public function boot(): void
