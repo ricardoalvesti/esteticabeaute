@@ -8,6 +8,7 @@ use App\Domain\Estoque\EstoqueFluxo;
 use App\Domain\Estoque\Models\EstoqueLote;
 use App\Domain\Fichas\Models\Ficha;
 use App\Domain\Fichas\StatusFicha;
+use App\Domain\Financeiro\Models\Despesa;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Produtos\Models\Produto;
 use App\Support\Fuso;
@@ -106,6 +107,18 @@ class PainelInicio
         return array_values(array_filter([
             $rascunhos ? ($rascunhos === 1 ? '1 ficha ainda sem assinatura do paciente' : $rascunhos.' fichas ainda sem assinatura do paciente') : null,
             $assinadas ? ($assinadas === 1 ? '1 ficha assinada esperando ser finalizada' : $assinadas.' fichas assinadas esperando ser finalizadas') : null,
+        ]));
+    }
+
+    /** @return list<string> contas a pagar vencidas e dos próximos 7 dias */
+    public function contas(): array
+    {
+        $vencidas = Despesa::query()->atrasadas()->count();
+        $perto = Despesa::query()->emAberto()->whereBetween('vencimento', [Fuso::hoje()->toDateString(), Fuso::hoje()->addDays(7)->toDateString()])->count();
+
+        return array_values(array_filter([
+            $vencidas ? ($vencidas === 1 ? '1 conta vencida' : $vencidas.' contas vencidas') : null,
+            $perto ? ($perto === 1 ? '1 conta vence' : $perto.' contas vencem').' em até 7 dias' : null,
         ]));
     }
 

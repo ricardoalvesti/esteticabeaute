@@ -12,6 +12,8 @@ use App\Domain\Contas\StatusConta;
 use App\Domain\Estoque\CompraFluxo;
 use App\Domain\Estoque\Models\Fornecedor;
 use App\Domain\Fichas\ModelosPadrao;
+use App\Domain\Financeiro\DespesaFluxo;
+use App\Domain\Financeiro\Models\CategoriaDespesa;
 use App\Domain\Financeiro\Models\FormaPagamento;
 use App\Domain\Financeiro\Models\Pacote;
 use App\Domain\Financeiro\VendaFluxo;
@@ -119,12 +121,26 @@ class DemoClinicaSeeder extends Seeder
                 'fornecedor_id' => Fornecedor::create(['nome' => 'Distribuidora Fictícia', 'telefone' => '(85) 3000-0000'])->id,
                 'data' => Fuso::hoje()->subDays(20),
                 'nota_numero' => '1001',
+                'pagamento' => ['pago' => false, 'vezes' => 2, 'primeiro_vencimento' => Fuso::hoje()->addDays(5), 'forma_id' => null],
                 'itens' => [['produto_id' => $frasco->id, 'quantidade' => 2, 'custo' => 80000, 'lote' => 'EX2026', 'validade' => Fuso::hoje()->addDays(45)]],
             ], $admin);
             MapaAplicacao::create([
                 'paciente_id' => $p[1]->id, 'profissional_id' => $admin->id, 'aplicada_em' => Fuso::hoje()->subDays(7), 'produto' => $frasco->descricao, 'lote' => 'EX2026',
                 'pontos' => [['id' => '1', 'x' => 90, 'y' => 60, 'r' => 1, 'u' => 20], ['id' => '2', 'x' => 110, 'y' => 60, 'r' => 1, 'u' => 20]],
             ]);
+
+            // Contas a pagar: aluguel dos últimos meses (o primeiro já pago) e a internet vencida.
+            foreach ([['Aluguel', 'Aluguel da sala', 250000, -20, 3, true], ['Internet e telefone', 'Internet', 9990, -3, 1, false]] as [$categoria, $descricao, $valor, $dias, $vezes, $pago]) {
+                DespesaFluxo::lancar([
+                    'chave' => (string) Str::uuid(),
+                    'categoria_id' => CategoriaDespesa::where('nome', $categoria)->sole()->id,
+                    'descricao' => $descricao,
+                    'valor' => $valor,
+                    'vencimento' => Fuso::hoje()->addDays($dias),
+                    'vezes' => $vezes,
+                    'pago' => $pago ? ['em' => Fuso::hoje()->addDays($dias), 'forma_id' => null] : null,
+                ], $admin);
+            }
         });
     }
 }

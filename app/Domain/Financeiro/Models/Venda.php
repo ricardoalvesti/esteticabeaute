@@ -35,7 +35,7 @@ class Venda extends Model
         ];
     }
 
-    /** A pessoa vendeu, atendeu, cancelou, recebeu, estornou, dispensou ou mexeu em pacote, compra ou estoque? */
+    /** A pessoa vendeu, atendeu, cancelou, recebeu, estornou, dispensou ou mexeu em pacote, compra, estoque ou despesa? */
     public static function temRegistroDe(User $u): bool
     {
         return static::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('cancelada_por', $u->id))->exists()
@@ -45,7 +45,8 @@ class Venda extends Model
             || PacientePacote::where('encerrado_por', $u->id)->exists()
             || SessaoConsumida::where(fn ($query) => $query->where('registrada_por', $u->id)->orWhere('estornada_por', $u->id))->exists()
             || Compra::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('cancelada_por', $u->id))->exists()
-            || EstoqueMovimento::where(fn ($query) => $query->where('registrado_por', $u->id)->orWhere('estornado_por', $u->id))->exists();
+            || EstoqueMovimento::where(fn ($query) => $query->where('registrado_por', $u->id)->orWhere('estornado_por', $u->id))->exists()
+            || Despesa::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('paga_por', $u->id)->orWhere('cancelada_por', $u->id))->exists();
     }
 
     public function scopeAtivas(Builder $query): Builder

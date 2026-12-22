@@ -12,6 +12,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
 require_once __DIR__.'/../EstoqueSupport.php';
+require_once __DIR__.'/../DespesaSupport.php';
 require_once __DIR__.'/../FinanceiroSupport.php';
 
 /**
@@ -213,6 +214,19 @@ it('pacotes, saldos e sessões de outra clínica não aparecem, nem sem o escopo
     });
 
     expect($contar($this->a))->toBe([0, 0, 0, 0])->and($contar($this->b))->toBe([1, 1, 1, 1]);
+});
+
+it('despesas de outra clínica não aparecem, nem sem o escopo da aplicação', function () {
+    $b = criarUsuario($this->b);
+    comoPapelDaAplicacao(fn () => comoConta($this->b, fn () => lancar($b)));
+
+    $contar = fn ($conta) => comoPapelDaAplicacao(function () use ($conta) {
+        app(ContaAtual::class)->definirId($conta->id);
+
+        return [DB::table('despesas')->count(), DB::table('categorias_despesa')->count()];
+    });
+
+    expect($contar($this->a))->toBe([0, 9])->and($contar($this->b))->toBe([1, 9]);
 });
 
 it('compras e estoque de outra clínica não aparecem, nem sem o escopo da aplicação', function () {

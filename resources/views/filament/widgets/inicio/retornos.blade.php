@@ -40,6 +40,14 @@
             </div>
         @endforeach
 
+        @foreach ($contas as $c)
+            <div class="es-aviso">
+                <x-filament::icon icon="heroicon-o-receipt-percent" class="h-5 w-5" />
+                <span>{{ $c }}</span>
+                <a href="{{ $urlContas }}" wire:navigate>Ver contas</a>
+            </div>
+        @endforeach
+
         @foreach ($estoque as $e)
             <div class="es-aviso">
                 <x-filament::icon icon="heroicon-o-archive-box" class="h-5 w-5" />

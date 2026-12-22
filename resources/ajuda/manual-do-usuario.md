@@ -375,6 +375,28 @@ Num atendimento cobrado, se a ficha dele descontou material do estoque, vale o c
 
 A lista de **Produtos** mostra a margem de cada um, só com preço e custo.
 
+### Contas a pagar (administrador)
+
+Em **Financeiro → A pagar** ficam as contas da clínica, nas abas **Em aberto**, **Atrasadas**, **Próximos 7 dias**, **Pagas** e **Canceladas**. Observações e motivo do cancelamento aparecem em **Detalhes**.
+
+- **Nova despesa:** descrição, categoria, valor e vencimento. Se já pagou, ligue **Já foi paga**.
+- **Conta fixa** (aluguel, internet): abra **Mais opções** e informe em **Repetir por** quantos meses. Cada mês vira uma conta.
+- **Pagar:** o valor e a data de hoje já vêm preenchidos. Mude o valor se houve juros ou desconto. Cada conta tem um pagamento só.
+- **Errou?** Conta não se edita nem se apaga: **Cancele** e lance outra. Se ela já foi paga, toque em **Estornar** antes. Ao cancelar uma conta repetida, dá para cancelar também as próximas.
+- **Categorias:** crie na hora de lançar, ou em **Cadastros → Categorias de despesa**.
+
+**As compras entram sozinhas.** Na tela da compra, escolha **Já paguei** (é o que vem marcado) ou **A prazo**, com o número de vezes e o primeiro vencimento. **Cancelar a compra cancela as contas dela, mesmo as já pagas**, e elas saem do resultado.
+
+A tela **Início** avisa o administrador sobre contas vencidas e as que vencem em até 7 dias.
+
+### Resultado do mês (administrador)
+
+Em **Financeiro → Resultado**: quanto foi **recebido**, quanto ficou de **taxa** na maquininha, quanto foi **pago** e quanto **sobrou**. Use as setas para trocar de mês ou escolha as datas.
+
+- Conta o dia em que o dinheiro foi pago, não o do atendimento. No cartão, vale o dia em que o paciente pagou, mesmo que a maquininha deposite depois.
+- **Sobrou** não é a **Margem** da venda: aqui entram o aluguel, as compras e todo o resto.
+- **Baixar CSV** gera a planilha para o contador, sem nome de paciente.
+
 ### Formas de pagamento e taxas (administrador)
 
 Em **Administração → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.

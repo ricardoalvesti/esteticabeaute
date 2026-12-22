@@ -4,6 +4,7 @@ use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Estoque\EstoqueFluxo;
 use App\Domain\Estoque\Models\Compra;
+use App\Domain\Financeiro\Models\Despesa;
 use App\Domain\Financeiro\Models\PacientePacote;
 use App\Domain\Financeiro\Models\Venda;
 use App\Domain\Inicio\PainelInicio;
@@ -29,4 +30,12 @@ it('a clínica de exemplo nasce completa, com vendas, e rodar de novo não dupli
         Compra::count(), EstoqueFluxo::saldo(Produto::whereNotNull('controla_estoque_desde')->sole()), app(PainelInicio::class)->estoque(),
     ]);
     expect($estoque)->toBe([1, 16000, ['1 lote vence em até 60 dias']]);
+});
+
+it('a demonstração tem contas pagas, vencidas e da compra', function () {
+    $this->seed([PlanoSeeder::class, DemoClinicaSeeder::class]);
+    app(ContaAtual::class)->definirId(Conta::where('email', 'contato@aurora.demo')->sole()->id);
+
+    expect(Despesa::count())->toBe(6)->and(Despesa::query()->pagas()->count())->toBe(1)
+        ->and(app(PainelInicio::class)->contas())->toBe(['1 conta vencida', '1 conta vence em até 7 dias']);
 });

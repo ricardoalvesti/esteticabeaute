@@ -46,6 +46,12 @@ class CreateCompra extends CreateRecord
                 'data' => Carbon::parse($data['data']),
                 'nota_numero' => $data['nota_numero'] ?? null,
                 'observacoes' => $data['observacoes'] ?? null,
+                'pagamento' => [
+                    'pago' => (bool) ($data['pago'] ?? true),
+                    'vezes' => (int) ($data['vezes'] ?? 1),
+                    'primeiro_vencimento' => empty($data['primeiro_vencimento']) ? null : Carbon::parse($data['primeiro_vencimento']),
+                    'forma_id' => isset($data['forma_pagamento_id']) ? (int) $data['forma_pagamento_id'] : null,
+                ],
                 'itens' => array_map(fn (array $i) => [
                     'produto_id' => (int) $i['produto_id'],
                     'quantidade' => (int) $i['quantidade'],

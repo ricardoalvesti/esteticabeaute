@@ -3,6 +3,7 @@
 namespace App\Domain\Estoque\Models;
 
 use App\Domain\Contas\Concerns\PertenceAConta;
+use App\Domain\Financeiro\Models\Despesa;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +32,11 @@ class Compra extends Model
     public function itens(): HasMany
     {
         return $this->hasMany(CompraItem::class)->orderBy('id');
+    }
+
+    public function despesas(): HasMany
+    {
+        return $this->hasMany(Despesa::class)->orderBy('parcela');
     }
 
     public function fornecedor(): BelongsTo

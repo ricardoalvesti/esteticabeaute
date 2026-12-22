@@ -29,7 +29,7 @@ class ViewCompra extends ViewRecord
         return [
             MotivoAction::make('cancelar', 'Compra cancelada', fn (Compra $compra, string $motivo) => CompraFluxo::cancelar($compra, auth()->user(), $motivo))
                 ->label('Cancelar compra')->outlined()
-                ->modalDescription('A compra continua no histórico, com o motivo. O que entrou no estoque sai, e o custo do produto volta ao anterior.')
+                ->modalDescription('A compra continua no histórico, com o motivo. O que entrou no estoque sai, o custo do produto volta ao anterior e as contas dela são canceladas, inclusive as já pagas: elas saem do resultado.')
                 ->modalSubmitActionLabel('Cancelar compra')->modalCancelActionLabel('Voltar')
                 ->hidden(fn (Compra $record) => $record->cancelada_em !== null),
         ];

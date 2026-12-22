@@ -2,6 +2,16 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.26.0 — 22/12/2026
+
+Agora dá para controlar as **contas a pagar** e ver o **resultado do mês**.
+
+### Novidades
+- **Contas a pagar.** Em **Financeiro → A pagar**, lance as despesas, repita as fixas por vários meses e pague em um toque.
+- **As compras viram contas.** Já pagas ou a prazo. As compras que você já tinha lançado entraram como pagas.
+- **Resultado do mês.** Em **Financeiro → Resultado**: recebido, taxas, pago e quanto sobrou, com planilha (CSV) para o contador.
+- **Avisos.** A tela Início mostra ao administrador as contas vencidas e as que vencem em 7 dias.
+
 ## 0.25.0 — 22/12/2026
 
 Chegaram as **compras**, o **estoque opcional** e a **margem** de cada venda.

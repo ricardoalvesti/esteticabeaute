@@ -74,6 +74,8 @@ O portal do paciente (v0.6.0) é por **link pessoal sem senha** (`/p/{token}`; s
 
 v0.25.0: financeiro, fase 3 (`App\Domain\Estoque`): fornecedores, compras, estoque opcional por lote e margem (`Financeiro\Margem`). Só `CompraFluxo` e `EstoqueFluxo` gravam; quantidades em centésimos inteiros; saldo é a soma dos movimentos ativos e pode ficar negativo. A baixa parte de `MapaAplicacao::saved` (`conferirMapa`, que pode rodar quantas vezes for) e de `VendaFluxo`; o mapa guarda o produto como texto, casado com o cadastro em `ConsumoDoMapa`. O produto é sempre a última trava.
 
+v0.26.0: financeiro, fase 4: contas a pagar (`DespesaFluxo`, única porta; um pagamento por despesa), compras gerando contas, e `Financeiro\Resultado` por regime de caixa com exportação CSV (`ExportaResultado`). Só o administrador.
+
 v0.24.0: financeiro, fase 2: pacotes de sessões e dispensa de parcela. Só `PacoteFluxo` grava saldo (`pacientes_pacotes`) e baixas (`sessoes_consumidas`); a baixa automática parte dos eventos de `Atendimento` (`PacoteFluxo::conferir`, que pode rodar quantas vezes for). Ordem das travas: atendimento, depois saldos por id.
 
 v0.21.0: financeiro, fase 1 (`App\Domain\Financeiro`): preços, vendas, parcelas e recebimentos. Só `VendaFluxo` grava; valores em centavos com `App\Support\Dinheiro` (nunca `float`); cada item guarda a fotografia de preço e custo; nada se exclui, só se cancela ou estorna; `chave` (uuid) evita gravação em dobro. Acesso em `PermissoesFinanceiro`, desligável por plano (`planos.modulo_financeiro`). Próximas fases em `docs/superpowers/specs/2026-12-21-financeiro-fiscal-design.md`.

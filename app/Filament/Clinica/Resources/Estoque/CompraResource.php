@@ -5,9 +5,12 @@ namespace App\Filament\Clinica\Resources\Estoque;
 use App\Domain\Estoque\EstoqueFluxo;
 use App\Domain\Estoque\Models\Compra;
 use App\Domain\Estoque\Models\Fornecedor;
+use App\Domain\Financeiro\DespesaFluxo;
+use App\Domain\Financeiro\Models\Despesa;
 use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Produtos\Models\Produto;
 use App\Filament\Clinica\Componentes\CampoDinheiro;
+use App\Filament\Clinica\Componentes\CampoForma;
 use App\Filament\Clinica\Resources\Estoque\Pages\CreateCompra;
 use App\Filament\Clinica\Resources\Estoque\Pages\ListCompras;
 use App\Filament\Clinica\Resources\Estoque\Pages\ViewCompra;
@@ -68,6 +71,14 @@ class CompraResource extends Resource
                 DatePicker::make('data')->label('Data')->native(false)->displayFormat('d/m/Y')->required()
                     ->default(fn () => Fuso::hoje())->maxDate(fn () => Fuso::hoje()),
                 TextInput::make('nota_numero')->label('Nº da nota')->maxLength(60),
+            ]),
+            Section::make('Pagamento')->icon(Heroicon::OutlinedBanknotes)->columns(['default' => 1, 'md' => 2])->schema([
+                ToggleButtons::make('pago')->label('Pagamento')->options([1 => 'Já paguei', 0 => 'A prazo'])->default(1)->inline()->required()->live()->columnSpanFull(),
+                CampoForma::make()->required(false)->visible(fn (Get $get) => (bool) $get('pago'))->columnSpanFull(),
+                TextInput::make('vezes')->label('Em quantas vezes')->suffix('vezes')->integer()->default(1)->required()
+                    ->minValue(1)->maxValue(DespesaFluxo::MAX_VEZES)->visible(fn (Get $get) => ! $get('pago')),
+                DatePicker::make('primeiro_vencimento')->label('Primeiro vencimento')->native(false)->displayFormat('d/m/Y')->required()
+                    ->default(fn () => Fuso::hoje()->addMonthNoOverflow())->visible(fn (Get $get) => ! $get('pago')),
             ]),
             Section::make('Produtos')->icon(Heroicon::OutlinedCube)->schema([
                 Repeater::make('itens')->hiddenLabel()->addActionLabel('Adicionar produto')->minItems(1)->defaultItems(1)->reorderable(false)
@@ -132,6 +143,13 @@ class CompraResource extends Resource
                 TextEntry::make('lote')->label('Lote')->placeholder('—'),
                 TextEntry::make('validade')->label('Validade')->date('d/m/Y')->placeholder('—'),
             ]),
+            RepeatableEntry::make('despesas')->label('Contas')->columns(['default' => 2, 'lg' => 4])
+                ->visible(fn (Compra $record) => $record->despesas->isNotEmpty())->schema([
+                    TextEntry::make('vencimento')->label('Vencimento')->date('d/m/Y'),
+                    TextEntry::make('valor')->label('Valor')->money('BRL'),
+                    TextEntry::make('situacao')->label('Situação')->badge()->state(fn (Despesa $record) => $record->situacao()),
+                    TextEntry::make('pago_em')->label('Pago em')->date('d/m/Y')->placeholder('—'),
+                ]),
         ]);
     }
 

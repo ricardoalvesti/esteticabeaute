@@ -2,10 +2,16 @@
 
 namespace App\Domain\Estoque;
 
+use App\Domain\Contas\ContaAtual;
+use App\Domain\Contas\Models\Conta;
 use App\Domain\Estoque\Models\Compra;
 use App\Domain\Estoque\Models\CompraItem;
 use App\Domain\Estoque\Models\Fornecedor;
+use App\Domain\Financeiro\CategoriasPadrao;
+use App\Domain\Financeiro\DespesaFluxo;
 use App\Domain\Financeiro\Exceptions\VendaInvalida;
+use App\Domain\Financeiro\Models\CategoriaDespesa;
+use App\Domain\Financeiro\Parcelamento;
 use App\Domain\Produtos\Models\Produto;
 use App\Models\User;
 use App\Support\Dinheiro;
@@ -20,6 +26,7 @@ class CompraFluxo
 
     /**
      * @param  array{chave: string, fornecedor_id: int, data: Carbon, nota_numero?: ?string, observacoes?: ?string,
+     *     pagamento?: array{pago: bool, vezes: int, primeiro_vencimento: ?Carbon, forma_id: ?int},
      *     itens: list<array{produto_id: int, quantidade: int, custo: int, conteudo?: ?int, lote?: ?string, validade?: ?Carbon}>}  $dados
      */
     public static function registrar(array $dados, User $autor): Compra
@@ -29,6 +36,8 @@ class CompraFluxo
                 throw new VendaInvalida('Adicione pelo menos um produto.');
             }
 
+            // Clínica antes dos produtos, na mesma ordem da venda: senão as duas se travam uma à outra.
+            Conta::query()->whereKey(app(ContaAtual::class)->exigir())->lock('for no key update')->first();
             // A trava nos produtos também faz o segundo toque em Salvar esperar o primeiro.
             EstoqueFluxo::travar(array_column($dados['itens'], 'produto_id'));
 
@@ -91,8 +100,44 @@ class CompraFluxo
                 EstoqueFluxo::entrarCompra($item->setRelation('compra', $compra)->setRelation('produto', $produto), $autor);
             }
 
+            self::lancarConta($compra, $total, $dados['pagamento'] ?? null, $autor);
+
             return $compra->load('itens');
         });
+    }
+
+    /** Toda compra com valor vira conta a pagar. Sem dizer nada, já foi paga na data dela. */
+    private static function lancarConta(Compra $compra, int $total, ?array $pagamento, User $autor): void
+    {
+        if ($total === 0) {
+            return;
+        }
+
+        $pago = $pagamento['pago'] ?? true;
+        $vezes = $pago ? 1 : max(1, (int) $pagamento['vezes']);
+
+        if ($vezes > DespesaFluxo::MAX_VEZES) {
+            throw new VendaInvalida('Divida em no máximo '.DespesaFluxo::MAX_VEZES.' vezes.');
+        }
+
+        if (! $pago && ($pagamento['primeiro_vencimento'] ?? null) === null) {
+            throw new VendaInvalida('Informe o primeiro vencimento.');
+        }
+
+        if ($total < $vezes) {
+            throw new VendaInvalida('O total é baixo demais para tantas vezes.');
+        }
+
+        DespesaFluxo::lancar([
+            'chave' => $compra->chave,
+            'categoria_id' => CategoriaDespesa::where('sistema', CategoriasPadrao::COMPRAS)->firstOrFail()->id,
+            'descricao' => 'Compra · '.$compra->fornecedor->nome.($compra->nota_numero ? ' · nota '.$compra->nota_numero : ''),
+            'valores' => Parcelamento::dividir($total, $vezes),
+            'vencimento' => $pago ? $compra->data : $pagamento['primeiro_vencimento'],
+            'pago' => $pago ? ['em' => $compra->data, 'forma_id' => $pagamento['forma_id'] ?? null] : null,
+            'fornecedor_id' => $compra->fornecedor_id,
+            'compra_id' => $compra->id,
+        ], $autor);
     }
 
     public static function cancelar(Compra $compra, User $autor, string $motivo): void
@@ -124,6 +169,7 @@ class CompraFluxo
                 $item->produto->update(['custo' => CompraItem::ultimoDe($item->produto_id)?->custo_unitario ?? $primeiro->custo_anterior]);
             }
 
+            DespesaFluxo::cancelarDaCompra($atual, $autor);
             $itens->each(fn (CompraItem $item) => EstoqueFluxo::retirarCompra($item, $autor));
         });
     }
