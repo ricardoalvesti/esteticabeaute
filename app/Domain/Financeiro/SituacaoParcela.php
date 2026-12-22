@@ -11,6 +11,7 @@ enum SituacaoParcela: string implements HasColor, HasLabel
     case Parcial = 'parcial';
     case Atrasada = 'atrasada';
     case Paga = 'paga';
+    case Dispensada = 'dispensada';
     case Cancelada = 'cancelada';
 
     public function getLabel(): string
@@ -20,6 +21,7 @@ enum SituacaoParcela: string implements HasColor, HasLabel
             self::Parcial => 'Recebida em parte',
             self::Atrasada => 'Atrasada',
             self::Paga => 'Paga',
+            self::Dispensada => 'Dispensada',
             self::Cancelada => 'Cancelada',
         };
     }
@@ -31,7 +33,7 @@ enum SituacaoParcela: string implements HasColor, HasLabel
             self::Parcial => 'warning',
             self::Atrasada => 'danger',
             self::Paga => 'success',
-            self::Cancelada => 'gray',
+            self::Dispensada, self::Cancelada => 'gray',
         };
     }
 }

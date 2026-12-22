@@ -3,6 +3,7 @@
 namespace App\Domain\Financeiro;
 
 use App\Domain\Exames\Models\Exame;
+use App\Domain\Financeiro\Models\Pacote;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Domain\Produtos\Models\Produto;
 use Filament\Support\Contracts\HasLabel;
@@ -14,6 +15,7 @@ enum TipoItem: string implements HasLabel
     case Procedimento = 'procedimento';
     case Exame = 'exame';
     case Produto = 'produto';
+    case Pacote = 'pacote';
 
     public function getLabel(): string
     {
@@ -21,6 +23,7 @@ enum TipoItem: string implements HasLabel
             self::Procedimento => 'Procedimento',
             self::Exame => 'Exame',
             self::Produto => 'Produto',
+            self::Pacote => 'Pacote de sessões',
         };
     }
 
@@ -31,6 +34,7 @@ enum TipoItem: string implements HasLabel
             self::Procedimento => Procedimento::class,
             self::Exame => Exame::class,
             self::Produto => Produto::class,
+            self::Pacote => Pacote::class,
         };
     }
 

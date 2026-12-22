@@ -57,7 +57,13 @@ class CreateVenda extends CreateRecord
     /** @return array<string, mixed> */
     public function itemInicial(): array
     {
-        $atendimento = $this->atendimentoId ? Atendimento::with('procedimento')->find($this->atendimentoId) : null;
+        $atendimento = $this->atendimentoId ? Atendimento::with(['procedimento', 'sessao'])->find($this->atendimentoId) : null;
+
+        // O procedimento já saiu do pacote: aqui só se cobra o que for à parte.
+        if ($atendimento?->sessao) {
+            return ['tipo' => TipoItem::Produto->value, 'cadastro_id' => null, 'quantidade' => 1, 'preco' => null, 'profissional_id' => $atendimento->profissional_id];
+        }
+
         $preco = $atendimento?->procedimento?->preco;
 
         return [

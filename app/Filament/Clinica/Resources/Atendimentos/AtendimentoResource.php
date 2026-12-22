@@ -13,6 +13,7 @@ use App\Filament\Clinica\Resources\Atendimentos\Pages\CreateAtendimento;
 use App\Filament\Clinica\Resources\Fichas\FichaResource;
 use App\Filament\Clinica\Resources\Financeiro\Acoes\CobrarNotificacao;
 use App\Filament\Clinica\Resources\Financeiro\VendaResource;
+use App\Filament\Clinica\Resources\Pacientes\PacienteResource;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\EditAtendimento;
 use App\Filament\Clinica\Resources\Atendimentos\Pages\ListAtendimentos;
 use App\Models\User;
@@ -114,7 +115,7 @@ class AtendimentoResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($query) => $query->with('vendaAtiva'))
+            ->modifyQueryUsing(fn ($query) => $query->with(['vendaAtiva', 'sessao']))
             ->columns([
                 TextColumn::make('data_hora')->label('Quando')->dateTime('d/m/Y H:i')->sortable()->weight('semibold'),
                 TextColumn::make('paciente.nome')->label('Paciente')->searchable()->sortable(),
@@ -156,8 +157,12 @@ class AtendimentoResource extends Resource
                         CobrarNotificacao::em($aviso, $record)->send();
                     }),
                 Action::make('cobrar')->label('Cobrar')->icon(Heroicon::OutlinedBanknotes)->color('success')
-                    ->visible(fn (Atendimento $r) => $r->status === StatusAtendimento::Realizado && ! $r->vendaAtiva && PermissoesFinanceiro::vende(auth()->user()))
+                    ->visible(fn (Atendimento $r) => $r->status === StatusAtendimento::Realizado && ! $r->vendaAtiva && ! $r->sessao && PermissoesFinanceiro::vende(auth()->user()))
                     ->url(fn (Atendimento $r) => VendaResource::urlCobrar($r)),
+                Action::make('pacote')->label('Pacote')->icon(Heroicon::OutlinedGift)->color('gray')->tooltip('Usou uma sessão do pacote')
+                    ->visible(fn (Atendimento $r) => $r->sessao !== null && ! $r->vendaAtiva && PermissoesFinanceiro::vende(auth()->user()))
+                    ->url(fn (Atendimento $r) => PacienteResource::urlPacotes($r->paciente))
+                    ->disabled(fn (Atendimento $r) => (bool) $r->paciente?->trashed()),
                 Action::make('cobrado')->label('Cobrado')->icon(Heroicon::OutlinedCheckBadge)->color('gray')
                     ->visible(fn (Atendimento $r) => $r->vendaAtiva !== null && PermissoesFinanceiro::vende(auth()->user()))
                     ->url(fn (Atendimento $r) => $r->vendaAtiva ? VendaResource::getUrl('view', ['record' => $r->vendaAtiva]) : null),

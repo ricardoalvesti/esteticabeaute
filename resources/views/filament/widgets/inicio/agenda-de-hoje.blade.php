@@ -63,6 +63,12 @@
                             <a href="{{ $url($a) }}" wire:navigate class="es-quem">{{ $a->paciente?->nome }}<small>{{ $a->procedimento?->nome }}</small></a>
                             @if ($vende && $a->vendaAtiva)
                                 <a href="{{ $urlVenda($a) }}" wire:navigate class="es-botao">Cobrado</a>
+                            @elseif ($vende && $a->sessao)
+                                @if ($link = $urlPacotes($a))
+                                    <a href="{{ $link }}" wire:navigate class="es-botao">Pacote</a>
+                                @else
+                                    <span class="es-botao">Pacote</span>
+                                @endif
                             @elseif ($vende && $a->status === \App\Domain\Atendimentos\StatusAtendimento::Realizado)
                                 <a href="{{ $urlCobrar($a) }}" wire:navigate class="es-botao es-botao-pri">Cobrar</a>
                             @endif

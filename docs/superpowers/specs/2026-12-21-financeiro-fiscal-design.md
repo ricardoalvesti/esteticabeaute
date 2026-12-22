@@ -1,6 +1,6 @@
 # Módulo Financeiro e Fiscal — desenho e plano de implementação
 
-Data: 21/12/2026 · Versão atual do sistema: 0.20.0 · Situação: fase 1 detalhada em `docs/superpowers/plans/2026-12-21-v0.21.0-financeiro-fase1.md`
+Data: 21/12/2026 · Situação: fase 1 entregue na 0.21.0 (`f73036f`); fase 2 detalhada em `docs/superpowers/plans/2026-12-21-v0.24.0-financeiro-fase2-pacotes.md`
 
 ## 1. Objetivo
 
@@ -103,14 +103,14 @@ Cada fase é uma entrega utilizável, com plano detalhado próprio, testes (incl
 | Fase | Versão | Entrega | Pronto quando |
 |---|---|---|---|
 | 1 | 0.21 | Preços, venda, formas de pagamento, parcelas, recebimento, **Cobrar** no atendimento | Do atendimento ao recebido em poucos toques; lista de atrasados |
-| 2 | 0.22 | Pacotes de sessões | Vender 10, usar 1, ver 9 na ficha do paciente |
-| 3 | 0.23 | Fornecedores, compras, estoque opcional, margem, aviso de validade | Compra entra; venda ou aplicação dá baixa; margem aparece |
-| 4 | 0.24 | Despesas, contas a pagar, resultado do mês, exportação CSV | Resultado = recebido − pago, por período e categoria |
-| 5 | 0.25 | Comissões e fechamento | Relatório por profissional, sem pagar duas vezes |
-| 6 | 0.26 | Cofre, configuração fiscal, campos fiscais, interface com conector **Simulado** | Fluxo completo de nota sem falar com o governo |
-| 7 | 0.27 | NFS-e real: primeiro canal (emitir, consultar, cancelar, PDF) | Nota autorizada em homologação e depois em uma clínica piloto |
-| 8 | 0.28 | NFC-e real: primeiro canal, contingência e inutilização | Venda de produto gera NFC-e autorizada no estado piloto |
-| 9 | 0.29+ | Segundo canal para NFS-e e NFC-e | As duas vias funcionam, escolhidas por clínica |
+| 2 | 0.24 | Pacotes de sessões | Vender 10, usar 1, ver 9 na ficha do paciente |
+| 3 | 0.25 | Fornecedores, compras, estoque opcional, margem, aviso de validade | Compra entra; venda ou aplicação dá baixa; margem aparece |
+| 4 | 0.26 | Despesas, contas a pagar, resultado do mês, exportação CSV | Resultado = recebido − pago, por período e categoria |
+| 5 | 0.27 | Comissões e fechamento | Relatório por profissional, sem pagar duas vezes |
+| 6 | 0.28 | Cofre, configuração fiscal, campos fiscais, interface com conector **Simulado** | Fluxo completo de nota sem falar com o governo |
+| 7 | 0.29 | NFS-e real: primeiro canal (emitir, consultar, cancelar, PDF) | Nota autorizada em homologação e depois em uma clínica piloto |
+| 8 | 0.30 | NFC-e real: primeiro canal, contingência e inutilização | Venda de produto gera NFC-e autorizada no estado piloto |
+| 9 | 0.31+ | Segundo canal para NFS-e e NFC-e | As duas vias funcionam, escolhidas por clínica |
 
 **Ordem dos canais nas fases 7 e 8:** se a documentação do parceiro chegar antes da fase 7, ele vai primeiro (menos risco). Senão, começa pelo Emissor Nacional, que tem documentação pública.
 

@@ -1,10 +1,12 @@
 <?php
 
 use App\Domain\Contas\ContaAtual;
+use App\Domain\Financeiro\PacoteFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Portal\Models\PortalAcesso;
 use App\Domain\Suplementacao\Models\Sintoma;
 use App\Domain\Suplementacao\Models\Suplemento;
+use App\Support\Fuso;
 use App\Support\Rls;
 use Illuminate\Support\Facades\DB;
 
@@ -193,4 +195,20 @@ it('o papel da aplicação consegue vender e receber', function () {
     $quitada = comoPapelDaAplicacao(fn () => comoConta($this->a, fn () => vender($user)->quitada()));
 
     expect($quitada)->toBeTrue();
+});
+
+it('pacotes, saldos e sessões de outra clínica não aparecem, nem sem o escopo da aplicação', function () {
+    $tabelas = ['pacotes', 'pacote_itens', 'pacientes_pacotes', 'sessoes_consumidas'];
+    $b = criarUsuario($this->b);
+
+    // Vende e dá baixa já com o papel da aplicação: prova também as permissões de gravação.
+    comoPapelDaAplicacao(fn () => comoConta($this->b, fn () => PacoteFluxo::darBaixa(pacoteVendido($b), Fuso::hoje(), $b)));
+
+    $contar = fn ($conta) => comoPapelDaAplicacao(function () use ($conta, $tabelas) {
+        app(ContaAtual::class)->definirId($conta->id);
+
+        return array_map(fn ($t) => DB::table($t)->count(), $tabelas);
+    });
+
+    expect($contar($this->a))->toBe([0, 0, 0, 0])->and($contar($this->b))->toBe([1, 1, 1, 1]);
 });

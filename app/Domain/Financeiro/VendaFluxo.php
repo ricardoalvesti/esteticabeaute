@@ -7,8 +7,10 @@ use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Financeiro\Exceptions\VendaInvalida;
 use App\Domain\Financeiro\Models\FormaPagamento;
+use App\Domain\Financeiro\Models\PacientePacote;
 use App\Domain\Financeiro\Models\Parcela;
 use App\Domain\Financeiro\Models\Recebimento;
+use App\Domain\Financeiro\Models\SessaoConsumida;
 use App\Domain\Financeiro\Models\Venda;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Models\User;
@@ -18,7 +20,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-/** Única porta de gravação de vendas, parcelas e recebimentos. Valores sempre em centavos. */
+/** Única porta de gravação de vendas, parcelas e recebimentos (o saldo dos pacotes é de PacoteFluxo). Valores sempre em centavos. */
 class VendaFluxo
 {
     public const MAX_PARCELAS = 24;
@@ -35,7 +37,8 @@ class VendaFluxo
     {
         return DB::transaction(function () use ($dados, $autor) {
             // A trava na clínica numera sem buracos e faz o segundo toque em Salvar esperar o primeiro.
-            Conta::query()->lockForUpdate()->findOrFail(app(ContaAtual::class)->exigir());
+            // Não usa "for update": ele bloquearia qualquer gravação da clínica, que confere a conta pela chave estrangeira.
+            Conta::query()->lock('for no key update')->findOrFail(app(ContaAtual::class)->exigir());
 
             if ($existente = Venda::where('chave', $dados['chave'])->first()) {
                 return $existente;
@@ -62,7 +65,7 @@ class VendaFluxo
                 'numero' => (int) Venda::max('numero') + 1,
                 'chave' => $dados['chave'],
                 'paciente_id' => $paciente->id,
-                'atendimento_id' => self::atendimentoLivre($dados['atendimento_id'] ?? null, $paciente),
+                'atendimento_id' => self::atendimentoLivre($dados['atendimento_id'] ?? null, $paciente, $dados['itens']),
                 'data' => $data,
                 'subtotal' => Dinheiro::paraBanco($subtotal),
                 'desconto' => Dinheiro::paraBanco($desconto),
@@ -75,12 +78,19 @@ class VendaFluxo
                 $venda->itens()->create($campos);
             }
 
+            PacoteFluxo::criarSaldos($venda);
+
             foreach ($plano as $i => [$valor, $vencimento]) {
                 $parcela = $venda->parcelas()->create(['numero' => $i + 1, 'vencimento' => $vencimento, 'valor' => Dinheiro::paraBanco($valor)]);
 
                 if ($i === 0 && $forma) {
                     self::receber($parcela, $valor, $forma, $data, $autor, (string) Str::uuid());
                 }
+            }
+
+            // Comprou o pacote no fim do atendimento: a sessão de hoje já sai dele.
+            if ($venda->atendimento_id) {
+                PacoteFluxo::conferir($venda->atendimento);
             }
 
             return $venda->load(['itens', 'parcelas.venda', 'recebimentos']);
@@ -138,9 +148,32 @@ class VendaFluxo
         });
     }
 
+    /** Perdoa o que falta de uma parcela. Não conta como recebido. */
+    public static function dispensar(Parcela $parcela, User $autor, string $motivo): void
+    {
+        DB::transaction(function () use ($parcela, $autor, $motivo) {
+            $atual = Parcela::query()->lockForUpdate()->findOrFail($parcela->id);
+
+            match (true) {
+                $atual->venda->cancelada_em !== null => throw new VendaInvalida('Esta venda foi cancelada.'),
+                $atual->saldo() <= 0 => throw new VendaInvalida('Esta parcela não tem saldo.'),
+                default => null,
+            };
+
+            $atual->update([
+                'valor_dispensado' => Dinheiro::paraBanco(Dinheiro::doBanco($atual->valor_dispensado) + $atual->saldo()),
+                'dispensada_em' => now(),
+                'dispensada_por' => $autor->id,
+                'motivo_dispensa' => $motivo,
+            ]);
+        });
+    }
+
     public static function cancelar(Venda $venda, User $autor, string $motivo): void
     {
         DB::transaction(function () use ($venda, $autor, $motivo) {
+            // O atendimento vem antes dos saldos, na mesma ordem de PacoteFluxo.
+            $atendimento = $venda->atendimento_id ? Atendimento::query()->lockForUpdate()->find($venda->atendimento_id) : null;
             // As mesmas linhas que `receber` trava: ninguém recebe enquanto a venda é cancelada.
             Parcela::query()->where('venda_id', $venda->id)->orderBy('id')->lockForUpdate()->get();
             $atual = Venda::query()->lockForUpdate()->findOrFail($venda->id);
@@ -153,7 +186,18 @@ class VendaFluxo
                 throw new VendaInvalida('Estorne os recebimentos antes de cancelar a venda.');
             }
 
+            $saldos = PacientePacote::query()->where('venda_id', $atual->id)->orderBy('id')->lockForUpdate()->pluck('id');
+
+            if (SessaoConsumida::whereIn('paciente_pacote_id', $saldos)->whereNull('estornada_em')->exists()) {
+                throw new VendaInvalida('Este pacote já teve sessões usadas. Desfaça as baixas antes de cancelar.');
+            }
+
             $atual->update(['cancelada_em' => now(), 'cancelada_por' => $autor->id, 'motivo_cancelamento' => $motivo]);
+
+            // Cobrança avulsa por engano: se o paciente tem pacote, o atendimento passa a usá-lo.
+            if ($atendimento) {
+                PacoteFluxo::conferir($atendimento);
+            }
         });
     }
 
@@ -229,16 +273,22 @@ class VendaFluxo
         return [$sinal === null ? $resto : [[$sinal, $data], ...$resto], $forma];
     }
 
-    private static function atendimentoLivre(?int $id, Paciente $paciente): ?int
+    private static function atendimentoLivre(?int $id, Paciente $paciente, array $itens): ?int
     {
         if (! $id) {
             return null;
         }
 
-        Atendimento::where('paciente_id', $paciente->id)->findOrFail($id);
+        $atendimento = Atendimento::where('paciente_id', $paciente->id)->lockForUpdate()->findOrFail($id);
 
         if (Venda::ativas()->where('atendimento_id', $id)->exists()) {
             throw new VendaInvalida('Este atendimento já foi cobrado.');
+        }
+
+        $avulso = collect($itens)->contains(fn (array $i) => $i['tipo'] === TipoItem::Procedimento->value && (int) $i['id'] === $atendimento->procedimento_id);
+
+        if ($avulso && $atendimento->sessao()->exists()) {
+            throw new VendaInvalida('Este atendimento já usou uma sessão do pacote. Desfaça a baixa para cobrar à parte.');
         }
 
         return $id;

@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Resources\Protocolos\RelationManagers;
 
 use App\Domain\Atendimentos\Models\Atendimento;
 use App\Domain\Atendimentos\StatusAtendimento;
+use App\Filament\Clinica\Resources\Financeiro\Acoes\CobrarNotificacao;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -41,7 +42,7 @@ class SessoesRelationManager extends RelationManager
                     ->visible(fn (Atendimento $r) => $r->status === StatusAtendimento::Agendado)
                     ->action(function (Atendimento $r): void {
                         $r->update(['status' => StatusAtendimento::Realizado]);
-                        Notification::make()->title('Sessão realizada')->success()->send();
+                        CobrarNotificacao::em(Notification::make()->title('Sessão realizada')->success(), $r)->send();
                     }),
                 Action::make('faltou')->label('Faltou')->icon(Heroicon::OutlinedExclamationCircle)->color('warning')->iconButton()
                     ->visible(fn (Atendimento $r) => $r->status === StatusAtendimento::Agendado)

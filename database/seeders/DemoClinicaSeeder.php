@@ -9,6 +9,7 @@ use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
 use App\Domain\Contas\StatusConta;
 use App\Domain\Financeiro\Models\FormaPagamento;
+use App\Domain\Financeiro\Models\Pacote;
 use App\Domain\Financeiro\VendaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\Models\Plano;
@@ -92,6 +93,18 @@ class DemoClinicaSeeder extends Seeder
             $vender($p[4], $limpeza, 18000, ['condicao' => 'agora', 'data' => Fuso::hoje()->subDays(20)]);
             $vender($p[3], $toxina, 90000, ['condicao' => 'sinal', 'sinal' => 30000, 'vezes' => 2]);
             $vender($p[2], $avaliacao, 12000, ['condicao' => 'depois', 'data' => Fuso::hoje()->subDays(40), 'primeiro_vencimento' => Fuso::hoje()->subDays(10)]);
+
+            // Um pacote de 10 limpezas com duas já usadas.
+            $pacote = Pacote::create(['nome' => 'Limpeza de pele 10x', 'preco' => '1500.00', 'validade_meses' => 12]);
+            $pacote->itens()->create(['procedimento_id' => $limpeza->id, 'sessoes' => 10]);
+            $vender($p[1], $limpeza, 0, [
+                'itens' => [['tipo' => 'pacote', 'id' => $pacote->id, 'quantidade' => 1, 'preco' => 150000]],
+                'condicao' => 'sinal', 'sinal' => 50000, 'vezes' => 2, 'data' => Fuso::hoje()->subDays(21), 'primeiro_vencimento' => Fuso::hoje()->addDays(9),
+            ]);
+
+            foreach ([14, 7] as $dias) {
+                Atendimento::create(['paciente_id' => $p[1]->id, 'procedimento_id' => $limpeza->id, 'profissional_id' => $admin->id, 'data_hora' => Fuso::hoje()->subDays($dias)->setTime(11, 0), 'status' => StatusAtendimento::Realizado]);
+            }
         });
     }
 }

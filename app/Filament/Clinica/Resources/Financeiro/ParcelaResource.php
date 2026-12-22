@@ -4,6 +4,7 @@ namespace App\Filament\Clinica\Resources\Financeiro;
 
 use App\Domain\Financeiro\Models\Parcela;
 use App\Domain\Financeiro\PermissoesFinanceiro;
+use App\Filament\Clinica\Resources\Financeiro\Acoes\DispensarAction;
 use App\Filament\Clinica\Resources\Financeiro\Acoes\ReceberAction;
 use App\Filament\Clinica\Resources\Financeiro\Pages\ListParcelas;
 use App\Support\Dinheiro;
@@ -52,7 +53,7 @@ class ParcelaResource extends Resource
                 TextColumn::make('situacao')->label('Situação')->badge()->state(fn (Parcela $record) => $record->situacao()),
                 TextColumn::make('valor')->label('Valor')->money('BRL')->toggleable(),
                 TextColumn::make('saldo')->label('Falta receber')->state(fn (Parcela $record) => Dinheiro::formatar($record->saldo()))->weight('semibold')
-                    ->summarize(Summarizer::make()->label('Total')->using(fn ($query) => Dinheiro::formatar(Dinheiro::doBanco((string) $query->sum(DB::raw('valor - valor_recebido')))))),
+                    ->summarize(Summarizer::make()->label('Total')->using(fn ($query) => Dinheiro::formatar(Dinheiro::doBanco((string) $query->sum(DB::raw(Parcela::SALDO_SQL)))))),
             ])
             ->defaultSort('vencimento')
             ->recordUrl(fn (Parcela $record) => VendaResource::getUrl('view', ['record' => $record->venda_id]))
@@ -61,6 +62,7 @@ class ParcelaResource extends Resource
                 Action::make('whatsapp')->label('WhatsApp')->icon(Heroicon::OutlinedChatBubbleLeftRight)->color('gray')
                     ->visible(fn (Parcela $record) => $record->venda->paciente?->linkWhatsapp() !== null)
                     ->url(fn (Parcela $record) => $record->venda->paciente->linkWhatsapp(), shouldOpenInNewTab: true),
+                DispensarAction::make(),
             ])
             ->emptyStateHeading('Nada a receber aqui');
     }

@@ -18,7 +18,7 @@ class PainelInicio
     public function hoje(): Collection
     {
         $todos = Atendimento::query()
-            ->with(['paciente', 'procedimento', 'vendaAtiva'])
+            ->with(['paciente', 'procedimento', 'vendaAtiva', 'sessao'])
             ->whereBetween('data_hora', [Fuso::hoje(), Fuso::hoje()->endOfDay()])
             ->where('status', '!=', StatusAtendimento::Cancelado->value)
             ->orderBy('data_hora')

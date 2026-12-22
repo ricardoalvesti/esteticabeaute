@@ -28,19 +28,6 @@ beforeEach(function () {
     ]);
 });
 
-/** Nomes dos botões do último aviso. */
-function botoesDoAviso(): array
-{
-    app(\Filament\Notifications\NotificationMailbox::class)->flush();
-    $caixa = new \Filament\Notifications\Livewire\Notifications;
-    $caixa->mount();
-    $caixa->pullNotifications();
-    $ultimo = collect($caixa->notifications->toArray())->last();
-    expect($ultimo)->not->toBeNull();
-
-    return array_column($ultimo['actions'] ?? [], 'name');
-}
-
 it('ao marcar Realizado o aviso oferece Cobrar a quem vende', function (PapelUsuario $papel, array $botoes, string $tela) {
     $this->actingAs(criarUsuario($this->conta, $papel));
     $a = ($this->agendar)();
@@ -97,6 +84,7 @@ it('o Início não faz uma consulta por atendimento', function () {
 it('paciente excluído depois do atendimento ainda pode ser cobrado', function () {
     $this->actingAs($this->user);
     $a = ($this->agendar)('realizado');
+    $a->paciente->update(['nome' => 'Marina Alves']); // sem acento: na página ele sai codificado
     $a->paciente->delete();
     $proc = \App\Domain\Procedimentos\Models\Procedimento::create(['nome' => 'Avaliação', 'preco' => '100.00']);
     $a->update(['procedimento_id' => $proc->id]);

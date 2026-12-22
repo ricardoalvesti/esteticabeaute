@@ -294,7 +294,36 @@ Em **Financeiro → A receber** ficam as parcelas **Atrasadas**, dos **Próximos
 Nada se apaga no Financeiro. Abra a venda e:
 
 - em **Recebimentos**, toque em **Estornar** e escreva o motivo. A parcela volta a ficar em aberto. O sistema não devolve o dinheiro: faça a devolução por fora;
-- depois, se for o caso, toque em **Cancelar venda**. O atendimento pode ser cobrado de novo.
+- depois, se for o caso, toque em **Cancelar venda**. O atendimento pode ser cobrado de novo;
+- se o paciente não vai pagar uma parcela, toque em **Dispensar**, na parcela, e escreva o motivo. Ele deixa de dever o que falta, sem contar como recebido. Não dá para desfazer.
+
+### Pacotes de sessões
+
+Um **pacote** é um conjunto de sessões vendido de uma vez, como 10 limpezas de pele.
+
+**Cadastrar (administrador).** Em **Cadastros → Pacotes de sessões**, toque em **Novo pacote**. Informe o nome, o preço, os procedimentos e quantas sessões de cada um. A **validade** é opcional e conta a partir da venda. Mudar o cadastro não altera os pacotes já vendidos.
+
+**Vender.** Em **Nova venda**, no **Tipo**, escolha **Pacote de sessões**. Vale também ao **Cobrar** um atendimento: se o paciente decidir comprar na hora, troque o item pelo pacote, e a sessão de hoje já sai dele. Se o atendimento já está como Realizado, venda sempre pelo **Cobrar**: uma venda feita por **Nova venda** não encontra esse atendimento.
+
+**Usar.** Marque o atendimento como **Realizado**. Se o paciente tem pacote daquele procedimento, uma sessão é usada e o aviso mostra quantas restam. Não há o que cobrar: no lugar de **Cobrar** aparece **Pacote**. Com mais de um pacote, sai primeiro o que vence antes.
+
+| O que acontece | A sessão |
+|---|---|
+| Atendimento **Realizado** | É usada |
+| Paciente **faltou** ou atendimento cancelado | Não é usada |
+| O atendimento deixa de ser Realizado, muda de paciente ou procedimento, ou é excluído | Volta para o paciente |
+| O atendimento já foi cobrado à parte | Não é usada |
+
+**Acompanhar.** Na ficha do paciente, a aba **Pacotes** mostra as sessões usadas, as que restam e a validade. Lá você também pode:
+
+- **Dar baixa** em sessões sem atendimento, como uma falta que a clínica cobra;
+- **Ver usos**, com data e quem registrou;
+- **Desfazer uma baixa**, com o motivo;
+- **Prorrogar** a validade ou **Encerrar** o pacote (administrador).
+
+> **Atenção:** **Encerrar** só impede o uso das sessões que sobraram. As parcelas continuam em **A receber**. Se o paciente desistiu e não vai pagar o restante, use **Dispensar** em cada parcela.
+
+**Pacote vendido antes de usar o E&S.** Registre a venda com o **desconto** igual ao total, para não contar como dinheiro novo. Depois toque em **Dar baixa** e informe quantas sessões o paciente já usou.
 
 ### Formas de pagamento e taxas (administrador)
 

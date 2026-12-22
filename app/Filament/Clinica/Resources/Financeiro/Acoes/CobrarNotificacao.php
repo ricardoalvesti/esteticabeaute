@@ -9,13 +9,20 @@ use App\Filament\Clinica\Resources\Financeiro\VendaResource;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 
-/** Põe o botão Cobrar no aviso de atendimento realizado, para quem vende e se ainda não foi cobrado. */
+/** Aviso de atendimento realizado: conta a sessão do pacote ou, se não houver, oferece Cobrar a quem vende. */
 class CobrarNotificacao
 {
     public static function em(Notification $notificacao, Atendimento $atendimento): Notification
     {
-        if ($atendimento->status !== StatusAtendimento::Realizado
-            || ! PermissoesFinanceiro::vende(auth()->user())
+        if ($atendimento->status !== StatusAtendimento::Realizado) {
+            return $notificacao;
+        }
+
+        if ($sessao = $atendimento->sessao()->first()) {
+            return $notificacao->seconds(12)->body(trim($notificacao->getBody().' '.$sessao->frase()));
+        }
+
+        if (! PermissoesFinanceiro::vende(auth()->user())
             || $atendimento->vendaAtiva()->exists()) {
             return $notificacao;
         }

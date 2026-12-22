@@ -11,6 +11,7 @@ use App\Filament\Clinica\Pages\Agenda;
 use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
 use App\Filament\Clinica\Resources\Financeiro\Acoes\CobrarNotificacao;
 use App\Filament\Clinica\Resources\Financeiro\VendaResource;
+use App\Filament\Clinica\Resources\Pacientes\PacienteResource;
 use Filament\Notifications\Notification;
 use Filament\Widgets\Widget;
 
@@ -61,6 +62,7 @@ class AgendaDeHoje extends Widget
             'vende' => PermissoesFinanceiro::vende(auth()->user()),
             'urlCobrar' => fn (Atendimento $a) => VendaResource::urlCobrar($a),
             'urlVenda' => fn (Atendimento $a) => VendaResource::getUrl('view', ['record' => $a->vendaAtiva]),
+            'urlPacotes' => fn (Atendimento $a) => PacienteResource::urlPacotes($a->paciente),
             'urlAgenda' => Agenda::getUrl(),
             'urlNovo' => AtendimentoResource::getUrl('create'),
         ];

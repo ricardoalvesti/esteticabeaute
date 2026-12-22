@@ -33,12 +33,15 @@ class Venda extends Model
         ];
     }
 
-    /** A pessoa vendeu, atendeu, cancelou, recebeu ou estornou algo? */
+    /** A pessoa vendeu, atendeu, cancelou, recebeu, estornou, dispensou ou mexeu em pacote? */
     public static function temRegistroDe(User $u): bool
     {
         return static::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('cancelada_por', $u->id))->exists()
             || VendaItem::where('profissional_id', $u->id)->exists()
-            || Recebimento::where(fn ($query) => $query->where('recebido_por', $u->id)->orWhere('estornado_por', $u->id))->exists();
+            || Recebimento::where(fn ($query) => $query->where('recebido_por', $u->id)->orWhere('estornado_por', $u->id))->exists()
+            || Parcela::where('dispensada_por', $u->id)->exists()
+            || PacientePacote::where('encerrado_por', $u->id)->exists()
+            || SessaoConsumida::where(fn ($query) => $query->where('registrada_por', $u->id)->orWhere('estornada_por', $u->id))->exists();
     }
 
     public function scopeAtivas(Builder $query): Builder
@@ -49,7 +52,7 @@ class Venda extends Model
     /** Ativas com alguma parcela a receber. */
     public function scopeEmAberto(Builder $query): Builder
     {
-        return $query->whereNull('cancelada_em')->whereHas('parcelas', fn ($query) => $query->whereColumn('valor_recebido', '<', 'valor'));
+        return $query->whereNull('cancelada_em')->whereHas('parcelas', fn ($query) => $query->whereRaw(Parcela::SALDO_SQL.' > 0'));
     }
 
     /** Centavos que o paciente ainda deve nesta venda. */
@@ -68,6 +71,7 @@ class Venda extends Model
     {
         return match (true) {
             $this->cancelada_em !== null => ['Cancelada', 'gray'],
+            $this->saldo() === 0 && $this->parcelas->contains(fn (Parcela $p) => $p->dispensada_em !== null) => ['Encerrada com dispensa', 'gray'],
             $this->saldo() === 0 => ['Paga', 'success'],
             default => ['Falta '.Dinheiro::formatar($this->saldo()), 'warning'],
         };
@@ -76,6 +80,12 @@ class Venda extends Model
     public function itens(): HasMany
     {
         return $this->hasMany(VendaItem::class)->orderBy('id');
+    }
+
+    /** Saldos de sessões criados por esta venda. */
+    public function pacotes(): HasMany
+    {
+        return $this->hasMany(PacientePacote::class)->orderBy('id');
     }
 
     public function parcelas(): HasMany

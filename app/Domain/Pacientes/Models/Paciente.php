@@ -77,6 +77,12 @@ class Paciente extends Model
         return $this->hasMany(\App\Domain\Financeiro\Models\Venda::class);
     }
 
+    /** Sessões compradas em pacotes. */
+    public function pacotes(): HasMany
+    {
+        return $this->hasMany(\App\Domain\Financeiro\Models\PacientePacote::class);
+    }
+
     public function fichas(): HasMany
     {
         return $this->hasMany(Ficha::class);

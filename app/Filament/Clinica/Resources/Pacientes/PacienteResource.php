@@ -315,6 +315,12 @@ class PacienteResource extends Resource
         ];
     }
 
+    /** A ficha do paciente já na aba Pacotes. Paciente excluído não tem ficha para abrir. */
+    public static function urlPacotes(?Paciente $paciente): ?string
+    {
+        return $paciente && ! $paciente->trashed() ? static::getUrl('view', ['record' => $paciente->id, 'relation' => 'pacotes']) : null;
+    }
+
     /** Abas da ficha: o que o paciente já tem, sem sair da página dele. */
     public static function getRelations(): array
     {
@@ -326,6 +332,7 @@ class PacienteResource extends Resource
             RelationManagers\MapasRelationManager::class,
             RelationManagers\SuplementacaoRelationManager::class,
             RelationManagers\VendasRelationManager::class,
+            'pacotes' => RelationManagers\PacotesRelationManager::class, // a chave vai no link ?relation=pacotes
         ];
     }
 

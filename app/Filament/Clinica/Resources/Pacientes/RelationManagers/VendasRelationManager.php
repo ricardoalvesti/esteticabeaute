@@ -36,7 +36,7 @@ class VendasRelationManager extends RelationManager
     {
         $saldo = Dinheiro::doBanco((string) Parcela::emAberto()
             ->whereHas('venda', fn ($query) => $query->where('paciente_id', $ownerRecord->getKey()))
-            ->sum(DB::raw('valor - valor_recebido')));
+            ->sum(DB::raw(Parcela::SALDO_SQL)));
 
         return $saldo > 0 ? Dinheiro::formatar($saldo) : null;
     }

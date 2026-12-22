@@ -2,6 +2,20 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.24.0 — 22/12/2026
+
+Chegaram os **pacotes de sessões**: venda 10, use 1 e veja que restam 9.
+
+### Novidades
+- **Pacotes de sessões.** O administrador cadastra em **Cadastros → Pacotes de sessões**, com um ou mais procedimentos e validade opcional. A venda usa a mesma tela, com sinal e parcelas.
+- **Baixa automática.** Ao marcar o atendimento como **Realizado**, uma sessão é usada e o aviso mostra quantas restam, sem cobrar de novo.
+- **Aba Pacotes na ficha do paciente**, com sessões usadas, restantes e validade.
+- **Dispensar parcela.** O administrador perdoa o que falta de uma parcela, com o motivo, sem contar como recebido.
+
+### Bom saber
+- Falta não gasta sessão. Voltar atrás num atendimento devolve a sessão ao paciente.
+- Procedimento que está em um pacote não pode ser excluído, só desativado.
+
 ## 0.23.1 — 21/12/2026
 
 ### Melhorias

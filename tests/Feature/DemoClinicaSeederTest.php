@@ -2,6 +2,7 @@
 
 use App\Domain\Contas\ContaAtual;
 use App\Domain\Contas\Models\Conta;
+use App\Domain\Financeiro\Models\PacientePacote;
 use App\Domain\Financeiro\Models\Venda;
 use Database\Seeders\DemoClinicaSeeder;
 use Database\Seeders\PlanoSeeder;
@@ -15,5 +16,8 @@ it('a clínica de exemplo nasce completa, com vendas, e rodar de novo não dupli
 
     $vendas = app(ContaAtual::class)->comoConta(Conta::where('email', 'contato@aurora.demo')->sole(), fn () => Venda::with('parcelas')->orderBy('id')->get());
 
-    expect($vendas->map(fn (Venda $v) => [(string) $v->total, $v->parcelas->count()])->all())->toBe([['180.00', 1], ['900.00', 3], ['120.00', 1]]);
+    expect($vendas->map(fn (Venda $v) => [(string) $v->total, $v->parcelas->count()])->all())->toBe([['180.00', 1], ['900.00', 3], ['120.00', 1], ['1500.00', 3]]);
+
+    $saldo = app(ContaAtual::class)->comoConta(Conta::where('email', 'contato@aurora.demo')->sole(), fn () => PacientePacote::sole()->restantes());
+    expect($saldo)->toBe(8);
 });
