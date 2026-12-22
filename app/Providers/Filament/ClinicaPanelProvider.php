@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Http\Middleware\DefinirContaAtual;
 use App\Http\Middleware\TravaTelaDoPaciente;
+use App\Support\Paleta;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -11,7 +12,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -35,21 +35,14 @@ class ClinicaPanelProvider extends PanelProvider
             ->brandName('E&S - Estética e Saúde')
             ->brandLogo(fn () => view('filament.hooks.marca'))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('img/logo.svg'))
-            ->colors([
-                'primary' => Color::hex('#2a7c71'),   // Sálvia: saúde, calma, confiança
-                'accent' => Color::hex('#c13d5c'),    // Rosé: estética, cuidado, acolhimento
-                'gray' => Color::hex('#6b7068'),      // Areia esverdeada
-                'danger' => Color::Red,
-                'warning' => Color::Amber,
-                'success' => Color::Emerald,
-                'info' => Color::Sky,
-            ])
-            ->font('Plus Jakarta Sans')
+            ->favicon(asset('img/logo.svg').'?v=2')
+            ->colors(Paleta::filament())
+            ->font('Figtree')
             ->viteTheme('resources/css/filament/theme.css')
             ->darkMode(true)
             ->maxContentWidth(Width::Full)
-            ->sidebarCollapsibleOnDesktop()
+            // Véu: no computador, o menu é a barra flutuante (hook menu-flutuante); a lateral fica só para o celular.
+            ->topNavigation()
             ->spa()
             ->globalSearchKeyBindings(['ctrl+k', 'command+k'])
             ->navigationGroups([
@@ -59,6 +52,8 @@ class ClinicaPanelProvider extends PanelProvider
                 NavigationGroup::make('Administração')->collapsed(),
             ])
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.hooks.rodape-menu'))
+            ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.hooks.versao-pagina'))
+            ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.menu-flutuante'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.navegacao-movel'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.datas-digitaveis'))
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn () => view('filament.hooks.aviso-acesso'))

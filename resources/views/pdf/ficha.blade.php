@@ -39,21 +39,21 @@
     <title>Ficha de anamnese</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: "Helvetica Neue", Arial, sans-serif; color: #26302d; font-size: 12px; line-height: 1.5; margin: 0; }
-        header { border-bottom: 3px solid #2a7c71; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
-        .clinica { font-size: 20px; font-weight: 700; color: #2a7c71; }
+        body { font-family: "Helvetica Neue", Arial, sans-serif; color: #221f20; font-size: 12px; line-height: 1.5; margin: 0; }
+        header { border-bottom: 3px solid #322d30; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .clinica { font-size: 20px; font-weight: 700; color: #322d30; }
         .titulo { font-size: 14px; font-weight: 700; text-align: right; }
         .nova-pagina { break-before: page; page-break-before: always; }
         /* Declaração, fotos e revogação ficam na última página; a revogação vai para o pé dela (A4 útil = ~1008px). */
         .ultima { break-before: page; display: flex; flex-direction: column; min-height: 985px; }
         .ultima .revogacao { margin-top: auto; }
-        h2 { font-size: 13px; margin: 16px 0 6px; color: #2a7c71; text-transform: uppercase; letter-spacing: .05em; }
+        h2 { font-size: 13px; margin: 16px 0 6px; color: #322d30; text-transform: uppercase; letter-spacing: .05em; }
         table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #d5dad3; padding: 4px 8px; text-align: left; vertical-align: top; }
-        th { background: #e3f0ed; font-size: 11px; }
+        th, td { border: 1px solid #ddd5d2; padding: 4px 8px; text-align: left; vertical-align: top; }
+        th { background: #eedcd4; font-size: 11px; }
         tr { break-inside: avoid; }
-        .faixa { background: #c13d5c; color: #fff; font-weight: 700; text-align: center; padding: 6px; border-radius: 6px; margin-bottom: 10px; }
-        .alerta { border: 1px solid #c13d5c; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+        .faixa { background: #8c4a33; color: #fff; font-weight: 700; text-align: center; padding: 6px; border-radius: 6px; margin-bottom: 10px; }
+        .alerta { border: 1px solid #8c4a33; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
         .texto { white-space: pre-line; text-align: justify; }
         .faces { display: flex; gap: 8px; justify-content: space-between; margin-top: 8px; break-inside: avoid; }
         .face-cx { width: 32%; text-align: center; }
@@ -67,13 +67,13 @@
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .assinaturas { display: flex; gap: 30px; margin-top: 18px; break-inside: avoid; }
         .assinatura { flex: 1; text-align: center; }
-        .assinatura .quadro { height: 70px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #26302d; margin-bottom: 4px; }
+        .assinatura .quadro { height: 70px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #221f20; margin-bottom: 4px; }
         .assinatura img { max-height: 68px; max-width: 100%; }
-        .caixa { border: 1px solid #d5dad3; border-radius: 8px; padding: 8px 12px; margin-top: 14px; break-inside: avoid; }
+        .caixa { border: 1px solid #ddd5d2; border-radius: 8px; padding: 8px 12px; margin-top: 14px; break-inside: avoid; }
         .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-        .etq { border: 1px dashed #9aa3a0; border-radius: 6px; padding: 6px; width: 23%; min-height: 60px; font-size: 10px; break-inside: avoid; }
+        .etq { border: 1px dashed #9d9190; border-radius: 6px; padding: 6px; width: 23%; min-height: 60px; font-size: 10px; break-inside: avoid; }
         .etq img { max-width: 100%; }
-        footer { margin-top: 18px; font-size: 9.5px; color: #6b7068; text-align: center; word-break: break-all; }
+        footer { margin-top: 18px; font-size: 9.5px; color: #625a5a; text-align: center; word-break: break-all; }
     </style>
 </head>
 <body>

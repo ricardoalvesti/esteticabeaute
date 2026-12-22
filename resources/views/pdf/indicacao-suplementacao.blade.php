@@ -5,21 +5,21 @@
     <title>Orientação de suplementação</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: "Helvetica Neue", Arial, sans-serif; color: #26302d; font-size: 13px; line-height: 1.5; margin: 0; }
-        header { border-bottom: 3px solid #2a7c71; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
-        .clinica { font-size: 20px; font-weight: 700; color: #2a7c71; }
-        .titulo { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #c13d5c; }
-        .dados { background: #f3f7f6; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; }
-        .rotulo { color: #6b7068; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
-        h2 { font-size: 13px; margin: 18px 0 6px; color: #2a7c71; text-transform: uppercase; letter-spacing: .05em; }
+        body { font-family: "Helvetica Neue", Arial, sans-serif; color: #221f20; font-size: 13px; line-height: 1.5; margin: 0; }
+        header { border-bottom: 3px solid #322d30; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .clinica { font-size: 20px; font-weight: 700; color: #322d30; }
+        .titulo { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #8c4a33; }
+        .dados { background: #f8f2ef; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; }
+        .rotulo { color: #625a5a; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+        h2 { font-size: 13px; margin: 18px 0 6px; color: #322d30; text-transform: uppercase; letter-spacing: .05em; }
         table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; font-size: 11px; color: #6b7068; text-transform: uppercase; letter-spacing: .05em; padding: 4px 6px; border-bottom: 2px solid #e4eae8; }
-        td { padding: 8px 6px; border-bottom: 1px solid #e4eae8; vertical-align: top; page-break-inside: avoid; }
-        td small { display: block; color: #6b7068; }
+        th { text-align: left; font-size: 11px; color: #625a5a; text-transform: uppercase; letter-spacing: .05em; padding: 4px 6px; border-bottom: 2px solid #ddd5d2; }
+        td { padding: 8px 6px; border-bottom: 1px solid #ddd5d2; vertical-align: top; page-break-inside: avoid; }
+        td small { display: block; color: #625a5a; }
         .assinatura { margin-top: 60px; text-align: center; }
-        .assinatura .linha { width: 280px; border-top: 1px solid #26302d; margin: 0 auto 4px; }
-        .aviso { margin-top: 20px; padding: 8px 12px; border-left: 3px solid #c13d5c; background: #fbf1f3; font-size: 12px; }
-        footer { margin-top: 24px; font-size: 10px; color: #6b7068; text-align: center; }
+        .assinatura .linha { width: 280px; border-top: 1px solid #221f20; margin: 0 auto 4px; }
+        .aviso { margin-top: 20px; padding: 8px 12px; border-left: 3px solid #8c4a33; background: #f8f1ee; font-size: 12px; }
+        footer { margin-top: 24px; font-size: 10px; color: #625a5a; text-align: center; }
     </style>
 </head>
 <body>

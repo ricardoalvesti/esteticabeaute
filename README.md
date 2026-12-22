@@ -51,7 +51,7 @@ Cobrem isolamento entre clínicas, cálculo de retorno, CPF, leitura da ajuda e 
 
 - **Multi-clínica (tenant = `Conta`).** `ContaAtual` (scoped, seguro no Octane) + `ContaScope` (filtra por clínica; sem clínica ativa não devolve nada) + trait `PertenceAConta` (preenche `conta_id` e recusa gravar em outra clínica). Middleware `DefinirContaAtual` define a clínica e bloqueia contas suspensas ou canceladas.
 - **Domínio** em `app/Domain/*` (Contas, Planos, Acesso, Pacientes, Procedimentos, Atendimentos, Financeiro, Plataforma, Ajuda); telas em `app/Filament/{Clinica,Plataforma}`.
-- **Ajuda** em `resources/ajuda/` (manual e notas da versão em Markdown, lidos pelas páginas *Ajuda* e *Notas da versão*). A primeira versão listada nas notas é a versão do sistema, exibida no rodapé do menu e do login.
+- **Ajuda** em `resources/ajuda/` (manual e notas da versão em Markdown, lidos pelas páginas *Ajuda* e *Notas da versão*). A primeira versão listada nas notas é a versão do sistema, exibida no fim da página (computador), no rodapé do menu ☰ (celular) e no login.
 - **Visual** em [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md); backoffice em [docs/MANUAL-PLATAFORMA.md](docs/MANUAL-PLATAFORMA.md).
 
 ## O que ainda não existe (roadmap)

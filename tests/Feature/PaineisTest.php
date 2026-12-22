@@ -33,6 +33,25 @@ it('esconde a equipe de quem não é administrador', function () {
     $this->actingAs($user)->get('/equipe')->assertForbidden();
 });
 
+it('mostra o menu flutuante só com o que o usuário pode abrir', function (PapelUsuario $papel, array $mostra, array $esconde) {
+    $html = $this->actingAs(criarUsuario(criarConta(), $papel))->get('/')
+        ->assertOk()->assertSee('<nav class="es-dock"', false)->getContent();
+    $menu = str($html)->after('<nav class="es-dock"')->before('</nav>')->toString();
+
+    expect($menu)->toContain(...$mostra);
+
+    foreach ($esconde as $texto) {
+        expect($menu)->not->toContain($texto);
+    }
+})->with([
+    'admin' => [PapelUsuario::Admin, ['Agenda', 'Pacientes', 'Fichas', 'Mapa', 'Administração', '/equipe', '/atendimentos/novo'], []],
+    'recepção' => [PapelUsuario::Recepcao, ['Agenda', 'Pacientes', '/vendas'], ['/equipe']],
+]);
+
+it('não mostra o menu flutuante a quem não entrou', function () {
+    $this->get('/login')->assertOk()->assertDontSee('class="es-dock"', false);
+});
+
 it('não deixa usuário da clínica entrar no backoffice', function () {
     $user = criarUsuario(criarConta());
 

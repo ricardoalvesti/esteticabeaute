@@ -2,6 +2,24 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.22.0 — 21/12/2026
+
+O E&S está de **cara nova**: mais leve, com cartões translúcidos sobre um fundo de luz e cores **rosé gold** (grafite com cobre rosado).
+
+### Novidades
+- **Menu flutuante no computador.** O menu lateral deu lugar a uma barra na parte de baixo da tela. *Início*, *Agenda*, *Pacientes*, *Fichas* e *Mapa* ficam a um toque. **Atendimento**, **Financeiro** e **Cadastros** abrem as outras telas, com os mesmos nomes de antes.
+- **Novo atendimento sempre à mão.** O botão **Novo**, em cobre, fica na ponta do menu.
+- **Próximo paciente em destaque.** No **Início**, a foto de quem vem agora aparece grande, com **Realizado**, **Faltou** e **WhatsApp** logo abaixo.
+- **Telas do paciente.** O portal e o termo de consentimento seguem o mesmo visual, com botões maiores.
+- **Documentos.** Os PDFs e o e-mail de lembrete usam as novas cores.
+
+### Bom saber
+- **Administração** (equipe e configurações) fica dentro de **Cadastros**, no menu do computador.
+- A **versão do sistema** aparece no fim de cada página, no computador. No celular, continua no menu ☰.
+- Na agenda, os atendimentos **agendados** passaram de azul para rosado. As outras cores têm o mesmo significado.
+- O tema escuro também mudou. Para trocar de tema, toque no seu nome, no canto superior.
+- Nada mudou nos seus dados nem no jeito de usar as telas.
+
 ## 0.21.0 — 21/12/2026
 
 Chegou o **Financeiro**: cobre o atendimento e acompanhe o que falta receber.

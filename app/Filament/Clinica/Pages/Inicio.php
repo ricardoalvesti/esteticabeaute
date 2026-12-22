@@ -43,6 +43,6 @@ class Inicio extends Dashboard
 
     public function getColumns(): int|array
     {
-        return ['default' => 1, 'xl' => 5];
+        return ['default' => 1, 'xl' => 3];
     }
 }

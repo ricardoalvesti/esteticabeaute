@@ -19,7 +19,7 @@ class AgendaDeHoje extends Widget
 {
     protected string $view = 'filament.widgets.inicio.agenda-de-hoje';
 
-    protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 3];
+    protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 2];
 
     protected static bool $isLazy = false;
 

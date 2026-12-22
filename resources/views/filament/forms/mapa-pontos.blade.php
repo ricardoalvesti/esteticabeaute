@@ -18,7 +18,7 @@
     // Em mL a tabela tem mais colunas: ocupa a largura toda. Em sessões não há tabela.
     $colunas = ($emMl || $soMarcas) ? 1 : 2;
     $campo = 'min-h-11 w-full rounded-lg border border-gray-300 bg-white px-2 text-sm dark:border-white/20 dark:bg-white/5';
-    $botao = 'min-h-11 px-4 text-sm font-medium';
+    $botao = 'min-h-11 min-w-11 px-4 text-sm font-medium';
     $pedeFundo = $pedeFundo ?? false;
     $fundoUrl = $fundoUrl ?? null;
     $permiteDesenho = ($permiteDesenho ?? false) && $foto;
@@ -164,9 +164,9 @@
             @if ($trocarUnidade)
             <div>
                 <div class="mb-1 text-xs font-medium text-gray-500">Unidade</div>
-                <div class="inline-flex overflow-hidden rounded-lg border border-gray-300 dark:border-white/20" role="group" aria-label="Unidade">
+                <div class="inline-flex overflow-hidden rounded-full border border-gray-300 dark:border-white/20" role="group" aria-label="Unidade">
                     @foreach (['U', 'mL'] as $opcao)
-                        <button type="button" class="{{ $botao }} {{ $unidade === $opcao ? 'bg-primary-600 text-white' : '' }}" aria-pressed="{{ $unidade === $opcao ? 'true' : 'false' }}" @click="trocarUnidade('{{ $opcao }}')">{{ $opcao }}</button>
+                        <button type="button" class="{{ $botao }} {{ $unidade === $opcao ? 'bg-primary-600 es-sobre-pri' : '' }}" aria-pressed="{{ $unidade === $opcao ? 'true' : 'false' }}" @click="trocarUnidade('{{ $opcao }}')">{{ $opcao }}</button>
                     @endforeach
                 </div>
             </div>
@@ -175,9 +175,9 @@
             @if ($escolherSexo ?? true)
             <div>
                 <div class="mb-1 text-xs font-medium text-gray-500">Desenho</div>
-                <div class="inline-flex overflow-hidden rounded-lg border border-gray-300 dark:border-white/20" role="group" aria-label="Desenho">
-                    <button type="button" class="{{ $botao }}" :class="sexo !== 'm' ? 'bg-primary-600 text-white' : ''" @click="sexo = 'f'">Feminino</button>
-                    <button type="button" class="{{ $botao }}" :class="sexo === 'm' ? 'bg-primary-600 text-white' : ''" @click="sexo = 'm'">Masculino</button>
+                <div class="inline-flex overflow-hidden rounded-full border border-gray-300 dark:border-white/20" role="group" aria-label="Desenho">
+                    <button type="button" class="{{ $botao }}" :class="sexo !== 'm' ? 'bg-primary-600 es-sobre-pri' : ''" @click="sexo = 'f'">Feminino</button>
+                    <button type="button" class="{{ $botao }}" :class="sexo === 'm' ? 'bg-primary-600 es-sobre-pri' : ''" @click="sexo = 'm'">Masculino</button>
                 </div>
             </div>
             @endif
@@ -187,12 +187,12 @@
                     <div class="mb-1 text-xs font-medium text-gray-500">Unidades ao tocar</div>
                     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Unidades ao tocar">
                         @foreach (R::coresUnidades() as $u => $cor)
-                            <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium" @click="padrao = {{ $u }}; outro = false"
+                            <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium" @click="padrao = {{ $u }}; outro = false"
                                 :style="(!outro && Number(padrao) === {{ $u }}) ? 'border: 2px solid currentColor' : 'border: 2px solid rgba(128,128,128,.45)'" :aria-pressed="!outro && Number(padrao) === {{ $u }}">
                                 <span style="width:18px;height:18px;border-radius:50%;background:{{ $cor }};display:inline-block"></span>{{ $u }} U
                             </button>
                         @endforeach
-                        <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium" @click="outro = true"
+                        <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium" @click="outro = true"
                             :style="outro ? 'border: 2px solid currentColor' : 'border: 2px solid rgba(128,128,128,.45)'" :aria-pressed="outro">
                             <span style="width:18px;height:18px;border-radius:50%;background:{{ R::COR_OUTRO }};display:inline-block"></span>Outro
                         </button>
@@ -218,9 +218,9 @@
 
             @if ($permiteDesenho)
                 <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Modo">
-                    <button type="button" class="{{ $botao }} rounded-lg border" :class="modo === 'pontos' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="modo = 'pontos'" :aria-pressed="modo === 'pontos'">Marcar pontos</button>
-                    <button type="button" class="{{ $botao }} rounded-lg border" :class="modo === 'desenho' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="modo = 'desenho'; sel = null" :aria-pressed="modo === 'desenho'">Desenhar área</button>
-                    <button type="button" class="{{ $botao }} rounded-lg border border-gray-300 dark:border-white/20" x-show="listaTracos().length" @click="desfazerTraco()">Desfazer traço</button>
+                    <button type="button" class="{{ $botao }} rounded-full border" :class="modo === 'pontos' ? 'border-primary-600 bg-primary-600 es-sobre-pri' : 'border-gray-300 dark:border-white/20'" @click="modo = 'pontos'" :aria-pressed="modo === 'pontos'">Marcar pontos</button>
+                    <button type="button" class="{{ $botao }} rounded-full border" :class="modo === 'desenho' ? 'border-primary-600 bg-primary-600 es-sobre-pri' : 'border-gray-300 dark:border-white/20'" @click="modo = 'desenho'; sel = null" :aria-pressed="modo === 'desenho'">Desenhar área</button>
+                    <button type="button" class="{{ $botao }} rounded-full border border-gray-300 dark:border-white/20" x-show="listaTracos().length" @click="desfazerTraco()">Desfazer traço</button>
                     <button type="button" class="{{ $botao }} text-gray-500 underline" x-show="listaTracos().length" @click="limparTracos()">Apagar desenho</button>
                 </div>
             @endif
@@ -229,7 +229,7 @@
         @if ($pedeFundo)
             {{-- Foto do rosto do paciente como fundo do mapa. --}}
             <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-primary-300 p-3">
-                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-white">
+                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-primary-600 px-4 text-sm font-medium es-sobre-pri">
                     <x-filament::icon icon="heroicon-o-camera" class="h-5 w-5" />
                     <span>{{ $fundoUrl ? 'Trocar foto do rosto' : 'Tirar foto do rosto do paciente' }}</span>
                     <input type="file" accept="image/*" capture="user" class="sr-only" wire:model="fotoRosto">
@@ -309,9 +309,9 @@
                         <div class="text-sm font-medium">Ponto selecionado <span class="text-gray-500" x-text="'· ' + regioes[atual().r]"></span></div>
                         @unless ($soMarcas)
                             <div class="flex items-center gap-2">
-                                <button type="button" class="h-11 w-11 rounded-lg border border-gray-300 text-lg dark:border-white/20" @click="passo(-{{ $emMl ? 0.1 : 0.5 }})" aria-label="Menos">−</button>
+                                <button type="button" class="h-11 w-11 rounded-full border border-gray-300 text-lg dark:border-white/20" @click="passo(-{{ $emMl ? 0.1 : 0.5 }})" aria-label="Menos">−</button>
                                 <input type="number" step="{{ $emMl ? 0.1 : 0.5 }}" min="0" max="500" class="w-24 rounded-lg border border-gray-300 bg-white px-2 py-2 text-center dark:border-white/20 dark:bg-white/5" :value="atual().u" @input="mudar('u', $event.target.value)" aria-label="Quantidade do ponto" />
-                                <button type="button" class="h-11 w-11 rounded-lg border border-gray-300 text-lg dark:border-white/20" @click="passo({{ $emMl ? 0.1 : 0.5 }})" aria-label="Mais">+</button>
+                                <button type="button" class="h-11 w-11 rounded-full border border-gray-300 text-lg dark:border-white/20" @click="passo({{ $emMl ? 0.1 : 0.5 }})" aria-label="Mais">+</button>
                                 <span class="text-sm text-gray-500">{{ $emMl ? 'mL' : 'unidades' }}</span>
                             </div>
                         @endunless
@@ -319,8 +319,8 @@
                             <template x-for="(nome, r) in regioes" :key="r"><option :value="r" :selected="Number(r) === Number(atual().r)" x-text="nome"></option></template>
                         </select>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" class="min-h-11 rounded-lg border border-gray-300 px-3 text-sm dark:border-white/20" @click="espelhar()">Espelhar do outro lado</button>
-                            <button type="button" class="min-h-11 rounded-lg border border-danger-300 px-3 text-sm text-danger-600" @click="remover()">Remover ponto</button>
+                            <button type="button" class="min-h-11 rounded-full border border-gray-300 px-3 text-sm dark:border-white/20" @click="espelhar()">Espelhar do outro lado</button>
+                            <button type="button" class="min-h-11 rounded-full border border-danger-300 px-3 text-sm text-danger-600" @click="remover()">Remover ponto</button>
                         </div>
                     </div>
                 </template>
@@ -353,8 +353,8 @@
                                         <td class="p-1"><input type="text" maxlength="60" class="{{ $campo }}" style="min-width: 8rem" :aria-label="'Plano de aplicação: ' + l.nome" :value="mapa('plano')[l.r] || ''" @input="definir('plano', l.r, $event.target.value)" /></td>
                                     @endif
                                     <td class="p-1 whitespace-nowrap">
-                                        <button type="button" class="h-11 w-11 rounded-md border text-xs font-semibold" :class="instr(l.r) === 'A' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="setInstr(l.r, 'A')" :aria-label="'Agulha: ' + l.nome">A</button>
-                                        <button type="button" class="h-11 w-11 rounded-md border text-xs font-semibold" :class="instr(l.r) === 'C' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="setInstr(l.r, 'C')" :aria-label="'Cânula: ' + l.nome">C</button>
+                                        <button type="button" class="h-11 w-11 rounded-full border text-xs font-semibold" :class="instr(l.r) === 'A' ? 'border-primary-600 bg-primary-600 es-sobre-pri' : 'border-gray-300 dark:border-white/20'" @click="setInstr(l.r, 'A')" :aria-label="'Agulha: ' + l.nome">A</button>
+                                        <button type="button" class="h-11 w-11 rounded-full border text-xs font-semibold" :class="instr(l.r) === 'C' ? 'border-primary-600 bg-primary-600 es-sobre-pri' : 'border-gray-300 dark:border-white/20'" @click="setInstr(l.r, 'C')" :aria-label="'Cânula: ' + l.nome">C</button>
                                     </td>
                                 </tr>
                             </template>
@@ -368,8 +368,8 @@
                                             <td class="p-1"><input type="text" maxlength="60" class="{{ $campo }}" aria-label="Plano de aplicação da outra região" :value="extras()[i].plano" @input="setExtra(i, 'plano', $event.target.value)" /></td>
                                         @endif
                                         <td class="p-1 whitespace-nowrap">
-                                            <button type="button" class="h-11 w-11 rounded-md border text-xs font-semibold" :class="extras()[i].instr === 'A' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="setExtra(i, 'instr', extras()[i].instr === 'A' ? '' : 'A')" aria-label="Agulha">A</button>
-                                            <button type="button" class="h-11 w-11 rounded-md border text-xs font-semibold" :class="extras()[i].instr === 'C' ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 dark:border-white/20'" @click="setExtra(i, 'instr', extras()[i].instr === 'C' ? '' : 'C')" aria-label="Cânula">C</button>
+                                            <button type="button" class="h-11 w-11 rounded-full border text-xs font-semibold" :class="extras()[i].instr === 'A' ? 'border-primary-600 bg-primary-600 es-sobre-pri' : 'border-gray-300 dark:border-white/20'" @click="setExtra(i, 'instr', extras()[i].instr === 'A' ? '' : 'A')" aria-label="Agulha">A</button>
+                                            <button type="button" class="h-11 w-11 rounded-full border text-xs font-semibold" :class="extras()[i].instr === 'C' ? 'border-primary-600 bg-primary-600 es-sobre-pri' : 'border-gray-300 dark:border-white/20'" @click="setExtra(i, 'instr', extras()[i].instr === 'C' ? '' : 'C')" aria-label="Cânula">C</button>
                                         </td>
                                     </tr>
                                 </template>
@@ -416,7 +416,7 @@
                                 @if ($url = ($fotosSalvas[$n] ?? null))
                                     <a href="{{ $url }}" target="_blank"><img src="{{ $url }}" alt="Foto do lote {{ $n }}" class="rounded-lg border border-gray-200" style="height: 5rem; width: auto"></a>
                                 @endif
-                                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-3 text-sm dark:border-white/20">
+                                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-gray-300 px-3 text-sm dark:border-white/20">
                                     <x-filament::icon icon="heroicon-o-camera" class="h-5 w-5" />
                                     <span>{{ isset($fotosSalvas[$n]) ? 'Trocar foto do lote' : 'Foto do lote' }}</span>
                                     <input type="file" accept="image/*" capture="environment" class="sr-only" wire:model="fotosLote.{{ $n }}">
@@ -449,7 +449,7 @@
                         </div>
                     @endforeach
                 </div>
-                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-4 text-sm font-medium dark:border-white/20">
+                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-gray-300 px-4 text-sm font-medium dark:border-white/20">
                     <x-filament::icon icon="heroicon-o-camera" class="h-5 w-5" />
                     <span>Tirar / enviar foto</span>
                     <input type="file" accept="image/*" capture="environment" multiple class="sr-only" wire:model="fotosNovas">

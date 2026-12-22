@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Support\Paleta;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -9,7 +10,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -33,27 +33,22 @@ class PlataformaPanelProvider extends PanelProvider
             ->brandName('E&S · Plataforma')
             ->brandLogo(fn () => view('filament.hooks.marca', ['nome' => 'Plataforma']))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('img/logo.svg'))
-            ->colors([
-                'primary' => Color::hex('#2a7c71'),
-                'accent' => Color::hex('#c13d5c'),
-                'gray' => Color::hex('#6b7068'),
-                'danger' => Color::Red,
-                'warning' => Color::Amber,
-                'success' => Color::Emerald,
-                'info' => Color::Sky,
-            ])
-            ->font('Plus Jakarta Sans')
+            ->favicon(asset('img/logo.svg').'?v=2')
+            ->colors(Paleta::filament())
+            ->font('Figtree')
             ->viteTheme('resources/css/filament/theme.css')
             ->darkMode(true)
             ->maxContentWidth(Width::Full)
-            ->sidebarCollapsibleOnDesktop()
+            // Véu: no computador, o menu é a barra flutuante (hook menu-flutuante); a lateral fica só para o celular.
+            ->topNavigation()
             ->spa()
             ->navigationGroups([
                 NavigationGroup::make('Clientes'),
                 NavigationGroup::make('Comercial'),
             ])
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.hooks.rodape-menu', ['plataforma' => true]))
+            ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.hooks.versao-pagina', ['plataforma' => true]))
+            ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.menu-flutuante', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.datas-digitaveis'))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, fn () => view('filament.hooks.login-hero', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, fn () => view('filament.hooks.login-rodape'))

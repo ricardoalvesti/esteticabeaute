@@ -25,6 +25,6 @@
 <style>
     .rodape-menu { padding: .5rem .75rem .75rem; border-top: 1px solid rgba(128,128,128,.25); }
     .rodape-menu .fi-sidebar-group-items { list-style: none; margin: 0; padding: 0; }
-    .rodape-versao { display: block; margin-top: .35rem; padding-inline: .75rem; font-size: .72rem; line-height: 1.3; opacity: .65; text-decoration: none; }
-    .rodape-versao:hover, .rodape-versao-ativa { opacity: 1; text-decoration: underline; }
+    .rodape-versao { display: flex; align-items: center; min-height: 2.75rem; padding-inline: .75rem; font-size: .82rem; color: var(--es-mut); text-decoration: none; }
+    .rodape-versao:hover, .rodape-versao-ativa { text-decoration: underline; }
 </style>

@@ -11,7 +11,7 @@
 
         @foreach (['atrasados' => 'Atrasados', 'semana' => 'Esta semana', 'depois' => 'Próximas semanas'] as $chave => $titulo)
             @if ($grupos[$chave]->isNotEmpty())
-                <p @class(['es-divisor', 'es-divisor-rose' => $chave === 'atrasados'])>{{ $titulo }} · {{ $grupos[$chave]->count() }}</p>
+                <p @class(['es-divisor', 'es-divisor-atraso' => $chave === 'atrasados'])>{{ $titulo }} · {{ $grupos[$chave]->count() }}</p>
                 @foreach ($grupos[$chave]->take($chave === 'depois' ? 3 : 6) as $a)
                     <div class="es-linha">
                         <img src="{{ $a->paciente?->avatarUrl() }}" alt="" class="es-avatar">
@@ -40,6 +40,9 @@
             </div>
         @endforeach
 
+    </section>
+
+    <section class="es-cartao">
         <div class="es-numeros" aria-label="Números do mês">
             <div><strong>{{ $mes['atendimentos'] }}</strong><span>atendimentos realizados no mês</span></div>
             <div><strong>{{ $mes['novos'] }}</strong><span>pacientes novos no mês</span></div>

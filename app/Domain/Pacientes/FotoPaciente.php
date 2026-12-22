@@ -115,8 +115,8 @@ class FotoPaciente
     {
         $partes = preg_split('/\s+/u', trim($nome)) ?: [];
         $ini = mb_strtoupper(mb_substr($partes[0] ?? '?', 0, 1).(count($partes) > 1 ? mb_substr(end($partes), 0, 1) : ''));
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c13d5c"/><stop offset="1" stop-color="#e48ba1"/></linearGradient></defs>'
-            .'<rect width="64" height="64" fill="url(#g)"/><text x="32" y="41" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">'.e($ini).'</text></svg>';
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e0d9"/><stop offset="1" stop-color="#dfb5a3"/></linearGradient></defs>'
+            .'<rect width="64" height="64" fill="url(#g)"/><text x="32" y="41" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#322d30" text-anchor="middle">'.e($ini).'</text></svg>';
 
         return 'data:image/svg+xml;base64,'.base64_encode($svg);
     }

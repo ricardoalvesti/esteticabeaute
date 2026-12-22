@@ -62,7 +62,7 @@
     <button type="button" x-on:click="menu = !menu" class="group relative block rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
             style="width: {{ $tamanho }}px; height: {{ $tamanho }}px" aria-label="Foto do paciente: trocar ou remover" :aria-expanded="menu">
         <img :src="url" alt="" class="h-full w-full rounded-full object-cover ring-2 ring-white shadow dark:ring-gray-800">
-        <span class="absolute -bottom-1 -right-1 grid h-9 w-9 place-items-center rounded-full bg-primary-600 text-white shadow ring-2 ring-white dark:ring-gray-900" aria-hidden="true">
+        <span class="absolute -bottom-1 -right-1 grid h-9 w-9 place-items-center rounded-full bg-primary-600 es-sobre-pri shadow ring-2 ring-white dark:ring-gray-900" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="14" r="4"/></svg>
         </span>
     </button>
@@ -104,14 +104,14 @@
                     </label>
                     <div class="mt-4 flex justify-end gap-2">
                         <button type="button" x-on:click="abrir('camera')" class="min-h-11 rounded-lg border border-gray-300 px-4 text-sm font-medium hover:bg-gray-50 dark:border-white/20 dark:hover:bg-white/5">Tirar outra</button>
-                        <button type="button" x-on:click="enviar()" :disabled="enviando" class="min-h-11 rounded-lg bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-500 disabled:opacity-60"><span x-text="enviando ? 'Salvando…' : 'Usar esta foto'"></span></button>
+                        <button type="button" x-on:click="enviar()" :disabled="enviando" class="min-h-11 rounded-lg bg-primary-600 px-5 text-sm font-semibold es-sobre-pri hover:bg-primary-500 disabled:opacity-60"><span x-text="enviando ? 'Salvando…' : 'Usar esta foto'"></span></button>
                     </div>
                 </div>
 
                 <div x-show="etapa === 'escolher'" class="py-2 text-center text-sm text-gray-600 dark:text-gray-300">
                     <p>Escolha como adicionar a foto.</p>
                     <div class="mt-3 flex justify-center gap-2">
-                        <button type="button" x-on:click="abrir('camera')" class="min-h-11 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white">Tirar foto</button>
+                        <button type="button" x-on:click="abrir('camera')" class="min-h-11 rounded-lg bg-primary-600 px-4 text-sm font-semibold es-sobre-pri">Tirar foto</button>
                         <label class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-gray-300 px-4 text-sm font-medium dark:border-white/20">Enviar arquivo<input type="file" accept="image/*" class="sr-only" x-on:change="escolherArquivo($event)"></label>
                     </div>
                 </div>

@@ -16,23 +16,23 @@
     <title>Mapa de aplicação</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: "Helvetica Neue", Arial, sans-serif; color: #26302d; font-size: 13px; line-height: 1.5; margin: 0; }
-        header { border-bottom: 3px solid #2a7c71; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
-        .clinica { font-size: 20px; font-weight: 700; color: #2a7c71; }
-        .titulo { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #c13d5c; }
-        .dados { background: #f3f7f6; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+        body { font-family: "Helvetica Neue", Arial, sans-serif; color: #221f20; font-size: 13px; line-height: 1.5; margin: 0; }
+        header { border-bottom: 3px solid #322d30; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .clinica { font-size: 20px; font-weight: 700; color: #322d30; }
+        .titulo { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #8c4a33; }
+        .dados { background: #f8f2ef; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
         .dados div { margin-bottom: 2px; }
-        .rotulo { color: #6b7068; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
-        h2 { font-size: 13px; margin: 16px 0 6px; color: #2a7c71; text-transform: uppercase; letter-spacing: .05em; }
+        .rotulo { color: #625a5a; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+        h2 { font-size: 13px; margin: 16px 0 6px; color: #322d30; text-transform: uppercase; letter-spacing: .05em; }
         .corpo { display: flex; gap: 24px; align-items: flex-start; }
-        .rosto { width: 300px; color: #4a5551; }
+        .rosto { width: 300px; color: #4a4344; }
         table { border-collapse: collapse; min-width: 240px; }
-        th { text-align: left; font-size: 11px; color: #6b7068; text-transform: uppercase; letter-spacing: .05em; padding: 4px 6px; border-bottom: 2px solid #e4eae8; }
-        td { padding: 4px 6px; border-bottom: 1px solid #e4eae8; }
-        .total { font-size: 16px; font-weight: 700; color: #2a7c71; margin-top: 8px; }
+        th { text-align: left; font-size: 11px; color: #625a5a; text-transform: uppercase; letter-spacing: .05em; padding: 4px 6px; border-bottom: 2px solid #ddd5d2; }
+        td { padding: 4px 6px; border-bottom: 1px solid #ddd5d2; }
+        .total { font-size: 16px; font-weight: 700; color: #322d30; margin-top: 8px; }
         .assinatura { margin-top: 50px; text-align: center; }
-        .assinatura .linha { width: 280px; border-top: 1px solid #26302d; margin: 0 auto 4px; }
-        footer { margin-top: 20px; font-size: 10px; color: #6b7068; text-align: center; }
+        .assinatura .linha { width: 280px; border-top: 1px solid #221f20; margin: 0 auto 4px; }
+        footer { margin-top: 20px; font-size: 10px; color: #625a5a; text-align: center; }
         .faces { display: flex; gap: 8px; justify-content: space-between; }
         .face-cx { width: 32%; text-align: center; }
         .face { width: 100%; }
@@ -42,16 +42,16 @@
         .compacto .assinatura { margin-top: 28px; }
         .compacto footer { margin-top: 8px; }
         table.anatomica { width: 100%; font-size: 11px; margin-top: 6px; }
-        table.anatomica th, table.anatomica td { border: 1px solid #d5dad3; padding: 2px 6px; }
-        table.anatomica th { background: #e3f0ed; }
+        table.anatomica th, table.anatomica td { border: 1px solid #ddd5d2; padding: 2px 6px; }
+        table.anatomica th { background: #eedcd4; }
         .cores { font-size: 11px; margin: 4px 0; }
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .face-rot { font-weight: 700; font-size: 12px; }
         table.reg { width: 100%; margin-top: 10px; font-size: 11px; }
         table.reg td { padding: 2px 6px; }
-        tr.vz td { color: #9aa3a0; }
+        tr.vz td { color: #9d9190; }
         .etiquetas { display: flex; gap: 8px; }
-        .etq { border: 1px dashed #9aa3a0; border-radius: 6px; padding: 6px 10px; width: 32%; font-size: 11px; }
+        .etq { border: 1px dashed #9d9190; border-radius: 6px; padding: 6px 10px; width: 32%; font-size: 11px; }
     </style>
 </head>
 <body @class(['compacto' => $mapa->desenho !== 'vetor'])>
@@ -101,7 +101,7 @@
     <div class="total">Total: {{ $mapa->totalFormatado() }}</div>
 @endif
 @if($dil && $mapa->total_unidades > 0)
-    <div style="font-size:12px;color:#6b7068">Volume total: {{ $f($dil->volumeMl($mapa->total_unidades), 3) }} mL</div>
+    <div style="font-size:12px;color:#625a5a">Volume total: {{ $f($dil->volumeMl($mapa->total_unidades), 3) }} mL</div>
 @endif
 
 @php($etiquetas = collect($mapa->rastreio['etiquetas'] ?? [])->filter(fn ($e) => ($e['produto'] ?? '') !== '' || ($e['lote'] ?? '') !== ''))

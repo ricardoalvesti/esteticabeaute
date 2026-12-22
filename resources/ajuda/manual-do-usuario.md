@@ -22,9 +22,10 @@ A tela Início mostra o seu dia logo na primeira olhada:
 
 - **Resumo do dia.** Abaixo do "Olá", uma frase diz quantos atendimentos há hoje, quantos já foram resolvidos e a hora do próximo.
 - **Buscar paciente.** Digite nome, CPF ou telefone no campo de busca e tecle *Enter*: a lista de pacientes abre já filtrada.
-- **Atalhos.** Os cartões levam direto para *Novo atendimento*, *Novo paciente*, *Agenda de hoje*, *Buscar paciente* e *Ajuda*.
-- **Agenda de hoje.** O **próximo** paciente aparece em destaque, com quanto tempo falta, e os botões **Realizado**, **Faltou** e **WhatsApp**. Os seguintes vêm logo abaixo, cada um com o botão ✓ para marcar como realizado. Os já resolvidos ficam no fim, mais claros, e os atendimentos de **amanhã** aparecem com o botão **Lembrar**, que abre o WhatsApp com a mensagem pronta de confirmação (quando a clínica tem uma). Toque no nome para abrir o atendimento.
-- **Retornos para combinar.** Separados em **Atrasados** (em rosa, primeiro), **Esta semana** e **Próximas semanas**. O botão **Chamar** abre o WhatsApp com a mensagem pronta de retorno (quando existe).
+- **Atalhos.** Os botões levam direto para *Novo atendimento*, *Novo paciente*, *Agenda de hoje*, *Buscar paciente* e *Ajuda*.
+- **Próximo paciente.** A foto de quem vem agora aparece em destaque, com quanto tempo falta, e os botões **Realizado**, **Faltou** e **WhatsApp**. Sem foto, aparecem as iniciais.
+- **Agenda de hoje.** A lista do dia mostra o próximo e os seguintes, cada um com o botão ✓ para marcar como realizado. Os já resolvidos ficam no fim, mais claros, e os atendimentos de **amanhã** aparecem com o botão **Lembrar**, que abre o WhatsApp com a mensagem pronta de confirmação (quando a clínica tem uma). Toque no nome para abrir o atendimento.
+- **Retornos para combinar.** Separados em **Atrasados** (em cobre, primeiro), **Esta semana** e **Próximas semanas**. O botão **Chamar** abre o WhatsApp com a mensagem pronta de retorno (quando existe).
 - **Pendências.** Quando há fichas esperando a assinatura do paciente ou esperando ser finalizadas, aparece um aviso amarelo com o botão **Resolver**. Sem pendências, o aviso não aparece.
 - **Números do mês.** Atendimentos realizados, pacientes novos e faltas do mês atual.
 
@@ -66,7 +67,7 @@ O CPF é conferido automaticamente. Se aparecer *"Esse CPF não parece correto"*
 
 **Pela agenda:**
 
-1. Toque em **Novo atendimento** (no Início, no menu ou no botão **+** rosa da barra inferior do celular).
+1. Toque em **Novo atendimento** (no Início, no menu ou no botão **+** da barra inferior do celular).
 2. Escolha o paciente, o procedimento e a data e hora.
 3. Toque em **Criar**.
 
@@ -83,7 +84,7 @@ Em **Atendimento → Agenda** (e no botão **Agenda** da barra inferior do celul
 - Com mais de um profissional, use **Profissional** para ver só a agenda de um deles.
 - **Toque num horário vazio** para marcar um atendimento já nesse dia e hora (ou use **+ Novo**). Se o paciente ainda não existe, toque no **+** do campo *Paciente*.
 - **Toque num atendimento** para **abrir a ficha** do paciente ou marcar **Realizado**, **Faltou** ou **Cancelar**.
-- Cores: azul agendado, verde confirmado pelo paciente, amarelo pediu para remarcar, cinza realizado, vermelho faltou. A linha vermelha mostra a hora de agora.
+- Cores: rosado agendado, verde confirmado pelo paciente, amarelo pediu para remarcar, cinza realizado, vermelho faltou. A linha vermelha mostra a hora de agora.
 - A lista de sempre continua em **Ver em lista** (ou **Atendimento → Lista de atendimentos**).
 
 ### Configurar a agenda (administrador)
@@ -472,9 +473,19 @@ O seu plano define quantos **usuários ativos** e quantos **pacientes** a clíni
 O E&S foi pensado primeiro para telas de toque:
 
 - Na **barra inferior** do celular ficam *Início*, *Pacientes*, *Agenda* e *Ajuda*.
-- O botão rosa **+** no centro abre **Novo atendimento** de qualquer tela.
+- O botão **+**, em cobre, no centro abre **Novo atendimento** de qualquer tela.
 - Botões e campos ficam maiores em telas de toque, para facilitar o uso com o dedo ou a caneta.
-- No computador, o **menu lateral** fica à esquerda e pode ser recolhido.
+- As outras telas ficam no menu **☰**, no canto superior esquerdo.
+
+## O menu no computador
+
+No computador, o menu é uma **barra na parte de baixo** da tela:
+
+- *Início*, *Agenda*, *Pacientes*, *Fichas*, *Mapa* e *Ajuda* abrem com um clique.
+- **Atendimento**, **Financeiro** e **Cadastros** mostram uma lista com as outras telas. Quando este manual diz, por exemplo, **Atendimento → Lembretes**, clique em **Atendimento** e depois em **Lembretes**.
+- **Administração** fica dentro de **Cadastros**, na coluna ao lado.
+- Um ponto em cobre no menu avisa que há itens novos, como exames enviados por pacientes.
+- **Novo** abre um novo atendimento de qualquer tela.
 
 ## Minha conta
 
@@ -502,7 +513,7 @@ O E&S cresce por etapas. Estão nos próximos passos, nesta ordem:
 1. **Envio automático pelo WhatsApp**, sem precisar do toque da equipe (e link do portal nos lembretes).
 2. Novidades pedidas pelas clínicas, sempre anunciadas nas Notas da versão.
 
-Cada novidade chega primeiro nas **Notas da versão** (link no rodapé do menu).
+Cada novidade chega primeiro nas **Notas da versão** (link no fim da página ou no menu ☰ do celular).
 
 ## Perguntas frequentes
 
@@ -567,4 +578,4 @@ Sim. Abra o endereço no navegador e, se quiser, adicione à tela inicial.
 O acesso da clínica foi suspenso pela equipe E&S. Entre em contato com o suporte para regularizar. Nenhum dado é apagado.
 
 **Onde vejo o que mudou no sistema?**
-No rodapé do menu lateral, toque em **Versão** para abrir as Notas da versão. As versões ficam em uma lista, agrupadas por mês: toque em uma para ler, use a busca para achar um assunto e os botões **← Versão** e **Versão →** para navegar entre elas.
+No fim da página, no computador, ou no fim do menu **☰**, no celular, toque em **Versão** para abrir as Notas da versão. As versões ficam em uma lista, agrupadas por mês: toque em uma para ler, use a busca para achar um assunto e os botões **← Versão** e **Versão →** para navegar entre elas.

@@ -15,7 +15,7 @@ class RetornosParaCombinar extends Widget
 {
     protected string $view = 'filament.widgets.inicio.retornos';
 
-    protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 2];
+    protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 1];
 
     protected static bool $isLazy = false;
 

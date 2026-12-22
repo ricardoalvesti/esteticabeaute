@@ -2,24 +2,39 @@
 
 Objetivo: transmitir **cuidado, calma e confiança** (saúde) com um toque de **delicadeza e beleza** (estética), agradável para a equipe, que passa o dia no sistema, e para o paciente, que vê o resultado em telas e documentos.
 
-## Paleta
+Desde a v0.22.0 o visual é o layout **Véu** com as cores **Rosé gold**, escolhidos na rodada 2 dos mockups de novo visual.
 
-| Papel | Nome | Cor | Uso |
-|---|---|---|---|
-| Primária | **Sálvia** | `#2a7c71` | Ações principais, menu ativo, links, foco |
-| Destaque | **Rosé** | `#c13d5c` | Novo atendimento (botão **+**), retornos e avisos de cuidado |
-| Neutra | **Areia** | `#6b7068` | Textos secundários, bordas, fundos |
-| Estados | tons do Filament | — | Realizado, pendente, cancelar/excluir, informação |
+## Paleta (Rosé gold)
 
-Sálvia remete a saúde e natureza sem o "azul de hospital". Rosé traz o lado estético sem ser infantil. Ambas mantêm contraste legível em fundo claro e escuro. No Filament a cor extra é registrada como `accent`.
+| Papel | Token CSS | Claro | Escuro | Uso |
+|---|---|---|---|---|
+| Principal (**Grafite**) | `--es-pri` / `--es-onpri` | `#322d30` / `#ffeee7` | `#ecb7a2` / `#1d0f12` | Ação principal, aba ativa, foco |
+| Destaque (**Cobre**) | `--es-acc` / `--es-onacc` | `#dca18a` / `#2b130b` | igual | Novo atendimento, contadores |
+| Cobre como texto | `--es-cobre` | `#8c4a33` | `#ecb7a2` | Links em cartões, retornos atrasados |
+| Profunda | `--es-side` / `--es-sideink` | `#242123` / `#f7e7e0` | `#2c282a` | Menu flutuante |
+| Suave | `--es-soft` | `#eedcd4` | `#474446` | Selos, item ativo, realces |
+| Fundo e cartão | `--es-bg`, `--es-card` | `#f3f0ef`, `#ffffff` | `#131111`, `#1b191a` | Base das telas |
+| Texto e texto secundário | `--es-ink`, `--es-mut` | `#221f20`, `#564e4e` | `#f7e7e0`, `#d9cbc5` | Textos |
+
+Regras de cor:
+- **Nunca use texto branco sobre o cobre** nem o cobre `#dca18a` como texto em fundo claro: use `--es-onacc` e `--es-cobre`.
+- Sobre a cor principal use sempre `--es-onpri` (classe `es-sobre-pri` nas views), porque no escuro ela vira cobre claro.
+- Estados continuam com significado próprio: verde (realizado, WhatsApp, confirmado), amarelo (pendente), vermelho (faltou, excluir). As cores das unidades no mapa de aplicação são clínicas e não seguem a paleta.
+- Contraste mínimo: 4,5:1 em textos e 3:1 em títulos grandes.
+
+## Layout Véu
+- **Fundo de luz:** três manchas suaves de cobre e rosado, fixas atrás de tudo (`--es-luz`).
+- **Cartões translúcidos** (`--es-vidro`), sem sombra. Não use `backdrop-filter` neles: atrapalha os menus que abrem por cima.
+- **Menu flutuante** embaixo no computador (a partir de 1024 px); no celular, barra inferior com **+** no centro e menu ☰ com todas as telas.
+- **Foto em lente:** o próximo paciente em um círculo grande, com anel claro.
 
 ## Tipografia
-**Plus Jakarta Sans**: geométrica, amigável e muito legível em telas pequenas. Títulos em semibold, corpo em regular, números de destaque em bold.
+**Figtree**: títulos em peso 500 com entrelinha justa, corpo em 400, botões e selos em 600. As telas do paciente não carregam fontes de fora, por privacidade, e usam a fonte do aparelho.
 
 ## Forma e espaço
-- Cartões com cantos arredondados (cerca de 1,4 rem) e sombras suaves; bastante espaço em branco.
+- Cartões com cantos de 30 px (`--es-radius-lg`); campos com 16 px; botões, abas, buscas e selos em pílula.
 - Ícones de contorno (Heroicons), com texto nas ações principais.
-- Tema **claro e escuro**; o escuro descansa a vista na clínica à noite.
+- Tema **claro e escuro**; o escuro descansa a vista na clínica à noite. O termo de consentimento é sempre claro, por causa da assinatura.
 
 ## Usabilidade (regras do projeto)
 1. **Poucos toques:** a tarefa mais comum de cada tela fica a um toque (atalhos no Início, *Atender* na lista de pacientes, *Realizado* na agenda).
@@ -31,8 +46,12 @@ Sálvia remete a saúde e natureza sem o "azul de hospital". Rosé traz o lado e
 7. **Busca em todo lugar:** campo na lista e busca global (Ctrl/⌘ + K).
 8. **Estado visível:** situações com selo colorido (agendado, realizado, faltou, cancelado).
 
-## Diretrizes para telas do paciente (futuras)
-Textos grandes e curtos, um objetivo por tela, botão principal único em Sálvia, confirmações calorosas, nunca expor dados de outros pacientes, linguagem acolhedora (sem alarmismo ao falar de exames ou sintomas).
+## Telas do paciente
+Textos grandes e curtos, um objetivo por tela, botão principal único em Grafite, confirmações calorosas, nunca expor dados de outros pacientes, linguagem acolhedora (sem alarmismo ao falar de exames ou sintomas).
 
 ## Onde está no código
-Tokens e estilos em `resources/css/filament/theme.css`; cores e fonte em `app/Providers/Filament/*PanelProvider.php`; logotipo em `public/img/logo.svg`; barra inferior móvel em `resources/views/filament/hooks/navegacao-movel.blade.php`.
+- Tokens e estilos: `resources/css/filament/theme.css`.
+- Paletas do Filament (`primary`, `accent`, `gray`): `app/Support/Paleta.php`, usadas pelos dois painéis.
+- Menu flutuante: `resources/views/filament/hooks/menu-flutuante.blade.php` (sai da navegação do painel, com as permissões). Barra do celular: `navegacao-movel.blade.php`.
+- Telas do paciente: `resources/views/portal/layout.blade.php` e `resources/views/fichas/layout.blade.php`.
+- PDFs e e-mail: `resources/views/pdf/` e `resources/views/emails/` (cores fixas). Logotipo: `public/img/logo.svg`.
