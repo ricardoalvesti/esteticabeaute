@@ -17,7 +17,7 @@ class NotasController
         $nota = $this->nota($id);
 
         return $this->pdfDe(
-            view('pdf.nota-simulada', ['nota' => $nota])->render(),
+            view('pdf.nota', ['nota' => $nota])->render(),
             $nota->tipo->value.'-'.$nota->numero.'.pdf',
         );
     }

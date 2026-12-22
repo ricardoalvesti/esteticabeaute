@@ -2,6 +2,18 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.29.0 — 22/12/2026
+
+A nota de serviço agora pode ir direto para o **Emissor Nacional** do governo. Comece pelo **ambiente de testes (homologação)**: a emissão com valor fiscal ainda está desligada.
+
+### Novidades
+- **Emissor Nacional.** Em **Configuração fiscal → Emissão**, escolha o canal da nota de serviço.
+- **Testar conexão com o governo.** Confere o certificado antes da primeira nota.
+- **Uma nota por código de serviço.** A venda com serviços de códigos diferentes gera mais de uma nota.
+- **Cancelamento** pergunta o tipo de motivo.
+- **Certificado conferido** na hora do envio: o de outro CNPJ é recusado.
+- **Novos dados** para o governo: indicador da operação nos serviços, série e percentual do Simples na configuração.
+
 ## 0.28.0 — 22/12/2026
 
 Começou a **nota fiscal**. Nesta versão ela é **de teste, sem valor fiscal**: serve para preparar os cadastros e conhecer o caminho.

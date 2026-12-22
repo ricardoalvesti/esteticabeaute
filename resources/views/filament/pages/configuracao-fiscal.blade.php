@@ -19,7 +19,16 @@
         <div class="mt-4 flex flex-wrap gap-3">
             {{ $this->certificadoAction }}
             {{ $this->cscAction }}
+            @if ($this->testarConexaoAction->isVisible())
+                {{ $this->testarConexaoAction }}
+            @endif
         </div>
+
+        @if ($this->testandoConexao())
+            <p class="mt-3 text-sm" wire:poll.3s>Testando a conexão…</p>
+        @elseif ($this->resultadoDoTeste())
+            <p class="mt-3 text-sm" role="status">{{ $this->resultadoDoTeste() }}</p>
+        @endif
     </x-filament::section>
 
     <form wire:submit="salvar" class="space-y-6">

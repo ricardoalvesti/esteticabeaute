@@ -26,6 +26,7 @@ class NotaFiscal extends Model
             'tipo' => TipoNota::class,
             'situacao' => SituacaoNota::class,
             'valor' => 'decimal:2',
+            'envio_incerto' => 'boolean',
             'emitente' => 'array',
             'tomador' => 'array',
             'itens' => 'array',

@@ -5,8 +5,10 @@ namespace App\Filament\Clinica\Pages;
 use App\Domain\Cofre\Cofre;
 use App\Domain\Cofre\Models\Credencial;
 use App\Domain\Cofre\SegredoIndisponivel;
+use App\Domain\Contas\ContaAtual;
 use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Fiscal\Certificado;
+use App\Domain\Fiscal\Jobs\TestarEmissorNacional;
 use App\Domain\Fiscal\Models\ConfiguracaoFiscal as Dados;
 use App\Domain\Fiscal\NotaInvalida;
 use App\Filament\Clinica\Componentes\CamposFiscais;
@@ -23,6 +25,7 @@ use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use UnitEnum;
 
@@ -65,7 +68,7 @@ class ConfiguracaoFiscal extends Page implements HasSchemas
             Section::make('Empresa')->icon(Heroicon::OutlinedBuildingOffice)->columns(['default' => 1, 'md' => 2])->schema([
                 $texto('razao_social', 'Razão social', 150),
                 $texto('cnpj', 'CNPJ', 18)->rules([new CnpjValido]),
-                $texto('inscricao_municipal', 'Inscrição municipal', 30)->helperText('Para a nota de serviço.'),
+                $texto('inscricao_municipal', 'Inscrição municipal', 30)->helperText('Para a nota de serviço. No Emissor Nacional, se a nota voltar com o erro E0120, deixe vazio.'),
                 $texto('inscricao_estadual', 'Inscrição estadual', 30)->helperText('Para a nota de produto.'),
                 Select::make('regime')->label('Regime tributário')->options(Dados::REGIMES)->native(false),
                 TextInput::make('aliquota_iss')->label('Alíquota de ISS padrão')->numeric()->minValue(0)->maxValue(5)->step(0.01)->suffix('%'),
@@ -75,8 +78,14 @@ class ConfiguracaoFiscal extends Page implements HasSchemas
                 Select::make('ambiente')->label('Ambiente')->options(Dados::AMBIENTES)->native(false)->required(),
                 TextInput::make('descricao_servico')->label('Descrição na nota de serviço')->maxLength(200)->required()
                     ->helperText('Aparece na nota. Evite nomes de procedimentos, para preservar o paciente.'),
-                Select::make('canal_nfse')->label('Nota de serviço (NFS-e)')->options(Dados::CANAIS)->native(false)->required(),
+                Select::make('canal_nfse')->label('Nota de serviço (NFS-e)')->options(Dados::CANAIS_NFSE)->live()->native(false)->required(),
                 Select::make('canal_nfce')->label('Nota de produto (NFC-e)')->options(Dados::CANAIS)->native(false)->required(),
+                TextInput::make('serie_nfse')->label('Série da nota de serviço')->integer()->minValue(1)->maxValue(32767)->default(1)->required()
+                    ->helperText('Deixe 1. Mude só se outro sistema já usou esta série no Emissor Nacional.'),
+                TextInput::make('percentual_tributos_sn')->label('Percentual de tributos do Simples')->numeric()->minValue(0)->maxValue(99)->step(0.01)->suffix('%')
+                    ->helperText('Só para ME/EPP no Emissor Nacional. O contador informa.'),
+                Select::make('apuracao_sn')->label('Como o Simples recolhe')->options(Dados::APURACOES_SN)->native(false)
+                    ->helperText('Só para ME/EPP. Vazio: tudo pelo Simples.'),
             ]),
         ]);
     }
@@ -103,6 +112,29 @@ class ConfiguracaoFiscal extends Page implements HasSchemas
         return Credencial::ativa(Credencial::CSC);
     }
 
+    /** null = ainda testando. */
+    public function resultadoDoTeste(): ?string
+    {
+        return Cache::get(TestarEmissorNacional::chave(app(ContaAtual::class)->exigir()));
+    }
+
+    public function testandoConexao(): bool
+    {
+        return Cache::has(TestarEmissorNacional::chave(app(ContaAtual::class)->exigir()).':pedido') && $this->resultadoDoTeste() === null;
+    }
+
+    public function testarConexaoAction(): Action
+    {
+        return Action::make('testarConexao')->label('Testar conexão com o governo')->icon(Heroicon::OutlinedSignal)->color('gray')
+            ->visible(fn () => static::canAccess() && Dados::atual()->canal_nfse === 'nacional')
+            ->action(function (): void {
+                $conta = app(ContaAtual::class)->exigir();
+                Cache::forget(TestarEmissorNacional::chave($conta));
+                Cache::put(TestarEmissorNacional::chave($conta).':pedido', true, now()->addMinutes(2));
+                TestarEmissorNacional::dispatch($conta);
+            });
+    }
+
     public function certificadoAction(): Action
     {
         return Action::make('certificado')->label('Enviar certificado')->icon(Heroicon::OutlinedKey)
@@ -120,6 +152,7 @@ class ConfiguracaoFiscal extends Page implements HasSchemas
                 try {
                     $conteudo = (string) $arquivo->get();
                     $lido = Certificado::ler($conteudo, $data['senha']);
+                    self::conferirCnpj($lido['cnpj']);
 
                     Cofre::guardar(
                         Credencial::CERTIFICADO, json_encode(['pfx' => base64_encode($conteudo), 'senha' => $data['senha']]),
@@ -136,6 +169,16 @@ class ConfiguracaoFiscal extends Page implements HasSchemas
 
                 Notification::make()->title('Certificado guardado')->success()->send();
             });
+    }
+
+    /** Certificado de outra empresa só daria erro na hora da nota. Filial e matriz (mesma base) valem. */
+    private static function conferirCnpj(?string $doCertificado): void
+    {
+        $daClinica = strtoupper((string) preg_replace('/[^0-9A-Za-z]/', '', (string) Dados::atual()->cnpj));
+
+        if ($doCertificado && $daClinica && substr($doCertificado, 0, 8) !== substr($daClinica, 0, 8)) {
+            throw new NotaInvalida('Este certificado é de outro CNPJ. Envie o da clínica.');
+        }
     }
 
     public function cscAction(): Action

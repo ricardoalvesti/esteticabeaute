@@ -25,6 +25,8 @@ class CamposFiscais
             TextInput::make('nbs')->label('NBS')->maxLength(12),
             TextInput::make('aliquota_iss')->label('Alíquota de ISS')->numeric()->minValue(0)->maxValue(5)->step(0.01)->suffix('%')
                 ->helperText('Vazio usa a da configuração fiscal.'),
+            TextInput::make('ind_operacao')->label('Indicador da operação (IBS/CBS)')->regex('/^\d{6}$/')->maxLength(6)->placeholder('Ex.: 030101')
+                ->validationMessages(['regex' => 'O indicador tem 6 números.']),
         ]);
     }
 

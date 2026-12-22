@@ -26,6 +26,8 @@ Ela falha (código de saída 1) se algo **crítico** estiver errado.
 
 > **Atenção:** `POSTGRES_PASSWORD` só vale na primeira criação do volume do banco. Se o volume já existia, troque a senha do dono com `ALTER ROLE es PASSWORD '...'`.
 
+6. **NFS-e pelo Emissor Nacional:** deixe `NFSE_PRODUCAO=false` até a emissão, a consulta e o cancelamento terem sido provados no ambiente de testes com um certificado real. Os endereços podem ser trocados por `NFSE_URL_HOMOLOGACAO` e `NFSE_URL_PRODUCAO`. O `worker` precisa de saída HTTPS para `*.nfse.gov.br`. A imagem liga o provedor `legacy` do OpenSSL para abrir certificados em formato antigo.
+
 ## 3. Subir
 
 ```

@@ -417,9 +417,9 @@ Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**
 
 **O profissional** vê o próprio valor em **Minhas comissões**.
 
-### Notas fiscais (versão de teste)
+### Notas fiscais
 
-> Por enquanto as notas são **simuladas, sem valor fiscal**. Nada é enviado à prefeitura nem à SEFAZ.
+> Hoje nenhuma nota tem valor fiscal. A nota de produto é **simulada**. A de serviço pode ser simulada ou enviada ao **ambiente de testes** do Emissor Nacional. A emissão com valor fiscal ainda está desligada.
 
 **1. Configure** (administrador) em **Administração → Configuração fiscal**: dados da empresa, endereço, certificado A1 (.pfx) e CSC. O certificado fica cifrado e não pode ser baixado de volta.
 
@@ -428,11 +428,25 @@ Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**
 **3. Emita** abrindo a venda e tocando em **Emitir nota**. Serviços saem numa nota de serviço (NFS-e); produtos, numa nota de consumidor (NFC-e). O que faltar aparece na janela, com o atalho para preencher.
 
 - O desconto da venda é repartido entre as duas notas.
+- No Emissor Nacional, cada nota leva **um só código de serviço**: a venda com códigos diferentes gera mais de uma nota.
 - A nota de serviço leva a descrição padrão ("Serviços de estética"), sem o nome do procedimento.
 - Paciente sem CPF recebe a nota sem identificação.
 - Em **Financeiro → Notas fiscais** você baixa o **PDF** e o **XML**. Nota **rejeitada**: corrija o dado e toque em **Enviar de novo**.
 - **Cancelar** é só do administrador e pede o motivo.
 - Venda com nota autorizada só pode ser cancelada depois que a nota for cancelada.
+
+#### Emissor Nacional (nota de serviço)
+
+1. Envie o certificado A1 da clínica e salve a configuração com o canal **Emissor Nacional** e o ambiente **Homologação**.
+2. Informe CEP, código IBGE e, se a clínica for ME ou EPP do Simples, o **percentual de tributos**.
+3. Toque em **Testar conexão com o governo**.
+4. Nos serviços: código com 6 números (estética: 06.02.01), NBS, CST e classificação do IBS/CBS e indicador da operação. Os quatro últimos são exigidos no regime normal e, a partir de 2027, também no Simples e no MEI. Quem informa é o contador.
+
+- A **inscrição municipal** só vai se o município tiver cadastro de contribuintes. Se a nota voltar com o erro **E0120**, deixe o campo vazio.
+- **Aguardando resposta**: o sistema consulta o governo antes de reenviar, para não emitir duas vezes.
+- O **PDF** é um resumo com a chave de acesso. Não substitui o DANFSe oficial.
+- Nota de teste (simulada ou de homologação) precisa ser **cancelada** antes de emitir a oficial da mesma venda.
+- Precisa emitir com valor fiscal hoje? Use o Emissor Nacional na internet, no portal do governo.
 
 ### Formas de pagamento e taxas (administrador)
 

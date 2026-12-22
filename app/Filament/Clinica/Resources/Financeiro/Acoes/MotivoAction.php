@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 /** Cancelar ou estornar: só o administrador, com motivo obrigatório. Nada é apagado. */
 class MotivoAction
 {
-    /** @param Closure(Model, string): void $fazer */
+    /** @param Closure(Model, string, array): void $fazer */
     public static function make(string $nome, string $feito, Closure $fazer): Action
     {
         return Action::make($nome)
@@ -23,7 +23,7 @@ class MotivoAction
             ->schema([TextInput::make('motivo')->label('Motivo')->required()->maxLength(200)])
             ->action(function (Model $record, array $data, Action $action, $livewire) use ($feito, $fazer): void {
                 try {
-                    $fazer($record, $data['motivo']);
+                    $fazer($record, $data['motivo'], $data);
                 } catch (VendaInvalida $e) {
                     Notification::make()->title($e->getMessage())->danger()->send();
                     $action->halt();

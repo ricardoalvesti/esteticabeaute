@@ -11,9 +11,23 @@
     </style>
 </head>
 <body>
-    <div class="aviso">SEM VALOR FISCAL · nota de teste{{ $nota->situacao === \App\Domain\Fiscal\SituacaoNota::Cancelada ? ' · CANCELADA' : '' }}</div>
+    @php($oficial = $nota->canal === 'nacional' && $nota->ambiente === 'producao')
+    <div class="aviso">
+        @if ($oficial)
+            Resumo da NFS-e · não substitui o DANFSe
+        @else
+            SEM VALOR FISCAL · {{ $nota->canal === 'nacional' ? 'nota do ambiente de testes do governo' : 'nota de teste' }}
+        @endif
+        {{ $nota->situacao === \App\Domain\Fiscal\SituacaoNota::Cancelada ? ' · CANCELADA' : '' }}
+    </div>
 
-    <h2>{{ $nota->tipo->getLabel() }} nº {{ $nota->numero }} · série {{ $nota->serie }}</h2>
+    @if ($nota->canal === 'nacional' && $nota->protocolo)
+        {{-- O número oficial é o que o governo devolveu; o nosso é o da declaração (DPS). --}}
+        <h2>{{ $nota->tipo->getLabel() }} nº {{ $nota->protocolo }}</h2>
+        <p>DPS {{ $nota->numero }} · série {{ $nota->serie }}</p>
+    @else
+        <h2>{{ $nota->tipo->getLabel() }} nº {{ $nota->numero }} · série {{ $nota->serie }}</h2>
+    @endif
     <p><strong>{{ $nota->emitente['razao_social'] }}</strong> · CNPJ {{ $nota->emitente['cnpj'] }}</p>
     <p>
         Tomador: {{ $nota->tomador['nome'] }}{{ $nota->tomador['cpf'] ? ' · CPF '.$nota->tomador['cpf'] : ' · sem identificação' }}<br>
@@ -39,5 +53,8 @@
 
     <p style="text-align:right;font-size:15px"><strong>Total {{ \App\Support\Dinheiro::formatar(\App\Support\Dinheiro::doBanco($nota->valor)) }}</strong></p>
     <p>Chave: {{ $nota->chave_acesso }}</p>
+    @if ($oficial)
+        <p>Confira a nota pela chave de acesso em https://www.nfse.gov.br/ConsultaPublica</p>
+    @endif
 </body>
 </html>

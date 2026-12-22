@@ -37,3 +37,42 @@ function emitir(User $autor, Venda $venda, TipoNota $tipo = TipoNota::Nfse): Not
 {
     return NotaFluxo::emitir($venda, $tipo, '', $autor)->fresh();
 }
+
+/** Certificado A1 de teste (autoassinado), com o CNPJ no nome como nos e-CNPJ. */
+function pfxDeTeste(string $cnpj = '11222333000181', string $senha = 'segredo', int $dias = 30, bool $comCadeia = false): string
+{
+    $chave = openssl_pkey_new(['private_key_bits' => 2048]);
+    $pedido = openssl_csr_new(['commonName' => 'CLINICA FICTICIA:'.$cnpj], $chave);
+    $extras = [];
+
+    // Um A1 de verdade traz junto os certificados da autoridade.
+    if ($comCadeia) {
+        $daAutoridade = openssl_pkey_new(['private_key_bits' => 2048]);
+        $extras = ['extracerts' => [openssl_csr_sign(openssl_csr_new(['commonName' => 'AC FICTICIA'], $daAutoridade), null, $daAutoridade, $dias)]];
+    }
+
+    openssl_pkcs12_export(openssl_csr_sign($pedido, null, $chave, $dias), $pfx, $chave, $senha, $extras);
+
+    return $pfx;
+}
+
+/** Configuração pronta para o canal do governo. */
+function configurarNacional(array $dados = []): ConfiguracaoFiscal
+{
+    return configurarFiscal($dados + ['canal_nfse' => 'nacional', 'cep' => '60000-000', 'percentual_tributos_sn' => '6.00']);
+}
+
+/** Uma nota do canal do governo, montada direto (sem banco), para testar o XML. */
+function notaNacional(array $emitente = [], array $tomador = [], array $item = [], array $nota = []): NotaFiscal
+{
+    return (new NotaFiscal)->forceFill($nota + [
+        'tipo' => 'nfse', 'canal' => 'nacional', 'ambiente' => 'homologacao', 'serie' => 1, 'numero' => 7, 'descricao' => 'Serviços de estética',
+        'valor' => '200.01',
+        'emitente' => $emitente + ['cnpj' => '11.222.333/0001-81', 'inscricao_municipal' => null, 'regime' => 'simples', 'codigo_ibge' => '2304400',
+            'apuracao_sn' => null, 'percentual_tributos_sn' => '6.00'],
+        'tomador' => $tomador + ['nome' => 'Marina Fictícia', 'cpf' => '529.982.247-25', 'logradouro' => 'Rua A', 'numero' => '1', 'complemento' => null,
+            'bairro' => 'Centro', 'codigo_ibge' => '2304400', 'cep' => '60000-000'],
+        'itens' => [$item + ['item_id' => 1, 'codigo_servico' => '06.02.01', 'nbs' => null, 'cst_ibs_cbs' => null, 'classificacao_ibs_cbs' => null,
+            'ind_operacao' => null, 'aliquota_iss' => '2.00', 'total' => 20001, 'quantidade' => 1, 'descricao' => 'Limpeza']],
+    ])->setRelation('venda', new Venda(['data' => '2026-12-20']));
+}

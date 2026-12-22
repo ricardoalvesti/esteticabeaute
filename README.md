@@ -78,6 +78,8 @@ v0.26.0: financeiro, fase 4: contas a pagar (`DespesaFluxo`, única porta; um pa
 
 v0.27.0: financeiro, fase 5: comissões. A regra é fotografada na venda e na sessão (`comissao`, jsonb); `Financeiro\Comissoes` calcula o devido e o que falta é devido menos o já fechado, então estorno vira linha negativa. Só `ComissaoFluxo` grava fechamentos, que viram contas a pagar.
 
+v0.29.0: financeiro, fase 7: NFS-e direto no Emissor Nacional (`App\Domain\Fiscal\Canais\Nacional`: `Dps`, `Assinador`, `SefinClient`, `Nacional`), validada contra o XSD oficial em `resources/nfse/1.02`. **Ainda não provada contra o governo:** algoritmo de assinatura, nomes dos campos JSON e endereço de testes precisam de um certificado real; até lá `NFSE_PRODUCAO` fica `false`.
+
 v0.28.0: financeiro, fase 6: cofre e nota simulada. **Cofre** (`App\Domain\Cofre`): o `app` só grava (chave pública em `COFRE_CHAVE_PUBLICA`); a privada é um Docker secret que só o `worker` recebe, num arquivo fora do projeto (`es:cofre:gerar-chaves`). **Fiscal** (`App\Domain\Fiscal`): só `NotaFluxo` grava notas; a emissão passa sempre pela fila e `es:notas:conferir` consulta as paradas antes de reenviar. Canais reais implementam `EmissorFiscal`.
 
 v0.24.0: financeiro, fase 2: pacotes de sessões e dispensa de parcela. Só `PacoteFluxo` grava saldo (`pacientes_pacotes`) e baixas (`sessoes_consumidas`); a baixa automática parte dos eventos de `Atendimento` (`PacoteFluxo::conferir`, que pode rodar quantas vezes for). Ordem das travas: atendimento, depois saldos por id.
