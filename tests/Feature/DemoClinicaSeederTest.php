@@ -36,6 +36,6 @@ it('a demonstração tem contas pagas, vencidas e da compra', function () {
     $this->seed([PlanoSeeder::class, DemoClinicaSeeder::class]);
     app(ContaAtual::class)->definirId(Conta::where('email', 'contato@aurora.demo')->sole()->id);
 
-    expect(Despesa::count())->toBe(6)->and(Despesa::query()->pagas()->count())->toBe(1)
+    expect(Despesa::count())->toBe(7)->and(Despesa::query()->pagas()->count())->toBe(1)
         ->and(app(PainelInicio::class)->contas())->toBe(['1 conta vencida', '1 conta vence em até 7 dias']);
 });

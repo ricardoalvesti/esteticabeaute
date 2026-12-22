@@ -19,7 +19,7 @@ class SessaoConsumida extends Model
 
     protected function casts(): array
     {
-        return ['usada_em' => 'date', 'estornada_em' => 'datetime'];
+        return ['usada_em' => 'date', 'estornada_em' => 'datetime', 'comissao' => 'array'];
     }
 
     /** "Sessão 3 de 10 do pacote Limpeza 10x. Restam 7." */

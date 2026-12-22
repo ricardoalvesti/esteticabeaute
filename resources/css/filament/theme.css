@@ -1148,3 +1148,4 @@ a.es-quem { display: flex; flex-direction: column; justify-content: center; min-
 .es-periodo input { min-height: 2.75rem; border-radius: var(--es-radius-lg); border: 1px solid var(--es-vidro-borda); background: transparent; padding: 0 .75rem; color: inherit; color-scheme: light dark; }
 .es-sobrou { font-size: 1.5rem; }
 .es-negativo { color: var(--es-cobre); }
+.es-detalhar { min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; color: var(--es-cobre); font-weight: 600; font-size: .9rem; }

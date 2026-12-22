@@ -76,6 +76,8 @@ v0.25.0: financeiro, fase 3 (`App\Domain\Estoque`): fornecedores, compras, estoq
 
 v0.26.0: financeiro, fase 4: contas a pagar (`DespesaFluxo`, única porta; um pagamento por despesa), compras gerando contas, e `Financeiro\Resultado` por regime de caixa com exportação CSV (`ExportaResultado`). Só o administrador.
 
+v0.27.0: financeiro, fase 5: comissões. A regra é fotografada na venda e na sessão (`comissao`, jsonb); `Financeiro\Comissoes` calcula o devido e o que falta é devido menos o já fechado, então estorno vira linha negativa. Só `ComissaoFluxo` grava fechamentos, que viram contas a pagar.
+
 v0.24.0: financeiro, fase 2: pacotes de sessões e dispensa de parcela. Só `PacoteFluxo` grava saldo (`pacientes_pacotes`) e baixas (`sessoes_consumidas`); a baixa automática parte dos eventos de `Atendimento` (`PacoteFluxo::conferir`, que pode rodar quantas vezes for). Ordem das travas: atendimento, depois saldos por id.
 
 v0.21.0: financeiro, fase 1 (`App\Domain\Financeiro`): preços, vendas, parcelas e recebimentos. Só `VendaFluxo` grava; valores em centavos com `App\Support\Dinheiro` (nunca `float`); cada item guarda a fotografia de preço e custo; nada se exclui, só se cancela ou estorna; `chave` (uuid) evita gravação em dobro. Acesso em `PermissoesFinanceiro`, desligável por plano (`planos.modulo_financeiro`). Próximas fases em `docs/superpowers/specs/2026-12-21-financeiro-fiscal-design.md`.

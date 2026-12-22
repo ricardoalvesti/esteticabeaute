@@ -8,6 +8,7 @@ use App\Domain\Financeiro\Exceptions\VendaInvalida;
 use App\Domain\Financeiro\Models\PacientePacote;
 use App\Domain\Financeiro\Models\Pacote;
 use App\Domain\Financeiro\Models\PacoteItem;
+use App\Domain\Financeiro\Models\RegraComissao;
 use App\Domain\Financeiro\Models\SessaoConsumida;
 use App\Domain\Financeiro\Models\Venda;
 use App\Models\User;
@@ -106,6 +107,13 @@ class PacoteFluxo
     {
         SessaoConsumida::whereNull('estornada_em')->where('atendimento_id', $atendimento->id)
             ->update(['usada_em' => $atendimento->data_hora->toDateString()]);
+    }
+
+    /** Trocou quem atendeu: a comissão da sessão passa para o novo. Não cria nem desfaz baixa. */
+    public static function acertarProfissional(Atendimento $atendimento): void
+    {
+        SessaoConsumida::with('pacote')->whereNull('estornada_em')->where('atendimento_id', $atendimento->id)->get()
+            ->each(fn (SessaoConsumida $uso) => $uso->update(['comissao' => self::comissao($uso->pacote, $atendimento)]));
     }
 
     /**
@@ -220,7 +228,22 @@ class PacoteFluxo
 
     private static function usar(PacientePacote $pacote, Carbon $dia, ?User $autor, ?Atendimento $a = null): SessaoConsumida
     {
-        return $pacote->usos()->create(['atendimento_id' => $a?->id, 'usada_em' => $dia->toDateString(), 'registrada_por' => $autor?->id]);
+        return $pacote->usos()->create(['atendimento_id' => $a?->id, 'usada_em' => $dia->toDateString(), 'registrada_por' => $autor?->id, 'comissao' => self::comissao($pacote, $a)]);
+    }
+
+    /** A regra do momento para quem atendeu. Baixa à mão, sem atendimento, não gera comissão. */
+    private static function comissao(PacientePacote $pacote, ?Atendimento $a): ?array
+    {
+        // Pacote vendido antes da primeira regra não gera comissão.
+        $desde = RegraComissao::query()->min('created_at');
+
+        if (! $a?->profissional_id || ! $pacote->procedimento_id || $desde === null || $pacote->venda->created_at->lt($desde)) {
+            return null;
+        }
+
+        $foto = RegrasComissao::fotografia(TipoItem::Procedimento, $pacote->procedimento_id, $a->profissional_id);
+
+        return $foto === null ? null : $foto + ['profissional_id' => $a->profissional_id, 'custo' => $pacote->procedimento?->custo];
     }
 
     private static function autor(): ?User

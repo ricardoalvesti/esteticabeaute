@@ -14,7 +14,7 @@ it('carrega as telas da clínica para um usuário logado', function (string $url
     $user = criarUsuario(criarConta());
 
     $this->actingAs($user)->get($url)->assertOk();
-})->with(['/', '/pacientes', '/pacientes/novo', '/atendimentos', '/atendimentos/novo', '/procedimentos', '/procedimentos/novo', '/equipe', '/ajuda', '/notas-da-versao', '/fichas', '/fichas/nova', '/configurar-fichas', '/modelos-de-ficha', '/modelos-de-ficha/novo', '/vendas', '/vendas/nova', '/a-receber', '/formas-de-pagamento', '/pacotes', '/pacotes/novo', '/compras', '/compras/nova', '/fornecedores', '/fornecedores/novo', '/estoque', '/a-pagar', '/a-pagar/nova', '/categorias-de-despesa', '/categorias-de-despesa/nova', '/resultado']);
+})->with(['/', '/pacientes', '/pacientes/novo', '/atendimentos', '/atendimentos/novo', '/procedimentos', '/procedimentos/novo', '/equipe', '/ajuda', '/notas-da-versao', '/fichas', '/fichas/nova', '/configurar-fichas', '/modelos-de-ficha', '/modelos-de-ficha/novo', '/vendas', '/vendas/nova', '/a-receber', '/formas-de-pagamento', '/pacotes', '/pacotes/novo', '/compras', '/compras/nova', '/fornecedores', '/fornecedores/novo', '/estoque', '/a-pagar', '/a-pagar/nova', '/categorias-de-despesa', '/categorias-de-despesa/nova', '/resultado', '/comissoes', '/regras-de-comissao', '/regras-de-comissao/nova']);
 
 it('manda visitante sem login para a entrada', function () {
     $this->get('/pacientes')->assertRedirect('/login');

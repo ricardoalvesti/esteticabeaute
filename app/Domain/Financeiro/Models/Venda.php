@@ -43,9 +43,10 @@ class Venda extends Model
             || Recebimento::where(fn ($query) => $query->where('recebido_por', $u->id)->orWhere('estornado_por', $u->id))->exists()
             || Parcela::where('dispensada_por', $u->id)->exists()
             || PacientePacote::where('encerrado_por', $u->id)->exists()
-            || SessaoConsumida::where(fn ($query) => $query->where('registrada_por', $u->id)->orWhere('estornada_por', $u->id))->exists()
+            || SessaoConsumida::where(fn ($query) => $query->where('registrada_por', $u->id)->orWhere('estornada_por', $u->id)->orWhere('comissao->profissional_id', $u->id))->exists()
             || Compra::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('cancelada_por', $u->id))->exists()
             || EstoqueMovimento::where(fn ($query) => $query->where('registrado_por', $u->id)->orWhere('estornado_por', $u->id))->exists()
+            || FechamentoComissao::where(fn ($query) => $query->where('profissional_id', $u->id)->orWhere('criado_por', $u->id)->orWhere('cancelado_por', $u->id))->exists()
             || Despesa::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('paga_por', $u->id)->orWhere('cancelada_por', $u->id))->exists();
     }
 

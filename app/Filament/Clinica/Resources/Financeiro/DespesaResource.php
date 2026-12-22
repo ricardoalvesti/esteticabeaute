@@ -137,7 +137,7 @@ class DespesaResource extends Resource
     private static function cancelar(): Action
     {
         return Action::make('cancelar')->label('Cancelar')->color('danger')->requiresConfirmation()
-            ->visible(fn (Despesa $record) => $record->pago_em === null && $record->cancelada_em === null && $record->compra_id === null)
+            ->visible(fn (Despesa $record) => $record->pago_em === null && $record->cancelada_em === null && $record->compra_id === null && $record->fechamento_id === null)
             ->modalHeading('Cancelar despesa')->modalSubmitActionLabel('Cancelar despesa')->modalCancelActionLabel('Voltar')
             ->schema([
                 TextInput::make('motivo')->label('Motivo')->required()->maxLength(200),

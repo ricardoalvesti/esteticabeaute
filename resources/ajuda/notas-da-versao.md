@@ -2,6 +2,17 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.27.0 — 22/12/2026
+
+Chegaram as **comissões** dos profissionais.
+
+### Novidades
+- **Regras de comissão.** Porcentagem ou valor fixo, por profissional, tipo ou item.
+- **Fechamento.** Em **Financeiro → Comissões**, feche o período de cada profissional. A conta vai para **A pagar**.
+- **Sem pagar duas vezes.** Estorno ou cancelamento depois do fechamento é descontado no seguinte.
+- **Minhas comissões.** O profissional acompanha o que tem a receber.
+- As comissões valem para vendas feitas depois que você criar as regras.
+
 ## 0.26.0 — 22/12/2026
 
 Agora dá para controlar as **contas a pagar** e ver o **resultado do mês**.

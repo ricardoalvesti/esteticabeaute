@@ -22,7 +22,7 @@ beforeEach(function () {
 });
 
 it('a clínica nova já tem as categorias de partida', function () {
-    expect(CategoriaDespesa::count())->toBe(9)->and(CategoriaDespesa::where('sistema', 'compras')->sole()->nome)->toBe('Compras de produtos');
+    expect(CategoriaDespesa::count())->toBe(10)->and(CategoriaDespesa::where('sistema', 'compras')->sole()->nome)->toBe('Compras de produtos');
 });
 
 it('salvar duas vezes lança uma vez só', function () {

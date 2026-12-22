@@ -9,6 +9,7 @@ use App\Domain\Estoque\Models\Fornecedor;
 use App\Domain\Financeiro\Exceptions\VendaInvalida;
 use App\Domain\Financeiro\Models\CategoriaDespesa;
 use App\Domain\Financeiro\Models\Despesa;
+use App\Domain\Financeiro\Models\FechamentoComissao;
 use App\Domain\Financeiro\Models\FormaPagamento;
 use App\Models\User;
 use App\Support\Dinheiro;
@@ -30,7 +31,7 @@ class DespesaFluxo
      * `pago` quita a primeira.
      *
      * @param  array{chave: string, categoria_id: int, descricao: string, valor?: int, valores?: list<int>, vencimento: Carbon, vezes?: int,
-     *     pago?: ?array{em: Carbon, valor?: ?int, forma_id: ?int}, fornecedor_id?: ?int, compra_id?: ?int, observacoes?: ?string}  $dados
+     *     pago?: ?array{em: Carbon, valor?: ?int, forma_id: ?int}, fornecedor_id?: ?int, compra_id?: ?int, fechamento_id?: ?int, observacoes?: ?string}  $dados
      * @return Collection<int, Despesa>
      */
     public static function lancar(array $dados, User $autor): Collection
@@ -66,6 +67,7 @@ class DespesaFluxo
                 'categoria_id' => $categoria->id,
                 'fornecedor_id' => $fornecedor,
                 'compra_id' => $dados['compra_id'] ?? null,
+                'fechamento_id' => $dados['fechamento_id'] ?? null,
                 'descricao' => mb_substr($descricao, 0, 200),
                 'valor' => Dinheiro::paraBanco($valores[$i]),
                 'vencimento' => $vencimento,
@@ -133,6 +135,7 @@ class DespesaFluxo
                 $atual->cancelada_em !== null => throw new VendaInvalida('Esta despesa já foi cancelada.'),
                 $atual->pago_em !== null => throw new VendaInvalida('Estorne o pagamento antes de cancelar.'),
                 $atual->compra_id !== null => throw new VendaInvalida('Esta conta é de uma compra: cancele a compra.'),
+                $atual->fechamento_id !== null => throw new VendaInvalida('Esta conta é de um fechamento de comissão: cancele o fechamento.'),
                 default => null,
             };
 
@@ -148,6 +151,11 @@ class DespesaFluxo
     public static function cancelarDaCompra(Compra $compra, User $autor): void
     {
         Despesa::query()->where('compra_id', $compra->id)->whereNull('cancelada_em')->update(self::cancelamento($autor, 'Compra cancelada'));
+    }
+
+    public static function cancelarDoFechamento(FechamentoComissao $fechamento, User $autor): void
+    {
+        Despesa::query()->where('fechamento_id', $fechamento->id)->whereNull('cancelada_em')->update(self::cancelamento($autor, 'Fechamento cancelado'));
     }
 
     private static function travar(Despesa $despesa): Despesa

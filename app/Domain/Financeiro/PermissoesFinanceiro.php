@@ -20,6 +20,12 @@ class PermissoesFinanceiro
         return (bool) $u?->ehAdmin() && self::contratado($u);
     }
 
+    /** Ver a própria comissão. O administrador vê todas na tela da clínica. */
+    public static function ganhaComissao(?User $u): bool
+    {
+        return $u?->papel === PapelUsuario::Profissional && self::contratado($u);
+    }
+
     /** Ver o saldo dos produtos, se a clínica controla estoque. */
     public static function consultaEstoque(?User $u): bool
     {

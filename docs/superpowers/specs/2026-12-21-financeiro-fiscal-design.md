@@ -1,6 +1,6 @@
 # Módulo Financeiro e Fiscal — desenho e plano de implementação
 
-Data: 21/12/2026 · Situação: fase 1 entregue na 0.21.0 (`f73036f`); fase 2 entregue na 0.24.0 (`59f438d`); fase 3 implementada na 0.25.0, plano em `docs/superpowers/plans/2026-12-22-v0.25.0-financeiro-fase3-estoque.md`; fase 4 implementada na 0.26.0, plano em `docs/superpowers/plans/2026-12-22-v0.26.0-financeiro-fase4-despesas.md`
+Data: 21/12/2026 · Situação: fase 1 entregue na 0.21.0 (`f73036f`); fase 2 entregue na 0.24.0 (`59f438d`); fase 3 implementada na 0.25.0, plano em `docs/superpowers/plans/2026-12-22-v0.25.0-financeiro-fase3-estoque.md`; fase 4 implementada na 0.26.0, plano em `docs/superpowers/plans/2026-12-22-v0.26.0-financeiro-fase4-despesas.md`; fase 5 implementada na 0.27.0, plano em `docs/superpowers/plans/2026-12-22-v0.27.0-financeiro-fase5-comissoes.md`
 
 ## 1. Objetivo
 

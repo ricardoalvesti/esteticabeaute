@@ -397,6 +397,26 @@ Em **Financeiro → Resultado**: quanto foi **recebido**, quanto ficou de **taxa
 - **Sobrou** não é a **Margem** da venda: aqui entram o aluguel, as compras e todo o resto.
 - **Baixar CSV** gera a planilha para o contador, sem nome de paciente.
 
+### Comissões (administrador)
+
+**1. Diga quanto cada um ganha** em **Financeiro → Regras de comissão**: porcentagem ou valor fixo, para todos ou para um profissional, em tudo, num tipo (procedimentos, exames, produtos) ou num item. Vale a regra mais específica.
+
+Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**, na proporção do que entrou, ou **quando é realizado**) e se desconta a taxa da maquininha e o custo cadastrado.
+
+- A regra fica gravada na venda: mudar depois não mexe no que já foi vendido.
+- Vendas feitas antes da primeira regra não geram comissão.
+- Quem ganha é o profissional gravado na venda; trocar depois no atendimento só muda a comissão de sessões de pacote.
+- O item precisa ter **profissional**. A tela de comissões avisa quantos estão sem.
+- **Pacote:** vender não gera comissão. Cada sessão feita num atendimento gera, para quem atendeu. Baixa à mão, sem atendimento, não gera.
+
+**2. Feche** em **Financeiro → Comissões**: escolha a data em **Até** e toque em **Fechar** no profissional. Isso cria a conta em **A pagar**, onde você paga.
+
+- Nada é pago duas vezes: cada fechamento leva só o que ainda falta.
+- Estornou um recebimento ou cancelou uma venda depois de fechar? A diferença é **descontada no próximo fechamento**.
+- Fechou errado? **Cancele** o fechamento. Se a conta já foi paga, estorne o pagamento antes.
+
+**O profissional** vê o próprio valor em **Minhas comissões**.
+
 ### Formas de pagamento e taxas (administrador)
 
 Em **Administração → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.

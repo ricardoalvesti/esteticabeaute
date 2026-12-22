@@ -80,6 +80,11 @@ class VendaFluxo
                 $venda->itens()->create($campos);
             }
 
+            // Marca na fotografia: se o atendimento for excluído, a comissão não vira "venda avulsa".
+            if ($venda->atendimento_id) {
+                $venda->itens()->whereNotNull('comissao')->get()->each(fn ($i) => $i->update(['comissao' => $i->comissao + ['de_atendimento' => true]]));
+            }
+
             PacoteFluxo::criarSaldos($venda);
 
             foreach ($plano as $i => [$valor, $vencimento]) {
@@ -228,6 +233,7 @@ class VendaFluxo
                 'tipo' => $tipo,
                 $tipo->value.'_id' => $cadastro->getKey(),
                 'profissional_id' => $item['profissional_id'] ?? null,
+                'comissao' => RegrasComissao::fotografia($tipo, $cadastro->getKey(), $item['profissional_id'] ?? null),
                 'descricao' => $tipo->descricaoDe($cadastro),
                 'quantidade' => $item['quantidade'],
                 'preco_unitario' => Dinheiro::paraBanco($item['preco']),

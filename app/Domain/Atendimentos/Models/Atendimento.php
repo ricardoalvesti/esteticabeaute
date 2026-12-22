@@ -9,6 +9,7 @@ use App\Domain\Financeiro\Models\Venda;
 use App\Domain\Financeiro\PacoteFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Procedimentos\Models\Procedimento;
+use App\Domain\Protocolos\Models\Acompanhamento;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -65,6 +66,10 @@ class Atendimento extends Model
                 PacoteFluxo::conferir($a);
             }
 
+            if ($a->wasChanged('profissional_id')) {
+                PacoteFluxo::acertarProfissional($a);
+            }
+
             if ($a->wasChanged('data_hora')) {
                 PacoteFluxo::acertarDia($a);
             }
@@ -116,7 +121,7 @@ class Atendimento extends Model
 
     public function acompanhamento(): BelongsTo
     {
-        return $this->belongsTo(\App\Domain\Protocolos\Models\Acompanhamento::class);
+        return $this->belongsTo(Acompanhamento::class);
     }
 
     public function procedimento(): BelongsTo

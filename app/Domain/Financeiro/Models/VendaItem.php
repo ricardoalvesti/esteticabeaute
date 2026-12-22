@@ -28,6 +28,7 @@ class VendaItem extends Model
             'preco_unitario' => 'decimal:2',
             'custo_unitario' => 'decimal:2',
             'total' => 'decimal:2',
+            'comissao' => 'array',
         ];
     }
 

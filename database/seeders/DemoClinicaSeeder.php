@@ -12,10 +12,12 @@ use App\Domain\Contas\StatusConta;
 use App\Domain\Estoque\CompraFluxo;
 use App\Domain\Estoque\Models\Fornecedor;
 use App\Domain\Fichas\ModelosPadrao;
+use App\Domain\Financeiro\ComissaoFluxo;
 use App\Domain\Financeiro\DespesaFluxo;
 use App\Domain\Financeiro\Models\CategoriaDespesa;
 use App\Domain\Financeiro\Models\FormaPagamento;
 use App\Domain\Financeiro\Models\Pacote;
+use App\Domain\Financeiro\Models\RegraComissao;
 use App\Domain\Financeiro\VendaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\Models\Plano;
@@ -97,6 +99,9 @@ class DemoClinicaSeeder extends Seeder
                 'forma_pagamento_id' => $pix,
             ], $admin);
 
+            // Comissão: 10% sobre o que o paciente paga, gravada em cada venda.
+            RegraComissao::create(['forma' => 'percentual', 'valor' => '10.00']);
+
             $vender($p[4], $limpeza, 18000, ['condicao' => 'agora', 'data' => Fuso::hoje()->subDays(20)]);
             $vender($p[3], $toxina, 90000, ['condicao' => 'sinal', 'sinal' => 30000, 'vezes' => 2]);
             $vender($p[2], $avaliacao, 12000, ['condicao' => 'depois', 'data' => Fuso::hoje()->subDays(40), 'primeiro_vencimento' => Fuso::hoje()->subDays(10)]);
@@ -141,6 +146,8 @@ class DemoClinicaSeeder extends Seeder
                     'pago' => $pago ? ['em' => Fuso::hoje()->addDays($dias), 'forma_id' => null] : null,
                 ], $admin);
             }
+
+            ComissaoFluxo::fechar((string) Str::uuid(), $admin, Fuso::hoje(), Fuso::hoje()->addDays(10), $admin);
         });
     }
 }
