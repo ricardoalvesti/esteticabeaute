@@ -59,7 +59,7 @@ Cobrem isolamento entre clínicas, cálculo de retorno, CPF, leitura da ajuda e 
 Envio automático pelo WhatsApp (depende de provedor oficial; inclui o link do portal nos lembretes).
 
 **Anotado para depois (segurança):**
-- **Cofre próprio do E&S**, no modelo do cofre do AcertFácil (reimplementado, com chaves separadas; nunca compartilhar o cofre nem mexer no AcertFácil): chave pública no `app`, chave privada só no `worker` (Docker secret), uma chave por clínica. Serve para guardar credenciais por clínica (token do provedor de WhatsApp, SMTP próprio). Implementar junto com o WhatsApp.
+- **WhatsApp e SMTP por clínica:** as credenciais vão para o cofre que já existe (`App\Domain\Cofre`).
 - **Criptografia dos exames em repouso**: hoje os arquivos ficam em disco sem criptografia. O `app` precisa abrir o exame, então o modelo é chave de dados por clínica protegida por chave mestra (não o sealed box só-escrita). Módulo à parte.
 
 O mapa de aplicação guarda pontos `{id, v, x, y, r, u, nome}` em JSON (v = vista `d`/`f`/`e`, desenho 200x262, r = região 1–14), sanitizados e limitados a 60 em `MapaAplicacao::sanear` (pontos antigos sem vista viram vista de frente); `sexo` (f/m) e `rastreio` (etiquetas e agulha/cânula por região) ficam na própria linha. O desenho vetorial próprio, as zonas e a tabela por região estão em `App\Domain\Aplicacao\RostoAnatomico`, usado pelo campo de toque e pelo PDF. A conta de diluição fica em `App\Domain\Aplicacao\Diluicao` (só aritmética, sem dose sugerida).
@@ -77,6 +77,8 @@ v0.25.0: financeiro, fase 3 (`App\Domain\Estoque`): fornecedores, compras, estoq
 v0.26.0: financeiro, fase 4: contas a pagar (`DespesaFluxo`, única porta; um pagamento por despesa), compras gerando contas, e `Financeiro\Resultado` por regime de caixa com exportação CSV (`ExportaResultado`). Só o administrador.
 
 v0.27.0: financeiro, fase 5: comissões. A regra é fotografada na venda e na sessão (`comissao`, jsonb); `Financeiro\Comissoes` calcula o devido e o que falta é devido menos o já fechado, então estorno vira linha negativa. Só `ComissaoFluxo` grava fechamentos, que viram contas a pagar.
+
+v0.28.0: financeiro, fase 6: cofre e nota simulada. **Cofre** (`App\Domain\Cofre`): o `app` só grava (chave pública em `COFRE_CHAVE_PUBLICA`); a privada é um Docker secret que só o `worker` recebe, num arquivo fora do projeto (`es:cofre:gerar-chaves`). **Fiscal** (`App\Domain\Fiscal`): só `NotaFluxo` grava notas; a emissão passa sempre pela fila e `es:notas:conferir` consulta as paradas antes de reenviar. Canais reais implementam `EmissorFiscal`.
 
 v0.24.0: financeiro, fase 2: pacotes de sessões e dispensa de parcela. Só `PacoteFluxo` grava saldo (`pacientes_pacotes`) e baixas (`sessoes_consumidas`); a baixa automática parte dos eventos de `Atendimento` (`PacoteFluxo::conferir`, que pode rodar quantas vezes for). Ordem das travas: atendimento, depois saldos por id.
 

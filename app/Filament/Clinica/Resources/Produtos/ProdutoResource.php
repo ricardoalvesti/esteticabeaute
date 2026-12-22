@@ -8,6 +8,7 @@ use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Produtos\Models\Marca;
 use App\Domain\Produtos\Models\Produto;
 use App\Filament\Clinica\Componentes\CampoDinheiro;
+use App\Filament\Clinica\Componentes\CamposFiscais;
 use App\Filament\Clinica\Resources\Produtos\Pages\CreateProduto;
 use App\Filament\Clinica\Resources\Produtos\Pages\EditProduto;
 use App\Filament\Clinica\Resources\Produtos\Pages\ListProdutos;
@@ -78,6 +79,7 @@ class ProdutoResource extends Resource
                     ->visible(fn () => PermissoesFinanceiro::consultaEstoque(auth()->user())),
                 Toggle::make('ativo')->label('Ativo (aparece nas sugestões)')->default(true)->inline(false),
             ]),
+            CamposFiscais::produto(),
         ]);
     }
 

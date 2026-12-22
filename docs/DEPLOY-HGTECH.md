@@ -206,3 +206,7 @@ DC logs -f app worker       # logs
 DC restart app worker scheduler
 DC exec app php artisan horizon:status
 ```
+
+## Atualizando para a 0.28.0 (cofre das clínicas)
+
+**Antes** de rodar o `deploy.sh`: crie o par de chaves (`docker compose run --rm --no-deps app php artisan es:cofre:gerar-chaves` **já com o código novo**, ou gere numa máquina de desenvolvimento), ponha `COFRE_CHAVE_PUBLICA` no `.env` e a privada em `../es-segredos/cofre_privada` (`chmod 600`). Veja [PRODUCAO.md](PRODUCAO.md), seção 2.

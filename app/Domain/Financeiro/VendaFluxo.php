@@ -14,6 +14,7 @@ use App\Domain\Financeiro\Models\Parcela;
 use App\Domain\Financeiro\Models\Recebimento;
 use App\Domain\Financeiro\Models\SessaoConsumida;
 use App\Domain\Financeiro\Models\Venda;
+use App\Domain\Fiscal\NotaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Models\User;
 use App\Support\Dinheiro;
@@ -200,6 +201,8 @@ class VendaFluxo
             if (SessaoConsumida::whereIn('paciente_pacote_id', $saldos)->whereNull('estornada_em')->exists()) {
                 throw new VendaInvalida('Este pacote já teve sessões usadas. Desfaça as baixas antes de cancelar.');
             }
+
+            NotaFluxo::aoCancelarVenda($atual, $autor);
 
             $atual->update(['cancelada_em' => now(), 'cancelada_por' => $autor->id, 'motivo_cancelamento' => $motivo]);
 

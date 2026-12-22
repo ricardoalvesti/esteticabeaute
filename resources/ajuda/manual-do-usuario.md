@@ -417,6 +417,23 @@ Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**
 
 **O profissional** vê o próprio valor em **Minhas comissões**.
 
+### Notas fiscais (versão de teste)
+
+> Por enquanto as notas são **simuladas, sem valor fiscal**. Nada é enviado à prefeitura nem à SEFAZ.
+
+**1. Configure** (administrador) em **Administração → Configuração fiscal**: dados da empresa, endereço, certificado A1 (.pfx) e CSC. O certificado fica cifrado e não pode ser baixado de volta.
+
+**2. Complete os cadastros** em **Dados fiscais**: procedimentos e exames (código de serviço, alíquota de ISS) e produtos (NCM, CFOP, CSOSN, origem). Seu contador informa os códigos.
+
+**3. Emita** abrindo a venda e tocando em **Emitir nota**. Serviços saem numa nota de serviço (NFS-e); produtos, numa nota de consumidor (NFC-e). O que faltar aparece na janela, com o atalho para preencher.
+
+- O desconto da venda é repartido entre as duas notas.
+- A nota de serviço leva a descrição padrão ("Serviços de estética"), sem o nome do procedimento.
+- Paciente sem CPF recebe a nota sem identificação.
+- Em **Financeiro → Notas fiscais** você baixa o **PDF** e o **XML**. Nota **rejeitada**: corrija o dado e toque em **Enviar de novo**.
+- **Cancelar** é só do administrador e pede o motivo.
+- Venda com nota autorizada só pode ser cancelada depois que a nota for cancelada.
+
 ### Formas de pagamento e taxas (administrador)
 
 Em **Administração → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.

@@ -35,6 +35,12 @@ for chave in DOMINIO APP_URL DB_PASSWORD DB_ADMIN_PASSWORD REDIS_PASSWORD; do
     [ -n "$(valor "$chave")" ] || falha "$chave está vazio no .env."
 done
 APP_PORT="$(valor APP_PORT)"; APP_PORT="${APP_PORT:-8100}"
+[ -n "$(valor COFRE_CHAVE_PUBLICA)" ] || falha "COFRE_CHAVE_PUBLICA está vazio no .env (veja docs/PRODUCAO.md, cofre das clínicas)."
+ARQUIVO_COFRE="$(valor COFRE_CHAVE_PRIVADA_ARQUIVO)"; ARQUIVO_COFRE="${ARQUIVO_COFRE:-../es-segredos/cofre_privada}"
+[ -f "$ARQUIVO_COFRE" ] || falha "A chave privada do cofre não está em $ARQUIVO_COFRE (veja docs/PRODUCAO.md)."
+case "$(realpath "$ARQUIVO_COFRE")" in
+    "$(pwd -P)"/*) falha "A chave privada do cofre está dentro da pasta do projeto. Mova para fora (a aplicação web enxerga o projeto)." ;;
+esac
 if [ "$(valor COMPOSE_PROFILES)" = "caddy" ]; then
     [ -f docker/caddy/Caddyfile ] || falha "docker/caddy/Caddyfile não existe (ou virou pasta). Copie o arquivo do projeto; se for pasta vazia: sudo rmdir docker/caddy/Caddyfile."
     echo "Atenção: COMPOSE_PROFILES=caddy sobe o Caddy nas portas 80/443. Se o servidor já tem Nginx/Caddy nelas, deixe COMPOSE_PROFILES vazio."
@@ -44,6 +50,8 @@ if [ "$SEM_PULL" -eq 0 ]; then
     if [ -d .git ]; then
         passo "Atualizando o código (git pull)"
         git pull --ff-only
+        # Recomeça já na versão nova do script, com as conferências dela.
+        exec "$0" --sem-pull "$@"
     else
         echo "Pasta sem Git: pulando o git pull (copie o código novo antes, ou use --sem-pull para silenciar)."
     fi
@@ -107,6 +115,9 @@ for i in $(seq 1 60); do
     fi
     sleep 2
 done
+
+passo "Conferindo as chaves do cofre no worker"
+$DC exec -T worker php artisan es:cofre:conferir || falha "As chaves do cofre não formam um par (veja docs/PRODUCAO.md)."
 
 passo "Situação dos serviços"
 $DC ps

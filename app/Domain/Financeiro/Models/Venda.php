@@ -3,9 +3,12 @@
 namespace App\Domain\Financeiro\Models;
 
 use App\Domain\Atendimentos\Models\Atendimento;
+use App\Domain\Cofre\Models\Credencial;
 use App\Domain\Contas\Concerns\PertenceAConta;
 use App\Domain\Estoque\Models\Compra;
 use App\Domain\Estoque\Models\EstoqueMovimento;
+use App\Domain\Fiscal\Models\NotaEvento;
+use App\Domain\Fiscal\Models\NotaFiscal;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Models\User;
 use App\Support\Dinheiro;
@@ -47,6 +50,9 @@ class Venda extends Model
             || Compra::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('cancelada_por', $u->id))->exists()
             || EstoqueMovimento::where(fn ($query) => $query->where('registrado_por', $u->id)->orWhere('estornado_por', $u->id))->exists()
             || FechamentoComissao::where(fn ($query) => $query->where('profissional_id', $u->id)->orWhere('criado_por', $u->id)->orWhere('cancelado_por', $u->id))->exists()
+            || Credencial::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('revogada_por', $u->id))->exists()
+            || NotaFiscal::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('cancelada_por', $u->id))->exists()
+            || NotaEvento::where('criado_por', $u->id)->exists()
             || Despesa::where(fn ($query) => $query->where('criada_por', $u->id)->orWhere('paga_por', $u->id)->orWhere('cancelada_por', $u->id))->exists();
     }
 

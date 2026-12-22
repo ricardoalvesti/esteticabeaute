@@ -2,6 +2,16 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.28.0 — 22/12/2026
+
+Começou a **nota fiscal**. Nesta versão ela é **de teste, sem valor fiscal**: serve para preparar os cadastros e conhecer o caminho.
+
+### Novidades
+- **Configuração fiscal.** Em **Administração**, os dados da clínica, o certificado digital e o CSC.
+- **Dados fiscais** em procedimentos, exames e produtos, e endereço no paciente.
+- **Emitir nota.** Na venda, um toque. Se faltar algum dado, o sistema diz qual.
+- **Notas fiscais.** Em **Financeiro → Notas fiscais**: acompanhe, baixe o PDF e o XML e cancele.
+
 ## 0.27.0 — 22/12/2026
 
 Chegaram as **comissões** dos profissionais.

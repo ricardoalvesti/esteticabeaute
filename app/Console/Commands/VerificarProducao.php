@@ -3,10 +3,10 @@
 namespace App\Console\Commands;
 
 use App\Support\Rls;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
-use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 /**
@@ -45,6 +45,13 @@ class VerificarProducao extends Command
             $this->checa(false, 'Banco acessível', $e->getMessage(), critico: true);
         }
 
+        $this->secao('Cofre');
+        $this->checa(strlen((string) base64_decode((string) config('cofre.publica'), true)) === SODIUM_CRYPTO_BOX_PUBLICKEYBYTES, 'COFRE_CHAVE_PUBLICA definida', 'Sem ela as clínicas não conseguem guardar o certificado. Gere com es:cofre:gerar-chaves.', critico: true);
+        $this->checa(! is_file((string) config('cofre.privada_arquivo')), 'A aplicação web não enxerga a chave privada do cofre', 'Só o worker pode ter a chave privada. Confira os "secrets" do docker compose.', critico: true);
+
+        $privada = (string) env('COFRE_CHAVE_PRIVADA_ARQUIVO', '../es-segredos/cofre_privada');
+        $this->checa(! str_starts_with((string) realpath(base_path($privada)), base_path().DIRECTORY_SEPARATOR), 'A chave privada do cofre fica fora da pasta do projeto', 'Mova o arquivo: a aplicação web enxerga tudo o que está no projeto.', critico: true);
+
         $this->secao('E-mail e serviços');
         $mailer = (string) config('mail.default');
         $this->checa(! in_array($mailer, ['log', 'array'], true), "MAIL_MAILER={$mailer} envia de verdade", 'Com "log" os lembretes por e-mail não saem. Teste: php artisan es:email:testar seu@email.', critico: true);
@@ -63,7 +70,7 @@ class VerificarProducao extends Command
 
         $ultimo = storage_path('app/backups/ULTIMO_OK');
         if (is_file($ultimo)) {
-            $horas = (int) now()->diffInHours(\Carbon\Carbon::parse(trim((string) file_get_contents($ultimo))), true);
+            $horas = (int) now()->diffInHours(Carbon::parse(trim((string) file_get_contents($ultimo))), true);
             $this->checa($horas <= 36, "Último backup há {$horas}h", 'Backup antigo: confira o serviço "backup" (docker compose logs backup).', critico: true);
         } else {
             $this->checa(false, 'Backup automático encontrado', 'Nenhum backup registrado. Suba o serviço "backup" e confira docs/PRODUCAO.md.', critico: true);

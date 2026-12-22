@@ -5,6 +5,7 @@ namespace App\Filament\Clinica\Resources\Exames;
 use App\Domain\Contas\ContaAtual;
 use App\Domain\Exames\Models\Exame;
 use App\Filament\Clinica\Componentes\CampoDinheiro;
+use App\Filament\Clinica\Componentes\CamposFiscais;
 use App\Filament\Clinica\Resources\Exames\Pages\CreateExame;
 use App\Filament\Clinica\Resources\Exames\Pages\EditExame;
 use App\Filament\Clinica\Resources\Exames\Pages\ListExames;
@@ -63,6 +64,7 @@ class ExameResource extends Resource
                     Textarea::make('preparo')->label('Preparo do paciente')->rows(2)->columnSpanFull()
                         ->helperText('Aparece na solicitação impressa. Ex.: jejum de 8 horas.'),
                 ]),
+            CamposFiscais::servico(),
         ]);
     }
 

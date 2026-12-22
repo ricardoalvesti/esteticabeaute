@@ -19,10 +19,24 @@ services:
   worker:
     <<: *php
     command: php artisan horizon
+    # Só o worker recebe a chave que abre o cofre. O arquivo fica FORA da pasta do projeto, que o app monta.
+    secrets: [cofre_privada]
+    healthcheck:
+      test: ["CMD-SHELL", "php artisan horizon:status | grep -q running"]
+      interval: 60s
+      timeout: 40s
+      retries: 3
+      start_period: 30s
 
   scheduler:
     <<: *php
     command: php artisan schedule:work
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'for f in /proc/[0-9]*/cmdline; do tr "\0" " " < $$f 2>/dev/null | grep -q "artisan schedule[:]work" && exit 0; done; exit 1'
+      interval: 30s
+      timeout: 10s
 
   postgres:
     image: postgres:17
@@ -70,6 +84,10 @@ services:
       - storage-docs:/docs:ro
       - backups:/backups
     depends_on: [postgres]
+
+secrets:
+  cofre_privada:
+    file: ${COFRE_CHAVE_PRIVADA_ARQUIVO:-../es-segredos/cofre_privada}
 
 volumes:
   pgdata:

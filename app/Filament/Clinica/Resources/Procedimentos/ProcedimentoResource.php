@@ -2,9 +2,11 @@
 
 namespace App\Filament\Clinica\Resources\Procedimentos;
 
+use App\Domain\Contas\ContaAtual;
 use App\Domain\Fichas\Models\FichaModelo;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Filament\Clinica\Componentes\CampoDinheiro;
+use App\Filament\Clinica\Componentes\CamposFiscais;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\CreateProcedimento;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\EditProcedimento;
 use App\Filament\Clinica\Resources\Procedimentos\Pages\ListProcedimentos;
@@ -26,6 +28,7 @@ use UnitEnum;
 class ProcedimentoResource extends Resource
 {
     protected static ?string $model = Procedimento::class;
+
     protected static ?string $slug = 'procedimentos';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSparkles;
@@ -55,7 +58,7 @@ class ProcedimentoResource extends Resource
                         ->columnSpanFull()
                         ->unique(
                             ignoreRecord: true,
-                            modifyRuleUsing: fn (Unique $rule) => $rule->where('conta_id', app(\App\Domain\Contas\ContaAtual::class)->id()),
+                            modifyRuleUsing: fn (Unique $rule) => $rule->where('conta_id', app(ContaAtual::class)->id()),
                         ),
                     TextInput::make('duracao_minutos')
                         ->label('Duração (minutos)')
@@ -72,6 +75,7 @@ class ProcedimentoResource extends Resource
                     ...CampoDinheiro::precoECusto(),
                     Toggle::make('ativo')->label('Ativo')->default(true),
                 ]),
+            CamposFiscais::servico(),
         ]);
     }
 

@@ -20,6 +20,9 @@ Ela falha (código de saída 1) se algo **crítico** estiver errado.
 2. Senhas: `DB_PASSWORD` (papel da aplicação), `DB_ADMIN_PASSWORD` (dono do banco, usado em migrações e backup) e `REDIS_PASSWORD`, todas longas e diferentes.
 3. `APP_KEY`: `docker compose run --rm app php artisan key:generate --show` e cole no `.env`.
 4. `APP_URL=https://seu.dominio` e `DOMINIO=seu.dominio`.
+5. **Cofre das clínicas** (certificado e CSC): `docker compose run --rm --no-deps app php artisan es:cofre:gerar-chaves`. Ponha a chave **pública** no `.env` (`COFRE_CHAVE_PUBLICA`) e a **privada** num arquivo fora da pasta do projeto, `../es-segredos/cofre_privada` (ou o caminho em `COFRE_CHAVE_PRIVADA_ARQUIVO`). Só o `worker` recebe esse arquivo. **Sem ele o `worker` não sobe.** Guarde uma cópia em outro lugar: o backup automático não a inclui, e sem ela os certificados precisam ser enviados de novo. Proteja o arquivo (`chmod 600`) e confira o par com `docker compose exec worker php artisan es:cofre:conferir`.
+
+> **Atualizando um servidor para a 0.28.0:** crie a chave e preencha o `.env` **antes** de atualizar o código. Sem o arquivo o `worker` não sobe e a atualização para no meio.
 
 > **Atenção:** `POSTGRES_PASSWORD` só vale na primeira criação do volume do banco. Se o volume já existia, troque a senha do dono com `ALTER ROLE es PASSWORD '...'`.
 
@@ -38,7 +41,7 @@ docker compose restart app worker scheduler
 
 O script **`deploy.sh`** faz todos esses passos (e a atualização) de uma vez; o roteiro para o servidor da HGTech está em [DEPLOY-HGTECH.md](DEPLOY-HGTECH.md). Servidor que já tem proxy nas portas 80/443: deixe `COMPOSE_PROFILES` vazio no `.env` e aponte o proxy para `127.0.0.1:APP_PORT`.
 
-Em cada **atualização**: coloque o código novo, `composer install --no-dev`, build do front, `migrate --database=pgsql_admin`, `es:banco:preparar` (reaplica permissões em tabelas novas), caches e `docker compose restart app worker scheduler`.
+Em cada **atualização**: coloque o código novo, `composer install --no-dev`, build do front, `migrate --database=pgsql_admin`, `es:banco:preparar` (reaplica permissões em tabelas novas), caches, `docker compose up -d` (recria o que mudou no compose) e `docker compose restart app worker scheduler`.
 
 ## 4. Isolamento entre clínicas (RLS)
 

@@ -18,7 +18,12 @@ use App\Domain\Financeiro\Models\CategoriaDespesa;
 use App\Domain\Financeiro\Models\FormaPagamento;
 use App\Domain\Financeiro\Models\Pacote;
 use App\Domain\Financeiro\Models\RegraComissao;
+use App\Domain\Financeiro\Models\Venda;
 use App\Domain\Financeiro\VendaFluxo;
+use App\Domain\Fiscal\Models\ConfiguracaoFiscal;
+use App\Domain\Fiscal\NotaFluxo;
+use App\Domain\Fiscal\PendenciasFiscais;
+use App\Domain\Fiscal\TipoNota;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\Models\Plano;
 use App\Domain\Procedimentos\Models\Procedimento;
@@ -148,6 +153,19 @@ class DemoClinicaSeeder extends Seeder
             }
 
             ComissaoFluxo::fechar((string) Str::uuid(), $admin, Fuso::hoje(), Fuso::hoje()->addDays(10), $admin);
+
+            // Configuração fiscal fictícia e uma nota de teste (sem valor fiscal), para ver o caminho.
+            ConfiguracaoFiscal::create([
+                'razao_social' => 'Clínica Demonstração Ltda', 'cnpj' => '11.222.333/0001-81', 'inscricao_municipal' => '000000', 'inscricao_estadual' => '000000',
+                'regime' => 'simples', 'aliquota_iss' => '2.00', 'logradouro' => 'Rua Fictícia', 'numero' => '100', 'bairro' => 'Centro',
+                'municipio' => 'Fortaleza', 'uf' => 'CE', 'codigo_ibge' => '2304400',
+            ]);
+            $limpeza->update(['codigo_servico' => '06.02.01']);
+            $venda = Venda::ativas()->whereHas('itens', fn ($query) => $query->where('procedimento_id', $limpeza->id))->first();
+
+            if ($venda && PendenciasFiscais::da($venda->load(['itens', 'paciente']), TipoNota::Nfse) === []) {
+                NotaFluxo::emitir($venda, TipoNota::Nfse, '', $admin);
+            }
         });
     }
 }

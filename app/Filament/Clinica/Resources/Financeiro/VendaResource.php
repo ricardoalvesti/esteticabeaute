@@ -10,6 +10,7 @@ use App\Domain\Financeiro\Models\VendaItem;
 use App\Domain\Financeiro\PermissoesFinanceiro;
 use App\Domain\Financeiro\TipoItem;
 use App\Domain\Financeiro\VendaFluxo;
+use App\Domain\Fiscal\Models\NotaFiscal;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Planos\LimitesDoPlano;
 use App\Filament\Clinica\Componentes\CampoDinheiro;
@@ -17,6 +18,7 @@ use App\Filament\Clinica\Componentes\CampoForma;
 use App\Filament\Clinica\Resources\Financeiro\Pages\CreateVenda;
 use App\Filament\Clinica\Resources\Financeiro\Pages\ListVendas;
 use App\Filament\Clinica\Resources\Financeiro\Pages\ViewVenda;
+use App\Filament\Clinica\Resources\Fiscal\NotaFiscalResource;
 use App\Models\User;
 use App\Support\Dinheiro;
 use App\Support\Fuso;
@@ -191,6 +193,12 @@ class VendaResource extends Resource
 
                         return $m['custo'] === null ? null : 'Custo '.Dinheiro::formatar($m['custo']).($m['taxas'] ? ' · taxas '.Dinheiro::formatar($m['taxas']) : '');
                     }),
+                TextEntry::make('notas')->label('Notas fiscais')->columnSpanFull()
+                    ->url(fn () => NotaFiscalResource::getUrl())
+                    ->state(fn (Venda $record) => NotaFiscal::query()->where('venda_id', $record->id)->orderBy('id')->get()
+                        ->map(fn (NotaFiscal $n) => $n->tipo->sigla().' '.$n->numero.' · '.$n->situacao->getLabel())->all())
+                    ->listWithLineBreaks()
+                    ->visible(fn (Venda $record) => NotaFiscal::query()->where('venda_id', $record->id)->exists()),
                 TextEntry::make('desconto')->label('Desconto')->money('BRL')->visible(fn (Venda $record) => Dinheiro::doBanco($record->desconto) > 0),
                 TextEntry::make('autor.name')->label('Registrada por')->placeholder('—'),
                 TextEntry::make('observacoes')->label('Observações')->visible(fn (Venda $record) => filled($record->observacoes))->columnSpanFull(),

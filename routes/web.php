@@ -5,6 +5,7 @@ use App\Http\Controllers\FichasController;
 use App\Http\Controllers\FotoPacienteController;
 use App\Http\Controllers\LembretesController;
 use App\Http\Controllers\MapasAplicacaoController;
+use App\Http\Controllers\NotasController;
 use App\Http\Controllers\PortalController;
 use App\Http\Middleware\DefinirContaAtual;
 use App\Http\Middleware\PortalAutenticado;
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth:web', DefinirContaAtual::class, TravaTelaDoPaciente::class])->group(function () {
     Route::post('/fichas/{id}/devolver', [FichasController::class, 'destravar'])->middleware('throttle:10,1')->name('fichas.destravar');
     Route::get('/solicitacoes-de-exames/{id}/pdf', [ExamesController::class, 'pdf'])->name('solicitacoes-exame.pdf');
+    Route::get('/notas/{id}/pdf', [NotasController::class, 'pdf'])->name('notas.pdf');
+    Route::get('/notas/{id}/xml', [NotasController::class, 'xml'])->name('notas.xml');
     Route::get('/lembretes/{id}/whatsapp', [LembretesController::class, 'whatsapp'])->name('lembretes.whatsapp');
     Route::get('/suplementacao/{id}/pdf', [ExamesController::class, 'suplementacaoPdf'])->name('suplementacao.pdf');
     Route::get('/mapas-de-aplicacao/{id}/pdf', [MapasAplicacaoController::class, 'pdf'])->name('mapas-aplicacao.pdf');
