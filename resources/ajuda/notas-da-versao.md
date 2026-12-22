@@ -2,6 +2,11 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.23.1 — 21/12/2026
+
+### Melhorias
+- **Tela de entrada.** O formulário agora fica dentro de um cartão, ao lado da flor. No celular, a flor aparece inteira, acima do cartão.
+
 ## 0.23.0 — 21/12/2026
 
 A **tela de entrada** ficou mais bonita e mais simples, e agora você recupera a senha sozinha(o).
