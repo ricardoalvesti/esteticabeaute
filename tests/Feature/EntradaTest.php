@@ -18,6 +18,7 @@ beforeEach(fn () => Filament::setCurrentPanel('clinica'));
 it('mostra a flor e a recuperação de senha na entrada da clínica', function () {
     $this->get('/login')->assertOk()
         ->assertSee('class="es-flor"', false)
+        ->assertSee('class="es-petala" style="--a:-84deg;--e:2.75;--d:0.52s"', false)
         ->assertSee('Que bom ter você aqui')
         ->assertSee('Esqueci minha senha');
 });

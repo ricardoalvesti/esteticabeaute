@@ -26,7 +26,7 @@ Regras de cor:
 - **Fundo de luz:** três manchas suaves de cobre e rosado, fixas atrás de tudo (`--es-luz`).
 - **Cartões translúcidos** (`--es-vidro`), sem sombra. Não use `backdrop-filter` neles: atrapalha os menus que abrem por cima.
 - **Menu flutuante** embaixo no computador (a partir de 1024 px); no celular, barra inferior com **+** no centro e menu ☰ com todas as telas.
-- **Entrada:** na clínica, a lente leva a flor da logo em pétalas translúcidas (`hooks/login-hero.blade.php`, classe `es-flor`), com o formulário em um cartão translúcido ao lado; no celular ela fica acima do cartão. No backoffice, só o cartão no centro. Sem foto de pessoa.
+- **Entrada:** na clínica, a lente leva a flor da logo em pétalas translúcidas (`hooks/login-hero.blade.php`, classe `es-flor`), com o formulário em um cartão translúcido ao lado; no celular ela fica acima do cartão. No backoffice, só o cartão no centro. Sem foto de pessoa. A flor **desabrocha** em cerca de 2 segundos ao abrir a tela e depois respira devagar, só com CSS (`es-petala`); com "reduzir movimento" no aparelho, aparece já aberta. A animação nunca atrasa o formulário.
 - **Foto em lente:** o próximo paciente em um círculo grande, com anel claro.
 
 ## Tipografia

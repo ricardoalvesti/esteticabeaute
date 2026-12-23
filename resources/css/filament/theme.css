@@ -407,6 +407,48 @@ html.fi {
     filter: brightness(.86);
 }
 
+/* A flor desabrocha ao abrir a tela e depois respira devagar.
+   Sem animação (ou com "reduzir movimento" no aparelho) vale o transform do próprio SVG: a flor já aberta. */
+@media (prefers-reduced-motion: no-preference) {
+    .es-petala {
+        transform-origin: 0 0;
+        animation:
+            es-desabrochar 2s var(--d) both,
+            es-respirar 3.7s calc(2s + var(--d)) ease-in-out infinite alternate;
+    }
+}
+
+@keyframes es-desabrochar {
+    from {
+        transform: rotate(calc(var(--a) * .045)) scale(calc(var(--e) * .12));
+        animation-timing-function: cubic-bezier(.2, .7, .3, 1);
+    }
+
+    28% {
+        transform: rotate(calc(var(--a) * .045)) scale(calc(var(--e) * .72));
+        animation-timing-function: cubic-bezier(.35, 0, .25, 1);
+    }
+
+    78% {
+        transform: rotate(calc(var(--a) * 1.03)) scale(calc(var(--e) * 1.01));
+        animation-timing-function: ease-in-out;
+    }
+
+    to {
+        transform: rotate(var(--a)) scale(var(--e));
+    }
+}
+
+@keyframes es-respirar {
+    from {
+        transform: rotate(var(--a)) scale(var(--e));
+    }
+
+    to {
+        transform: rotate(calc(var(--a) * .95)) scale(calc(var(--e) * 1.012));
+    }
+}
+
 .fi-simple-layout:has(.es-flor) {
     overflow-x: clip;
 }

@@ -2,6 +2,11 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.29.2 — 22/12/2026
+
+### Melhorias
+- **Tela de entrada.** A flor agora se abre, pétala por pétala, quando você chega. Dá para digitar desde o primeiro instante. Se o seu aparelho está configurado para reduzir animações, ela aparece já aberta.
+
 ## 0.29.1 — 22/12/2026
 
 ### Novidades

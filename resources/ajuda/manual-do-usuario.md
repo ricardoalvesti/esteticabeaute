@@ -678,6 +678,9 @@ Cada novidade chega primeiro nas **Notas da versão** (link no fim da página ou
 
 O link vale por 60 minutos. Se o e-mail não chegar, veja o spam ou peça ao administrador da clínica para definir uma nova senha em Administração → Equipe.
 
+**A flor da tela de entrada pode ficar parada?**
+Sim. Ligue a opção de **reduzir animações** (ou **remover animações**) nas configurações de acessibilidade do seu aparelho: a flor aparece já aberta. A animação não atrasa a entrada; você pode digitar assim que a tela abre.
+
 **Cadastrei um paciente duas vezes. Como corrigir?**
 Se o CPF foi informado, o sistema não deixa duplicar. Sem CPF, abra um dos cadastros, confira os atendimentos e exclua o repetido. Ele pode ser restaurado depois, se necessário.
 
