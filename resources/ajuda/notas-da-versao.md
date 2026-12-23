@@ -2,6 +2,14 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.29.1 — 22/12/2026
+
+### Novidades
+- **Endereço pelo CEP.** No cadastro do paciente e na configuração fiscal, digite o CEP: rua, bairro, cidade, UF e código IBGE se preenchem.
+
+### Segurança
+- Atualizado um componente interno com vulnerabilidade conhecida.
+
 ## 0.29.0 — 22/12/2026
 
 A nota de serviço agora pode ir direto para o **Emissor Nacional** do governo. Comece pelo **ambiente de testes (homologação)**: a emissão com valor fiscal ainda está desligada.

@@ -431,6 +431,7 @@ Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**
 - No Emissor Nacional, cada nota leva **um só código de serviço**: a venda com códigos diferentes gera mais de uma nota.
 - A nota de serviço leva a descrição padrão ("Serviços de estética"), sem o nome do procedimento.
 - Paciente sem CPF recebe a nota sem identificação.
+- **Endereço pelo CEP:** no paciente e na configuração fiscal, digite o CEP e o resto se preenche. Falta só o número. Se a busca não responder, preencha à mão.
 - Em **Financeiro → Notas fiscais** você baixa o **PDF** e o **XML**. Nota **rejeitada**: corrija o dado e toque em **Enviar de novo**.
 - **Cancelar** é só do administrador e pede o motivo.
 - Venda com nota autorizada só pode ser cancelada depois que a nota for cancelada.

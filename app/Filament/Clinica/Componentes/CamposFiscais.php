@@ -3,9 +3,14 @@
 namespace App\Filament\Clinica\Componentes;
 
 use App\Domain\Financeiro\PermissoesFinanceiro;
+use App\Support\BuscaCep;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use RuntimeException;
 
 /** Campos fiscais dos cadastros e o endereço. Ficam recolhidos para não atrapalhar quem não emite nota. */
 class CamposFiscais
@@ -52,7 +57,9 @@ class CamposFiscais
     public static function camposDeEndereco(): array
     {
         return [
-            TextInput::make('cep')->label('CEP')->mask('99999-999')->maxLength(9),
+            TextInput::make('cep')->label('CEP')->mask('99999-999')->maxLength(9)->extraInputAttributes(['inputmode' => 'numeric'])
+                ->helperText('Digite o CEP e o endereço se preenche.')
+                ->live(debounce: 500)->afterStateUpdated(self::preencherPeloCep(...)),
             TextInput::make('logradouro')->label('Rua')->maxLength(150),
             TextInput::make('numero')->label('Número')->maxLength(20),
             TextInput::make('complemento')->label('Complemento')->maxLength(60),
@@ -62,6 +69,36 @@ class CamposFiscais
             TextInput::make('codigo_ibge')->label('Código IBGE da cidade')->regex('/^\d{7}$/')->maxLength(7)
                 ->validationMessages(['regex' => 'O código IBGE tem 7 números.']),
         ];
+    }
+
+    private static function preencherPeloCep(?string $state, Get $get, Set $set): void
+    {
+        if (strlen((string) preg_replace('/\D/', '', (string) $state)) !== 8) {
+            return;
+        }
+
+        try {
+            $endereco = BuscaCep::buscar($state);
+        } catch (RuntimeException) {
+            Notification::make()->title('Não foi possível buscar o CEP agora')->body('Preencha o endereço à mão.')->warning()->send();
+
+            return;
+        }
+
+        if ($endereco === null) {
+            Notification::make()->title('CEP não encontrado')->body('Confira o número ou preencha o endereço à mão.')->warning()->send();
+
+            return;
+        }
+
+        $mudouDeCidade = filled($get('codigo_ibge')) && $get('codigo_ibge') !== $endereco['codigo_ibge'];
+
+        foreach ($endereco as $campo => $valor) {
+            // Cidade de CEP único não traz rua nem bairro: o que foi digitado fica, salvo se era de outra cidade.
+            if ($valor !== null || $mudouDeCidade) {
+                $set($campo, $valor);
+            }
+        }
     }
 
     private static function secao(array $campos): Section
