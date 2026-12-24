@@ -25,7 +25,7 @@ class VerificarProducao extends Command
 
     public function handle(): int
     {
-        $this->line('Conferência de produção — E&S');
+        $this->line('Conferência de produção — Harmonisys');
         $this->newLine();
 
         $this->secao('Aplicação');

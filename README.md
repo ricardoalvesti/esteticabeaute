@@ -1,4 +1,4 @@
-# E&S — Estética e Saúde
+# Harmonisys: Estética & Saúde
 
 Sistema web para clínicas de estética e saúde cuidarem do atendimento aos pacientes: cadastro, agenda, procedimentos, retorno de manutenção e equipe. Pensado primeiro para celular e tablet, com uso confortável no computador.
 
@@ -7,7 +7,7 @@ Tem dois painéis:
 | Painel | Endereço | Quem usa |
 |---|---|---|
 | **Clínica** | `/` | Equipe da clínica (administrador, profissional, recepção) |
-| **Plataforma (backoffice)** | `/plataforma` | Equipe E&S: clínicas clientes, planos, suspensão e vendas |
+| **Plataforma (backoffice)** | `/plataforma` | Equipe Harmonisys: clínicas clientes, planos, suspensão e vendas |
 
 ## Stack (a mesma do analisa-facil)
 
@@ -77,6 +77,8 @@ v0.25.0: financeiro, fase 3 (`App\Domain\Estoque`): fornecedores, compras, estoq
 v0.26.0: financeiro, fase 4: contas a pagar (`DespesaFluxo`, única porta; um pagamento por despesa), compras gerando contas, e `Financeiro\Resultado` por regime de caixa com exportação CSV (`ExportaResultado`). Só o administrador.
 
 v0.27.0: financeiro, fase 5: comissões. A regra é fotografada na venda e na sessão (`comissao`, jsonb); `Financeiro\Comissoes` calcula o devido e o que falta é devido menos o já fechado, então estorno vira linha negativa. Só `ComissaoFluxo` grava fechamentos, que viram contas a pagar.
+
+v0.32.0: o sistema passa a se chamar **Harmonisys**. Nomes internos (`es_app`, comandos `es:`, prefixos de sessão, cache e fila) continuam os mesmos de propósito. No servidor, ajuste só `APP_NAME="Harmonisys"` no `.env` (é o nome do remetente dos e-mails).
 
 v0.31.0: logo da clínica (`Contas\LogoDaClinica`, disco `docs`) no cabeçalho de todos os PDFs (`pdf/partials/marca`) e rodapé padrão posto pelo `ConversorPdf`. As telas de configuração usam a trait `EmConfiguracoes`: uma nova entra em `telasDeConfiguracao()`.
 

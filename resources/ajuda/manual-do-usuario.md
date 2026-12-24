@@ -1,8 +1,8 @@
-# Manual do usuário — E&S Estética e Saúde
+# Manual do usuário — Harmonisys: Estética & Saúde
 
-Bem-vinda(o) ao **E&S**. Este manual mostra, passo a passo e sem termos técnicos, como usar o sistema no dia a dia da clínica. Use a busca ao lado para achar um assunto rápido.
+Bem-vinda(o) ao **Harmonisys**. Este manual mostra, passo a passo e sem termos técnicos, como usar o sistema no dia a dia da clínica. Use a busca ao lado para achar um assunto rápido.
 
-> **Dica:** o E&S foi feito para poucos toques. A maior parte das tarefas leva menos de 30 segundos.
+> **Dica:** o Harmonisys foi feito para poucos toques. A maior parte das tarefas leva menos de 30 segundos.
 
 ## Primeiros passos
 
@@ -10,7 +10,7 @@ Bem-vinda(o) ao **E&S**. Este manual mostra, passo a passo e sem termos técnico
 2. Digite o **e-mail** e a **senha** que a clínica recebeu e toque em **Entrar**. Marque **Manter conectado** só em aparelhos seus.
 3. Você chega na tela **Início**.
 
-O E&S funciona no navegador, sem instalar nada. No celular ou tablet, você pode **adicionar à tela inicial** (menu do navegador → "Adicionar à tela inicial") e abrir como se fosse um aplicativo.
+O Harmonisys funciona no navegador, sem instalar nada. No celular ou tablet, você pode **adicionar à tela inicial** (menu do navegador → "Adicionar à tela inicial") e abrir como se fosse um aplicativo.
 
 > **Importante:** cada pessoa deve ter o seu próprio acesso. Não compartilhe sua senha: o sistema registra quem fez cada atendimento.
 
@@ -106,7 +106,7 @@ Use os filtros para ver só uma **situação** ou um **profissional**.
 
 ## Retorno e manutenção
 
-Alguns procedimentos pedem manutenção a cada certo número de meses. Quando o procedimento tem esse intervalo cadastrado, o E&S faz o cálculo sozinho:
+Alguns procedimentos pedem manutenção a cada certo número de meses. Quando o procedimento tem esse intervalo cadastrado, o Harmonisys faz o cálculo sozinho:
 
 1. Ao marcar o atendimento como **Realizado**, o sistema soma o intervalo à data do atendimento.
 2. A data aparece na coluna **Retorno previsto** da agenda.
@@ -201,7 +201,7 @@ Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de 
 
 ## Exames
 
-O E&S organiza os exames em três passos: **catálogo**, **solicitação** e **resultados**.
+O Harmonisys organiza os exames em três passos: **catálogo**, **solicitação** e **resultados**.
 
 ### Catálogo de exames
 Em **Cadastros → Exames (catálogo)** fica a lista de exames que a clínica costuma pedir.
@@ -231,7 +231,7 @@ Envie o arquivo em **PDF, JPG ou PNG** (até 20 MB), informe a data da coleta e 
 
 ## Sintomas e suplementação
 
-Antes de iniciar um tratamento, a clínica pode avaliar queixas do paciente e indicar vitaminas e suplementos. O E&S ajuda a fazer isso rápido, mas **quem decide é sempre o profissional**.
+Antes de iniciar um tratamento, a clínica pode avaliar queixas do paciente e indicar vitaminas e suplementos. O Harmonisys ajuda a fazer isso rápido, mas **quem decide é sempre o profissional**.
 
 ### Deixe a lista pronta (uma vez)
 1. Em **Cadastros → Sintomas**, toque em **Carregar sugestões**. Entram sintomas comuns (cansaço, queda de cabelo, pele ressecada etc.), os suplementos e a ligação entre eles, **sem doses**.
@@ -325,7 +325,7 @@ Um **pacote** é um conjunto de sessões vendido de uma vez, como 10 limpezas de
 
 > **Atenção:** **Encerrar** só impede o uso das sessões que sobraram. As parcelas continuam em **A receber**. Se o paciente desistiu e não vai pagar o restante, use **Dispensar** em cada parcela.
 
-**Pacote vendido antes de usar o E&S.** Registre a venda com o **desconto** igual ao total, para não contar como dinheiro novo. Depois toque em **Dar baixa** e informe quantas sessões o paciente já usou.
+**Pacote vendido antes de usar o Harmonisys.** Registre a venda com o **desconto** igual ao total, para não contar como dinheiro novo. Depois toque em **Dar baixa** e informe quantas sessões o paciente já usou.
 
 ### Compras e fornecedores (administrador)
 
@@ -491,7 +491,7 @@ O arquivo traz tudo o que está filtrado, não só a página da tela. Marque **S
 
 ## Protocolos e recorrência
 
-Um **protocolo** é um conjunto de etapas com datas combinadas, como uma série de sessões e uma revisão. O E&S monta a agenda inteira de uma vez e avisa quando o paciente deve recomeçar.
+Um **protocolo** é um conjunto de etapas com datas combinadas, como uma série de sessões e uma revisão. O Harmonisys monta a agenda inteira de uma vez e avisa quando o paciente deve recomeçar.
 
 ### Montar o protocolo (uma vez)
 1. Em **Cadastros → Protocolos**, toque em **Novo protocolo**.
@@ -531,7 +531,7 @@ Textos que a equipe envia sempre (confirmação de atendimento, cuidados pós-pr
 
 ## Lembretes automáticos
 
-O E&S avisa o paciente antes do atendimento e quando chega a hora do retorno, sem você precisar lembrar.
+O Harmonisys avisa o paciente antes do atendimento e quando chega a hora do retorno, sem você precisar lembrar.
 
 ### Ligar (só o administrador)
 1. Vá em **Administração → Configurações → Lembretes**.
@@ -606,7 +606,7 @@ Mapas feitos antes da versão 0.10.0 continuam abrindo: os pontos passam para a 
 ### Repetir a aplicação anterior
 Em **Pacientes → ⋯ → Repetir último mapa** (ou **⋯ → Repetir este mapa** na lista). Entram os pontos, a unidade, o produto e a diluição do último mapa. **Lote e validade não são copiados**: informe os do frasco de hoje.
 
-> **Importante:** o E&S **não sugere doses, pontos nem diluições**. Ele só registra e calcula o que o profissional informar. Confira sempre a bula, o diluente e a seringa usados. O mapa é um registro de apoio e não substitui o prontuário da clínica.
+> **Importante:** o Harmonisys **não sugere doses, pontos nem diluições**. Ele só registra e calcula o que o profissional informar. Confira sempre a bula, o diluente e a seringa usados. O mapa é um registro de apoio e não substitui o prontuário da clínica.
 
 ## Portal do paciente
 
@@ -662,7 +662,7 @@ Ela aparece em todos os documentos em PDF, antes do nome da clínica.
 2. Confira em **Como vai aparecer**.
 3. Toque em **Salvar**.
 
-Prefere a flor do E&S? Marque **Logo padrão do sistema** e salve. A sua imagem continua guardada para quando quiser voltar. **Remover** apaga a imagem.
+Prefere a flor do Harmonisys? Marque **Logo padrão do sistema** e salve. A sua imagem continua guardada para quando quiser voltar. **Remover** apaga a imagem.
 
 ### Rodapé dos documentos
 Todo PDF traz, em cada folha, a data, a hora e o usuário que imprimiu, o número da página e o nome do sistema. A hora é a de quando o PDF foi gerado. Se imprimir de novo o mesmo arquivo mais tarde, ela não muda.
@@ -672,11 +672,11 @@ O seu plano define quantos **usuários ativos** e quantos **pacientes** a clíni
 
 - Ao chegar no limite, o sistema avisa e **não cadastra** mais. Nada é apagado: os dados existentes ficam como estão.
 - **Usuários:** desativar alguém libera uma vaga. **Pacientes:** excluir um cadastro libera uma vaga.
-- Para ampliar o plano, fale com o suporte E&S.
+- Para ampliar o plano, fale com o suporte Harmonisys.
 
 ## Usando no celular e no tablet
 
-O E&S foi pensado primeiro para telas de toque:
+O Harmonisys foi pensado primeiro para telas de toque:
 
 - Na **barra inferior** do celular ficam *Início*, *Pacientes*, *Agenda* e *Ajuda*.
 - O botão **+**, em cobre, no centro abre **Novo atendimento** de qualquer tela.
@@ -715,7 +715,7 @@ Dados de saúde são **dados sensíveis** pela Lei Geral de Proteção de Dados 
 
 ## O que vem a seguir
 
-O E&S cresce por etapas. Estão nos próximos passos, nesta ordem:
+O Harmonisys cresce por etapas. Estão nos próximos passos, nesta ordem:
 
 1. **Envio automático pelo WhatsApp**, sem precisar do toque da equipe (e link do portal nos lembretes).
 2. Novidades pedidas pelas clínicas, sempre anunciadas nas Notas da versão.
@@ -747,7 +747,7 @@ Sim, se o administrador ligar os lembretes em Administração → Configuraçõe
 Confira se os lembretes estão ligados, se o paciente autorizou os dados (LGPD), aceita lembretes e tem telefone ou e-mail, e se o atendimento está dentro da janela de antecedência. A fila é montada de hora em hora.
 
 **Apareceu "Limite do plano atingido". O que faço?**
-A clínica chegou ao número de pacientes ou de usuários ativos do plano. Libere uma vaga (exclua um cadastro que não usa mais ou desative um usuário) ou peça a ampliação do plano ao suporte E&S. Nada do que já existe é perdido.
+A clínica chegou ao número de pacientes ou de usuários ativos do plano. Libere uma vaga (exclua um cadastro que não usa mais ou desative um usuário) ou peça a ampliação do plano ao suporte Harmonisys. Nada do que já existe é perdido.
 
 **O volume do mapa não aparece.**
 Preencha **Unidades no frasco** e **Diluente (mL)** na seção Produto e diluição e saia do campo (toque fora dele). O total de unidades aparece sempre; o volume só com a diluição informada.
@@ -783,13 +783,13 @@ Abra o sintoma em Cadastros → Sintomas e confira se há suplementos marcados n
 Não. A posologia é sempre digitada pelo profissional.
 
 **O PDF da solicitação não abriu.**
-Tente de novo em alguns segundos. Se continuar, avise o suporte E&S: o serviço que gera o PDF pode estar fora do ar.
+Tente de novo em alguns segundos. Se continuar, avise o suporte Harmonisys: o serviço que gera o PDF pode estar fora do ar.
 
 **Posso usar no celular?**
 Sim. Abra o endereço no navegador e, se quiser, adicione à tela inicial.
 
 **Meu acesso foi bloqueado com a mensagem de clínica suspensa.**
-O acesso da clínica foi suspenso pela equipe E&S. Entre em contato com o suporte para regularizar. Nenhum dado é apagado.
+O acesso da clínica foi suspenso pela equipe Harmonisys. Entre em contato com o suporte para regularizar. Nenhum dado é apagado.
 
 **Onde vejo o que mudou no sistema?**
 No fim da página, no computador, ou no fim do menu **☰**, no celular, toque em **Versão** para abrir as Notas da versão. As versões ficam em uma lista, agrupadas por mês: toque em uma para ler, use a busca para achar um assunto e os botões **← Versão** e **Versão →** para navegar entre elas.

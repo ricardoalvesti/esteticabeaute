@@ -5,9 +5,9 @@
 @if ($versao && filament()->auth()->check())
     <div class="es-versao">
         @if ($plataforma ?? false)
-            <span>Versão {{ $versao['numero'] }} · {{ $versao['data'] }}</span>
+            <span>Harmonisys · Versão {{ $versao['numero'] }} · {{ $versao['data'] }}</span>
         @else
-            <a href="{{ \App\Filament\Clinica\Pages\NotasDaVersao::getUrl() }}" wire:navigate title="Ver o que mudou em cada versão">Versão {{ $versao['numero'] }} · {{ $versao['data'] }}</a>
+            <a href="{{ \App\Filament\Clinica\Pages\NotasDaVersao::getUrl() }}" wire:navigate title="Ver o que mudou em cada versão">Harmonisys · Versão {{ $versao['numero'] }} · {{ $versao['data'] }}</a>
         @endif
     </div>
 @endif

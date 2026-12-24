@@ -65,12 +65,12 @@ class LimitesDoPlano
 
     public static function mensagemUsuarios(Conta $conta): string
     {
-        return "O plano {$conta->plano->nome} permite até ".self::limiteUsuarios($conta).' usuários ativos. Desative alguém da equipe ou fale com o suporte E&S para ampliar o plano.';
+        return "O plano {$conta->plano->nome} permite até ".self::limiteUsuarios($conta).' usuários ativos. Desative alguém da equipe ou fale com o suporte Harmonisys para ampliar o plano.';
     }
 
     public static function mensagemPacientes(Conta $conta): string
     {
-        return "O plano {$conta->plano->nome} permite até ".self::limitePacientes($conta).' pacientes. Fale com o suporte E&S para ampliar o plano.';
+        return "O plano {$conta->plano->nome} permite até ".self::limitePacientes($conta).' pacientes. Fale com o suporte Harmonisys para ampliar o plano.';
     }
 
     /** Frase de uso para as listas ("Você usa 12 de 300 pacientes"). Vazia se ilimitado. */

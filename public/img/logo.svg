@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 470" role="img" aria-label="E&amp;S">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 470" role="img" aria-label="Harmonisys">
   <defs><radialGradient id="z" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#fff6f1"/><stop offset=".6" stop-color="#f3d9ce"/><stop offset="1" stop-color="#dfb5a3"/></radialGradient><linearGradient id="a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8c4a33"/><stop offset="1" stop-color="#c98166"/></linearGradient><linearGradient id="b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b9674c"/><stop offset="1" stop-color="#eab9a5"/></linearGradient><linearGradient id="c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3a48c"/><stop offset="1" stop-color="#fff3ec"/></linearGradient></defs>
   <clipPath id="r"><circle cx="235" cy="235" r="235"/></clipPath>
   <circle cx="235" cy="235" r="235" fill="url(#z)"/>

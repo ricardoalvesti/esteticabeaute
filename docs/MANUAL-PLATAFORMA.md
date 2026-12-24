@@ -1,6 +1,6 @@
-# Manual do backoffice E&S (equipe da plataforma)
+# Manual do backoffice Harmonisys (equipe da plataforma)
 
-Acesso em `/plataforma`, com login próprio (separado das clínicas). É aqui que a equipe E&S cuida dos clientes do sistema.
+Acesso em `/plataforma`, com login próprio (separado das clínicas). É aqui que a equipe Harmonisys cuida dos clientes do sistema.
 
 ## Primeiro acesso
 O administrador é criado pelo seed com o e-mail `PLATAFORMA_EMAIL` e a senha `PLATAFORMA_SENHA_INICIAL` do `.env`. **Troque a senha** no menu do usuário (Perfil) logo no primeiro acesso.

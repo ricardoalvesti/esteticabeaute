@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala/atualiza o E&S - Estética e Saúde em produção (servidor Ubuntu). Uso, a partir da pasta do projeto:
+# Instala/atualiza o Harmonisys: Estética & Saúde em produção (servidor Ubuntu). Uso, a partir da pasta do projeto:
 #   ./deploy.sh                 # git pull + imagens + dependências + front + migrate + reinício
 #   ./deploy.sh --sem-pull      # não faz git pull (código já copiado/atualizado)
 #   ./deploy.sh --primeira-vez  # igual ao padrão, e ainda roda o seed (planos e administrador do backoffice)

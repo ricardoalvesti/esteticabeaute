@@ -35,7 +35,7 @@ class ClinicaPanelProvider extends PanelProvider
             ->login(Entrar::class)
             ->passwordReset(PedirNovaSenha::class)
             ->profile()
-            ->brandName('E&S - Estética e Saúde')
+            ->brandName('Harmonisys')
             ->brandLogo(fn () => view('filament.hooks.marca'))
             ->brandLogoHeight('2.5rem')
             ->favicon(asset('img/favicon.svg').'?v=3')

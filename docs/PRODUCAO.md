@@ -1,4 +1,4 @@
-# Guia de produção — E&S Estética e Saúde
+# Guia de produção — Harmonisys: Estética & Saúde
 
 Para a equipe técnica. Este guia coloca o sistema no ar num servidor próprio (Docker), com HTTPS, banco isolado por clínica, backup e e-mail. Termine sempre rodando a conferência:
 

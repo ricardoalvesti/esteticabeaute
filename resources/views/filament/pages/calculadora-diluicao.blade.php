@@ -114,7 +114,7 @@
         @endif
 
         <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
-            Apoio de cálculo. Confira sempre a bula do produto, o diluente e a seringa usados. O E&amp;S não sugere doses nem diluições.
+            Apoio de cálculo. Confira sempre a bula do produto, o diluente e a seringa usados. O Harmonisys não sugere doses nem diluições.
         </p>
 
         <div class="mt-3">

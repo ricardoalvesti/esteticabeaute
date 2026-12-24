@@ -96,7 +96,7 @@ it('todo PDF tem rodapé com data, hora, usuário, página e sistema', function 
     ConversorPdf::deHtml('<p>oi</p>');
 
     Http::assertSent(function ($p) {
-        foreach (['footer.html', 'Impresso em <b>21/12/2026 às 12:00</b> por <b>Ana &lt;b&gt;Fictícia</b>', 'class="pageNumber"', 'class="totalPages"', 'E&amp;S · Estética e Saúde', 'Guarde com cuidado'] as $trecho) {
+        foreach (['footer.html', 'Impresso em <b>21/12/2026 às 12:00</b> por <b>Ana &lt;b&gt;Fictícia</b>', 'class="pageNumber"', 'class="totalPages"', 'aria-label="Harmonisys"', 'Estética &amp; Saúde', 'Guarde com cuidado'] as $trecho) {
             expect($p->body())->toContain($trecho);
         }
 

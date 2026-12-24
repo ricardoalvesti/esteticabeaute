@@ -18,8 +18,8 @@ sudo ss -ltnp | grep -E ':(80|443|8100)\b' || echo "portas livres"
 
 | Resultado | Caminho |
 |---|---|
-| Nada em 80/443 (livres) | **Caminho A:** o E&S sobe o próprio Caddy, que emite o certificado sozinho. |
-| Já tem proxy em 80/443 | **Caminho B:** o proxy existente passa a atender também o domínio do E&S, apontando para `127.0.0.1:8100`. **Não suba o Caddy do E&S** (as portas colidiriam e o AcertFácil cairia). |
+| Nada em 80/443 (livres) | **Caminho A:** o Harmonisys sobe o próprio Caddy, que emite o certificado sozinho. |
+| Já tem proxy em 80/443 | **Caminho B:** o proxy existente passa a atender também o domínio do Harmonisys, apontando para `127.0.0.1:8100`. **Não suba o Caddy do Harmonisys** (as portas colidiriam e o AcertFácil cairia). |
 
 Anote qual caminho vale. Os passos 4 e 6 mudam conforme ele.
 
@@ -52,7 +52,7 @@ Escolha uma opção. A pasta fica, por exemplo, em `/opt/es-estetica-saude`.
 ```powershell
 git init
 git add .
-git commit -m "E&S - versão 0.9.0"
+git commit -m "Harmonisys - versão 0.9.0"
 git remote add origin <URL do repositório privado>
 git push -u origin main
 ```
@@ -116,7 +116,7 @@ Duração típica na primeira vez: 5 a 10 minutos (download das imagens e do Nod
 
 ## 6. HTTPS
 
-**Caminho A (Caddy do E&S).** Já está ligado (`COMPOSE_PROFILES=caddy`). Acompanhe a emissão do certificado:
+**Caminho A (Caddy do Harmonisys).** Já está ligado (`COMPOSE_PROFILES=caddy`). Acompanhe a emissão do certificado:
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env logs -f caddy
 ```

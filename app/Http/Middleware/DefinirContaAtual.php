@@ -34,7 +34,7 @@ class DefinirContaAtual
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect('/login')->with('aviso_acesso', 'O acesso desta clínica está suspenso. Fale com o suporte E&S.');
+            return redirect('/login')->with('aviso_acesso', 'O acesso desta clínica está suspenso. Fale com o suporte Harmonisys.');
         }
 
         $this->contas->definir($conta);

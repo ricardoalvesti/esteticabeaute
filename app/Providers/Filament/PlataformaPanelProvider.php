@@ -32,7 +32,7 @@ class PlataformaPanelProvider extends PanelProvider
             ->authGuard('plataforma')
             ->login(Entrar::class)
             ->profile()
-            ->brandName('E&S · Plataforma')
+            ->brandName('Harmonisys · Plataforma')
             ->brandLogo(fn () => view('filament.hooks.marca', ['nome' => 'Plataforma']))
             ->brandLogoHeight('2.5rem')
             ->favicon(asset('img/favicon.svg').'?v=3')

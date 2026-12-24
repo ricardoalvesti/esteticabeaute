@@ -18,7 +18,7 @@
     @endunless
     @if ($versao)
         <a href="{{ $plataforma ? '#' : \App\Filament\Clinica\Pages\NotasDaVersao::getUrl() }}" @unless ($plataforma) wire:navigate @endunless @class(['rodape-versao', 'rodape-versao-ativa' => $naVersao]) title="Ver o que mudou em cada versão">
-            Versão {{ $versao['numero'] }} · {{ $versao['data'] }}
+            Harmonisys · Versão {{ $versao['numero'] }} · {{ $versao['data'] }}
         </a>
     @endif
 </div>

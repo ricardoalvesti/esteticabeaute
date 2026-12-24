@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <title>@yield('titulo', 'Meu espaço') · E&amp;S</title>
+    <title>@yield('titulo', 'Meu espaço') · Harmonisys</title>
     <link rel="icon" href="{{ asset('img/favicon.svg').'?v=3' }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('img/icone-180.png') }}?v=3">
     <style>
@@ -28,9 +28,11 @@
         body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(90% 55% at 8% 4%, var(--luz1), transparent 72%), radial-gradient(90% 60% at 100% 30%, var(--luz2), transparent 72%), radial-gradient(90% 50% at 46% 108%, var(--luz3), transparent 72%); }
         body { margin: 0; color: var(--texto); font: 17px/1.55 Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
         .topo { padding: 20px 16px 4px; }
-        .topo .marca { display: flex; align-items: center; gap: .6rem; max-width: 640px; margin: 0 auto; font-weight: 600; }
+        .topo .marca { display: flex; align-items: center; gap: .6rem; max-width: 640px; margin: 0 auto; line-height: 1.2; flex-wrap: wrap; }
+        .topo .marca strong { flex-basis: 100%; font-weight: 600; }
+        @media (min-width: 560px) { .topo .marca strong { flex-basis: auto; margin-left: auto; } }
         .topo img { border-radius: 50%; }
-        .topo small { display: block; font-weight: 400; color: var(--suave); }
+        .topo small { display: block; font-size: .8rem; color: var(--suave); }
         main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
         h1 { font-size: 1.8rem; font-weight: 500; margin: .2rem 0 .2rem; line-height: 1.12; text-wrap: balance; }
         h2 { font-size: 1.25rem; font-weight: 500; margin: 28px 0 10px; }
@@ -66,7 +68,8 @@
 <div class="topo">
     <div class="marca">
         <img src="{{ asset('img/logo.svg').'?v=3' }}" alt="" width="40" height="40">
-        <div>@yield('clinica', 'E&S')<small>Estética e Saúde</small></div>
+        <div>@include('partials.nome-harmonisys')<small>Estética &amp; Saúde</small></div>
+        @hasSection('clinica')<strong>@yield('clinica')</strong>@endif
     </div>
 </div>
 <main>

@@ -22,7 +22,7 @@
 
             <label class="es-logo-op">
                 <input type="radio" wire:model.live="usar" value="sistema">
-                <span><strong>Logo padrão do sistema</strong><small>A flor do E&amp;S.</small></span>
+                <span><strong>Logo padrão do sistema</strong><small>A flor do Harmonisys.</small></span>
                 <span class="es-logo-fig"><img src="{{ $padrao }}" alt=""></span>
             </label>
         </section>

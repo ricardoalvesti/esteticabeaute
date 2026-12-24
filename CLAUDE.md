@@ -1,4 +1,4 @@
-# E&S — Estética e Saúde (guia para o Claude)
+# Harmonisys: Estética & Saúde (guia para o Claude)
 
 Plataforma Laravel 12 + Filament 4 (mesma stack do analisa-facil). Veja o [README](README.md) para rodar e para a arquitetura.
 

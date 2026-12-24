@@ -1,6 +1,17 @@
 # Notas da versão
 
-Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
+Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
+
+## 0.32.0 — 23/12/2026
+
+O sistema agora se chama **Harmonisys: Estética & Saúde**.
+
+### Novidades
+- **Nome e marca novos.** Eles aparecem na entrada, no topo, nos e-mails, no rodapé dos PDFs e na área do paciente. A flor continua a mesma.
+
+### Bom saber
+- **Nada muda no seu acesso.** O endereço, o usuário, a senha e todos os dados continuam iguais.
+- Nas notas das versões antigas o nome continua como era, E&S.
 
 ## 0.31.0 — 23/12/2026
 

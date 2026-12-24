@@ -13,7 +13,7 @@
 <body>
     <div class="rodape">
         <div>Impresso em <b>{{ \App\Support\Fuso::agora()->format('d/m/Y \à\s H:i') }}</b>@if ($usuario = auth()->user()?->name) por <b>{{ $usuario }}</b>@endif<br>Documento com dados pessoais. Guarde com cuidado.</div>
-        <div class="direita"><b>Página <span class="pageNumber"></span> de <span class="totalPages"></span></b><br>E&amp;S · Estética e Saúde</div>
+        <div class="direita"><b>Página <span class="pageNumber"></span> de <span class="totalPages"></span></b><br>@include('partials.nome-harmonisys', ['altura' => '11px']): Estética &amp; Saúde</div>
     </div>
 </body>
 </html>

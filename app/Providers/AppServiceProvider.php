@@ -20,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
         // `scoped`: o Octane cria uma instância nova por requisição, então a clínica não vaza entre requisições.
         $this->app->scoped(ContaAtual::class);
 
-        // E-mail do "Esqueci minha senha" com o texto e o visual do E&S.
+        // E-mail do "Esqueci minha senha" com o texto e o visual do Harmonisys.
         $this->app->bind(ResetPassword::class, RedefinirSenha::class);
     }
 

@@ -24,8 +24,8 @@ class TestarEmail extends Command
 
         try {
             Mail::raw(
-                "Teste de envio do E&S — Estética e Saúde.\nSe você recebeu esta mensagem, o servidor de e-mail está configurado.",
-                fn ($m) => $m->to($this->argument('destino'))->subject('Teste de e-mail — E&S'),
+                "Teste de envio do Harmonisys: Estética & Saúde.\nSe você recebeu esta mensagem, o servidor de e-mail está configurado.",
+                fn ($m) => $m->to($this->argument('destino'))->subject('Teste de e-mail — Harmonisys'),
             );
         } catch (Throwable $e) {
             $this->error('Falhou: '.$e->getMessage());

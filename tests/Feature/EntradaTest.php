@@ -58,7 +58,7 @@ it('envia o link com o endereço oficial do sistema, mesmo com outro Host no ped
         $email = $aviso->toMail($user);
 
         return parse_url($aviso->url, PHP_URL_HOST) === 'oficial.test'
-            && $email->subject === 'Crie uma nova senha no E&S'
+            && $email->subject === 'Crie uma nova senha no Harmonisys'
             && str_contains((string) $email->render(), 'Criar nova senha');
     });
     expect(url('/'))->not->toContain('oficial.test');

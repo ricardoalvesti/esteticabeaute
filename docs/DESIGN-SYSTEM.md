@@ -1,4 +1,4 @@
-# Design system — E&S Estética e Saúde
+# Design system — Harmonisys: Estética & Saúde
 
 Objetivo: transmitir **cuidado, calma e confiança** (saúde) com um toque de **delicadeza e beleza** (estética), agradável para a equipe, que passa o dia no sistema, e para o paciente, que vê o resultado em telas e documentos.
 
@@ -55,4 +55,4 @@ Textos grandes e curtos, um objetivo por tela, botão principal único em Grafit
 - Paletas do Filament (`primary`, `accent`, `gray`): `app/Support/Paleta.php`, usadas pelos dois painéis.
 - Menu flutuante: `resources/views/filament/hooks/menu-flutuante.blade.php` (sai da navegação do painel, com as permissões). Barra do celular: `navegacao-movel.blade.php`.
 - Telas do paciente: `resources/views/portal/layout.blade.php` e `resources/views/fichas/layout.blade.php`.
-- PDFs e e-mail: `resources/views/pdf/` e `resources/views/emails/` (cores fixas). Logotipo: `public/img/logo.svg` (flor em círculo, com aro claro na classe `es-marca-flor`); aba do navegador: `public/img/favicon.svg`, com menos pétalas; celular: `public/img/icone-180.png`.
+- PDFs e e-mail: `resources/views/pdf/` e `resources/views/emails/` (cores fixas). Nome: `resources/views/partials/nome-harmonisys.blade.php`, em desenho (letra Quicksand, "sys" em `--es-cobre`); não escreva o nome da marca com fonte. Slogan: "Estética & Saúde". No e-mail, `public/img/marca-email.png`. Logotipo: `public/img/logo.svg` (flor em círculo, com aro claro na classe `es-marca-flor`); aba do navegador: `public/img/favicon.svg`, com menos pétalas; celular: `public/img/icone-180.png`.
