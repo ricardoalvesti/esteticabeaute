@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Relatórios</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ef;--card:#fff;--soft:#eedcd4;--ink:#221f20;--mut:#564e4e;--line:#ddd5d2;--pri:#322d30;--onpri:#ffeee7;--acc:#dca18a;--onacc:#2b130b;--cobre:#8c4a33;--side:#242123;--sideink:#f7e7e0;--luz:.6;--ok:#dcf2e4;--onok:#136b34;--wa:#fdeccd;--onwa:#7c3d06;--no:#f9dcdc;--onno:#8f1d1d}
+[data-m=dark]{--bg:#131111;--card:#1b191a;--soft:#474446;--ink:#f7e7e0;--mut:#d9cbc5;--line:rgb(247 231 224/16%);--pri:#ecb7a2;--onpri:#1d0f12;--cobre:#ecb7a2;--side:#2c282a;--luz:.2;--ok:#173a25;--onok:#a5e5bd;--wa:#46300f;--onwa:#f8d49a;--no:#4a1e1e;--onno:#f7bcbc}
+*{box-sizing:border-box}
+body{margin:0;background:#d8d1ce;color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:500}
+[hidden]{display:none!important}
+svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* barra do mockup (não faz parte do sistema) */
+.mock{background:#fff;color:#221f20;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:8px 18px;border-bottom:1px solid #cfc6c2;font-size:14px}
+.mock span{color:#564e4e;margin-right:4px}
+.mock button{min-height:40px;padding:0 13px;border:1px solid #ddd5d2;border-radius:99px;background:none;font-weight:600}
+.mock button[aria-pressed=true]{background:#322d30;color:#ffeee7}
+/* aparelho */
+#tela{container-type:inline-size;position:relative;background:var(--bg);color:var(--ink);min-height:calc(100vh - 58px);overflow:hidden;isolation:isolate}
+#tela::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--luz);background:radial-gradient(620px 480px at 10% 60px,var(--acc),transparent 72%),radial-gradient(720px 560px at 94% 260px,#dfb5a3,transparent 72%)}
+#tela.cel{width:390px;max-width:100%;margin:22px auto;border:9px solid #1b1718;border-radius:44px;min-height:780px}
+.dentro{max-width:1240px;margin:auto;padding:20px 28px 130px}
+.topo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;margin-bottom:22px}
+.topo img{width:34px}
+.topo i{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:600 14px Figtree,system-ui,sans-serif}
+h1{font-size:32px;line-height:1.1}
+.sub{color:var(--mut);margin-top:6px;max-width:64ch}
+.cab{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.cab>div:first-child{flex:1;min-width:240px}
+.vidro{background:color-mix(in srgb,var(--card) 76%,transparent);border:1px solid color-mix(in srgb,var(--card) 90%,transparent);border-radius:30px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.bt.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.bt.zap{background:var(--ok);color:var(--onok);border-color:transparent}
+/* central */
+.grupo{margin-top:30px}.grupo h2{font-size:18px;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.c{text-align:left;padding:20px 22px;display:flex;flex-direction:column;gap:6px;border-radius:26px}
+.c:hover{border-color:var(--acc)}
+.c b{font-weight:600;font-size:17px;display:flex;gap:10px;align-items:center}
+.c small{font-size:15px;color:var(--mut)}
+.c em{font-style:normal;font-size:14px;color:var(--cobre);font-weight:600;margin-top:auto;padding-top:6px}
+/* lista ao lado */
+.duas{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+.lat{padding:16px 10px}
+.lat h2{font-size:14px;color:var(--mut);padding:10px 14px 4px}
+.lat button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 14px;border:0;border-radius:22px;background:none;text-align:left}
+.lat button[aria-current]{background:var(--soft);font-weight:600}
+.troca{display:none;margin-bottom:16px;font-size:15px;color:var(--mut)}.troca select{display:block;width:100%;min-height:50px;margin-top:4px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+/* relatório */
+.volta{border:0;background:none;padding:0;min-height:44px;color:var(--cobre);font-weight:600}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.pil{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:26px}
+.pil button{min-height:44px;padding:0 15px;border-radius:99px;border:0;background:none;font-weight:600}
+.pil button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+.filtros select,.filtros input[type=search],.filtros input[type=date]{min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);max-width:100%}
+.nums{display:flex;flex-wrap:wrap;gap:12px 44px;padding:20px 26px;margin-bottom:14px}
+.nums b{display:block;font-weight:500;font-size:29px;line-height:1.15}
+.nums span{color:var(--mut);font-size:15px}
+.tab{padding:8px 10px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-weight:600;font-size:14px;color:var(--mut);text-align:left;padding:12px 14px}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:600;border-top:2px solid var(--line)}
+.selo{display:inline-block;font-size:13.5px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.selo.ok{background:var(--ok);color:var(--onok)}.selo.wa{background:var(--wa);color:var(--onwa)}.selo.no{background:var(--no);color:var(--onno)}
+.barra{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--cobre);min-width:3px}
+.nota{color:var(--mut);font-size:15px;margin:14px 6px 0;max-width:80ch}
+.vazio{padding:44px 20px;text-align:center;color:var(--mut)}
+/* exportar */
+.exp{position:relative}
+.menu{position:absolute;right:0;top:52px;z-index:5;width:318px;max-width:calc(100cqw - 40px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 18px 40px -16px #0008}
+.menu button{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:6px 12px;border:0;background:none;border-radius:16px;text-align:left}
+.menu button:hover{background:var(--soft)}
+.menu small{display:block;color:var(--mut)}
+.menu label{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px 0;border-top:1px solid var(--line);margin-top:6px}
+.menu input{width:20px;height:20px;accent-color:var(--cobre)}
+/* menu flutuante */
+.dock{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:8px;border-radius:99px;background:var(--side);color:var(--sideink);font-size:12.5px}
+.dock a{display:grid;justify-items:center;align-content:center;min-height:50px;min-width:72px;padding:0 10px;border-radius:99px;white-space:nowrap}
+.dock a.on{background:#ffffff26;font-weight:600}.dock a.p{background:var(--acc);color:var(--onacc);font-weight:600}
+.aviso{position:fixed;top:76px;right:20px;z-index:20;background:#242123;color:#f7e7e0;padding:14px 20px;border-radius:20px;max-width:340px}
+/* pdf */
+dialog{border:0;padding:0;background:none;max-width:min(840px,96vw);width:100%;max-height:94vh;overflow:auto}
+dialog::backdrop{background:#1b1718cc}
+.folha{background:#fff;color:#221f20;font:12.5px/1.5 "Helvetica Neue",Arial,sans-serif;padding:46px;min-height:1060px;display:flex;flex-direction:column}
+.folha header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #322d30;padding-bottom:10px;margin-bottom:14px}
+.folha header b{font-size:20px}.folha header div{text-align:right}
+.folha .nums{padding:0;margin:6px 0 16px;gap:8px 34px}.folha .nums b{font-size:18px;font-weight:700}.folha .nums span{font-size:12px;color:#564e4e}
+.folha th{background:#eedcd4;color:#221f20;font-size:11px;padding:5px 8px}.folha td{padding:5px 8px;border-top:1px solid #ddd5d2}
+.folha .selo{background:none;padding:0;font-size:12px;font-weight:400;color:inherit}
+.folha .barra{background:#8c4a33;height:8px}
+.folha footer{margin-top:auto;padding-top:20px;color:#564e4e;display:flex;justify-content:space-between}
+.fecha{position:sticky;top:0;text-align:right;padding:8px;background:#1b1718}
+@container (max-width:900px){.cards{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}.lat{display:none}.troca{display:block}.dock a:nth-child(n+5):not(.on):not(.p){display:none}}
+@container (max-width:620px){
+.dentro{padding:18px 16px 120px}h1{font-size:27px}.cards{grid-template-columns:1fr}.dock{display:none}
+.nums{padding:18px 20px;gap:12px 30px}.nums b{font-size:24px}
+.filtros select,.filtros input[type=search]{flex:1 1 100%}.pil{width:100%}.pil button{flex:1;padding:0 9px;font-size:15px}
+.tab{padding:4px 18px}.tab table,.tab tbody,.tab tfoot,.tab tr{display:block}.tab thead{display:none}
+.tab tr{padding:12px 0;border-top:1px solid var(--line)}.tab tbody tr:first-child{border:0}
+.tab td{display:flex;justify-content:space-between;gap:14px;border:0;padding:3px 0;text-align:right;white-space:normal}
+.tab td::before{content:attr(data-l);color:var(--mut);text-align:left}
+.tab td.forte{font-weight:600;font-size:17px;text-align:left}.tab td.forte::before,.tab td.sb::before{display:none}.tab td:empty{display:none}
+.tab td.sb .barra{align-self:center}
+.exp,.exp>.bt{width:100%}.menu{left:0;right:0;width:auto}}
+</style>
+</head>
+<body>
+<div class="mock" aria-label="Controles do mockup">
+<strong>Mockup · dados fictícios</strong>
+<div data-op="layout"><span>Tela</span><button data-v="a">A. Central</button> <button data-v="b">B. Lista ao lado</button></div>
+<div data-op="papel"><span>Quem usa</span><button data-v="admin">Administrador</button> <button data-v="recepcao">Recepção</button> <button data-v="prof">Profissional</button></div>
+<div data-op="ap"><span>Aparelho</span><button data-v="">Computador</button> <button data-v="cel">Celular</button></div>
+<div data-op="tema"><span>Tema</span><button data-v="light">Claro</button> <button data-v="dark">Escuro</button></div>
+</div>
+<div id="tela"></div>
+<dialog id="pdf" aria-label="Prévia do PDF"></dialog>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<script>
+const S={layout:'b',papel:'admin',ap:'',tema:'light',rel:null,per:'mes',prof:'',busca:'',anon:false,menu:false,de:'2026-12-01',ate:'2026-12-23'};
+const $=s=>document.querySelector(s), R=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), dia=d=>d.split('-').reverse().join('/');
+const ic=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const I={lista:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',barras:'M4 20h16M7 20v-6M12 20V6M17 20V10',falta:'M12 8v5M12 16h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z',volta:'M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5',relogio:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z',bolo:'M5 21v-8h14v8M3 21h18M12 13V8M12 5v.01M5 17h14',din:'M3 6h18v12H3ZM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z',alerta:'M12 4 2.500 20h19ZM12 10v4M12 17h.01',gente:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM2.500 20a6.500 6.500 0 0 1 13 0M16 4.500a3.500 3.500 0 0 1 0 6M18 14.500a6.500 6.500 0 0 1 3.500 5.500',caixa:'m12 3 8.500 4.500v9L12 21l-8.500-4.500v-9ZM3.500 7.500 12 12l8.500-4.500M12 12v9',tubo:'M9 3h6M10 3v15a2 2 0 0 0 4 0V3M10 12h4',baixar:'M12 4v11m-4-4 4 4 4-4M5 20h14'};
+const PAC=['Ana Beatriz Lima','Carla Menezes','Daniela Rocha','Eduarda Pires','Fernanda Alves','Gustavo Nery','Helena Prado','Isabela Couto','Juliana Teles','Larissa Moura','Marcos Vidal','Patrícia Gomes'];
+const PR=['Dra. Helena Duarte','Dra. Marina Sales','Bruno Castro'];
+const PC=[['Toxina botulínica',120000,0],['Preenchimento labial',150000,0],['Limpeza de pele',18000,2],['Bioestimulador',210000,1],['Peeling químico',35000,1],['Drenagem linfática',14000,2]];
+// base única: os relatórios de atendimento saem dela, então os totais sempre batem
+const AT=[];
+for(let k=0;k<78;k++){const d=new Date(Date.UTC(2026,10,2+Math.floor(k*52/78)));if(d.getUTCDay()===0)d.setUTCDate(d.getUTCDate()+1);
+ const p=PC[(k*7+Math.floor(k/5))%6],s=k%13===5?'Faltou':k%17===9?'Cancelado':'Realizado';
+ const o=s!=='Realizado'?'':k%11===3?'Não cobrado':p[0]==='Drenagem linfática'&&k%2?'Pacote':k%9===4?'Em aberto':'Pago';
+ AT.push({d:d.toISOString().slice(0,10),h:String(8+k%10).padStart(2,'0')+':'+(k%2?'30':'00'),pac:PAC[(k*5)%12],proc:p[0],prof:PR[p[2]],s,o,v:o==='Não cobrado'?0:o==='Pacote'?12000:p[1],t:p[1]});}
+AT.sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h));
+const HOJE='2026-12-23';
+const PERS={hoje:['Hoje',HOJE,HOJE],sem:['7 dias','2026-12-17',HOJE],mes:['Este mês','2026-12-01','2026-12-31'],ant:['Mês passado','2026-11-01','2026-11-30'],dat:['Escolher datas']};
+const per=()=>S.per==='dat'?[S.de,S.ate].sort():PERS[S.per].slice(1);
+const cores={Pago:'ok',Pacote:'','Em aberto':'wa','Não cobrado':'no',Faltou:'wa',Cancelado:'',Vencida:'no','A vencer':'wa',Atrasado:'no','Este mês':'wa'};
+const selo=t=>t?`<span class="selo ${cores[t]||''}">${t}</span>`:'';
+const soma=(l,k)=>l.reduce((a,x)=>a+x[k],0);
+const dinheiro=()=>S.papel!=='prof';
+const base=()=>{const[a,b]=per();return AT.filter(x=>x.d>=a&&x.d<=b&&(!S.prof||x.prof===S.prof))};
+const feitos=()=>base().filter(x=>x.s==='Realizado');
+const junta=(l,k)=>Object.values(l.reduce((m,x)=>{const g=m[x[k]]??={nome:x[k],q:0,v:0,p:new Set};g.q++;g.v+=x.v;g.p.add(x.pac);return m},{})).sort((a,b)=>b.v-a.v||b.q-a.q);
+// col: [título, valor(linha), tipo]  tipos: m dinheiro, n número, p paciente, s selo, b barra, z whatsapp
+const REL={
+atend:{g:'Atendimentos',i:'lista',q:'admin recepcao prof',n:'Atendimentos realizados',d:'Quem foi atendido, o que foi feito, por quem e o valor.',per:1,prof:1,l:feitos,
+ c:()=>[['Paciente',x=>x.pac,'p'],['Data',x=>dia(x.d)+' '+x.h],['Procedimento',x=>x.proc],['Profissional',x=>x.prof],...(dinheiro()?[['Cobrança',x=>x.o,'s'],['Valor',x=>x.v,'m']]:[])],
+ r:l=>[['Atendimentos',l.length],['Pacientes diferentes',new Set(l.map(x=>x.pac)).size],...(dinheiro()?[['Valor dos procedimentos',R(soma(l,'v'))]]:[])],
+ nota:()=>dinheiro()?'O valor é o que foi cobrado na venda ligada ao atendimento, já com desconto. Sessão de pacote mostra a parte dela no preço do pacote. Não é o mesmo que dinheiro recebido.':'Você vê só os seus atendimentos.'},
+proc:{g:'Atendimentos',i:'barras',q:'admin prof',n:'Procedimentos mais feitos',d:'Quantidade, faturamento e valor médio de cada um.',per:1,prof:1,l:()=>junta(feitos(),'proc'),
+ c:l=>{const k=dinheiro()?'v':'q',m=Math.max(1,...l.map(x=>x[k]));return[['Procedimento',x=>x.nome,'f'],['',x=>x[k]/m*100,'b'],['Quantidade',x=>x.q,'n'],...(dinheiro()?[['Valor médio',x=>Math.round(x.v/x.q),'m'],['Valor',x=>x.v,'m']]:[])]},
+ r:l=>[['Procedimentos feitos',soma(l,'q')],['Mais feito',l.length?[...l].sort((a,b)=>b.q-a.q)[0].nome:'Nenhum']]},
+falta:{g:'Atendimentos',i:'falta',q:'admin recepcao prof',n:'Faltas e cancelamentos',d:'Quem faltou ou cancelou, para remarcar.',per:1,prof:1,l:()=>base().filter(x=>x.s!=='Realizado'),
+ c:()=>[['Paciente',x=>x.pac,'p'],['Data',x=>dia(x.d)+' '+x.h],['Procedimento',x=>x.proc],['Profissional',x=>x.prof],['Situação',x=>x.s,'s'],['',0,'z']],
+ r:l=>[['Faltas',l.filter(x=>x.s==='Faltou').length],['Cancelamentos',l.filter(x=>x.s==='Cancelado').length],['Da agenda do período',(base().length?Math.round(l.length*100/base().length):0)+'%']]},
+ret:{g:'Pacientes',i:'volta',q:'admin recepcao prof',n:'Retornos a combinar',d:'Hora da manutenção e nada marcado na agenda.',l:()=>[['Carla Menezes','Toxina botulínica','2026-08-10','2026-12-10','Atrasado'],['Marcos Vidal','Limpeza de pele','2026-11-14','2026-12-14','Atrasado'],['Helena Prado','Toxina botulínica','2026-08-28','2026-12-28','Este mês'],['Juliana Teles','Peeling químico','2026-11-30','2026-12-30','Este mês']],
+ c:()=>[['Paciente',x=>x[0],'p'],['Procedimento',x=>x[1]],['Última vez',x=>dia(x[2])],['Retorno previsto',x=>dia(x[3])],['Situação',x=>x[4],'s'],['',0,'z']],r:l=>[['Para combinar',l.length],['Atrasados',l.filter(x=>x[4]==='Atrasado').length]]},
+sumiu:{g:'Pacientes',i:'relogio',q:'admin recepcao',n:'Pacientes que não voltaram',d:'Sem atendimento há 6 meses ou mais.',l:()=>[['Regina Falcão','2026-02-12','Bioestimulador',4,520000],['Tânia Bueno','2026-04-03','Limpeza de pele',7,126000],['Otávio Reis','2026-05-20','Toxina botulínica',2,240000]],
+ c:()=>[['Paciente',x=>x[0],'p'],['Última visita',x=>dia(x[1])],['Último procedimento',x=>x[2]],['Visitas',x=>x[3],'n'],['Já gastou',x=>x[4],'m'],['',0,'z']],r:l=>[['Pacientes',l.length]]},
+aniv:{g:'Pacientes',i:'bolo',q:'admin recepcao',n:'Aniversariantes do mês',d:'Para dar os parabéns com um toque.',l:()=>[['Fernanda Alves','24/12','2026-12-18'],['Isabela Couto','27/12','2026-12-09'],['Gustavo Nery','30/12','2026-11-21']],
+ c:()=>[['Paciente',x=>x[0],'p'],['Dia',x=>x[1]],['Última visita',x=>dia(x[2])],['',0,'z']],r:l=>[['Ainda este mês',l.length]]},
+semcob:{g:'Dinheiro',i:'alerta',q:'admin recepcao',n:'Atendidos e não cobrados',d:'Atendimento realizado sem venda nem pacote.',per:1,prof:1,l:()=>feitos().filter(x=>x.o==='Não cobrado'),
+ c:()=>[['Paciente',x=>x.pac,'p'],['Data',x=>dia(x.d)],['Procedimento',x=>x.proc],['Profissional',x=>x.prof],['Preço de tabela',x=>x.t,'m']],r:l=>[['Atendimentos sem cobrança',l.length],['Pela tabela',R(soma(l,'t'))]]},
+deve:{g:'Dinheiro',i:'din',q:'admin recepcao',n:'Quem está devendo',d:'Parcelas em aberto, com os dias de atraso.',l:()=>[['Patrícia Gomes','nº 212, parcela 2','2026-11-20',33,40000],['Eduarda Pires','nº 231, parcela 1','2026-12-05',18,75000],['Daniela Rocha','nº 240, parcela 2','2027-01-10',0,75000]],
+ c:()=>[['Paciente',x=>x[0],'p'],['Venda',x=>x[1]],['Vencimento',x=>dia(x[2])],['Situação',x=>x[3]?'Vencida':'A vencer','s'],['Dias de atraso',x=>x[3]||'','n'],['Falta pagar',x=>x[4],'m'],['',0,'z']],r:l=>[['Total em aberto',R(soma(l,4))],['Já vencido',R(soma(l.filter(x=>x[3]),4))]]},
+prod:{g:'Dinheiro',i:'gente',q:'admin',n:'Produção por profissional',d:'Atendimentos e valores de cada pessoa da equipe.',per:1,l:()=>junta(feitos(),'prof'),
+ c:l=>{const m=Math.max(1,...l.map(x=>x.v));return[['Profissional',x=>x.nome,'f'],['',x=>x.v/m*100,'b'],['Atendimentos',x=>x.q,'n'],['Pacientes',x=>x.p.size,'n'],['Valor',x=>x.v,'m']]},r:l=>[['Atendimentos',soma(l,'q')],['Valor dos procedimentos',R(soma(l,'v'))]]},
+receb:{g:'Dinheiro',i:'din',q:'admin',n:'Recebimentos',d:'O que entrou, por forma de pagamento, com a taxa.',l:()=>[['2026-12-22','Ana Beatriz Lima','Cartão de crédito',120000,4200],['2026-12-21','Larissa Moura','Pix',18000,0],['2026-12-19','Gustavo Nery','Cartão de débito',35000,525],['2026-12-18','Fernanda Alves','Pix',150000,0]],
+ c:()=>[['Paciente',x=>x[1],'p'],['Data',x=>dia(x[0])],['Forma',x=>x[2]],['Valor',x=>x[3],'m'],['Taxa',x=>x[4],'m'],['Líquido',x=>x[3]-x[4],'m']],r:l=>[['Recebido',R(soma(l,3))],['Taxas',R(soma(l,4))],['Líquido',R(soma(l,3)-soma(l,4))]]},
+pac:{g:'Dinheiro',i:'caixa',q:'admin recepcao',n:'Pacotes com sessões a usar',d:'Sessões já vendidas que ainda serão feitas.',l:()=>[['Larissa Moura','10 drenagens',10,6,'2027-03-10'],['Isabela Couto','6 limpezas de pele',6,1,'2027-01-15']],
+ c:()=>[['Paciente',x=>x[0],'p'],['Pacote',x=>x[1]],['Sessões',x=>x[2],'n'],['Usadas',x=>x[3],'n'],['Restam',x=>x[2]-x[3],'n'],['Vence em',x=>dia(x[4])],['',0,'z']],r:l=>[['Sessões a fazer',l.reduce((a,x)=>a+x[2]-x[3],0)]]},
+lote:{g:'Segurança',i:'tubo',q:'admin prof',n:'Produtos e lotes aplicados',d:'Que lote foi usado em cada paciente. Útil em recolhimento ou fiscalização.',l:()=>[['Ana Beatriz Lima','2026-12-22','Toxina botulínica 100 U','L2291','2027-08-31','42 U'],['Fernanda Alves','2026-12-18','Ácido hialurônico 1 ml','H7704','2027-05-31','1 ml'],['Helena Prado','2026-12-11','Toxina botulínica 100 U','L2291','2027-08-31','38 U']],
+ c:()=>[['Paciente',x=>x[0],'p'],['Data',x=>dia(x[1])],['Produto',x=>x[2]],['Lote',x=>x[3]],['Validade',x=>dia(x[4])],['Quantidade',x=>x[5],'n']],r:l=>[['Aplicações',l.length],['Lotes diferentes',new Set(l.map(x=>x[3])).size]]}
+};
+const pode=()=>Object.entries(REL).filter(([,r])=>r.q.split(' ').includes(S.papel));
+const grupos=()=>pode().reduce((m,[k,r])=>((m[r.g]??=[]).push([k,r]),m),{});
+const linhas=r=>{const l=r.l(),b=S.busca.toLowerCase();return b?l.filter(x=>JSON.stringify(x).toLowerCase().includes(b)):l};
+function tabela(r,l,papel){
+ if(!l.length)return'<p class="vazio">Nada neste período. Tente outras datas.</p>';
+ const c=r.c(l).filter(x=>!(papel&&x[2]==='z'));
+ const cel=(x,co)=>{const[t,f,k]=co,v=k==='z'?0:f(x);const h=k==='m'?R(v):k==='s'?selo(v):k==='b'?`<span class="barra" style="width:${v}%"></span>`:k==='z'?'<button class="bt zap" data-zap>WhatsApp</button>':k==='p'&&S.anon?v.split(' ').map(p=>p[0]+'.').join(' '):v;
+  return`<td data-l="${t}" class="${k==='m'||k==='n'?'n':''}${k==='p'||k==='f'?'forte':''}${k==='b'||k==='z'?'sb':''}"${k==='b'?' style="width:30%"':''}>${h}</td>`};
+ const temT=c.some(x=>x[2]==='m'&&x[0]!=='Valor médio');
+ return`<table><thead><tr>${c.map(x=>`<th class="${x[2]==='m'||x[2]==='n'?'n':''}">${x[0]}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr>${c.map(co=>cel(x,co)).join('')}</tr>`).join('')}</tbody>${temT?`<tfoot><tr>${c.map((x,i)=>i===0?'<td class="forte">Total</td>':x[2]==='m'&&x[0]!=='Valor médio'?`<td class="n" data-l="${x[0]}">${R(l.reduce((a,y)=>a+x[1](y),0))}</td>`:'<td></td>').join('')}</tr></tfoot>`:''}</table>`}
+const nums=(r,l,cl)=>`<div class="nums ${cl}">${r.r(l).map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>`;
+function relatorio(k){const r=REL[k],l=linhas(r);
+ return`${S.layout==='a'?'<button class="volta" data-rel="">← Todos os relatórios</button>':''}
+ <div class="cab"><div><h1>${r.n}</h1><p class="sub">${r.d}</p></div>
+ <div class="exp"><button class="bt pri" data-menu aria-expanded="${S.menu}">${ic(I.baixar)}Baixar</button>
+ ${S.menu?`<div class="menu"><button data-baixa="pdf"><span><b>PDF</b><small>Para imprimir ou enviar</small></span></button><button data-baixa="xlsx"><span><b>Excel</b><small>Para somar e filtrar</small></span></button><button data-baixa="csv"><span><b>CSV</b><small>Para o contador ou outro sistema</small></span></button><label><input type="checkbox" data-anon ${S.anon?'checked':''}> Só as iniciais dos pacientes</label></div>`:''}</div></div>
+ <div class="filtros">${r.per?`<div class="pil vidro" role="group" aria-label="Período">${Object.entries(PERS).map(([p,[n]])=>`<button data-per="${p}" aria-pressed="${S.per===p}">${n}</button>`).join('')}</div>${S.per==='dat'?`<input type="date" data-dt="de" aria-label="De" value="${S.de}"><input type="date" data-dt="ate" aria-label="Até" value="${S.ate}">`:''}`:''}
+ ${r.prof&&S.papel!=='prof'?`<select data-prof aria-label="Profissional"><option value="">Toda a equipe</option>${PR.map(p=>`<option ${S.prof===p?'selected':''}>${p}</option>`).join('')}</select>`:''}
+ <input type="search" data-busca aria-label="Buscar no relatório" placeholder="Buscar" value="${S.busca}"></div>
+ <div id="res">${resultado(r,l)}</div>`}
+const resultado=(r,l)=>`${nums(r,l,'vidro')}<div class="tab vidro">${tabela(r,l)}</div>${r.nota?`<p class="nota">${r.nota()}</p>`:''}`;
+function central(){return`<h1>Relatórios</h1><p class="sub">Escolha o que você quer saber. Ele já abre com os dados deste mês, pronto para baixar.</p>
+ ${Object.entries(grupos()).map(([g,l])=>`<section class="grupo"><h2>${g}</h2><div class="cards">${l.map(([k,r])=>{const n=r.r(r.l())[0];return`<button class="c vidro" data-rel="${k}"><b>${ic(I[r.i])}${r.n}</b><small>${r.d}</small><em>${n[0]}: ${n[1]}</em></button>`}).join('')}</div></section>`).join('')}`}
+function tudo(){
+ document.documentElement.dataset.m=S.tema;
+ document.querySelectorAll('[data-op]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.op]===b.dataset.v)));
+ if(S.rel&&!pode().some(([k])=>k===S.rel))S.rel=null;
+ if(S.layout==='b'&&!S.rel)S.rel='atend';
+ const corpo=S.layout==='b'?`<div class="duas"><nav class="lat vidro" aria-label="Relatórios">${Object.entries(grupos()).map(([g,l])=>`<h2>${g}</h2>${l.map(([k,r])=>`<button data-rel="${k}" ${k===S.rel?'aria-current="page"':''}>${ic(I[r.i])}${r.n}</button>`).join('')}`).join('')}</nav><div><label class="troca">Relatório<select data-troca>${Object.entries(grupos()).map(([g,l])=>`<optgroup label="${g}">${l.map(([k,r])=>`<option value="${k}" ${k===S.rel?'selected':''}>${r.n}</option>`).join('')}</optgroup>`).join('')}</select></label>${relatorio(S.rel)}</div></div>`:S.rel?relatorio(S.rel):central();
+ const t=$('#tela');t.className=S.ap;
+ t.innerHTML=`<div class="dentro"><div class="topo"><svg width="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="E&amp;S"><rect width="48" height="48" rx="15" fill="#242123"/><g transform="translate(24 38)"><path transform="rotate(-52) scale(.26)" d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" fill="#dca18a"/><path transform="rotate(52) scale(.26)" d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" fill="#dca18a"/><path transform="scale(.28)" d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" fill="#f3d3c5"/></g></svg>E&amp;S<i>${{admin:'AD',recepcao:'RC',prof:'HD'}[S.papel]}</i></div>${corpo}</div>
+ <nav class="dock" aria-label="Menu principal">${['Início','Agenda','Pacientes','Fichas','Mapa','Relatórios','Atendimento',...(S.papel==='prof'?['Comissões']:['Financeiro']),...(S.papel==='recepcao'?[]:['Cadastros']),'Ajuda','Novo'].map(x=>`<a class="${x==='Relatórios'?'on':x==='Novo'?'p':''}">${x}</a>`).join('')}</nav>`}
+let rel;const avisa=t=>{const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(rel);rel=setTimeout(()=>a.hidden=true,4200)};
+const nomeArq=()=>S.rel+(REL[S.rel].per?'-'+per().join('-a-'):'-2026-12-23');
+function pdf(){const r=REL[S.rel],l=linhas(r),d=$('#pdf');
+ d.innerHTML=`<div class="fecha"><button class="bt" data-fecha>Fechar prévia</button></div><div class="folha"><header><b>Clínica Exemplo</b><div><strong>${r.n}</strong><br>${r.per?per().map(dia).join(' a '):'Situação em '+dia(HOJE)}${r.prof?' · '+(S.prof||'Toda a equipe'):''}</div></header>${nums(r,l,'')}${tabela(r,l,true)}<footer><span>Gerado em 23/12/2026 às 14:30 por ${{admin:'Administrador',recepcao:'Recepção',prof:PR[0]}[S.papel]}</span><span>Documento com dados pessoais. Guarde com cuidado.</span></footer></div>`;d.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(!b){if(S.menu&&!e.target.closest('.menu')){S.menu=false;tudo()}return}
+ const o=b.closest('[data-op]'),D=b.dataset;
+ if(o){S[o.dataset.op]=D.v;S.menu=false;if(o.dataset.op==='papel')S.prof=D.v==='prof'?PR[0]:'';if(o.dataset.op==='layout')S.rel=D.v==='a'?null:S.rel}
+ else if('rel' in D){S.rel=D.rel||null;S.busca='';S.menu=false}
+ else if(D.per)S.per=D.per;
+ else if('menu' in D)S.menu=!S.menu;
+ else if('fecha' in D)return $('#pdf').close();
+ else if('zap' in D)return avisa('No sistema, abre o WhatsApp com a mensagem pronta para o paciente.');
+ else if(D.baixa){S.menu=false;tudo();return D.baixa==='pdf'?pdf():avisa('No sistema, baixa o arquivo '+nomeArq()+'.'+D.baixa)}
+ else return;
+ tudo()});
+document.addEventListener('change',e=>{const D=e.target.dataset;if('troca' in D){S.rel=e.target.value;S.busca='';S.menu=false;tudo()}else if('prof' in D){S.prof=e.target.value;tudo()}else if('anon' in D){S.anon=e.target.checked;tudo()}else if(D.dt&&e.target.value){S[D.dt]=e.target.value;tudo()}});
+document.addEventListener('input',e=>{if('busca' in e.target.dataset){S.busca=e.target.value;const r=REL[S.rel];$('#res').innerHTML=resultado(r,linhas(r))}});
+tudo();
+</script>
+</body>
+</html>
