@@ -6,7 +6,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
     <title>@yield('titulo', 'Meu espaço') · E&amp;S</title>
-    <link rel="icon" href="{{ asset('img/logo.svg').'?v=2' }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('img/favicon.svg').'?v=3' }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('img/icone-180.png') }}?v=3">
     <style>
         :root {
             --pri: #322d30; --onpri: #ffeee7; --soft: #eedcd4; --acc: #dca18a; --cobre: #8c4a33;
@@ -28,7 +29,7 @@
         body { margin: 0; color: var(--texto); font: 17px/1.55 Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
         .topo { padding: 20px 16px 4px; }
         .topo .marca { display: flex; align-items: center; gap: .6rem; max-width: 640px; margin: 0 auto; font-weight: 600; }
-        .topo img { border-radius: .6rem; }
+        .topo img { border-radius: 50%; }
         .topo small { display: block; font-weight: 400; color: var(--suave); }
         main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
         h1 { font-size: 1.8rem; font-weight: 500; margin: .2rem 0 .2rem; line-height: 1.12; text-wrap: balance; }
@@ -64,7 +65,7 @@
 <body>
 <div class="topo">
     <div class="marca">
-        <img src="{{ asset('img/logo.svg').'?v=2' }}" alt="" width="40" height="40">
+        <img src="{{ asset('img/logo.svg').'?v=3' }}" alt="" width="40" height="40">
         <div>@yield('clinica', 'E&S')<small>Estética e Saúde</small></div>
     </div>
 </div>

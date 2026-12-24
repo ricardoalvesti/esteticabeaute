@@ -1,8 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="E&amp;S">
-  <rect width="48" height="48" rx="15" fill="#242123"/>
-  <g transform="translate(24 38)">
-    <path transform="rotate(-52) scale(.26)" d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" fill="#dca18a"/>
-    <path transform="rotate(52) scale(.26)" d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" fill="#dca18a"/>
-    <path transform="scale(.28)" d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" fill="#f3d3c5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 470" role="img" aria-label="E&amp;S">
+  <defs><radialGradient id="z" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#fff6f1"/><stop offset=".6" stop-color="#f3d9ce"/><stop offset="1" stop-color="#dfb5a3"/></radialGradient><linearGradient id="a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8c4a33"/><stop offset="1" stop-color="#c98166"/></linearGradient><linearGradient id="b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b9674c"/><stop offset="1" stop-color="#eab9a5"/></linearGradient><linearGradient id="c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3a48c"/><stop offset="1" stop-color="#fff3ec"/></linearGradient></defs>
+  <clipPath id="r"><circle cx="235" cy="235" r="235"/></clipPath>
+  <circle cx="235" cy="235" r="235" fill="url(#z)"/>
+  <g clip-path="url(#r)"><g transform="translate(235 368)" stroke="#fff" stroke-opacity=".5">
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-84) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(84) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-62) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(62) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-38) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(38) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-13) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(13) scale(2.75)" fill="url(#a)" fill-opacity="0.85" stroke-width="0.4"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-70) scale(2.3)" fill="url(#b)" fill-opacity="0.85" stroke-width="0.48"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(70) scale(2.3)" fill="url(#b)" fill-opacity="0.85" stroke-width="0.48"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-46) scale(2.3)" fill="url(#b)" fill-opacity="0.85" stroke-width="0.48"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(46) scale(2.3)" fill="url(#b)" fill-opacity="0.85" stroke-width="0.48"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-22) scale(2.3)" fill="url(#b)" fill-opacity="0.85" stroke-width="0.48"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(22) scale(2.3)" fill="url(#b)" fill-opacity="0.85" stroke-width="0.48"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(0) scale(2.3)" fill="url(#b)" fill-opacity="0.85" stroke-width="0.48"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-54) scale(1.8)" fill="url(#c)" fill-opacity="0.9" stroke-width="0.61"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(54) scale(1.8)" fill="url(#c)" fill-opacity="0.9" stroke-width="0.61"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-28) scale(1.8)" fill="url(#c)" fill-opacity="0.9" stroke-width="0.61"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(28) scale(1.8)" fill="url(#c)" fill-opacity="0.9" stroke-width="0.61"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(0) scale(1.95)" fill="url(#c)" fill-opacity="1" stroke-width="0.56"/>
+  </g></g>
 </svg>

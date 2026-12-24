@@ -9,6 +9,7 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
+use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Enums\Width;
@@ -34,7 +35,7 @@ class PlataformaPanelProvider extends PanelProvider
             ->brandName('E&S · Plataforma')
             ->brandLogo(fn () => view('filament.hooks.marca', ['nome' => 'Plataforma']))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('img/logo.svg').'?v=2')
+            ->favicon(asset('img/favicon.svg').'?v=3')
             ->colors(Paleta::filament())
             ->font('Figtree')
             ->viteTheme('resources/css/filament/theme.css')
@@ -47,13 +48,14 @@ class PlataformaPanelProvider extends PanelProvider
                 NavigationGroup::make('Clientes'),
                 NavigationGroup::make('Comercial'),
             ])
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.hooks.icone-celular'))
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.hooks.rodape-menu', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.hooks.versao-pagina', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.menu-flutuante', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.datas-digitaveis'))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, fn () => view('filament.hooks.login-hero', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, fn () => view('filament.hooks.login-rodape'))
-            ->pages([\Filament\Pages\Dashboard::class])
+            ->pages([Dashboard::class])
             ->discoverResources(in: app_path('Filament/Plataforma/Resources'), for: 'App\\Filament\\Plataforma\\Resources')
             ->discoverPages(in: app_path('Filament/Plataforma/Pages'), for: 'App\\Filament\\Plataforma\\Pages')
             ->discoverWidgets(in: app_path('Filament/Plataforma/Widgets'), for: 'App\\Filament\\Plataforma\\Widgets')

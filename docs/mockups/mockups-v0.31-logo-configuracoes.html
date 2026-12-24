@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: logo, rodapé e Configurações</title>
+<style>
+
+:root{--bg:#f3f0ef;--card:#fff;--soft:#eedcd4;--ink:#221f20;--mut:#564e4e;--line:#ddd5d2;--pri:#322d30;--onpri:#ffeee7;--acc:#dca18a;--cobre:#8c4a33;--side:#242123;--sideink:#f7e7e0;--luz:.6}
+[data-m=dark]{--bg:#131111;--card:#1b191a;--soft:#474446;--ink:#f7e7e0;--mut:#d9cbc5;--line:rgb(247 231 224/16%);--pri:#ecb7a2;--onpri:#1d0f12;--cobre:#ecb7a2;--side:#2c282a;--luz:.2}
+*{box-sizing:border-box}
+body{margin:0;background:#d8d1ce;color:#221f20;font:16px/1.45 Figtree,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:500}[hidden]{display:none!important}
+svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mock{background:#fff;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:8px 18px;border-bottom:1px solid #cfc6c2;font-size:14px}
+.mock div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mock span{color:#564e4e;margin-right:4px}
+.mock button{min-height:44px;padding:0 13px;border:1px solid #ddd5d2;border-radius:99px;background:none;font-weight:600}
+.mock button[aria-pressed=true]{background:#322d30;color:#ffeee7}
+#tela{container-type:inline-size;position:relative;background:var(--bg);color:var(--ink);min-height:calc(100vh - 62px);isolation:isolate;overflow:hidden}
+#tela::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--luz);background:radial-gradient(620px 480px at 10% 60px,var(--acc),transparent 72%),radial-gradient(720px 560px at 94% 260px,#dfb5a3,transparent 72%)}
+#tela.cel{width:390px;max-width:100%;margin:22px auto;border:9px solid #1b1718;border-radius:44px;min-height:780px}
+.dentro{max-width:1240px;margin:auto;padding:20px 28px 130px}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.topo b{display:block;font-weight:600;font-size:21px;line-height:1.1}.topo small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.topo i{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:600 14px Figtree,system-ui}
+.flor{border-radius:50%;display:block;flex:none}
+.topo .flor{box-shadow:0 0 0 3px var(--card),0 2px 8px #8c4a3355}.topo [data-flor]{margin:3px}
+h1{font-size:32px;line-height:1.1}h2{font-size:20px}.sub{color:var(--mut);margin-top:6px;max-width:66ch}
+.vidro{background:color-mix(in srgb,var(--card) 76%,transparent);border:1px solid color-mix(in srgb,var(--card) 90%,transparent);border-radius:30px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.bt.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+/* logo */
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.ad>div,.tam{padding:24px 26px}.ad p,.tam>p{color:var(--mut);margin-bottom:16px}
+.ad .topo{margin:0}.fila{display:flex;flex-wrap:wrap;align-items:flex-end;gap:34px}.fila figure{margin:0;text-align:center}.fila figure .flor{margin:auto}.fila figcaption{margin-top:10px;color:var(--mut);font-size:14px}
+/* configurações */
+.duas{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+.lat{padding:16px 10px}.lat h3{font-size:14px;color:var(--mut);padding:10px 14px 4px}
+.lat button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 14px;border:0;border-radius:22px;background:none;text-align:left}
+.lat button[aria-current]{background:var(--soft);font-weight:600}
+.troca{display:none;margin-bottom:16px;color:var(--mut)}.troca select{display:block;width:100%;min-height:50px;margin-top:4px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.cartao{padding:24px 26px;margin-top:18px}
+.op{display:flex;gap:16px;align-items:center;padding:16px 18px;border:1.5px solid var(--line);border-radius:22px;margin-top:12px;cursor:pointer;min-height:92px}
+.op:has(input:checked){border-color:var(--cobre);background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.op input{width:21px;height:21px;accent-color:var(--cobre);flex:none}.op b{font-weight:600;display:block}.op small{color:var(--mut);font-size:15px}
+.op .fig{width:120px;height:58px;display:grid;place-items:center;flex:none;background:#fff;border-radius:14px;padding:6px}.fig img,.fig svg{max-width:100%;max-height:46px}
+.op>span{flex:1}.botoes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.previa{background:#fff;color:#221f20;border-radius:14px;padding:18px 20px;margin-top:12px}
+.campos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.campos label{font-weight:500}.campos input,.campos select{display:block;width:100%;min-height:46px;margin-top:5px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.lig{display:flex;gap:12px;align-items:center;min-height:46px;margin-top:10px}.lig input{width:21px;height:21px;accent-color:var(--cobre);flex:none}
+.li{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-top:1px solid var(--line)}.li:first-of-type{margin-top:12px}.li span{color:var(--mut)}
+/* menu */
+.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:2px;padding:8px;border-radius:99px;background:var(--side);color:var(--sideink);max-width:calc(100% - 24px)}
+.dock button,.dock span{display:flex;align-items:center;min-height:46px;padding:0 14px;border:0;border-radius:99px;background:none;font-weight:500;white-space:nowrap}
+.dock button[aria-expanded=true],.dock .at{background:#ffffff26}
+.pop{position:absolute;right:30px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:20px 24px;background:var(--side);color:var(--sideink);border-radius:28px;width:540px;z-index:3;box-shadow:0 18px 40px -16px #0009}
+.pop p{font-size:14px;opacity:.75;margin-bottom:4px}.pop a{display:flex;align-items:center;min-height:44px;padding:0 12px;margin:0 -12px;border-radius:14px;color:inherit;text-decoration:none}.pop a:hover,.pop a.at{background:#ffffff1f}
+/* pdf */
+.folhas{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;margin-top:24px}
+.a4{background:#fff;color:#221f20;width:560px;max-width:100%;aspect-ratio:210/297;padding:36px 40px 26px;display:flex;flex-direction:column;font:11px/1.4 "Helvetica Neue",Arial,sans-serif;box-shadow:0 10px 34px #0003}
+.pc{display:flex;align-items:center;gap:11px;border-bottom:3px solid #322d30;padding-bottom:10px;margin-bottom:12px}
+.pc .marca{display:flex;flex:none}.pc .marca img,.pc .marca svg{height:44px;width:auto;max-width:130px;object-fit:contain}
+.pc b{font-size:18px}.pc div:last-child{margin-left:auto;text-align:right}.pc strong{font-size:13px}
+.res{display:flex;gap:30px;margin-bottom:12px}.res strong{display:block;font-size:16px}
+.a4 table{border-collapse:collapse;width:100%}.a4 th,.a4 td{padding:4px 6px;text-align:left;border-bottom:1px solid #ddd5d2}.a4 th{background:#eedcd4;font-size:10px}.a4 .n{text-align:right;white-space:nowrap}.a4 .tt td{font-weight:700;border-top:2px solid #322d30}
+.pe{margin-top:auto;border-top:1px solid #ddd5d2;padding-top:8px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#564e4e}.pe b{color:#221f20;white-space:nowrap}.pe .dir{text-align:right;white-space:nowrap}
+@container (max-width:800px){.dentro{padding:16px 16px 40px}.ad,.duas,.campos{grid-template-columns:minmax(0,1fr)}.lat,.dock,.pop{display:none}.troca{display:block}h1{font-size:27px}.op{flex-wrap:wrap}.op .fig{order:3;margin-left:37px}.cartao{padding:20px 18px}.previa{padding:14px 12px}.previa .pc{flex-wrap:wrap}.a4{padding:20px 16px;aspect-ratio:auto;font-size:9px}.a4 .some{display:none}.a4 .pe{margin-top:16px}.a4 .pc{flex-wrap:wrap}.bt{width:100%}}
+</style>
+</head>
+<body>
+<div class="mock">
+  <div id="m-tela"><span>Ver</span><button data-v="logo">1. Logo</button><button data-v="pdf">2. Relatório em PDF</button><button data-v="conf">3. Configurações</button></div>
+  <div id="m-logo"><span>Clínica</span><button data-v="sim">Com logo</button><button data-v="nao">Sem logo</button></div>
+  <div id="m-tam"><span>Tela</span><button data-v="pc">Computador</button><button data-v="cel">Celular</button></div>
+  <div id="m-tema"><span>Tema</span><button data-v="light">Claro</button><button data-v="dark">Escuro</button></div>
+</div>
+<div id="tela">
+  <div class="dentro">
+    <div class="topo"><span data-flor="44"></span><div><b>E&amp;S</b><small>Estética e Saúde</small></div><i>DD</i></div>
+
+    <section data-tela="logo">
+      <h1>A flor do login em todo o sistema</h1>
+      <p class="sub">O mesmo desenho da tela de entrada, dentro do círculo, no lugar do quadrado escuro.</p>
+      <div class="ad">
+        <div class="vidro"><p>Hoje</p><div class="topo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFJmFtcDtTIj4KICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNSIgZmlsbD0iIzI0MjEyMyIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0IDM4KSI+CiAgICA8cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtNTIpIHNjYWxlKC4yNikiIGQ9Ik0wIDBDLTM0LTMwLTMwLTgyIDAtMTA0IDMwLTgyIDM0LTMwIDAgMCIgZmlsbD0iI2RjYTE4YSIvPgogICAgPHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoNTIpIHNjYWxlKC4yNikiIGQ9Ik0wIDBDLTM0LTMwLTMwLTgyIDAtMTA0IDMwLTgyIDM0LTMwIDAgMCIgZmlsbD0iI2RjYTE4YSIvPgogICAgPHBhdGggdHJhbnNmb3JtPSJzY2FsZSguMjgpIiBkPSJNMCAwQy0zNC0zMC0zMC04MiAwLTEwNCAzMC04MiAzNC0zMCAwIDAiIGZpbGw9IiNmM2QzYzUiLz4KICA8L2c+Cjwvc3ZnPgo=" width="44" height="44" alt=""><div><b>E&amp;S</b><small>Estética e Saúde</small></div></div></div>
+        <div class="vidro"><p>Como fica</p><div class="topo"><span data-flor="44"></span><div><b>E&amp;S</b><small>Estética e Saúde</small></div></div></div>
+      </div>
+      <div class="vidro tam"><p>Nos tamanhos em que ela aparece</p>
+        <div class="fila">
+          <figure><span data-flor="190"></span><figcaption>Tela de login</figcaption></figure>
+          <figure><span data-flor="96"></span><figcaption>Ícone no celular</figcaption></figure>
+          <figure><span data-flor="44"></span><figcaption>Topo do sistema</figcaption></figure>
+          <figure><span data-flor="18"></span><figcaption>Aba do navegador</figcaption></figure>
+        </div>
+        <p style="margin:20px 0 0">Nos tamanhos pequenos, as pétalas ganham contraste para a flor continuar nítida. Na aba do navegador, ela fica com menos pétalas.</p>
+      </div>
+    </section>
+
+    <section data-tela="pdf">
+      <h1>Relatório em PDF</h1>
+      <p class="sub">A logo vem antes do nome da clínica. Todas as folhas têm rodapé com data, hora, usuário, número da página e nome do sistema.</p>
+      <div class="folhas" id="folhas"></div>
+    </section>
+
+    <section data-tela="conf">
+      <div class="duas">
+        <nav class="vidro lat" aria-label="Configurações" id="lat"></nav>
+        <div>
+          <label class="troca">Configuração<select id="troca"></select></label>
+          <div id="corpo"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="pop" id="pop" hidden>
+    <div><p>Cadastros</p><a>Procedimentos</a><a>Modelos de ficha</a><a>Produtos</a><a>Mensagens de WhatsApp</a><a>… e os demais, como hoje</a></div>
+    <div><p>Administração</p><a>Equipe</a><a class="at" href="#" id="irconf">Configurações</a></div>
+  </div>
+  <div class="dock"><span>Início</span><span>Agenda</span><span>Pacientes</span><span>Fichas</span><span>Mapa</span><span>Relatórios</span><span>Atendimento</span><span>Financeiro</span><button id="cad" aria-expanded="false">Cadastros</button><span>Ajuda</span></div>
+</div>
+<script>
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
+let n=0;
+// Mesmo desenho de login-hero.blade.php.
+function flor(t){const k='f'+n++,P='M0 0C-34-30-30-82 0-104 30-82 34-30 0 0';
+const cam=[[[-84,84,-62,62,-38,38,-13,13],2.75,'a',.42],[[-70,70,-46,46,-22,22,0],2.3,'b',.6],[[-54,54,-28,28],1.8,'c',.72],[[0],1.95,'c',.9]],cor={a:['#b9674c','#eab9a5'],b:['#cc8166','#f8dccf'],c:['#e3a48c','#fff3ec']};
+if(t<=48){cam[0][3]=.85;cam[1][3]=.85;cam[2][3]=.9;cam[3][3]=1;cor.a=['#8c4a33','#c98166'];cor.b=['#b9674c','#eab9a5'];if(t<30)cam.splice(0,4,[[-62,62],2.6,'a',1],[[-30,30],2.6,'b',1],[[0],2.6,'c',1])}
+return `<svg class="flor" width="${t}" height="${t}" viewBox="0 0 470 470" aria-hidden="true"><defs><radialGradient id="${k}z" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#fff6f1"/><stop offset=".6" stop-color="#f3d9ce"/><stop offset="1" stop-color="#dfb5a3"/></radialGradient>${Object.entries(cor).map(([i,[x,y]])=>`<linearGradient id="${k}${i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${x}"/><stop offset="1" stop-color="${y}"/></linearGradient>`).join('')}</defs><circle cx="235" cy="235" r="235" fill="url(#${k}z)"/><g transform="translate(235 368)" stroke="#fff" stroke-opacity=".5">${cam.map(([as,e,c,o])=>as.map(a=>`<path d="${P}" transform="rotate(${a}) scale(${e})" fill="url(#${k}${c})" fill-opacity="${o}" stroke-width="${(1.1/e).toFixed(2)}"/>`).join('')).join('')}</g></svg>`}
+const EX='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 88"><g fill="none" stroke="#2f6f6a" stroke-width="5" stroke-linecap="round"><path d="M30 62a30 30 0 0 1 60 0"/><path d="M60 18V8M25 32l-8-8M95 32l8-8M10 62H4M110 62h6"/><path d="M16 78h88" stroke="#d9a441"/></g></svg>');
+const E={tela:'logo',logo:'sim',tam:'pc',tema:'light',arq:EX,sec:'logo'};
+const marca=()=>E.logo==='sim'?`<img src="${E.arq}" alt="Logo da clínica">`:flor(44);
+const cab=()=>`<div class="pc"><span class="marca">${marca()}</span><b>Clínica Aurora</b><div><strong>Atendimentos realizados</strong><br>01/12/2026 a 31/12/2026 · Toda a equipe</div></div>`;
+const pe=p=>`<div class="pe"><span>Impresso em <b>23/12/2026 às 18:00</b> por <b>Helena Duarte</b><br>Documento com dados pessoais. Guarde com cuidado.</span><span class="dir"><b>Página ${p} de 2</b><br>E&amp;S · Estética e Saúde</span></div>`;
+const nomes=['Paciente Fictícia','Exemplo da Silva','Modelo de Souza','Teste Pereira'],proc=[['Limpeza de pele','180,00'],['Peeling','250,00'],['Drenagem linfática','140,00']];
+const lin=(a,b)=>{let h='';for(let i=a;i<b;i++){const q=proc[i%3];h+=`<tr><td>${nomes[i%4]}</td><td>${String(i%28+1).padStart(2,'0')}/12/2026</td><td>${q[0]}</td><td class="some">Helena Duarte</td><td class="n">R$ ${q[1]}</td></tr>`}return h};
+const tab=c=>`<table><thead><tr><th>Paciente</th><th>Data</th><th>Procedimento</th><th class="some">Profissional</th><th class="n">Valor</th></tr></thead><tbody>${c}</tbody></table>`;
+function folhas(){$('#folhas').innerHTML=`<div class="a4">${cab()}<div class="res"><div><strong>36</strong>Atendimentos</div><div><strong>R$ 6.840,00</strong>Valor dos procedimentos</div></div>${tab(lin(0,21))}${pe(1)}</div><div class="a4">${tab(lin(21,36)+'<tr class="tt"><td>Total</td><td></td><td></td><td class="some"></td><td class="n">R$ 6.840,00</td></tr>')}${pe(2)}</div>`}
+const G={'Clínica':{logo:'Logo da clínica'},'Atendimento':{agenda:'Agenda',fichas:'Fichas',lembretes:'Lembretes'},'Financeiro':{formas:'Formas de pagamento',fiscal:'Notas fiscais'}};
+const t=(a,b)=>`<h1>${a}</h1><p class="sub">${b}</p>`,salvar='<div class="botoes"><button class="bt pri">Salvar</button></div>';
+const S={
+logo:()=>t('Logo da clínica','Aparece nos documentos em PDF, antes do nome da clínica.')+`<div class="vidro cartao"><h2>Qual logo usar</h2>
+<label class="op"><input type="radio" name="l" value="sim" ${E.logo==='sim'?'checked':''}><span><b>Logo da clínica</b><small>PNG ou JPG, até 2 MB. Fundo branco ou transparente fica melhor.</small></span><div class="fig"><img src="${E.arq}" alt=""></div></label>
+<div class="botoes"><label class="bt"><input type="file" id="arq" accept="image/png,image/jpeg" style="position:absolute;opacity:0;width:1px">Trocar imagem</label><button class="bt" id="rem">Remover</button></div>
+<label class="op"><input type="radio" name="l" value="nao" ${E.logo==='nao'?'checked':''}><span><b>Logo padrão do sistema</b><small>A flor do E&amp;S.</small></span><div class="fig">${flor(46)}</div></label></div>
+<div class="vidro cartao"><h2>Como vai aparecer</h2><div class="previa">${cab().replace('margin-bottom','')}</div>${salvar}</div>`,
+agenda:()=>t('Agenda','Como o calendário aparece para a equipe.')+`<div class="vidro cartao"><div class="campos"><label>A semana começa na<select><option>Segunda-feira</option></select></label><label>A clínica abre às<select><option>08:00</option></select></label><label>A clínica fecha às<select><option>20:00</option></select></label></div>${salvar}</div>`,
+fichas:()=>t('Fichas','Quem pode preencher as fichas de anamnese.')+`<div class="vidro cartao"><label class="lig"><input type="checkbox" checked>Recepção pode preencher a anamnese e colher a assinatura</label>${salvar}</div>`,
+lembretes:()=>t('Lembretes','Avisos para o paciente antes do atendimento e na hora do retorno.')+`<div class="vidro cartao"><label class="lig"><input type="checkbox" checked>Ligar lembretes automáticos</label><div class="campos"><label>Horas antes da sessão<input value="24"></label><label>Dias antes do retorno<input value="7"></label></div><label class="lig"><input type="checkbox" checked>Enviar por e-mail</label><label class="lig"><input type="checkbox" checked>Preparar para WhatsApp</label>${salvar}</div>`,
+formas:()=>t('Formas de pagamento','A taxa da maquininha e em quantos dias o dinheiro cai.')+`<div class="vidro cartao"><button class="bt pri">Nova forma</button>${[['Pix','0% · na hora'],['Débito','1,5% · em 1 dia'],['Crédito','3,2% · em 30 dias']].map(x=>`<div class="li"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`,
+fiscal:()=>t('Notas fiscais','Empresa, endereço, emissão e certificado digital.')+`<div class="vidro cartao"><h2>Empresa</h2><div class="campos"><label>Razão social<input value="Clínica Aurora Ltda."></label><label>CNPJ<input placeholder="00.000.000/0000-00"></label><label>Regime tributário<select><option>Simples Nacional</option></select></label></div><p class="sub">Endereço, Emissão e Certificado continuam abaixo, como hoje.</p>${salvar}</div>`};
+function conf(){$('#lat').innerHTML=Object.entries(G).map(([g,i])=>`<h3>${g}</h3>`+Object.entries(i).map(([k,v])=>`<button data-s="${k}" ${k===E.sec?'aria-current="page"':''}>${v}</button>`).join('')).join('');
+$('#troca').innerHTML=Object.entries(G).map(([g,i])=>`<optgroup label="${g}">`+Object.entries(i).map(([k,v])=>`<option value="${k}" ${k===E.sec?'selected':''}>${v}</option>`).join('')+'</optgroup>').join('');
+$('#corpo').innerHTML=S[E.sec]()}
+function ver(){$('#tela').className=E.tam==='cel'?'cel':'';$('#tela').dataset.m=E.tema;$$('[data-tela]').forEach(s=>s.hidden=s.dataset.tela!==E.tela);
+for(const k of['tela','logo','tam','tema'])$$(`#m-${k} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===E[k]));folhas();conf()}
+function pop(v){$('#pop').hidden=!v;$('#cad').setAttribute('aria-expanded',v)}
+$$('[data-flor]').forEach(e=>e.innerHTML=flor(e.dataset.flor));
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const m=b.closest('.mock div');
+if(m){E[m.id.slice(2)]=b.dataset.v;pop(false);ver()}else if(b.dataset.s){E.sec=b.dataset.s;conf()}else if(b.id==='cad')pop($('#pop').hidden);else if(b.id==='irconf'){e.preventDefault();E.tela='conf';pop(false);ver()}else if(b.id==='rem'){E.logo='nao';E.arq=EX;ver()}});
+document.addEventListener('change',e=>{if(e.target.name==='l'){E.logo=e.target.value;ver()}if(e.target.id==='troca'){E.sec=e.target.value;conf()}
+if(e.target.id==='arq'&&e.target.files[0]){const r=new FileReader;r.onload=()=>{E.arq=r.result;E.logo='sim';ver()};r.readAsDataURL(e.target.files[0])}});
+ver();
+</script>
+</body>
+</html>

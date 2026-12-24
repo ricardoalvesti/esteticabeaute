@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 470" role="img" aria-label="E&amp;S">
+  <defs><radialGradient id="z" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#fff6f1"/><stop offset=".6" stop-color="#f3d9ce"/><stop offset="1" stop-color="#dfb5a3"/></radialGradient><linearGradient id="a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8c4a33"/><stop offset="1" stop-color="#c98166"/></linearGradient><linearGradient id="b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b9674c"/><stop offset="1" stop-color="#eab9a5"/></linearGradient><linearGradient id="c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3a48c"/><stop offset="1" stop-color="#fff3ec"/></linearGradient></defs>
+  <clipPath id="r"><circle cx="235" cy="235" r="235"/></clipPath>
+  <circle cx="235" cy="235" r="235" fill="url(#z)"/>
+  <g clip-path="url(#r)"><g transform="translate(235 368)" stroke="#fff" stroke-opacity=".5">
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-62) scale(2.6)" fill="url(#a)" fill-opacity="1" stroke-width="0.42"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(62) scale(2.6)" fill="url(#a)" fill-opacity="1" stroke-width="0.42"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(-30) scale(2.6)" fill="url(#b)" fill-opacity="1" stroke-width="0.42"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(30) scale(2.6)" fill="url(#b)" fill-opacity="1" stroke-width="0.42"/>
+    <path d="M0 0C-34-30-30-82 0-104 30-82 34-30 0 0" transform="rotate(0) scale(2.6)" fill="url(#c)" fill-opacity="1" stroke-width="0.42"/>
+  </g></g>
+</svg>

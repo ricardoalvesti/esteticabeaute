@@ -38,7 +38,7 @@ class ClinicaPanelProvider extends PanelProvider
             ->brandName('E&S - Estética e Saúde')
             ->brandLogo(fn () => view('filament.hooks.marca'))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('img/logo.svg').'?v=2')
+            ->favicon(asset('img/favicon.svg').'?v=3')
             ->colors(Paleta::filament())
             ->font('Figtree')
             ->viteTheme('resources/css/filament/theme.css')
@@ -54,6 +54,7 @@ class ClinicaPanelProvider extends PanelProvider
                 NavigationGroup::make('Cadastros'),
                 NavigationGroup::make('Administração')->collapsed(),
             ])
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.hooks.icone-celular'))
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.hooks.rodape-menu'))
             ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.hooks.versao-pagina'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.menu-flutuante'))
