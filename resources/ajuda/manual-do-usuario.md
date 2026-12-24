@@ -453,6 +453,42 @@ Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**
 
 Em **Administração → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.
 
+## Relatórios
+
+Em **Relatórios**, escolha à esquerda o que você quer saber (no celular, no seletor do topo). Ele já abre com os dados deste mês.
+
+| Relatório | O que responde | Quem vê |
+|---|---|---|
+| **Atendimentos realizados** | Quem foi atendido, o que foi feito, por quem e o valor | Todos; o profissional vê só os seus, sem valores |
+| **Procedimentos mais feitos** | O que mais sai e quanto rende | Administrador; o profissional vê só os seus, sem valores |
+| **Retornos a combinar** | Quem precisa voltar e ainda não marcou | Todos |
+| **Atendidos e não cobrados** | Atendimentos sem venda nem pacote | Administrador e recepção |
+| **Quem está devendo** | Parcelas em aberto e dias de atraso | Administrador e recepção |
+| **Produção por profissional** | Atendimentos e valores de cada pessoa da equipe | Administrador |
+
+- **Período:** toque em *Hoje*, *7 dias*, *Este mês* ou *Mês passado*, ou escolha as datas (até 12 meses). *Retornos a combinar* e *Quem está devendo* mostram a situação de hoje.
+- **Filtrar:** escolha o profissional ou use a **busca**.
+- **WhatsApp:** em *Retornos a combinar* e *Quem está devendo*, um toque abre a conversa com o paciente. Nada é enviado sozinho.
+- **Clínica sem o módulo financeiro:** os relatórios de dinheiro e as colunas de valor não aparecem.
+
+### Baixar um relatório
+Toque em **Baixar** e escolha:
+
+- **PDF**, para imprimir ou enviar (até 1.000 linhas).
+- **Excel**, para somar e filtrar.
+- **CSV**, para o contador ou outro sistema.
+
+O arquivo traz tudo o que está filtrado, não só a página da tela. Marque **Só as iniciais dos pacientes** quando quem vai receber não precisa saber os nomes.
+
+### Como o valor é calculado
+- É o que foi **cobrado pelo procedimento**, já com a parte dele no desconto. **Não é o dinheiro recebido:** para isso, use **Financeiro → Resultado**.
+- **Pacote:** cada sessão feita vale a parte dela no preço do pacote.
+- **Cortesia** aparece com valor zero e não conta como *não cobrado*.
+- **Fora da venda:** o atendimento tem venda, mas o procedimento dele não está nela. Vale conferir.
+- Produtos, exames e vendas sem atendimento não entram.
+
+> Em *Retornos a combinar*, quem já marcou o mesmo procedimento, ou já o refez, sai da lista. A tela Início mostra todos os retornos previstos, por isso os números podem ser diferentes.
+
 ## Protocolos e recorrência
 
 Um **protocolo** é um conjunto de etapas com datas combinadas, como uma série de sessões e uma revisão. O E&S monta a agenda inteira de uma vez e avisa quando o paciente deve recomeçar.
@@ -629,13 +665,13 @@ O E&S foi pensado primeiro para telas de toque:
 - Na **barra inferior** do celular ficam *Início*, *Pacientes*, *Agenda* e *Ajuda*.
 - O botão **+**, em cobre, no centro abre **Novo atendimento** de qualquer tela.
 - Botões e campos ficam maiores em telas de toque, para facilitar o uso com o dedo ou a caneta.
-- As outras telas ficam no menu **☰**, no canto superior esquerdo.
+- As outras telas, como *Relatórios*, ficam no menu **☰**, no canto superior esquerdo.
 
 ## O menu no computador
 
 No computador, o menu é uma **barra na parte de baixo** da tela:
 
-- *Início*, *Agenda*, *Pacientes*, *Fichas*, *Mapa* e *Ajuda* abrem com um clique.
+- *Início*, *Agenda*, *Pacientes*, *Fichas*, *Mapa*, *Relatórios* e *Ajuda* abrem com um clique.
 - **Atendimento**, **Financeiro** e **Cadastros** mostram uma lista com as outras telas. Quando este manual diz, por exemplo, **Atendimento → Lembretes**, clique em **Atendimento** e depois em **Lembretes**.
 - **Administração** fica dentro de **Cadastros**, na coluna ao lado.
 - Um ponto em cobre no menu avisa que há itens novos, como exames enviados por pacientes.
@@ -656,6 +692,7 @@ Dados de saúde são **dados sensíveis** pela Lei Geral de Proteção de Dados 
 - Explique ao paciente **para que** os dados são usados e só então marque a autorização no cadastro.
 - Cada clínica enxerga **somente os seus** pacientes. Nenhuma outra clínica tem acesso.
 - Ao **excluir** um paciente, ele sai da lista, mas o histórico de atendimentos é preservado e pode ser **restaurado**.
+- Ao baixar um **relatório**, o sistema guarda quem baixou, qual, quando e o período. Prefira **só as iniciais** quando os nomes não forem necessários.
 - Nunca envie dados de pacientes por aplicativos pessoais sem necessidade. Use o link do WhatsApp do próprio sistema apenas para contato.
 
 > **Segurança:** saia do sistema ao deixar um computador compartilhado e nunca divulgue sua senha.

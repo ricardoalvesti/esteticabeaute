@@ -2,6 +2,20 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.30.0 — 23/12/2026
+
+Chegaram os **relatórios**, prontos para baixar em **PDF, Excel ou CSV**.
+
+### Novidades
+- **Menu Relatórios.** Atendimentos realizados, procedimentos mais feitos, retornos a combinar, atendidos e não cobrados, quem está devendo e produção por profissional.
+- **Já abre pronto.** Os dados deste mês aparecem de cara. Mude o período com um toque, filtre por profissional ou busque.
+- **Do relatório para a conversa.** Em retornos e devedores, um toque abre o WhatsApp do paciente.
+- **Só as iniciais.** Baixe sem o nome completo dos pacientes quando ele não for necessário.
+- **Cada um vê o que pode.** O profissional vê o que ele mesmo atendeu, sem valores.
+
+### Privacidade
+- O sistema guarda quem baixou cada relatório e quando.
+
 ## 0.29.2 — 22/12/2026
 
 ### Melhorias

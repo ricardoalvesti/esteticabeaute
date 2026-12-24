@@ -50,7 +50,7 @@ Cobrem isolamento entre clínicas, cálculo de retorno, CPF, leitura da ajuda e 
 ## Arquitetura
 
 - **Multi-clínica (tenant = `Conta`).** `ContaAtual` (scoped, seguro no Octane) + `ContaScope` (filtra por clínica; sem clínica ativa não devolve nada) + trait `PertenceAConta` (preenche `conta_id` e recusa gravar em outra clínica). Middleware `DefinirContaAtual` define a clínica e bloqueia contas suspensas ou canceladas.
-- **Domínio** em `app/Domain/*` (Contas, Planos, Acesso, Pacientes, Procedimentos, Atendimentos, Financeiro, Estoque, Plataforma, Ajuda); telas em `app/Filament/{Clinica,Plataforma}`.
+- **Domínio** em `app/Domain/*` (Contas, Planos, Acesso, Pacientes, Procedimentos, Atendimentos, Financeiro, Estoque, Relatorios, Plataforma, Ajuda); telas em `app/Filament/{Clinica,Plataforma}`.
 - **Ajuda** em `resources/ajuda/` (manual e notas da versão em Markdown, lidos pelas páginas *Ajuda* e *Notas da versão*). A primeira versão listada nas notas é a versão do sistema, exibida no fim da página (computador), no rodapé do menu ☰ (celular) e no login.
 - **Visual** em [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md); backoffice em [docs/MANUAL-PLATAFORMA.md](docs/MANUAL-PLATAFORMA.md).
 
@@ -77,6 +77,8 @@ v0.25.0: financeiro, fase 3 (`App\Domain\Estoque`): fornecedores, compras, estoq
 v0.26.0: financeiro, fase 4: contas a pagar (`DespesaFluxo`, única porta; um pagamento por despesa), compras gerando contas, e `Financeiro\Resultado` por regime de caixa com exportação CSV (`ExportaResultado`). Só o administrador.
 
 v0.27.0: financeiro, fase 5: comissões. A regra é fotografada na venda e na sessão (`comissao`, jsonb); `Financeiro\Comissoes` calcula o devido e o que falta é devido menos o já fechado, então estorno vira linha negativa. Só `ComissaoFluxo` grava fechamentos, que viram contas a pagar.
+
+v0.30.0: relatórios (`App\Domain\Relatorios`). Uma classe por relatório em `Lista/`, com o contrato `Definicao`, devolve um `Dados` que a tela, o CSV, o Excel (openspout) e o PDF (Gotenberg) leem. `ProcedimentosExecutados` é a base comum dos valores, com `Financeiro\ValorExecutado`, a mesma conta das comissões. Relatório novo: criar a classe, com `pode()`, e o caso em `Relatorio`. Cada download grava em `relatorios_baixados`, sem o texto da busca.
 
 v0.29.0: financeiro, fase 7: NFS-e direto no Emissor Nacional (`App\Domain\Fiscal\Canais\Nacional`: `Dps`, `Assinador`, `SefinClient`, `Nacional`), validada contra o XSD oficial em `resources/nfse/1.02`. **Ainda não provada contra o governo:** algoritmo de assinatura, nomes dos campos JSON e endereço de testes precisam de um certificado real; até lá `NFSE_PRODUCAO` fica `false`.
 

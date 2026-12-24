@@ -1,6 +1,6 @@
 # Relatórios (v0.30.0 e v0.31.0)
 
-Situação: **aguardando aprovação**. Mockup: `docs/mockups/mockups-v0.30-relatorios.html` (formato B, "Lista ao lado").
+Aprovado em 23/12/2026. Mockup: `docs/mockups/mockups-v0.30-relatorios.html` (formato B, "Lista ao lado").
 
 Marcas: **[pedido]** veio do dono do produto; **[proposta]** é sugestão minha, para confirmar.
 
