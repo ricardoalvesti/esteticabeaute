@@ -21,6 +21,12 @@ final readonly class Dados
         public ?string $nota = null,
     ) {}
 
+    /** @return list<Coluna> sem o que só faz sentido na tela */
+    public function colunasDeArquivo(): array
+    {
+        return array_values(array_filter($this->colunas, fn (Coluna $c) => ! $c->tipo->soNaTela()));
+    }
+
     /** @return array<string, int> */
     public function totais(): array
     {

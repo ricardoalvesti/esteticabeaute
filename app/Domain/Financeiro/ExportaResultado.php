@@ -4,6 +4,7 @@ namespace App\Domain\Financeiro;
 
 use App\Domain\Financeiro\Models\Despesa;
 use App\Domain\Financeiro\Models\Recebimento;
+use App\Support\CsvSeguro;
 use App\Support\Dinheiro;
 use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -27,7 +28,7 @@ class ExportaResultado
             fwrite($saida, "Data;Tipo;Descrição;Categoria;Forma;Valor;Taxa;Líquido\n");
 
             foreach ($linhas as $linha) {
-                fputcsv($saida, array_map(self::seguro(...), $linha), ';', '"', '');
+                fputcsv($saida, array_map(CsvSeguro::texto(...), $linha), ';', '"', '');
             }
 
             fclose($saida);
@@ -52,11 +53,5 @@ class ExportaResultado
 
         return collect([...$entradas, ...$saidas])->sortBy(fn (array $l) => $l[0]->toDateString())
             ->map(fn (array $l) => [$l[0]->format('d/m/Y'), ...$l[1]])->values()->all();
-    }
-
-    /** Texto digitado não pode virar fórmula na planilha. */
-    private static function seguro(string $texto): string
-    {
-        return preg_match('/^[=+\-@\t\r]/', $texto) && ! preg_match('/^-?[\d.]+,\d{2}$/', $texto) ? "'".$texto : $texto;
     }
 }

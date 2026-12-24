@@ -13,6 +13,7 @@
         "laravel/octane": "^2.26",
         "laravel/tinker": "^2.10.1",
         "lucascudo/laravel-pt-br-localization": "^3.0",
+        "openspout/openspout": "^4.23",
         "spatie/laravel-activitylog": "^5.1"
     },
     "require-dev": {
