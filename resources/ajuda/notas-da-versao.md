@@ -2,6 +2,11 @@
 
 Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.36.0 — 24/12/2026
+
+### Novidades
+- **Aba do navegador.** Agora ela mostra *Harmonisys - Gestão, Estética e Saúde* em todas as telas, com a logo pulsando. Se o seu aparelho estiver com a opção de reduzir animações ligada, a logo fica parada.
+
 ## 0.35.2 — 24/12/2026
 
 ### Correção

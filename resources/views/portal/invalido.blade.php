@@ -1,6 +1,5 @@
 @extends('portal.layout')
 
-@section('titulo', 'Link indisponível')
 
 @section('conteudo')
     @if(session('saiu'))

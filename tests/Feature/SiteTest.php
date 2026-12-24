@@ -85,7 +85,7 @@ it('traz o que os buscadores precisam, sempre com o endereço oficial', function
     config(['app.url' => 'https://oficial.test']);
     $html = (string) $this->get('/')->assertOk()->assertHeaderMissing('X-Robots-Tag')->getContent();
 
-    expect($html)->toContain('<title>Harmonisys: sistema para clínicas de estética e saúde</title>')
+    expect($html)->toContain('<title>Harmonisys - Gestão, Estética e Saúde</title>')
         ->toContain('<link rel="canonical" href="https://oficial.test/">')
         ->toContain('<meta property="og:image" content="https://oficial.test/img/site/compartilhar.jpg">')
         ->and(substr_count($html, '<h1'))->toBe(1)

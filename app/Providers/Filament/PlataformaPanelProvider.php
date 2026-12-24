@@ -35,7 +35,7 @@ class PlataformaPanelProvider extends PanelProvider
             ->brandName('Harmonisys · Plataforma')
             ->brandLogo(fn () => view('filament.hooks.marca', ['nome' => 'Plataforma']))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('img/favicon.svg').'?v=3')
+            ->favicon(asset('img/favicon.svg').'?v=4')
             ->colors(Paleta::filament())
             ->font('Figtree')
             ->viteTheme('resources/css/filament/theme.css')
@@ -48,6 +48,7 @@ class PlataformaPanelProvider extends PanelProvider
                 NavigationGroup::make('Clientes'),
                 NavigationGroup::make('Comercial'),
             ])
+            ->renderHook(PanelsRenderHook::HEAD_START, fn () => view('partials.aba'))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.hooks.icone-celular'))
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.hooks.rodape-menu', ['plataforma' => true]))
             ->renderHook(PanelsRenderHook::FOOTER, fn () => view('filament.hooks.versao-pagina', ['plataforma' => true]))

@@ -1,5 +1,4 @@
 @extends('fichas.layout')
-@section('titulo', 'Termo de consentimento')
 @section('conteudo')
     <h1>{{ str($ficha->paciente->nome)->before(' ') }}, leia com calma antes de assinar</h1>
     <p class="suave">{{ implode(' · ', array_filter([$ficha->paciente->nome, $ficha->paciente->idadeTexto()])) }}</p>

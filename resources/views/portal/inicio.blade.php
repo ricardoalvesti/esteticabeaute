@@ -1,6 +1,5 @@
 @extends('portal.layout')
 
-@section('titulo', 'Meu espaço')
 @section('clinica', $clinica->nome)
 
 @section('conteudo')

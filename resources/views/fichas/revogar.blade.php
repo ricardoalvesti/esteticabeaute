@@ -1,5 +1,4 @@
 @extends('fichas.layout')
-@section('titulo', 'Revogar consentimento')
 @section('conteudo')
     <h1>{{ str($ficha->paciente->nome)->before(' ') }}, quer retirar o consentimento?</h1>
     <p class="suave">{{ $ficha->nome() }}. Nada do que foi registrado é apagado.</p>
