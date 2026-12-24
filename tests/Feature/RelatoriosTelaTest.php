@@ -165,3 +165,16 @@ it('avisa quando não há nada', function () {
 it('no menu do computador, fica depois do Mapa', function () {
     $this->get('/relatorios')->assertSeeInOrder(['es-dock', 'Início', 'Agenda', 'Pacientes', 'Fichas', 'Mapa', 'Relatórios', 'Atendimento'], false);
 });
+
+it('o profissional escolhido não filtra, escondido, o relatório que não tem esse filtro', function () {
+    $this->ana->update(['name' => 'Ana Fictícia']);
+    $duda = profissional($this->conta);
+    $duda->update(['name' => 'Duda Fictícia']);
+    atendido($this->ana);
+    atendido($duda);
+
+    $tela = Livewire::test(Relatorios::class)->set('profissional', (string) $this->ana->id)->set('r', 'producao');
+    expect(($this->baixado)($tela->call('baixar', 'csv')))->toContain('Ana Fictícia')->toContain('Duda Fictícia');
+    // Ao voltar, a escolha continua, agora à vista.
+    $tela->set('r', 'atendimentos')->assertSet('profissional', (string) $this->ana->id);
+});

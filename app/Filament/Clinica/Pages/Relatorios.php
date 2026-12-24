@@ -142,8 +142,12 @@ class Relatorios extends Page
     {
         [$de, $ate] = $this->datas();
 
-        return $this->dados ??= $this->relatorio()->definicao()->dados(
-            new Filtro($de, $ate, ctype_digit($this->profissional) ? (int) $this->profissional : null, $this->busca),
+        $definicao = $this->relatorio()->definicao();
+        // Sem o seletor na tela, uma escolha feita em outro relatório mudaria o total sem ninguém ver.
+        $profissional = $definicao->usaProfissional() && ctype_digit($this->profissional) ? (int) $this->profissional : null;
+
+        return $this->dados ??= $definicao->dados(
+            new Filtro($de, $ate, $profissional, $this->busca),
             auth()->user(),
         );
     }
