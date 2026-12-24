@@ -2,6 +2,11 @@
 
 Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.35.2 — 24/12/2026
+
+### Correção
+- **Botão Entrar.** Quem já estava conectado e tinha passado pela tela da plataforma ainda caía nela ao tocar em **Entrar**. Agora vai direto para o Início.
+
 ## 0.35.1 — 24/12/2026
 
 ### Correção

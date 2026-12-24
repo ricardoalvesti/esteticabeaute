@@ -110,3 +110,11 @@ it('continua levando à tela da clínica que a pessoa tinha pedido', function ()
         ->fillForm(['email' => $user->email, 'password' => 'senha-certa-1'])->call('authenticate')
         ->assertRedirect(url('/pacientes'));
 });
+
+it('leva ao sistema quem já está logado e toca em Entrar, mesmo depois de passar pela plataforma', function () {
+    $this->actingAs(criarUsuario(criarConta()));
+    $this->get('/plataforma')->assertRedirect('/plataforma/login');
+    Filament::setCurrentPanel('clinica');
+
+    $this->get('/login')->assertRedirect(url('/entrar'));
+});

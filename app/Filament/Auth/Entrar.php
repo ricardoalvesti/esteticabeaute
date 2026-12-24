@@ -9,6 +9,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
 use Filament\Support\Components\Attributes\Exposed;
+use Filament\Support\Components\Attributes\Unexposed;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\ValidationException;
@@ -17,6 +18,15 @@ use Illuminate\Validation\ValidationException;
 class Entrar extends Login
 {
     use ComVerificacao;
+
+    /** Quem já está logado é redirecionado ao abrir a tela, sem passar pelo "authenticate". */
+    #[Unexposed]
+    public function mount(): void
+    {
+        $this->esquecerDestinoDoOutroPainel();
+
+        parent::mount();
+    }
 
     #[Exposed]
     public function authenticate(): ?LoginResponse
