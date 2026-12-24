@@ -89,3 +89,24 @@ it('cria a nova senha pelo link, uma única vez', function () {
     $trocar('outra-senha-2')->assertNotified('Este link não vale mais. Peça um novo em "Esqueci minha senha".');
     expect(Hash::check('nova-senha-1', $user->fresh()->password))->toBeTrue();
 });
+
+it('não leva para a plataforma quem entra na clínica depois de ter passado por ela', function (string $visitado) {
+    $user = criarUsuario(criarConta());
+    $user->update(['password' => 'senha-certa-1']);
+    $this->get($visitado)->assertRedirect('/plataforma/login');
+    Filament::setCurrentPanel('clinica');
+
+    Livewire::test(Entrar::class)
+        ->fillForm(['email' => $user->email, 'password' => 'senha-certa-1'])->call('authenticate')
+        ->assertRedirect(Filament::getUrl());
+})->with(['/plataforma', '/plataforma/profile']);
+
+it('continua levando à tela da clínica que a pessoa tinha pedido', function () {
+    $user = criarUsuario(criarConta());
+    $user->update(['password' => 'senha-certa-1']);
+    $this->get('/pacientes')->assertRedirect('/login');
+
+    Livewire::test(Entrar::class)
+        ->fillForm(['email' => $user->email, 'password' => 'senha-certa-1'])->call('authenticate')
+        ->assertRedirect(url('/pacientes'));
+});

@@ -16,7 +16,7 @@ Mockup aprovado: `docs/mockups/mockups-v0.35-login-captcha.html`.
 - Resposta que a Cloudflare recusa, ou vazia: bloqueia.
 - Cada resposta vale uma vez: a caixa é renovada após cada tentativa.
 - Nginx do servidor repassa o IP real (`CF-Connecting-IP`), só aceito vindo das faixas da Cloudflare.
-- O endereço duckdns redireciona (301) para o novo, mantendo o caminho, para os links do portal já enviados.
+- O endereço duckdns era temporário e foi excluído: não há redirecionamento.
 
 ## Fora do escopo
 `harmonisys.com.br` sem `dev`, CSP, outras proteções da Cloudflare.

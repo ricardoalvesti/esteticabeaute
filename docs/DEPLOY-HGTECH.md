@@ -1,6 +1,6 @@
 # Roteiro de deploy — servidor HGTech
 
-Endereço de produção: **https://dev.harmonisys.com.br** (domínio na Cloudflare, servidor da HGTech). Quem ainda usa o endereço antigo do DuckDNS: veja **Atualizando para a 0.35.0**, no fim.
+Endereço de produção: **https://dev.harmonisys.com.br** (domínio na Cloudflare, servidor da HGTech).
 
 Complementa o [PRODUCAO.md](PRODUCAO.md) (explica o porquê de cada item). Aqui está só o passo a passo, na ordem.
 
@@ -209,11 +209,12 @@ Para o servidor que já está no ar em `esteticabeaute.duckdns.org`. Na ordem:
 3. Crie o site novo no Nginx e emita o certificado (passo 6). Depois ligue *Proxied* e **Full (strict)**.
 4. No `.env`, troque `DOMINIO=dev.harmonisys.com.br` e `APP_URL=https://dev.harmonisys.com.br`, preencha as duas chaves `TURNSTILE_*` e rode `./deploy.sh --sem-pull`.
 5. Confira `https://dev.harmonisys.com.br/login` (a caixa da Cloudflare aparece) e rode `es:producao:verificar`.
-6. Só então redirecione o endereço antigo: no arquivo do Nginx que tem `server_name esteticabeaute.duckdns.org`, troque o bloco `location / { ... }` por
-   ```nginx
-   location / { return 301 https://dev.harmonisys.com.br$request_uri; }
+6. O endereço do DuckDNS foi excluído (era temporário). Remova o site antigo do Nginx, senão a renovação de certificados do certbot passa a acusar erro:
+   ```bash
+   sudo rm /etc/nginx/sites-enabled/esteticabeaute
+   sudo nginx -t && sudo systemctl reload nginx
+   sudo certbot delete --cert-name esteticabeaute.duckdns.org
    ```
-   e recarregue (`sudo nginx -t && sudo systemctl reload nginx`). Mantenha o DuckDNS ativo: os links do portal já enviados aos pacientes passam por ele.
-7. Avise a equipe: será preciso entrar de novo, e o atalho na tela do celular deve ser recriado.
+7. Avise a equipe: o endereço mudou, será preciso entrar de novo e recriar o atalho na tela do celular. Links do portal enviados com o endereço antigo não abrem mais: gere e envie de novo.
 
 Se ninguém conseguir entrar depois do passo 4, veja `storage/logs` (`Turnstile recusou o acesso`): quase sempre é chave trocada. Esvaziar as duas chaves e rodar `./deploy.sh --sem-pull` desliga a verificação.

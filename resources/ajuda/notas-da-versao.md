@@ -2,6 +2,11 @@
 
 Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.35.1 — 24/12/2026
+
+### Correção
+- **Entrada da clínica.** Quem tinha passado pela tela da plataforma podia, ao tocar em **Entrar**, cair nela em vez de abrir o sistema. Agora o login leva ao lugar certo.
+
 ## 0.35.0 — 24/12/2026
 
 As telas de acesso ficaram **mais protegidas** contra robôs.

@@ -2,11 +2,13 @@
 
 namespace App\Filament\Auth;
 
+use Filament\Auth\Http\Responses\Contracts\LoginResponse;
 use Filament\Auth\Pages\Login;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
+use Filament\Support\Components\Attributes\Exposed;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\ValidationException;
@@ -15,6 +17,32 @@ use Illuminate\Validation\ValidationException;
 class Entrar extends Login
 {
     use ComVerificacao;
+
+    #[Exposed]
+    public function authenticate(): ?LoginResponse
+    {
+        $resposta = parent::authenticate();
+
+        if ($resposta !== null) {
+            $this->esquecerDestinoDoOutroPainel();
+        }
+
+        return $resposta;
+    }
+
+    /**
+     * Os dois painéis dividem a sessão. Quem passou por /plataforma sem estar logado deixa esse destino guardado,
+     * e o login da clínica mandaria para lá, caindo na entrada da plataforma (e o contrário também).
+     */
+    private function esquecerDestinoDoOutroPainel(): void
+    {
+        $caminho = trim((string) parse_url((string) session('url.intended'), PHP_URL_PATH), '/');
+        $daPlataforma = $caminho === 'plataforma' || str_starts_with($caminho, 'plataforma/');
+
+        if ($daPlataforma !== (filament()->getCurrentPanel()?->getId() === 'plataforma')) {
+            session()->forget('url.intended');
+        }
+    }
 
     public function form(Schema $schema): Schema
     {
