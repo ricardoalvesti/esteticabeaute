@@ -461,14 +461,21 @@ Em **Relatórios**, escolha à esquerda o que você quer saber (no celular, no s
 |---|---|---|
 | **Atendimentos realizados** | Quem foi atendido, o que foi feito, por quem e o valor | Todos; o profissional vê só os seus, sem valores |
 | **Procedimentos mais feitos** | O que mais sai e quanto rende | Administrador; o profissional vê só os seus, sem valores |
+| **Faltas e cancelamentos** | Quem faltou ou cancelou, para remarcar | Todos; o profissional vê só os seus |
 | **Retornos a combinar** | Quem precisa voltar e ainda não marcou | Todos |
+| **Pacientes que não voltaram** | Quem não vem há 6 meses ou mais e não tem horário marcado | Administrador e recepção |
+| **Aniversariantes do mês** | Quem faz aniversário neste mês | Administrador e recepção |
 | **Atendidos e não cobrados** | Atendimentos sem venda nem pacote | Administrador e recepção |
 | **Quem está devendo** | Parcelas em aberto e dias de atraso | Administrador e recepção |
 | **Produção por profissional** | Atendimentos e valores de cada pessoa da equipe | Administrador |
+| **Recebimentos** | O que entrou, a forma de pagamento e a taxa | Administrador |
+| **Pacotes com sessões a usar** | Sessões já vendidas que ainda serão feitas | Administrador e recepção |
+| **Produtos e lotes aplicados** | Que lote foi usado em cada paciente | Administrador; o profissional vê só os seus |
 
-- **Período:** toque em *Hoje*, *7 dias*, *Este mês* ou *Mês passado*, ou escolha as datas (até 12 meses). *Retornos a combinar* e *Quem está devendo* mostram a situação de hoje.
+- **Período:** toque em *Hoje*, *7 dias*, *Este mês* ou *Mês passado*, ou escolha as datas (até 12 meses). *Retornos*, *Não voltaram*, *Aniversariantes*, *Quem está devendo* e *Pacotes* mostram a situação de hoje.
 - **Filtrar:** escolha o profissional ou use a **busca**.
-- **WhatsApp:** em *Retornos a combinar* e *Quem está devendo*, um toque abre a conversa com o paciente. Nada é enviado sozinho.
+- **WhatsApp:** nas listas de pacientes para chamar, um toque abre a conversa. Nos *Aniversariantes*, a mensagem de parabéns já vem escrita. Nada é enviado sozinho.
+- **Recolhimento de um lote:** em *Produtos e lotes aplicados*, escolha as datas e busque o número do lote. A lista vem dos mapas de aplicação; o que não foi anotado aparece como *Não informado*.
 - **Clínica sem o módulo financeiro:** os relatórios de dinheiro e as colunas de valor não aparecem.
 
 ### Baixar um relatório

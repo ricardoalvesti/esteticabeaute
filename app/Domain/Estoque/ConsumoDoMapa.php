@@ -56,10 +56,10 @@ class ConsumoDoMapa
     }
 
     /** @return array<string, array{texto: string, lote: ?string, quantidade: float}> por nome normalizado; '' = não dá para saber */
-    private static function porNome(MapaAplicacao $mapa): array
+    public static function porNome(MapaAplicacao $mapa, ?array $copia = null): array
     {
         $r = $mapa->rastreio ?? [];
-        $etiquetas = $mapa->usaRastreio() ? collect($r['etiquetas'] ?? [])->filter(fn ($e) => filled($e['produto'] ?? null)) : collect();
+        $etiquetas = $mapa->usaRastreio($copia) ? collect($r['etiquetas'] ?? [])->filter(fn ($e) => filled($e['produto'] ?? null)) : collect();
         $nomes = $etiquetas->map(fn ($e) => self::chave($e['produto']))->unique();
         // Com dois produtos nas etiquetas, a região sem produto escrito pode ser de qualquer um.
         $padrao = $nomes->count() > 1 ? '' : (string) ($mapa->produto ?: ($etiquetas->first()['produto'] ?? ''));
@@ -96,7 +96,7 @@ class ConsumoDoMapa
         return $usos;
     }
 
-    private static function chave(string $nome): string
+    public static function chave(string $nome): string
     {
         return mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', $nome)));
     }

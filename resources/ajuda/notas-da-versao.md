@@ -2,6 +2,21 @@
 
 Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.33.0 — 23/12/2026
+
+Chegaram os **seis relatórios que faltavam**. Agora são doze.
+
+### Novidades
+- **Faltas e cancelamentos:** quem faltou ou cancelou, para remarcar.
+- **Pacientes que não voltaram:** quem não vem há 6 meses ou mais e não tem horário marcado.
+- **Aniversariantes do mês:** com a mensagem de parabéns pronta no WhatsApp.
+- **Recebimentos:** o que entrou, a forma de pagamento e a taxa.
+- **Pacotes com sessões a usar:** o que já foi vendido e ainda falta fazer.
+- **Produtos e lotes aplicados:** busque o número do lote e veja em quem ele foi usado.
+
+### Bom saber
+- Cada pessoa vê só os relatórios do seu perfil. *Recebimentos* é só do administrador.
+
 ## 0.32.0 — 23/12/2026
 
 O sistema agora se chama **Harmonisys: Estética & Saúde**.

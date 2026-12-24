@@ -1,4 +1,4 @@
-# Relatórios (v0.30.0 e v0.31.0)
+# Relatórios (v0.30.0 e v0.33.0)
 
 Aprovado em 23/12/2026. Mockup: `docs/mockups/mockups-v0.30-relatorios.html` (formato B, "Lista ao lado").
 
@@ -29,7 +29,7 @@ Montador de relatórios livre, envio automático por e-mail, gráficos elaborado
 | Quem está devendo | parcela em aberto | paciente, venda, vencimento, dias de atraso, falta pagar, WhatsApp | em aberto, já vencido |
 | Produção por profissional | profissional | barra, atendimentos, pacientes, valor | atendimentos, valor |
 
-**v0.31.0:** faltas e cancelamentos; pacientes que não voltaram (6 meses ou mais); aniversariantes do mês; recebimentos; pacotes com sessões a usar; produtos e lotes aplicados. Colunas como no mockup.
+**v0.33.0** (prevista antes como 0.31.0): faltas e cancelamentos; pacientes que não voltaram (6 meses ou mais); aniversariantes do mês; recebimentos; pacotes com sessões a usar; produtos e lotes aplicados. Colunas como no mockup.
 
 ## Tela
 - Página única "Relatórios", `$slug = 'relatorios'`, sem grupo: o menu flutuante já põe itens sem grupo direto na barra. No celular, entra pelo ☰.

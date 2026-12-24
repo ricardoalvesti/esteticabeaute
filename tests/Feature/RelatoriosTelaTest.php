@@ -5,6 +5,7 @@ use App\Domain\Contas\ContaAtual;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Relatorios\Exportar\ArquivoPdf;
 use App\Domain\Relatorios\Models\RelatorioBaixado;
+use App\Domain\Relatorios\Relatorio;
 use App\Filament\Clinica\Pages\Relatorios;
 use Filament\Facades\Filament;
 use Illuminate\Support\Carbon;
@@ -46,9 +47,9 @@ it('abre em atendimentos deste mês, com os relatórios de cada papel', function
         $tela->assertDontSee($titulo);
     }
 })->with([
-    [PapelUsuario::Admin, ['Procedimentos mais feitos', 'Retornos a combinar', 'Atendidos e não cobrados', 'Quem está devendo', 'Produção por profissional'], []],
-    [PapelUsuario::Recepcao, ['Retornos a combinar', 'Atendidos e não cobrados', 'Quem está devendo'], ['Procedimentos mais feitos', 'Produção por profissional']],
-    [PapelUsuario::Profissional, ['Procedimentos mais feitos', 'Retornos a combinar'], ['Atendidos e não cobrados', 'Quem está devendo', 'Produção por profissional']],
+    [PapelUsuario::Admin, ['Procedimentos mais feitos', 'Retornos a combinar', 'Atendidos e não cobrados', 'Quem está devendo', 'Produção por profissional', 'Faltas e cancelamentos', 'Pacientes que não voltaram', 'Aniversariantes do mês', 'Recebimentos', 'Pacotes com sessões a usar', 'Produtos e lotes aplicados'], []],
+    [PapelUsuario::Recepcao, ['Retornos a combinar', 'Atendidos e não cobrados', 'Quem está devendo', 'Faltas e cancelamentos', 'Pacientes que não voltaram', 'Aniversariantes do mês', 'Pacotes com sessões a usar'], ['Procedimentos mais feitos', 'Produção por profissional', 'Recebimentos', 'Produtos e lotes aplicados']],
+    [PapelUsuario::Profissional, ['Procedimentos mais feitos', 'Retornos a combinar', 'Faltas e cancelamentos', 'Produtos e lotes aplicados'], ['Atendidos e não cobrados', 'Quem está devendo', 'Produção por profissional', 'Pacientes que não voltaram', 'Aniversariantes do mês', 'Recebimentos', 'Pacotes com sessões a usar']],
 ]);
 
 it('relatório inválido ou proibido cai no primeiro permitido, também ao baixar', function (string $r) {
@@ -178,3 +179,16 @@ it('o profissional escolhido não filtra, escondido, o relatório que não tem e
     // Ao voltar, a escolha continua, agora à vista.
     $tela->set('r', 'atendimentos')->assertSet('profissional', (string) $this->ana->id);
 });
+
+it('todo relatório abre e baixa nos três formatos', function (Relatorio $r) {
+    Http::fake(['*' => Http::response('%PDF-1.4 teste')]);
+    atendido($this->ana, '2026-01-10 09:00');
+    atendido($this->ana, dados: ['status' => 'faltou']);
+    pacoteVendido($this->user);
+
+    $tela = Livewire::withQueryParams(['r' => $r->value])->test(Relatorios::class)->assertSeeHtml('<h1>'.$r->definicao()->titulo().'</h1>');
+    foreach (['csv', 'xlsx', 'pdf'] as $formato) {
+        $tela->call('baixar', $formato)->assertHasNoErrors();
+    }
+    expect(RelatorioBaixado::pluck('formato')->all())->toBe(['csv', 'xlsx', 'pdf']);
+})->with(Relatorio::cases());

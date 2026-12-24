@@ -2,9 +2,9 @@
     use App\Domain\Relatorios\TipoColuna;
 
     $corDoSelo = fn (string $texto) => match ($texto) {
-        'Pago' => 'es-rel-ok',
+        'Pago', 'Ativo' => 'es-rel-ok',
         'Em aberto', 'A vencer', 'A combinar' => 'es-rel-atencao',
-        'Não cobrado', 'Vencida', 'Atrasado' => 'es-rel-alerta',
+        'Não cobrado', 'Vencida', 'Vencido', 'Atrasado', 'Faltou' => 'es-rel-alerta',
         default => '',
     };
 @endphp
