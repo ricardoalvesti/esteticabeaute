@@ -86,6 +86,11 @@
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
+        "audit": {
+            "ignore": {
+                "PKSA-fzw3-cjhk-3239": "openspout (GHSA-84qc-g7hh-cwgg): a falha so existe na leitura de XLSX/ODS e o sistema apenas gera planilhas. Correcao so na 5.16.1, que o Filament ainda nao aceita. Vigiado por tests/Unit/OpenSpoutSoEscritaTest.php. Remover quando o Filament aceitar openspout 5."
+            }
+        },
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
