@@ -69,6 +69,14 @@ final readonly class Dados
         return $linhas->filter(fn (array $l) => $chaves->contains(fn (string $c) => str_contains($limpo($l[$c] ?? ''), $busca)))->values();
     }
 
+    /** Acrescenta `barra`, de 0 a 100, em relação à maior linha. */
+    public static function comBarra(Collection $linhas, string $chave): Collection
+    {
+        $maior = max(1, (int) $linhas->max($chave));
+
+        return $linhas->map(fn (array $l) => $l + ['barra' => (int) round($l[$chave] * 100 / $maior)]);
+    }
+
     /** @return array{string, string} */
     public static function emReais(string $rotulo, int $centavos): array
     {
