@@ -51,7 +51,7 @@ if [ "$SEM_PULL" -eq 0 ]; then
         passo "Atualizando o código (git pull)"
         git pull --ff-only
         # Recomeça já na versão nova do script, com as conferências dela.
-        exec "$0" --sem-pull "$@"
+        exec bash "$0" --sem-pull "$@"
     else
         echo "Pasta sem Git: pulando o git pull (copie o código novo antes, ou use --sem-pull para silenciar)."
     fi
