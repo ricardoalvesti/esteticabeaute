@@ -68,11 +68,11 @@ class MensagemPronta extends Model
     }
 
     /** Link do WhatsApp com o texto pronto, ou null se o paciente não tem celular. */
-    public function link(Paciente $paciente, ?Atendimento $atendimento = null): ?string
+    public function link(Paciente $paciente, ?Atendimento $atendimento = null, ?Conta $conta = null): ?string
     {
         $numero = $paciente->telefoneWhatsapp();
 
-        return $numero ? "https://wa.me/{$numero}?text=".rawurlencode($this->montar($paciente, $atendimento)) : null;
+        return $numero ? "https://wa.me/{$numero}?text=".rawurlencode($this->montar($paciente, $atendimento, $conta)) : null;
     }
 
     /** Primeira mensagem ativa de um tipo (usada nos lembretes). */
