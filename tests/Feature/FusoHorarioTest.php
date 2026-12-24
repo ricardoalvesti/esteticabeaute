@@ -186,8 +186,8 @@ it('os outros PDFs informam a hora local em que foram gerados', function () {
     comoConta($this->conta, function () use ($p) {
         $s = \App\Domain\Exames\Models\SolicitacaoExame::create(['paciente_id' => $p->id, 'solicitada_em' => Fuso::hoje()]);
 
-        expect(view('pdf.solicitacao-exames', ['solicitacao' => $s, 'clinica' => $this->conta])->render())
-            ->toContain('03/12/2026 22:30')->not->toContain('04/12/2026');
+        expect(view('pdf.partials.rodape')->render())
+            ->toContain('03/12/2026 às 22:30')->not->toContain('04/12/2026');
     });
 });
 

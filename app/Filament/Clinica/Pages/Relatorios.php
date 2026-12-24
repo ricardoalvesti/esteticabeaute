@@ -3,6 +3,7 @@
 namespace App\Filament\Clinica\Pages;
 
 use App\Domain\Acesso\PapelUsuario;
+use App\Domain\Contas\Models\Conta;
 use App\Domain\Relatorios\Dados;
 use App\Domain\Relatorios\Exportar\ArquivoCsv;
 use App\Domain\Relatorios\Exportar\ArquivoPdf;
@@ -191,7 +192,7 @@ class Relatorios extends Page
         return $de->isSameDay($ate) ? $de->format('d/m/Y') : $de->format('d/m/Y').' a '.$ate->format('d/m/Y');
     }
 
-    /** @return array{clinica: string, titulo: string, periodo: string, filtros: string, autor: string, gerado_em: string} */
+    /** @return array{conta: Conta, titulo: string, periodo: string, filtros: string} */
     private function cabecalho(Relatorio $relatorio): array
     {
         $definicao = $relatorio->definicao();
@@ -202,13 +203,11 @@ class Relatorios extends Page
         };
 
         return [
-            'clinica' => auth()->user()->conta->nome,
+            'conta' => auth()->user()->conta,
             'titulo' => $definicao->titulo(),
             'periodo' => $definicao->usaPeriodo() ? $this->textoPeriodo() : 'Situação em '.Fuso::hoje()->format('d/m/Y'),
             // Sem o texto buscado: pode ser o nome de um paciente em um arquivo só com iniciais.
             'filtros' => implode(' · ', array_filter([$quem, trim($this->busca) === '' ? null : 'com busca'])),
-            'autor' => auth()->user()->name,
-            'gerado_em' => Fuso::agora()->format('d/m/Y \à\s H:i'),
         ];
     }
 

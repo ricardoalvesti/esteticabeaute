@@ -43,7 +43,7 @@ beforeEach(function () {
 
         return $linhas;
     };
-    $this->cabecalho = ['clinica' => 'Clínica Teste', 'titulo' => 'Atendimentos realizados', 'periodo' => '01/12/2026 a 31/12/2026', 'filtros' => 'Toda a equipe', 'autor' => 'Ana Fictícia', 'gerado_em' => '21/12/2026 às 12:00'];
+    $this->cabecalho = ['conta' => $this->conta, 'titulo' => 'Atendimentos realizados', 'periodo' => '01/12/2026 a 31/12/2026', 'filtros' => 'Toda a equipe'];
 });
 
 it('CSV abre no Excel em português, com total', function () {
@@ -110,7 +110,7 @@ it('PDF leva cabeçalho, linhas, total e o aviso, com o texto escapado', functio
     expect(ArquivoPdf::gerar(relatorio('atendimentos', $this->user), $this->cabecalho))->toBe('%PDF-');
     Http::assertSent(function ($pedido) {
         $html = $pedido->body();
-        foreach (['Clínica Teste', 'Atendimentos realizados', '01/12/2026 a 31/12/2026', 'Toda a equipe', '10/12/2026 09:00', 'R$ 1.234,50', 'Total', 'Gerado em 21/12/2026 às 12:00 por Ana Fictícia',
+        foreach ([$this->conta->nome, 'Atendimentos realizados', '01/12/2026 a 31/12/2026', 'Toda a equipe', '10/12/2026 09:00', 'R$ 1.234,50', 'Total', 'Impresso em <b>21/12/2026 às 12:00</b>',
             'Documento com dados pessoais. Guarde com cuidado.', 'Bia &lt;b&gt;Lima&lt;/b&gt;'] as $trecho) {
             expect($html)->toContain($trecho);
         }

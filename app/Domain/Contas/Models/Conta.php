@@ -29,6 +29,7 @@ class Conta extends Model
         return [
             'status' => StatusConta::class,
             'controla_estoque' => 'boolean',
+            'usa_logo_propria' => 'boolean',
             'comissao_no_recebimento' => 'boolean',
             'comissao_desconta_taxa' => 'boolean',
             'comissao_desconta_custo' => 'boolean',

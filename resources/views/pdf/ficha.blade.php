@@ -40,8 +40,7 @@
     <style>
         * { box-sizing: border-box; }
         body { font-family: "Helvetica Neue", Arial, sans-serif; color: #221f20; font-size: 12px; line-height: 1.5; margin: 0; }
-        header { border-bottom: 3px solid #322d30; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
-        .clinica { font-size: 20px; font-weight: 700; color: #322d30; }
+        header { border-bottom: 3px solid #322d30; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .titulo { font-size: 14px; font-weight: 700; text-align: right; }
         .nova-pagina { break-before: page; page-break-before: always; }
         /* Declaração, fotos e revogação ficam na última página; a revogação vai para o pé dela (A4 útil = ~1008px). */
@@ -78,7 +77,7 @@
 </head>
 <body>
 <header>
-    <div class="clinica">{{ $ficha->conta->nome }}</div>
+    @include('pdf.partials.marca', ['conta' => $ficha->conta])
     <div class="titulo">Ficha de anamnese · {{ $ficha->nome() }}<br><span style="font-weight:400">{{ \App\Support\Fuso::local($ficha->created_at)->format('d/m/Y') }} · {{ $ficha->status->getLabel() }}</span></div>
 </header>
 
@@ -290,7 +289,6 @@
     @else
         Documento ainda não assinado no sistema.
     @endif
-    <br>Gerado pelo E&amp;S — Estética e Saúde.
 </footer>
 </div>
 </body>

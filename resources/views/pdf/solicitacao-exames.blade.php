@@ -6,8 +6,7 @@
     <style>
         * { box-sizing: border-box; }
         body { font-family: "Helvetica Neue", Arial, sans-serif; color: #221f20; font-size: 13px; line-height: 1.5; margin: 0; }
-        header { border-bottom: 3px solid #322d30; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
-        .clinica { font-size: 20px; font-weight: 700; color: #322d30; }
+        header { border-bottom: 3px solid #322d30; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
         .titulo { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #8c4a33; }
         .dados { background: #f8f2ef; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; }
         .dados div { margin: 2px 0; }
@@ -24,7 +23,7 @@
 </head>
 <body>
 <header>
-    <div class="clinica">{{ $clinica->nome }}</div>
+    @include('pdf.partials.marca', ['conta' => $clinica])
     <div class="titulo">Solicitação de exames</div>
 </header>
 
@@ -57,6 +56,6 @@
     @if ($doc = $solicitacao->profissional?->documento())<br>{{ $doc }}@endif
 </div>
 
-<footer>Documento gerado pelo E&amp;S · Estética e Saúde em {{ \App\Support\Fuso::agora()->format('d/m/Y H:i') }}. Leve este documento ao laboratório e, depois, traga ou envie o resultado para a clínica.</footer>
+<footer>Leve este documento ao laboratório e, depois, traga ou envie o resultado para a clínica.</footer>
 </body>
 </html>

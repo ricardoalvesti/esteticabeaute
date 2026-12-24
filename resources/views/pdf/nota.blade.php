@@ -11,6 +11,9 @@
     </style>
 </head>
 <body>
+    @if ($nota->conta)
+        <div style="margin-bottom:14px">@include('pdf.partials.marca', ['conta' => $nota->conta])</div>
+    @endif
     @php($oficial = $nota->canal === 'nacional' && $nota->ambiente === 'producao')
     <div class="aviso">
         @if ($oficial)

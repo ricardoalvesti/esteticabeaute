@@ -11,7 +11,7 @@ class ArquivoPdf
     public const LIMITE = 1000;
 
     /**
-     * @param  array{clinica: string, titulo: string, periodo: string, filtros: string, autor: string, gerado_em: string}  $cabecalho
+     * @param  array{conta: \App\Domain\Contas\Models\Conta, titulo: string, periodo: string, filtros: string}  $cabecalho
      *
      * @throws \RuntimeException se o conversor falhar
      */
