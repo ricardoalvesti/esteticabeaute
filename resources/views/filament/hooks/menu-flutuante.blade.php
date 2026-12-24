@@ -5,6 +5,7 @@
 @php
     use App\Filament\Clinica\Pages\Agenda;
     use App\Filament\Clinica\Pages\Ajuda;
+    use App\Filament\Clinica\Pages\Relatorios;
     use App\Filament\Clinica\Resources\Aplicacao\MapaAplicacaoResource;
     use App\Filament\Clinica\Resources\Atendimentos\AtendimentoResource;
     use App\Filament\Clinica\Resources\Fichas\FichaResource;
@@ -24,7 +25,9 @@
 
             // Item sem grupo (Início) ou grupo de um item só: vai direto na barra.
             if (! $grupo->getLabel() || $itens->count() === 1) {
-                $itens->each(function ($i) use (&$diretos) { $diretos[] = [$i->getLabel(), $i]; });
+                // Relatórios entra logo abaixo, depois das telas do dia a dia.
+                $itens->reject(fn ($i) => ! $plataforma && $i->getUrl() === Relatorios::getUrl())
+                    ->each(function ($i) use (&$diretos) { $diretos[] = [$i->getLabel(), $i]; });
 
                 continue;
             }
@@ -40,6 +43,7 @@
                 'Pacientes' => PacienteResource::getUrl('index'),
                 'Fichas' => FichaResource::getUrl('index'),
                 'Mapa' => MapaAplicacaoResource::getUrl('index'),
+                'Relatórios' => Relatorios::getUrl(),
             ] as $rotulo => $url) {
                 if (isset($porUrl[$url])) {
                     $diretos[] = [$rotulo, $porUrl[$url]];

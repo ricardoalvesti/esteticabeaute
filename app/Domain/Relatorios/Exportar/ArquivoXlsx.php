@@ -8,6 +8,7 @@ use App\Domain\Relatorios\TipoColuna;
 use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Entity\Style\Style;
+use OpenSpout\Writer\XLSX\Options;
 use OpenSpout\Writer\XLSX\Writer;
 
 /** Planilha do Excel com valores e datas de verdade, para somar e filtrar. Texto digitado entra sempre como texto. */
@@ -36,7 +37,17 @@ class ArquivoXlsx
             TipoColuna::DataHora->name => (new Style)->setFormat('dd/mm/yyyy hh:mm'),
         ];
 
-        $escritor = new Writer;
+        $opcoes = new Options;
+
+        foreach ($colunas as $i => $c) {
+            $opcoes->setColumnWidth(match ($c->tipo) {
+                TipoColuna::Paciente, TipoColuna::Texto => 30,
+                TipoColuna::DataHora => 18,
+                default => 16,
+            }, $i + 1);
+        }
+
+        $escritor = new Writer($opcoes);
         $escritor->openToFile($arquivo);
         // O Excel não aceita estes sinais nem mais de 31 letras no nome da aba.
         $escritor->getCurrentSheet()->setName(trim(mb_substr(str_replace(['\\', '/', '?', '*', ':', '[', ']', "'"], ' ', $titulo), 0, 31)));

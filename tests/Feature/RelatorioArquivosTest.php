@@ -97,6 +97,8 @@ it('texto digitado não vira fórmula', function () {
     $zip->close();
     unlink($arquivo);
 
+    // Sem largura, a data com hora apareceria como ####.
+    expect($aba)->toContain('<col min="2" max="2" width="18"');
     expect(ArquivoCsv::gerar($dados))->toContain("'=1+1;")->and($aba)->not->toContain('<f>')
         ->and(($this->ler)(ArquivoXlsx::gerar($dados, 'T'))[1][0]->getValue())->toBe('=1+1');
 });

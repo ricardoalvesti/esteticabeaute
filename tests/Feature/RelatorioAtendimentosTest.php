@@ -8,6 +8,7 @@ use App\Domain\Financeiro\VendaFluxo;
 use App\Domain\Pacientes\Models\Paciente;
 use App\Domain\Procedimentos\Models\Procedimento;
 use App\Domain\Produtos\Models\Produto;
+use App\Domain\Relatorios\Relatorio;
 use App\Support\Fuso;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -202,6 +203,6 @@ it('não consulta o banco por linha', function () {
 
 it('quem abre', function () {
     foreach (PapelUsuario::cases() as $papel) {
-        expect(\App\Domain\Relatorios\Relatorio::Atendimentos->definicao()->pode(criarUsuario($this->conta, $papel)))->toBeTrue();
+        expect(Relatorio::Atendimentos->definicao()->pode(criarUsuario($this->conta, $papel)))->toBeTrue();
     }
 });
