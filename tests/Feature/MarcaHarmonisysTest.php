@@ -13,7 +13,7 @@ it('mostra a marca Harmonisys na entrada, no topo e na aba do navegador', functi
     }
 
     $this->get('/login')->assertSee('Estética &amp; Saúde', false);
-    $pagina = (string) $this->actingAs($this->admin)->get('/')->assertOk()->getContent();
+    $pagina = (string) $this->actingAs($this->admin)->get('/inicio')->assertOk()->getContent();
 
     expect($pagina)->toContain('aria-label="Harmonisys"')
         ->and((string) str($pagina)->match('#<title>(.*?)</title>#s'))->toContain('Harmonisys');

@@ -7,12 +7,28 @@ use App\Http\Controllers\LembretesController;
 use App\Http\Controllers\MapasAplicacaoController;
 use App\Http\Controllers\NotasController;
 use App\Http\Controllers\PortalController;
+use App\Http\Controllers\SiteController;
 use App\Http\Middleware\DefinirContaAtual;
 use App\Http\Middleware\PortalAutenticado;
 use App\Http\Middleware\TravaTelaDoPaciente;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
-// As telas da equipe ficam a cargo dos painéis Filament (clínica em "/" e plataforma em "/plataforma").
+// Página inicial pública, para todo mundo: quem é cliente toca em "Entrar". Sem sessão, o visitante não recebe cookies.
+Route::withoutMiddleware([EncryptCookies::class, AddQueuedCookiesToResponse::class, StartSession::class, ShareErrorsFromSession::class, ValidateCsrfToken::class])->group(function () {
+    Route::get('/', [SiteController::class, 'inicio'])->name('site.inicio');
+    Route::get('/robots.txt', [SiteController::class, 'robots'])->name('site.robots');
+    Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('site.sitemap');
+});
+
+// É para cá que o Filament manda depois do login. Sem esta rota com este nome ele usaria "/", que é a página pública.
+Route::redirect('/entrar', '/inicio')->name('filament.clinica.home');
+
+// As telas da equipe ficam a cargo dos painéis Filament (clínica na raiz, começando em "/inicio", e plataforma em "/plataforma").
 // Abaixo, só documentos (PDF e arquivos) da clínica, sempre com login e clínica ativa.
 Route::middleware(['auth:web', DefinirContaAtual::class, TravaTelaDoPaciente::class])->group(function () {
     Route::post('/fichas/{id}/devolver', [FichasController::class, 'destravar'])->middleware('throttle:10,1')->name('fichas.destravar');

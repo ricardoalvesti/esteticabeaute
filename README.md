@@ -6,7 +6,8 @@ Tem dois painéis:
 
 | Painel | Endereço | Quem usa |
 |---|---|---|
-| **Clínica** | `/` | Equipe da clínica (administrador, profissional, recepção) |
+| **Página inicial** | `/` | Público: apresentação, *Entrar* e *Fale conosco* (`SiteController`, sem sessão nem cookies) |
+| **Clínica** | `/login` e `/inicio` | Equipe da clínica (administrador, profissional, recepção) |
 | **Plataforma (backoffice)** | `/plataforma` | Equipe Harmonisys: clínicas clientes, planos, suspensão e vendas |
 
 ## Stack (a mesma do analisa-facil)

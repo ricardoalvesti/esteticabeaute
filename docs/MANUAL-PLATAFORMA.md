@@ -29,6 +29,15 @@ Os limites **valem de verdade** (desde a v0.9.0):
 
 > **Atenção:** cobrança automática ainda não existe.
 
+## Página inicial e "Fale conosco"
+**Comercial → Página inicial** (desde a v0.34.0): o WhatsApp que recebe quem toca em **Fale conosco** na página pública.
+
+1. Digite o número com DDD e toque em **Salvar configuração**. Vale na hora.
+2. Se quiser, mude a mensagem que já vem escrita. Em branco, volta ao texto padrão: "Olá! Gostaria de mais informações sobre o Harmonisys".
+3. Use **Testar o WhatsApp** para conferir e **Ver a página** para abrir a página pública.
+
+**Sem número, o botão não aparece na página.**
+
 ## Operação
 
 Instalação em servidor, HTTPS, backup, restauração e e-mail estão em [PRODUCAO.md](PRODUCAO.md). Antes de abrir para clientes rode `php artisan es:producao:verificar`.

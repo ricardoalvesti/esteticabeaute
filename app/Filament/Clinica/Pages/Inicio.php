@@ -14,7 +14,7 @@ use Filament\Support\Icons\Heroicon;
 /** Tela inicial: como está o dia (resumo), quem é o próximo (agenda de hoje) e quem precisa de atenção (retornos e pendências). */
 class Inicio extends Dashboard
 {
-    protected static string $routePath = '/';
+    protected static string $routePath = '/inicio';
 
     protected static ?string $title = 'Início';
 

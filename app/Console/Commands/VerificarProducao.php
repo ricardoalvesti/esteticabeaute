@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Domain\Plataforma\ContatoDoSite;
 use App\Support\Rls;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -63,6 +64,13 @@ class VerificarProducao extends Command
             $this->checa(Http::timeout(5)->get($gotenberg.'/health')->successful(), 'Gotenberg (PDF) responde', 'PDFs não serão gerados.');
         } catch (Throwable) {
             $this->checa(false, 'Gotenberg (PDF) responde', 'Sem resposta: PDFs não serão gerados.');
+        }
+
+        $this->secao('Página inicial');
+        try {
+            $this->checa(ContatoDoSite::atual()->link() !== null, 'WhatsApp do "Fale conosco" definido', 'Sem ele o botão não aparece. Preencha em /plataforma/pagina-inicial.');
+        } catch (Throwable $e) {
+            $this->checa(false, 'WhatsApp do "Fale conosco" definido', $e->getMessage());
         }
 
         $this->secao('Arquivos e backup');

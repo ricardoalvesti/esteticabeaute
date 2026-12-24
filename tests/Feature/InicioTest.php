@@ -117,5 +117,5 @@ it('conta os números do mês e avisa as fichas pendentes', function () {
 it('abre a tela Início', function () {
     atendimentoInicio($this->conta, 'Mariana Costa', '2026-12-18 10:30:00');
 
-    $this->actingAs($this->user)->get('/')->assertOk()->assertSee('Agenda de hoje')->assertSee('Retornos para combinar')->assertSee('Mariana Costa');
+    $this->actingAs($this->user)->get('/inicio')->assertOk()->assertSee('Agenda de hoje')->assertSee('Retornos para combinar')->assertSee('Mariana Costa');
 });

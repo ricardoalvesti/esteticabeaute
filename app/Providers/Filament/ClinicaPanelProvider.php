@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Auth\Entrar;
 use App\Filament\Auth\PedirNovaSenha;
+use App\Filament\Clinica\Pages\Inicio;
 use App\Http\Middleware\DefinirContaAtual;
 use App\Http\Middleware\TravaTelaDoPaciente;
 use App\Support\Paleta;
@@ -23,7 +24,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
-/** Painel da clínica (profissionais, recepção e gestão), na raiz do sistema. */
+/** Painel da clínica (profissionais, recepção e gestão). As telas ficam na raiz do endereço; o "/" é a página pública. */
 class ClinicaPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
@@ -32,6 +33,7 @@ class ClinicaPanelProvider extends PanelProvider
             ->default()
             ->id('clinica')
             ->path('')
+            ->homeUrl(fn () => Inicio::getUrl())
             ->login(Entrar::class)
             ->passwordReset(PedirNovaSenha::class)
             ->profile()

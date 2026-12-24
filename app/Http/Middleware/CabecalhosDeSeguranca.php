@@ -24,6 +24,11 @@ class CabecalhosDeSeguranca
             'Permissions-Policy' => 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()',
         ];
 
+        // Só a página inicial pode aparecer em buscadores; entrada, sistema e portal ficam de fora.
+        if (! $request->routeIs('site.*')) {
+            $padrao['X-Robots-Tag'] = 'noindex, nofollow';
+        }
+
         // HSTS só com HTTPS de verdade e em produção: em desenvolvimento travaria o navegador em https.
         if ($request->isSecure() && app()->environment('production')) {
             $padrao['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';

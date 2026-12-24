@@ -2,6 +2,18 @@
 
 Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.34.0 — 24/12/2026
+
+O Harmonisys ganhou uma **página inicial** para quem ainda não conhece o sistema.
+
+### Novidades
+- **Página inicial.** Ao abrir o endereço do sistema, aparece a apresentação do Harmonisys. Toque em **Entrar** para usar o sistema.
+- **Fale conosco.** Quem quiser saber mais abre uma conversa no WhatsApp com a equipe Harmonisys.
+
+### Bom saber
+- **Seu usuário e sua senha continuam os mesmos.** Se você já entrou neste aparelho, o botão **Entrar** leva direto ao Início.
+- **Usa um atalho na tela do celular?** Ele agora abre a página inicial. Para ir direto ao sistema, abra o Início e adicione de novo à tela inicial.
+
 ## 0.33.0 — 23/12/2026
 
 Chegaram os **seis relatórios que faltavam**. Agora são doze.

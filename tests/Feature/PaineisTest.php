@@ -14,7 +14,7 @@ it('carrega as telas da clínica para um usuário logado', function (string $url
     $user = criarUsuario(criarConta());
 
     $this->actingAs($user)->get($url)->assertOk();
-})->with(['/', '/pacientes', '/pacientes/novo', '/atendimentos', '/atendimentos/novo', '/procedimentos', '/procedimentos/novo', '/equipe', '/ajuda', '/notas-da-versao', '/fichas', '/fichas/nova', '/configurar-fichas', '/modelos-de-ficha', '/modelos-de-ficha/novo', '/vendas', '/vendas/nova', '/a-receber', '/formas-de-pagamento', '/pacotes', '/pacotes/novo', '/compras', '/compras/nova', '/fornecedores', '/fornecedores/novo', '/estoque', '/a-pagar', '/a-pagar/nova', '/categorias-de-despesa', '/categorias-de-despesa/nova', '/resultado', '/comissoes', '/regras-de-comissao', '/regras-de-comissao/nova', '/notas-fiscais', '/configuracao-fiscal']);
+})->with(['/inicio', '/pacientes', '/pacientes/novo', '/atendimentos', '/atendimentos/novo', '/procedimentos', '/procedimentos/novo', '/equipe', '/ajuda', '/notas-da-versao', '/fichas', '/fichas/nova', '/configurar-fichas', '/modelos-de-ficha', '/modelos-de-ficha/novo', '/vendas', '/vendas/nova', '/a-receber', '/formas-de-pagamento', '/pacotes', '/pacotes/novo', '/compras', '/compras/nova', '/fornecedores', '/fornecedores/novo', '/estoque', '/a-pagar', '/a-pagar/nova', '/categorias-de-despesa', '/categorias-de-despesa/nova', '/resultado', '/comissoes', '/regras-de-comissao', '/regras-de-comissao/nova', '/notas-fiscais', '/configuracao-fiscal']);
 
 it('manda visitante sem login para a entrada', function () {
     $this->get('/pacientes')->assertRedirect('/login');
@@ -23,7 +23,7 @@ it('manda visitante sem login para a entrada', function () {
 it('bloqueia o acesso de clínica suspensa', function () {
     $user = criarUsuario(criarConta('Suspensa', StatusConta::Suspensa));
 
-    $this->actingAs($user)->get('/')->assertRedirect('/login');
+    $this->actingAs($user)->get('/inicio')->assertRedirect('/login');
     $this->assertGuest();
 });
 
@@ -34,7 +34,7 @@ it('esconde a equipe de quem não é administrador', function () {
 });
 
 it('mostra o menu flutuante só com o que o usuário pode abrir', function (PapelUsuario $papel, array $mostra, array $esconde) {
-    $html = $this->actingAs(criarUsuario(criarConta(), $papel))->get('/')
+    $html = $this->actingAs(criarUsuario(criarConta(), $papel))->get('/inicio')
         ->assertOk()->assertSee('<nav class="es-dock"', false)->getContent();
     $menu = str($html)->after('<nav class="es-dock"')->before('</nav>')->toString();
 
@@ -63,4 +63,4 @@ it('carrega as telas do backoffice para o administrador da plataforma', function
     $admin = AdministradorPlataforma::create(['name' => 'Admin', 'email' => 'admin@plataforma.test', 'password' => 'senha-de-teste']);
 
     $this->actingAs($admin, 'plataforma')->get($url)->assertOk();
-})->with(['/plataforma', '/plataforma/clinicas', '/plataforma/clinicas/novo', '/plataforma/planos', '/plataforma/planos/novo']);
+})->with(['/plataforma', '/plataforma/clinicas', '/plataforma/clinicas/novo', '/plataforma/planos', '/plataforma/planos/novo', '/plataforma/pagina-inicial']);
