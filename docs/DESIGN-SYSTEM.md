@@ -55,4 +55,4 @@ Textos grandes e curtos, um objetivo por tela, botão principal único em Grafit
 - Paletas do Filament (`primary`, `accent`, `gray`): `app/Support/Paleta.php`, usadas pelos dois painéis.
 - Menu flutuante: `resources/views/filament/hooks/menu-flutuante.blade.php` (sai da navegação do painel, com as permissões). Barra do celular: `navegacao-movel.blade.php`.
 - Telas do paciente: `resources/views/portal/layout.blade.php` e `resources/views/fichas/layout.blade.php`.
-- PDFs e e-mail: `resources/views/pdf/` e `resources/views/emails/` (cores fixas). Logotipo: `public/img/logo.svg`.
+- PDFs e e-mail: `resources/views/pdf/` e `resources/views/emails/` (cores fixas). Logotipo: `public/img/logo.svg` (flor em círculo, com aro claro na classe `es-marca-flor`); aba do navegador: `public/img/favicon.svg`, com menos pétalas; celular: `public/img/icone-180.png`.

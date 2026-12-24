@@ -83,7 +83,7 @@ class LembreteResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->recordUrl(null)
             ->emptyStateHeading('Nenhum lembrete aqui')
-            ->emptyStateDescription('Ligue os lembretes em Administração → Configurar lembretes. A fila é montada de hora em hora.')
+            ->emptyStateDescription('Ligue os lembretes em Administração → Configurações → Lembretes. A fila é montada de hora em hora.')
             ->recordActions([
                 // Um toque: abre o WhatsApp com a mensagem pronta e já marca como enviado.
                 Action::make('whatsapp')

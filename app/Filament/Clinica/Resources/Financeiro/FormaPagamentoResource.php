@@ -22,7 +22,6 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Validation\Rules\Unique;
-use UnitEnum;
 
 class FormaPagamentoResource extends Resource
 {
@@ -32,9 +31,8 @@ class FormaPagamentoResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Administração';
-
-    protected static ?int $navigationSort = 6;
+    /** Fica na lista de Configurações, não no menu. */
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static ?string $modelLabel = 'forma de pagamento';
 
@@ -69,7 +67,9 @@ class FormaPagamentoResource extends Resource
                 TextColumn::make('nome')->label('Forma')->searchable()->weight('semibold'),
                 TextColumn::make('tipo')->label('Tipo')->badge()->color('gray'),
                 TextColumn::make('taxa_percentual')->label('Taxa')->formatStateUsing(fn ($state) => str_replace('.', ',', $state).'%'),
-                TextColumn::make('dias_para_receber')->label('Cai na conta')->formatStateUsing(fn ($state) => match ((int) $state) { 0 => 'na hora', 1 => 'em 1 dia', default => "em {$state} dias" }),
+                TextColumn::make('dias_para_receber')->label('Cai na conta')->formatStateUsing(fn ($state) => match ((int) $state) {
+                    0 => 'na hora', 1 => 'em 1 dia', default => "em {$state} dias"
+                }),
                 IconColumn::make('ativo')->label('Ativa')->boolean(),
             ])
             ->defaultSort('ordem')

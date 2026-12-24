@@ -12,6 +12,7 @@ use App\Domain\Fiscal\Jobs\TestarEmissorNacional;
 use App\Domain\Fiscal\Models\ConfiguracaoFiscal as Dados;
 use App\Domain\Fiscal\NotaInvalida;
 use App\Filament\Clinica\Componentes\CamposFiscais;
+use App\Filament\Clinica\Concerns\EmConfiguracoes;
 use App\Rules\CnpjValido;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -27,20 +28,15 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
-use UnitEnum;
 
 /** Dados para emitir nota e o certificado digital. Só o administrador. */
 class ConfiguracaoFiscal extends Page implements HasSchemas
 {
-    use InteractsWithSchemas;
+    use EmConfiguracoes, InteractsWithSchemas;
+
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentCheck;
-
-    protected static string|UnitEnum|null $navigationGroup = 'Administração';
-
-    protected static ?int $navigationSort = 7;
-
-    protected static ?string $navigationLabel = 'Configuração fiscal';
 
     protected static ?string $title = 'Configuração fiscal';
 

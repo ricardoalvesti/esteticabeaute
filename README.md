@@ -78,6 +78,8 @@ v0.26.0: financeiro, fase 4: contas a pagar (`DespesaFluxo`, única porta; um pa
 
 v0.27.0: financeiro, fase 5: comissões. A regra é fotografada na venda e na sessão (`comissao`, jsonb); `Financeiro\Comissoes` calcula o devido e o que falta é devido menos o já fechado, então estorno vira linha negativa. Só `ComissaoFluxo` grava fechamentos, que viram contas a pagar.
 
+v0.31.0: logo da clínica (`Contas\LogoDaClinica`, disco `docs`) no cabeçalho de todos os PDFs (`pdf/partials/marca`) e rodapé padrão posto pelo `ConversorPdf`. As telas de configuração usam a trait `EmConfiguracoes`: uma nova entra em `telasDeConfiguracao()`.
+
 v0.30.0: relatórios (`App\Domain\Relatorios`). Uma classe por relatório em `Lista/`, com o contrato `Definicao`, devolve um `Dados` que a tela, o CSV, o Excel (openspout) e o PDF (Gotenberg) leem. `ProcedimentosExecutados` é a base comum dos valores, com `Financeiro\ValorExecutado`, a mesma conta das comissões. Relatório novo: criar a classe, com `pode()`, e o caso em `Relatorio`. Cada download grava em `relatorios_baixados`, sem o texto da busca.
 
 v0.29.0: financeiro, fase 7: NFS-e direto no Emissor Nacional (`App\Domain\Fiscal\Canais\Nacional`: `Dps`, `Assinador`, `SefinClient`, `Nacional`), validada contra o XSD oficial em `resources/nfse/1.02`. **Ainda não provada contra o governo:** algoritmo de assinatura, nomes dos campos JSON e endereço de testes precisam de um certificado real; até lá `NFSE_PRODUCAO` fica `false`.

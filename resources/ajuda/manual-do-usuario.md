@@ -89,7 +89,7 @@ Em **Atendimento → Agenda** (e no botão **Agenda** da barra inferior do celul
 - A lista de sempre continua em **Ver em lista** (ou **Atendimento → Lista de atendimentos**).
 
 ### Configurar a agenda (administrador)
-Em **Administração → Configurar agenda**, escolha se a semana começa no **domingo** ou na **segunda-feira** e o horário em que a clínica **abre** e **fecha** (começa em 8h e 18h). Atendimentos fora desse horário continuam aparecendo.
+Em **Administração → Configurações → Agenda**, escolha se a semana começa no **domingo** ou na **segunda-feira** e o horário em que a clínica **abre** e **fecha** (começa em 8h e 18h). Atendimentos fora desse horário continuam aparecendo.
 
 ## Lista de atendimentos
 
@@ -197,7 +197,7 @@ Na ficha, toque em **Finalizar e assinar**, informe o **conselho e o número de 
 - Na aba **Mapa de aplicação**, ligue ou desligue **Incluir mapa de aplicação na ficha**, escolha **Onde marcar os pontos** (rosto padrão, desenho ou **foto do paciente**) e se a ficha permite **desenhar a área à mão** e **tirar fotos do procedimento**.
 - Na aba **Termos**, **Usar termo de revogação** pode ser desligado; a ficha então não oferece **Revogar consentimento**.
 - No mesmo lugar, ajuste perguntas, substâncias e textos, ligue o modelo aos procedimentos ou **copie** um modelo para criar outro. Fichas já criadas guardam o texto da época.
-- Em **Administração → Configurar fichas**, ligue a opção para a **recepção** preencher a anamnese e colher a assinatura. Desligada, a recepção não vê as fichas.
+- Em **Administração → Configurações → Fichas**, ligue a opção para a **recepção** preencher a anamnese e colher a assinatura. Desligada, a recepção não vê as fichas.
 
 ## Exames
 
@@ -421,7 +421,7 @@ Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**
 
 > Hoje nenhuma nota tem valor fiscal. A nota de produto é **simulada**. A de serviço pode ser simulada ou enviada ao **ambiente de testes** do Emissor Nacional. A emissão com valor fiscal ainda está desligada.
 
-**1. Configure** (administrador) em **Administração → Configuração fiscal**: dados da empresa, endereço, certificado A1 (.pfx) e CSC. O certificado fica cifrado e não pode ser baixado de volta.
+**1. Configure** (administrador) em **Administração → Configurações → Notas fiscais**: dados da empresa, endereço, certificado A1 (.pfx) e CSC. O certificado fica cifrado e não pode ser baixado de volta.
 
 **2. Complete os cadastros** em **Dados fiscais**: procedimentos e exames (código de serviço, alíquota de ISS) e produtos (NCM, CFOP, CSOSN, origem). Seu contador informa os códigos.
 
@@ -451,7 +451,7 @@ Em **Como pagar**, escolha quando a comissão libera (**quando o paciente paga**
 
 ### Formas de pagamento e taxas (administrador)
 
-Em **Administração → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.
+Em **Administração → Configurações → Formas de pagamento**, informe a **taxa da maquininha** e em quantos **dias** o dinheiro cai. As taxas começam em **0%**. Com elas, cada recebimento mostra quanto entra de verdade na conta. Se a taxa muda com o número de vezes, crie uma forma para cada caso, por exemplo *Crédito em 3 vezes*.
 
 ## Relatórios
 
@@ -474,7 +474,7 @@ Em **Relatórios**, escolha à esquerda o que você quer saber (no celular, no s
 ### Baixar um relatório
 Toque em **Baixar** e escolha:
 
-- **PDF**, para imprimir ou enviar (até 1.000 linhas).
+- **PDF**, para imprimir ou enviar (até 1.000 linhas), com a logo da clínica e as páginas numeradas.
 - **Excel**, para somar e filtrar.
 - **CSV**, para o contador ou outro sistema.
 
@@ -534,7 +534,7 @@ Textos que a equipe envia sempre (confirmação de atendimento, cuidados pós-pr
 O E&S avisa o paciente antes do atendimento e quando chega a hora do retorno, sem você precisar lembrar.
 
 ### Ligar (só o administrador)
-1. Vá em **Administração → Configurar lembretes**.
+1. Vá em **Administração → Configurações → Lembretes**.
 2. Ligue **Ligar lembretes automáticos**.
 3. Escolha com quantas **horas** de antecedência avisar da sessão (padrão: 24) e quantos **dias** antes avisar do retorno (padrão: 15).
 4. Escolha os canais: **E-mail** (sai sozinho) e **WhatsApp** (fica na fila para você enviar com um toque).
@@ -651,7 +651,23 @@ Só o **administrador** vê o menu **Administração → Equipe**.
 
 Para impedir que alguém entre, edite o usuário e desmarque **Pode entrar no sistema**. Ninguém consegue excluir o próprio usuário. Quem já tem registros no **Financeiro** também não pode ser excluído, só desativado, para o histórico manter o nome.
 
-### Plano e limites
+## Configurações (administrador)
+
+Em **Administração → Configurações**, todas as opções da clínica ficam em um lugar só. Escolha na lista ao lado (no celular, no botão do topo): *Logo da clínica*, *Agenda*, *Fichas*, *Lembretes*, *Formas de pagamento* e *Notas fiscais*.
+
+### Logo da clínica
+Ela aparece em todos os documentos em PDF, antes do nome da clínica.
+
+1. Toque em **Escolher imagem** e envie a logo em **PNG ou JPG**, até 2 MB. Fundo branco ou transparente fica melhor.
+2. Confira em **Como vai aparecer**.
+3. Toque em **Salvar**.
+
+Prefere a flor do E&S? Marque **Logo padrão do sistema** e salve. A sua imagem continua guardada para quando quiser voltar. **Remover** apaga a imagem.
+
+### Rodapé dos documentos
+Todo PDF traz, em cada folha, a data, a hora e o usuário que imprimiu, o número da página e o nome do sistema. A hora é a de quando o PDF foi gerado. Se imprimir de novo o mesmo arquivo mais tarde, ela não muda.
+
+## Plano e limites
 O seu plano define quantos **usuários ativos** e quantos **pacientes** a clínica pode ter. Em **Equipe** e **Pacientes**, abaixo do título, aparece o uso (ex.: *Você usa 12 de 300 pacientes do plano Essencial*). Plano sem limite não mostra essa linha.
 
 - Ao chegar no limite, o sistema avisa e **não cadastra** mais. Nada é apagado: os dados existentes ficam como estão.
@@ -725,7 +741,7 @@ Se o CPF foi informado, o sistema não deixa duplicar. Sem CPF, abra um dos cada
 O retorno só é calculado quando o atendimento está **Realizado** e o procedimento tem o campo *Manutenção a cada (meses)* preenchido.
 
 **O sistema avisa o paciente sozinho?**
-Sim, se o administrador ligar os lembretes em Administração → Configurar lembretes. O e-mail sai sozinho; o WhatsApp fica na fila Lembretes para você enviar com um toque.
+Sim, se o administrador ligar os lembretes em Administração → Configurações → Lembretes. O e-mail sai sozinho; o WhatsApp fica na fila Lembretes para você enviar com um toque.
 
 **O lembrete não apareceu na fila.**
 Confira se os lembretes estão ligados, se o paciente autorizou os dados (LGPD), aceita lembretes e tem telefone ou e-mail, e se o atendimento está dentro da janela de antecedência. A fila é montada de hora em hora.

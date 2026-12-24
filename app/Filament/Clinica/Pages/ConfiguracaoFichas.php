@@ -2,6 +2,7 @@
 
 namespace App\Filament\Clinica\Pages;
 
+use App\Filament\Clinica\Concerns\EmConfiguracoes;
 use BackedEnum;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
@@ -11,20 +12,15 @@ use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use UnitEnum;
 
 /** Quem preenche as fichas de anamnese. Só o administrador acessa. */
 class ConfiguracaoFichas extends Page implements HasSchemas
 {
-    use InteractsWithSchemas;
+    use EmConfiguracoes, InteractsWithSchemas;
+
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
-
-    protected static string|UnitEnum|null $navigationGroup = 'Administração';
-
-    protected static ?int $navigationSort = 4;
-
-    protected static ?string $navigationLabel = 'Configurar fichas';
 
     protected static ?string $title = 'Configurar fichas';
 

@@ -2,6 +2,18 @@
 
 Aqui você acompanha o que mudou no E&S a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.31.0 — 23/12/2026
+
+Os documentos agora saem com a **logo da sua clínica**.
+
+### Novidades
+- **Logo nos documentos.** Envie em **Administração → Configurações** e ela aparece em todos os PDFs, antes do nome da clínica. Sem logo, entra a flor do E&S.
+- **Rodapé em todas as folhas.** Data, hora e usuário da impressão, número da página e nome do sistema.
+- **Configurações em um lugar só.** Agenda, fichas, lembretes, formas de pagamento e notas fiscais agora ficam juntas.
+
+### Melhorias
+- **Logo do sistema renovada.** A flor da tela de entrada agora aparece em todo o sistema.
+
 ## 0.30.0 — 23/12/2026
 
 Chegaram os **relatórios**, prontos para baixar em **PDF, Excel ou CSV**.

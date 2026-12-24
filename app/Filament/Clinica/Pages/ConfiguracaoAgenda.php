@@ -2,6 +2,7 @@
 
 namespace App\Filament\Clinica\Pages;
 
+use App\Filament\Clinica\Concerns\EmConfiguracoes;
 use BackedEnum;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
@@ -11,20 +12,15 @@ use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use UnitEnum;
 
 /** Dia em que a semana começa e horário de funcionamento da clínica (mostrados na Agenda). Só o administrador acessa. */
 class ConfiguracaoAgenda extends Page implements HasSchemas
 {
-    use InteractsWithSchemas;
+    use EmConfiguracoes, InteractsWithSchemas;
+
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClock;
-
-    protected static string|UnitEnum|null $navigationGroup = 'Administração';
-
-    protected static ?int $navigationSort = 3;
-
-    protected static ?string $navigationLabel = 'Configurar agenda';
 
     protected static ?string $title = 'Configurar agenda';
 

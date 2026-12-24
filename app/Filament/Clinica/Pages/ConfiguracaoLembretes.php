@@ -2,6 +2,7 @@
 
 namespace App\Filament\Clinica\Pages;
 
+use App\Filament\Clinica\Concerns\EmConfiguracoes;
 use BackedEnum;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -12,20 +13,15 @@ use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use UnitEnum;
 
 /** Liga e ajusta os lembretes automáticos da clínica. Só o administrador acessa. */
 class ConfiguracaoLembretes extends Page implements HasSchemas
 {
-    use InteractsWithSchemas;
+    use EmConfiguracoes, InteractsWithSchemas;
+
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBellAlert;
-
-    protected static string|UnitEnum|null $navigationGroup = 'Administração';
-
-    protected static ?int $navigationSort = 2;
-
-    protected static ?string $navigationLabel = 'Configurar lembretes';
 
     protected static ?string $title = 'Configurar lembretes';
 
