@@ -21,7 +21,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Harmonisys, sistema para clínicas de estética e saúde">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="{{ asset('img/favicon.svg') }}?v=4" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('img/favicon.svg') }}?v=3" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('img/icone-180.png') }}?v=3">
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap">

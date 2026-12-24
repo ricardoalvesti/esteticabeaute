@@ -2,6 +2,11 @@
 
 Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.36.1 — 24/12/2026
+
+### Ajuste
+- **Aba do navegador.** A logo voltou a ficar parada. O texto continua *Harmonisys - Gestão, Estética e Saúde*.
+
 ## 0.36.0 — 24/12/2026
 
 ### Novidades

@@ -35,7 +35,7 @@ class PlataformaPanelProvider extends PanelProvider
             ->brandName('Harmonisys · Plataforma')
             ->brandLogo(fn () => view('filament.hooks.marca', ['nome' => 'Plataforma']))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('img/favicon.svg').'?v=4')
+            ->favicon(asset('img/favicon.svg').'?v=3')
             ->colors(Paleta::filament())
             ->font('Figtree')
             ->viteTheme('resources/css/filament/theme.css')

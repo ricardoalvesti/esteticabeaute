@@ -19,10 +19,9 @@ it('mostra a marca Harmonisys na entrada, no topo e na aba do navegador', functi
         ->and((string) str($pagina)->match('#<title>(.*?)</title>#s'))->toContain('Harmonisys');
 });
 
-it('mostra o mesmo texto e a logo pulsante na aba de todas as telas', function () {
+it('mostra o mesmo texto na aba de todas as telas', function () {
     $conferir = fn (string $url) => expect((string) $this->get($url)->getContent())
-        ->toMatch('#^.*?<title>Harmonisys - Gestão, Estética e Saúde</title>#s')
-        ->toContain('esAbaPulsante');
+        ->toMatch('#^.*?<title>Harmonisys - Gestão, Estética e Saúde</title>#s');
 
     foreach (['/', '/login', '/plataforma/login', '/password-reset/request', '/portal/link-indisponivel'] as $url) {
         $conferir($url);

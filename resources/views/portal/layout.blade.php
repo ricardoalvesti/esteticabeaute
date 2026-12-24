@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
     @include('partials.aba')
-    <link rel="icon" href="{{ asset('img/favicon.svg').'?v=4' }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('img/favicon.svg').'?v=3' }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('img/icone-180.png') }}?v=3">
     <style>
         :root {

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     @include('partials.aba')
-    <link rel="icon" href="{{ asset('img/favicon.svg').'?v=4' }}">
+    <link rel="icon" href="{{ asset('img/favicon.svg').'?v=3' }}">
     <style>
         :root { --pri: #322d30; --onpri: #ffeee7; --cobre: #8c4a33; --perigo: #b3263f; --texto: #221f20; --suave: #564e4e; --borda: #ddd5d2; }
         * { box-sizing: border-box; }
