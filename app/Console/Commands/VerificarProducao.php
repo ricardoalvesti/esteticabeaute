@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Domain\Plataforma\ContatoDoSite;
 use App\Support\Rls;
+use App\Support\Turnstile;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
@@ -35,6 +36,8 @@ class VerificarProducao extends Command
         $this->checa(filled(config('app.key')), 'APP_KEY definida', 'Gere com php artisan key:generate.', critico: true);
         $this->checa(str_starts_with((string) config('app.url'), 'https://'), 'APP_URL usa https://', 'Use o endereço público com HTTPS.', critico: true);
         $this->checa((bool) config('session.secure'), 'SESSION_SECURE_COOKIE=true', 'Sem isso o cookie de sessão pode trafegar sem HTTPS.', critico: true);
+
+        $this->checa(Turnstile::ligado(), 'Verificação da Cloudflare ligada nas telas de acesso', 'Preencha TURNSTILE_SITE_KEY e TURNSTILE_SECRET_KEY no .env (docs/DEPLOY-HGTECH.md).');
 
         $this->secao('Banco de dados');
         try {

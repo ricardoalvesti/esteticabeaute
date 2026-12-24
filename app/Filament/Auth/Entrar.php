@@ -6,6 +6,7 @@ use Filament\Auth\Pages\Login;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
+use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\ValidationException;
@@ -13,6 +14,23 @@ use Illuminate\Validation\ValidationException;
 /** Tela de entrada dos dois painéis. O "Esqueci minha senha" só aparece no painel que tem a recuperação ligada. */
 class Entrar extends Login
 {
+    use ComVerificacao;
+
+    public function form(Schema $schema): Schema
+    {
+        $formulario = parent::form($schema);
+
+        return $formulario->components([...$formulario->getComponents(withHidden: true), $this->campoVerificacao()]);
+    }
+
+    /** O Filament chama isto depois do limite de tentativas e da validação dos campos, antes de olhar a senha. */
+    protected function getCredentialsFromFormData(array $data): array
+    {
+        $this->exigirVerificacao();
+
+        return parent::getCredentialsFromFormData($data);
+    }
+
     public function getTitle(): string|Htmlable
     {
         return 'Entrar';

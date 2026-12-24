@@ -2,6 +2,17 @@
 
 Aqui você acompanha o que mudou no Harmonisys a cada versão, em linguagem simples. Escolha uma versão na lista ou use a busca.
 
+## 0.35.0 — 24/12/2026
+
+As telas de acesso ficaram **mais protegidas** contra robôs.
+
+### Novidades
+- **Verificação de segurança.** Na entrada e no **Esqueci minha senha** aparece uma caixa da Cloudflare. Quase sempre ela marca **Sucesso!** sozinha; às vezes pede um toque.
+
+### Bom saber
+- Se aparecer **Aguarde a verificação terminar**, espere a caixa marcar **Sucesso!** e tente de novo.
+- Se a caixa não aparecer, atualize a página. Bloqueadores de anúncios podem escondê-la.
+
 ## 0.34.0 — 24/12/2026
 
 O Harmonisys ganhou uma **página inicial** para quem ainda não conhece o sistema.

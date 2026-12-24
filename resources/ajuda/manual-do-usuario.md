@@ -8,7 +8,7 @@ Bem-vinda(o) ao **Harmonisys**. Este manual mostra, passo a passo e sem termos t
 
 1. Abra o endereço do sistema no navegador do computador, tablet ou celular.
 2. Na página inicial, toque em **Entrar**. Se você já entrou neste aparelho, vai direto para o Início.
-3. Digite o **e-mail** e a **senha** que a clínica recebeu e toque em **Entrar**. Marque **Manter conectado** só em aparelhos seus.
+3. Digite o **e-mail** e a **senha** que a clínica recebeu e toque em **Entrar**. Marque **Manter conectado** só em aparelhos seus. Antes de entrar, espere a caixa de segurança da Cloudflare marcar **Sucesso!** (se ela pedir, toque para confirmar que você é uma pessoa). A mesma caixa aparece no **Esqueci minha senha**.
 4. Você chega na tela **Início**.
 
 O Harmonisys funciona no navegador, sem instalar nada. No celular ou tablet, você pode abrir o **Início** e **adicionar à tela inicial** (menu do navegador → "Adicionar à tela inicial") e abrir como se fosse um aplicativo.

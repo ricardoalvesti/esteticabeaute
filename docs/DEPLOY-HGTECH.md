@@ -1,8 +1,6 @@
 # Roteiro de deploy — servidor HGTech
 
-Endereço de produção: **https://esteticabeaute.duckdns.org** (uso exclusivo do servidor da HGTech).
-
-> **Conferir o domínio:** você escreveu `esteticabeaute.duckdns.ord`. O DuckDNS termina em **`.org`**; este roteiro usa `.org`. Se o seu subdomínio for outro, troque em todos os lugares (`DOMINIO` e `APP_URL` do `.env`).
+Endereço de produção: **https://dev.harmonisys.com.br** (domínio na Cloudflare, servidor da HGTech). Quem ainda usa o endereço antigo do DuckDNS: veja **Atualizando para a 0.35.0**, no fim.
 
 Complementa o [PRODUCAO.md](PRODUCAO.md) (explica o porquê de cada item). Aqui está só o passo a passo, na ordem.
 
@@ -27,16 +25,12 @@ Também confira: Docker com Compose 2.24 ou mais novo (`docker compose version`)
 
 ---
 
-## 1. DuckDNS
+## 1. Domínio na Cloudflare
 
-1. Em <https://www.duckdns.org>, crie ou abra o subdomínio **esteticabeaute**.
-2. Aponte para o **IP público** do servidor da HGTech (campo *current ip*).
-3. Confirme de qualquer máquina:
-   ```bash
-   nslookup esteticabeaute.duckdns.org
-   ```
-   O IP devolvido precisa ser o do servidor. Sem isso o certificado HTTPS não é emitido.
-4. Se o IP público do servidor mudar (IP dinâmico), o DuckDNS precisa ser atualizado. Use o script de atualização do próprio DuckDNS, no cron do servidor.
+1. No painel da Cloudflare, domínio **harmonisys.com.br**, em *DNS*, crie o registro **A** com nome `dev` apontando para o **IP público** do servidor.
+2. Deixe como **DNS only** (nuvem cinza) até o certificado do servidor ser emitido (passo 6). Depois ligue o **Proxied** (nuvem laranja).
+3. Em *SSL/TLS*, use **Full (strict)** depois que o certificado existir. O modo *Flexible* causa redirecionamento sem fim.
+4. Em *Turnstile*, crie o widget (modo *Managed*) com o hostname `harmonisys.com.br`, que já cobre o `dev`. Guarde a *Site Key* e a *Secret Key* para o `.env` (passo 4).
 
 ## 2. Firewall e rede
 
@@ -82,14 +76,15 @@ Preencha:
 
 | Chave | Valor |
 |---|---|
-| `DOMINIO` | `esteticabeaute.duckdns.org` |
-| `APP_URL` | `https://esteticabeaute.duckdns.org` |
+| `DOMINIO` | `dev.harmonisys.com.br` |
+| `APP_URL` | `https://dev.harmonisys.com.br` |
 | `COMPOSE_PROFILES` | `caddy` no **Caminho A**; **vazio** no **Caminho B** |
 | `APP_PORT` | `8100` (mude se estiver ocupada) |
 | `DB_PASSWORD`, `DB_ADMIN_PASSWORD`, `REDIS_PASSWORD` | três senhas **diferentes**, geradas com `openssl rand -base64 32` (evite `#` e aspas) |
 | `APP_KEY` | gere no passo abaixo |
 | `MAIL_*` | dados do SMTP real (sem isso os lembretes por e-mail não saem) |
 | `MAIL_FROM_ADDRESS` | e-mail real do remetente |
+| `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY` | chaves do widget Turnstile (passo 1). Vazias = sem verificação na entrada |
 | `PLATAFORMA_EMAIL` e `PLATAFORMA_SENHA_INICIAL` | administrador do backoffice (a senha é trocada no primeiro acesso) |
 
 Gerar a `APP_KEY` (o `deploy.sh` ainda não pode rodar, falta o `vendor`; por isso o comando abaixo instala as dependências primeiro):
@@ -126,7 +121,7 @@ Procure `certificate obtained successfully`. Falhas comuns: DNS ainda apontando 
 
 - Se o proxy for **Caddy**, no Caddyfile dele:
   ```
-  esteticabeaute.duckdns.org {
+  dev.harmonisys.com.br {
       encode zstd gzip
       request_body {
           max_size 25MB
@@ -134,27 +129,21 @@ Procure `certificate obtained successfully`. Falhas comuns: DNS ainda apontando 
       reverse_proxy 127.0.0.1:8100
   }
   ```
-- Se for **Nginx** (certificado com `certbot --nginx -d esteticabeaute.duckdns.org`):
-  ```nginx
-  server {
-      server_name esteticabeaute.duckdns.org;
-      client_max_body_size 25m;
-      location / {
-          proxy_pass http://127.0.0.1:8100;
-          proxy_set_header Host $host;
-          proxy_set_header X-Real-IP $remote_addr;
-          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-          proxy_set_header X-Forwarded-Proto $scheme;
-      }
-      # listen 443 ssl e os certificados são adicionados pelo certbot
-  }
+- Se for **Nginx** (o caso da HGTech), use o arquivo pronto `docker/nginx/harmonisys.conf`, com o registro da Cloudflare em *DNS only*:
+  ```bash
+  sudo cp docker/nginx/harmonisys.conf /etc/nginx/sites-available/harmonisys
+  sudo ln -s /etc/nginx/sites-available/harmonisys /etc/nginx/sites-enabled/harmonisys
+  sudo nginx -t && sudo systemctl reload nginx
+  sudo certbot --nginx -d dev.harmonisys.com.br
   ```
-  Recarregue com `sudo nginx -t && sudo systemctl reload nginx`. Mexa **só** no site novo; o do AcertFácil não pode mudar.
+  Depois ligue o *Proxied* e o **Full (strict)** (passo 1). Mexa **só** no site novo; o do AcertFácil não pode mudar.
+
+---
 
 ## 7. Conferir que subiu
 
 ```bash
-curl -I https://esteticabeaute.duckdns.org/up        # esperado: HTTP 200
+curl -I https://dev.harmonisys.com.br/up        # esperado: HTTP 200
 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env ps
 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env exec app php artisan es:producao:verificar
 ```
@@ -162,9 +151,9 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env 
 A conferência precisa terminar **sem críticos**. Os avisos aceitáveis no início são o do remetente de e-mail (se ainda for de teste).
 
 No navegador:
-1. `https://esteticabeaute.duckdns.org/plataforma` → entre com `PLATAFORMA_EMAIL` e a senha inicial. **Troque a senha agora** (menu do usuário → Perfil).
+1. `https://dev.harmonisys.com.br/plataforma` → entre com `PLATAFORMA_EMAIL` e a senha inicial. **Troque a senha agora** (menu do usuário → Perfil).
 2. Em *Comercial → Planos*, confira os planos. Em *Clientes → Clínicas*, crie a primeira clínica com o administrador dela e **atribua um plano** (sem plano não há limite).
-3. Saia e entre em `https://esteticabeaute.duckdns.org/` com o administrador da clínica. Cadastre um paciente de teste e gere um PDF.
+3. Saia e entre em `https://dev.harmonisys.com.br/` com o administrador da clínica. Cadastre um paciente de teste e gere um PDF.
 4. Teste o e-mail:
    ```bash
    docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env exec app php artisan es:email:testar seu@email.com
@@ -175,7 +164,7 @@ No navegador:
 
 - [ ] Backup fora do servidor: o serviço grava só no volume local. Agende a cópia da pasta de backups para outro lugar (exemplo no [PRODUCAO.md](PRODUCAO.md), seção 5) e **teste uma restauração**.
 - [ ] `.env` e `APP_KEY` guardados num cofre.
-- [ ] Monitoramento apontando para `https://esteticabeaute.duckdns.org/up`.
+- [ ] Monitoramento apontando para `https://dev.harmonisys.com.br/up`.
 - [ ] Revisão jurídica dos textos de LGPD e contrato de operador de dados com cada clínica.
 - [ ] Teste real em celular: cadastro, agenda, exame, portal do paciente.
 
@@ -210,3 +199,21 @@ DC exec app php artisan horizon:status
 ## Atualizando para a 0.28.0 (cofre das clínicas)
 
 **Antes** de rodar o `deploy.sh`: crie o par de chaves (`docker compose run --rm --no-deps app php artisan es:cofre:gerar-chaves` **já com o código novo**, ou gere numa máquina de desenvolvimento), ponha `COFRE_CHAVE_PUBLICA` no `.env` e a privada em `../es-segredos/cofre_privada` (`chmod 600`). Veja [PRODUCAO.md](PRODUCAO.md), seção 2.
+
+## Atualizando para a 0.35.0 (domínio próprio e verificação na entrada)
+
+Para o servidor que já está no ar em `esteticabeaute.duckdns.org`. Na ordem:
+
+1. Na Cloudflare: passo 1 acima (registro `dev` em *DNS only* e widget Turnstile).
+2. No servidor, atualize o código: `cd /opt/es-estetica-saude && ./deploy.sh`.
+3. Crie o site novo no Nginx e emita o certificado (passo 6). Depois ligue *Proxied* e **Full (strict)**.
+4. No `.env`, troque `DOMINIO=dev.harmonisys.com.br` e `APP_URL=https://dev.harmonisys.com.br`, preencha as duas chaves `TURNSTILE_*` e rode `./deploy.sh --sem-pull`.
+5. Confira `https://dev.harmonisys.com.br/login` (a caixa da Cloudflare aparece) e rode `es:producao:verificar`.
+6. Só então redirecione o endereço antigo: no arquivo do Nginx que tem `server_name esteticabeaute.duckdns.org`, troque o bloco `location / { ... }` por
+   ```nginx
+   location / { return 301 https://dev.harmonisys.com.br$request_uri; }
+   ```
+   e recarregue (`sudo nginx -t && sudo systemctl reload nginx`). Mantenha o DuckDNS ativo: os links do portal já enviados aos pacientes passam por ele.
+7. Avise a equipe: será preciso entrar de novo, e o atalho na tela do celular deve ser recriado.
+
+Se ninguém conseguir entrar depois do passo 4, veja `storage/logs` (`Turnstile recusou o acesso`): quase sempre é chave trocada. Esvaziar as duas chaves e rodar `./deploy.sh --sem-pull` desliga a verificação.
