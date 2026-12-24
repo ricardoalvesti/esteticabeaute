@@ -82,7 +82,7 @@ class Comissoes
                 $quando = null;
             }
 
-            $valorNo = fn (string $dia) => self::devido($item->comissao, $item->venda, self::liquido($item, $item->venda), $custo, $item->quantidade, $dia, $quando);
+            $valorNo = fn (string $dia) => self::devido($item->comissao, $item->venda, ValorExecutado::item($item, $item->venda), $custo, $item->quantidade, $dia, $quando);
 
             yield [
                 'profissional_id' => (int) $item->profissional_id, 'venda_item_id' => $item->id, 'sessao_id' => null,
@@ -101,14 +101,7 @@ class Comissoes
         foreach ($sessoes as $sessao) {
             $saldo = $sessao->pacote;
             $venda = $saldo->venda;
-            $item = $venda->itens->firstWhere('id', $saldo->venda_item_id);
-            $irmaos = $venda->pacotes->where('venda_item_id', $item->id);
-
-            // Reparte o pacote pelo preço avulso de cada procedimento; sem preço, pelo número de sessões.
-            $peso = $irmaos->every(fn ($p) => Dinheiro::doBanco($p->preco_avulso ?? 0) > 0)
-                ? fn ($p) => Dinheiro::doBanco($p->preco_avulso) * $p->sessoes
-                : fn ($p) => $p->sessoes;
-            $valorSessao = (int) bcdiv(bcmul((string) self::liquido($item, $venda), (string) $peso($saldo)), (string) max(1, $irmaos->sum($peso) * $saldo->sessoes));
+            $valorSessao = ValorExecutado::sessao($saldo);
 
             // A sessão precisa ter sido feita até a data, mesmo com o pacote já pago.
             $valorNo = fn (string $dia) => $sessao->estornada_em || $sessao->usada_em->toDateString() > $dia ? 0 : self::devido(
@@ -121,21 +114,6 @@ class Comissoes
                 'data' => $sessao->usada_em, 'valor' => $valorNo($ate), 'hoje' => $valorNo($hoje),
             ];
         }
-    }
-
-    /** O item já com a parte dele no desconto da venda. */
-    private static function liquido(VendaItem $item, Venda $venda): int
-    {
-        $subtotal = Dinheiro::doBanco($venda->subtotal);
-
-        return self::parte(Dinheiro::doBanco($item->total), Dinheiro::doBanco($venda->total), $subtotal);
-    }
-
-    /** `valor * numerador / denominador`, meio centavo para cima. */
-    private static function parte(int $valor, int $numerador, int $denominador): int
-    {
-        // bcmath: `valor * numerador` estoura o inteiro em vendas muito altas.
-        return $denominador <= 0 ? 0 : (int) bcdiv(bcadd(bcmul((string) $valor, (string) $numerador), (string) intdiv($denominador, 2)), (string) $denominador);
     }
 
     /** O dia em que o serviço contou como feito: o do atendimento realizado, ou o da venda sem atendimento. */
@@ -171,14 +149,14 @@ class Comissoes
         $todo = max(1, $total);
 
         if ($regra['forma'] === 'valor') {
-            return self::parte(Dinheiro::doBanco($regra['valor']) * $quantidade, $liberado, $todo);
+            return ValorExecutado::parte(Dinheiro::doBanco($regra['valor']) * $quantidade, $liberado, $todo);
         }
 
-        $base = self::parte($valor - ($regra['desconta_custo'] ? $custo : 0), $liberado, $todo);
+        $base = ValorExecutado::parte($valor - ($regra['desconta_custo'] ? $custo : 0), $liberado, $todo);
 
         if ($regra['desconta_taxa']) {
             $taxas = $recebimentos->sum(fn ($r) => Dinheiro::doBanco($r->taxa));
-            $base -= self::parte($taxas, $valor, $todo);
+            $base -= ValorExecutado::parte($taxas, $valor, $todo);
         }
 
         return Dinheiro::percentual(max(0, $base), $regra['valor']);
